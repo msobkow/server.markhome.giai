@@ -1,0 +1,11 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+export container=`docker ps | grep docker-mailserver | cut -f 1 --delim " "`
+if [ "${container}" != "" ]; then
+	echo "Shutting down docker email server..."
+	pushd $HOME/dockermail
+	docker compose down
+	popd
+else
+	echo "docker email server is not running."
+fi

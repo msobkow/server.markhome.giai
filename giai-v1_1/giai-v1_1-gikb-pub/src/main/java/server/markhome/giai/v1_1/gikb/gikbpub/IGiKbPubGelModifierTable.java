@@ -1,0 +1,484 @@
+
+// Description: Java 25 public DbIO interface for GelModifier.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikbpub;
+
+import java.lang.reflect.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.giai.v1_1.gikb.gikbpubobj.*;
+
+/*
+ *	GiKbPubGelModifierTable public database interface for GelModifier has CodeVis Public, meaning that any user interface or referencing schema can access it.
+ */
+public interface IGiKbPubGelModifierTable
+{
+	public static final String TABLE_NAME = "GelModifier";
+
+	/**
+	 *	Create the instance in the database, and update the specified record
+	 *	with the assigned primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be created.
+	 */
+	public IGiKbPubGelModifier pubcreateGelModifier( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifier rec );
+
+
+	/**
+	 *	Update the instance in the database, and update the specified record
+	 *	with any calculated changes imposed by the associated stored procedure.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be updated
+	 */
+	public IGiKbPubGelModifier pubupdateGelModifier( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifier rec );
+
+
+	/**
+	 *	Delete the instance from the database.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be deleted.
+	 */
+	public void pubdeleteGelModifier( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifier rec );
+	/**
+	 *	Delete the GelModifier instances identified by the key RemainderIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	RemainderTenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	RemainderGelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	RemainderInstId	The GelModifier key attribute of the instance generating the id.
+	 */
+	public void pubdeleteGelModifierByRemainderIdx( IGiKbPubAuthorization Authorization,
+		Long argRemainderTenantId,
+		long argRemainderGelCacheId,
+		Long argRemainderInstId );
+
+	/**
+	 *	Delete the GelModifier instances identified by the key RemainderIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	public void pubdeleteGelModifierByRemainderIdx( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifierByRemainderIdxKey argKey );
+	/**
+	 *	Delete the GelModifier instance identified by the primary key attributes.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelModifier key attribute of the instance generating the id.
+	 */
+	public void pubdeleteGelModifierByPIdx( IGiKbPubAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId,
+		long argGelInstId );
+	/**
+	 *	Delete the GelModifier instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The primary key identifying the instance to be deleted.
+	 */
+	public void pubdeleteGelModifierByPIdx( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelInstructionPKey argKey );
+	/**
+	 *	Delete the GelModifier instances identified by the key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 */
+	public void pubdeleteGelModifierByTenantIdx( IGiKbPubAuthorization Authorization,
+		long argTenantId );
+
+	/**
+	 *	Delete the GelModifier instances identified by the key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	public void pubdeleteGelModifierByTenantIdx( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelInstructionByTenantIdxKey argKey );
+	/**
+	 *	Delete the GelModifier instances identified by the key GelCacheIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelModifier key attribute of the instance generating the id.
+	 */
+	public void pubdeleteGelModifierByGelCacheIdx( IGiKbPubAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId );
+
+	/**
+	 *	Delete the GelModifier instances identified by the key GelCacheIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	public void pubdeleteGelModifierByGelCacheIdx( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelInstructionByGelCacheIdxKey argKey );
+	/**
+	 *	Delete the GelModifier instances identified by the key ChainIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ChainInstTenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	ChainInstGelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	ChainInstGelInstId	The GelModifier key attribute of the instance generating the id.
+	 */
+	public void pubdeleteGelModifierByChainIdx( IGiKbPubAuthorization Authorization,
+		Long argChainInstTenantId,
+		Long argChainInstGelCacheId,
+		Long argChainInstGelInstId );
+
+	/**
+	 *	Delete the GelModifier instances identified by the key ChainIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	public void pubdeleteGelModifierByChainIdx( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelInstructionByChainIdxKey argKey );
+
+
+	/**
+	 *	Read the derived GelModifier record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelModifier instance to be read.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	public IGiKbPubGelModifier pubreadDerived( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifierPKey PKey );
+
+	/**
+	 *	Read the derived GelModifier record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	public IGiKbPubGelModifier pubreadDerived( IGiKbPubAuthorization Authorization,
+		long TenantId,
+		long GelCacheId,
+		long GelInstId );
+
+	/**
+	 *	Lock the derived GelModifier record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelModifier instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	public IGiKbPubGelModifier publockDerived( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifierPKey PKey );
+
+	/**
+	 *	Read all GelModifier instances.
+	 *
+	 *	@param	Authorization	The session authorization information.	
+	 *
+	 *	@return An array of derived record instances, potentially with 0 elements in the set.
+	 */
+	public IGiKbPubGelModifier[] pubreadPubAllDerived( IGiKbPubAuthorization Authorization );
+
+	/**
+	 *	Read the derived GelModifier record instance identified by the unique key PIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	public IGiKbPubGelModifier pubreadDerivedByPIdx( IGiKbPubAuthorization Authorization,
+		long TenantId,
+		long GelCacheId,
+		long GelInstId );
+
+	/**
+	 *	Read an array of the derived GelModifier record instances identified by the duplicate key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	public IGiKbPubGelModifier[] pubreadDerivedByTenantIdx( IGiKbPubAuthorization Authorization,
+		long TenantId );
+
+	/**
+	 *	Read an array of the derived GelModifier record instances identified by the duplicate key GelCacheIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	public IGiKbPubGelModifier[] pubreadDerivedByGelCacheIdx( IGiKbPubAuthorization Authorization,
+		long TenantId,
+		long GelCacheId );
+
+	/**
+	 *	Read an array of the derived GelModifier record instances identified by the duplicate key ChainIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ChainInstTenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	ChainInstGelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	ChainInstGelInstId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	public IGiKbPubGelModifier[] pubreadDerivedByChainIdx( IGiKbPubAuthorization Authorization,
+		Long ChainInstTenantId,
+		Long ChainInstGelCacheId,
+		Long ChainInstGelInstId );
+
+	/**
+	 *	Read an array of the derived GelModifier record instances identified by the duplicate key RemainderIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	RemainderTenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	RemainderGelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	RemainderInstId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	public IGiKbPubGelModifier[] pubreadDerivedByRemainderIdx( IGiKbPubAuthorization Authorization,
+		Long RemainderTenantId,
+		long RemainderGelCacheId,
+		Long RemainderInstId );
+
+	/**
+	 *	Read the specific GelModifier record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelModifier instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier pubreadRec( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifierPKey PKey );
+
+	/**
+	 *	Read the specific GelModifier record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelModifier instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier pubreadRec( IGiKbPubAuthorization Authorization,
+		long TenantId,
+		long GelCacheId,
+		long GelInstId );
+
+	/**
+	 *	Lock the specific GelModifier record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelModifier instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier publockRec( IGiKbPubAuthorization Authorization,
+		IGiKbPubGelModifierPKey PKey );
+
+	/**
+	 *	Read all the specific GelModifier record instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return All the specific GelModifier instances in the database accessible for the Authorization.
+	 */
+	public IGiKbPubGelModifier[] pubreadAllRec( IGiKbPubAuthorization Authorization );
+
+	/**
+	 *	Read the specific GelModifier record instance identified by the unique key PIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier pubreadRecByPIdx( IGiKbPubAuthorization Authorization,
+		long TenantId,
+		long GelCacheId,
+		long GelInstId );
+
+	/**
+	 *	Read an array of the specific GelModifier record instances identified by the duplicate key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier[] pubreadRecByTenantIdx( IGiKbPubAuthorization Authorization,
+		long TenantId );
+
+	/**
+	 *	Read an array of the specific GelModifier record instances identified by the duplicate key GelCacheIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier[] pubreadRecByGelCacheIdx( IGiKbPubAuthorization Authorization,
+		long TenantId,
+		long GelCacheId );
+
+	/**
+	 *	Read an array of the specific GelModifier record instances identified by the duplicate key ChainIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ChainInstTenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	ChainInstGelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	ChainInstGelInstId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier[] pubreadRecByChainIdx( IGiKbPubAuthorization Authorization,
+		Long ChainInstTenantId,
+		Long ChainInstGelCacheId,
+		Long ChainInstGelInstId );
+
+	/**
+	 *	Read an array of the specific GelModifier record instances identified by the duplicate key RemainderIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	RemainderTenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	RemainderGelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	RemainderInstId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	public IGiKbPubGelModifier[] pubreadRecByRemainderIdx( IGiKbPubAuthorization Authorization,
+		Long RemainderTenantId,
+		long RemainderGelCacheId,
+		Long RemainderInstId );
+}

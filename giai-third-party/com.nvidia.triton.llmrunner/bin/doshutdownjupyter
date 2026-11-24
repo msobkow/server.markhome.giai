@@ -1,0 +1,9 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+export container=`docker ps | grep 'tensorflow/tensorflow:latest-jupyter' | cut -f 1 --delim " "`
+if [ "${container}" != "" ]; then
+	echo "Shutting down tensorflow/tensorflow:latest-jupyter docker container..."
+	docker stop ${container}
+else
+	echo "docker container for tensorflow/tensorflow:latest-jupyter is not running."
+fi

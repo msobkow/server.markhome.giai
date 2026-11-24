@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CFSecure
+		xmlns="http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xmlns:xs="http://www.w3.org/2001/XMLSchema"
+		xsi:schemaLocation="http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd" >
+	<Cluster FullDomName="system" Description="system">
+		<Tenant TenantName="tenant">
+			<TSecGroup Name="TenantAdmin" IsVisible="true" >
+				<TSecGroupMember User="system" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbAdmin" IsVisible="true" >
+				<TSecGroupInclude SubGroup="TenantAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbReader" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbCreator" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbUpdater" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbDeleter" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelBoilerplate" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelBoilerplate" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelBoilerplate" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelBoilerplate" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelBuiltin" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelBuiltin" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelBuiltin" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelBuiltin" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelCache" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelCache" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelCache" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelCache" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelCall" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelCall" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelCall" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelCall" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelConstrain" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelConstrain" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelConstrain" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelConstrain" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelCounter" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelCounter" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelCounter" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelCounter" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelError" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelError" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelError" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelError" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelExecutable" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelExecutable" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelExecutable" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelExecutable" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelExpansion" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelExpansion" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelExpansion" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelExpansion" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelInstruction" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelInstruction" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelInstruction" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelInstruction" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelModifier" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelModifier" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelModifier" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelModifier" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelPop" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelPop" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelPop" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelPop" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelPrefixLine" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelPrefixLine" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelPrefixLine" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelPrefixLine" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelSequence" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelSequence" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelSequence" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelSequence" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelSpread" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelSpread" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelSpread" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelSpread" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelSwitch" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelSwitch" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelSwitch" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelSwitch" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGelSwitchLimb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGelSwitchLimb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGelSwitchLimb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGelSwitchLimb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGenBind" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGenBind" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGenBind" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGenBind" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGenFile" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGenFile" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGenFile" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGenFile" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGenItem" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGenItem" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGenItem" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGenItem" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGenIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGenIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGenIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGenIterator" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGenReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGenReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGenReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGenReference" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGenRule" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGenRule" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGenRule" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGenRule" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadGenTrunc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateGenTrunc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateGenTrunc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteGenTrunc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadRuleCart" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateRuleCart" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateRuleCart" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteRuleCart" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadTSecGroup" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateTSecGroup" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateTSecGroup" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteTSecGroup" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadTSecGrpInc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateTSecGrpInc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateTSecGrpInc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteTSecGrpInc" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+			<TSecGroup Name="ReadTSecGrpMemb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbReader" />
+			</TSecGroup>
+			<TSecGroup Name="CreateTSecGrpMemb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbCreator" />
+			</TSecGroup>
+			<TSecGroup Name="UpdateTSecGrpMemb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbUpdater" />
+			</TSecGroup>
+			<TSecGroup Name="DeleteTSecGrpMemb" IsVisible="false" >
+				<TSecGroupInclude SubGroup="GiKbDeleter" />
+			</TSecGroup>
+		</Tenant>
+	</Cluster>
+</CFSecure>

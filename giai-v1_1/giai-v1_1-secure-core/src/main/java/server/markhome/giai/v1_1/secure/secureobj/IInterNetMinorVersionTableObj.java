@@ -1,0 +1,300 @@
+// Description: Java 25 Table Object interface for InterNet.
+
+/*
+ *	server.markhome.giai.InterNet
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation Internet Essentials
+ *	
+ *	This file is part of Guided Intelligence Architecture Implementation.
+ *	
+ *	Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
+ *	file except in compliance with the License.  You may obtain a copy of the License at
+ *	
+ *	http://www.apache.org/licenses/LICENSE-2.0
+ *	
+ *	Guided Intelligence Architecture Implementation InterNet Essentials is distributed in
+ *	the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ *	warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE express or implied unless
+ *	required by Canadian Software Standards or International Law or Treaties.
+ *	
+ */
+
+package server.markhome.giai.v1_1.secure.secureobj;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.internet.internetprot.*;
+import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.internet.internetprotobj.*;
+
+public interface IInterNetMinorVersionTableObj
+{
+	public IInterNetSchemaObj getSchema();
+	public void setSchema( IInterNetSchemaObj value );
+
+	public void minimizeMemory();
+
+	public String getTableName();
+	public String getTableDbName();
+
+	/**
+	 *	Get class code always returns the runtime class code for the objects, which is not stable until the application is done initializing and registering its objects.
+	 *
+	 *	@return runtime classcode
+	 */ 
+	public int getClassCode();
+
+	/**
+	 *	Get the backing store schema's class code, which is hard-coded into the object hierarchy.
+	 *
+	 *	@return The hardcoded backing store class code for this object, which is only valid in that schema.
+	 */
+	// public static int getBackingClassCode();
+
+	Class getObjQualifyingClass();
+
+	/**
+	 *	Instantiate a new MinorVersion instance.
+	 *
+	 *	@return	A new instance.
+	 */
+	IInterNetMinorVersionObj newInstance();
+
+	/**
+	 *	Instantiate a new MinorVersion edition of the specified MinorVersion instance.
+	 *
+	 *	@return	A new edition.
+	 */
+	IInterNetMinorVersionEditObj newEditInstance( IInterNetMinorVersionObj orig );
+
+	/**
+	 *	Construct an appropriate subclass instance based on the specified class code.
+	 *
+	 *	@param	backingClassCode	The backing store class code used to identify the proposed instance class.
+	 *
+	 *	@return	IInterNetMinorVersionObj instance, which may be a subclass of a MinorVersion instance.
+	 */
+	IInterNetMinorVersionObj constructByClassCode( int backingClassCode );
+
+	/**
+	 *	Internal use only.
+	 */
+	IInterNetMinorVersionObj realiseMinorVersion( IInterNetMinorVersionObj Obj );
+
+	/**
+	 *	Internal use only.
+	 */
+	IInterNetMinorVersionObj createMinorVersion( IInterNetMinorVersionObj Obj );
+
+	/**
+	 *	Read a MinorVersion-derived instance by it's primary key.
+	 *
+	 *	@param	pkey	The primary key identifying the instance to read.
+	 *
+	 *	@return	The MinorVersion-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IInterNetMinorVersionObj readMinorVersion( $implCommaIJavaOptAtomType$ pkey );
+
+	/**
+	 *	Read a MinorVersion-derived instance by it's primary key.
+	 *
+	 *	@param	pkey	The primary key identifying the instance to read.
+	 *
+	 *	@return	The MinorVersion-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IInterNetMinorVersionObj readMinorVersion( $implCommaIJavaOptAtomType$ pkey,
+		boolean forceRead );
+
+	IInterNetMinorVersionObj readCachedMinorVersion( $implCommaIJavaOptAtomType$ pkey );
+
+	public void reallyDeepDisposeMinorVersion( IInterNetMinorVersionObj obj );
+
+	void deepDisposeMinorVersion( $implCommaIJavaOptAtomType$ pkey );
+
+	/**
+	 *	Internal use only.
+	 */
+	IInterNetMinorVersionObj lockMinorVersion( $implCommaIJavaOptAtomType$ pkey );
+
+	/**
+	 *	Return a sorted list of all the MinorVersion-derived instances in the database.
+	 *
+	 *	@return	List of IInterNetMinorVersionObj instance, sorted by their primary keys, which
+	 *		may include an empty set.
+	 */
+	List<IInterNetMinorVersionObj> readAllMinorVersion();
+
+	/**
+	 *	Return a sorted map of all the MinorVersion-derived instances in the database.
+	 *
+	 *	@return	List of IInterNetMinorVersionObj instance, sorted by their primary keys, which
+	 *		may include an empty set.
+	 */
+	List<IInterNetMinorVersionObj> readAllMinorVersion( boolean forceRead );
+
+	List<IInterNetMinorVersionObj> readCachedAllMinorVersion();
+
+	/**
+	 *	Get the InterNetMinorVersionObj instance for the primary key attributes.
+	 *
+	 *	@param	Id	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	InterNetMinorVersionObj cached instance for the primary key, or
+	 *		null if no such instance exists.
+	 */
+	IInterNetMinorVersionObj readMinorVersionByIdIdx( ICFKeyHash256 Id );
+
+	/**
+	 *	Get the InterNetMinorVersionObj instance for the primary key attributes.
+	 *
+	 *	@param	Id	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	InterNetMinorVersionObj refreshed instance for the primary key, or
+	 *		null if no such instance exists.
+	 */
+	IInterNetMinorVersionObj readMinorVersionByIdIdx( ICFKeyHash256 Id,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of InterNetMinorVersionObj instances sorted by their primary keys for the duplicate TenantIdx key.
+	 *
+	 *	@param	TenantId	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	List of InterNetMinorVersionObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IInterNetMinorVersionObj> readMinorVersionByTenantIdx( ICFKeyHash256 TenantId );
+
+	/**
+	 *	Get the map of InterNetMinorVersionObj instances sorted by their primary keys for the duplicate TenantIdx key.
+	 *
+	 *	@param	TenantId	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	List of InterNetMinorVersionObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IInterNetMinorVersionObj> readMinorVersionByTenantIdx( ICFKeyHash256 TenantId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of InterNetMinorVersionObj instances sorted by their primary keys for the duplicate MajorVerIdx key.
+	 *
+	 *	@param	MajorVersionId	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	List of InterNetMinorVersionObj cached instances sorted by their primary keys for the duplicate MajorVerIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IInterNetMinorVersionObj> readMinorVersionByMajorVerIdx( ICFKeyHash256 MajorVersionId );
+
+	/**
+	 *	Get the map of InterNetMinorVersionObj instances sorted by their primary keys for the duplicate MajorVerIdx key.
+	 *
+	 *	@param	MajorVersionId	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	List of InterNetMinorVersionObj cached instances sorted by their primary keys for the duplicate MajorVerIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IInterNetMinorVersionObj> readMinorVersionByMajorVerIdx( ICFKeyHash256 MajorVersionId,
+		boolean forceRead );
+
+	/**
+	 *	Get the InterNetMinorVersionObj instance for the unique NameIdx key.
+	 *
+	 *	@param	MajorVersionId	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@param	Name	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	InterNetMinorVersionObj cached instance for the unique NameIdx key, or
+	 *		null if no such instance exists.
+	 */
+	IInterNetMinorVersionObj readMinorVersionByNameIdx(ICFKeyHash256 MajorVersionId,
+		String Name );
+
+	/**
+	 *	Get the InterNetMinorVersionObj instance for the unique NameIdx key.
+	 *
+	 *	@param	MajorVersionId	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@param	Name	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@return	InterNetMinorVersionObj refreshed instance for the unique NameIdx key, or
+	 *		null if no such instance exists.
+	 */
+	IInterNetMinorVersionObj readMinorVersionByNameIdx(ICFKeyHash256 MajorVersionId,
+		String Name,
+		boolean forceRead );
+
+	IInterNetMinorVersionObj readCachedMinorVersionByIdIdx( ICFKeyHash256 Id );
+
+	List<IInterNetMinorVersionObj> readCachedMinorVersionByTenantIdx( ICFKeyHash256 TenantId );
+
+	List<IInterNetMinorVersionObj> readCachedMinorVersionByMajorVerIdx( ICFKeyHash256 MajorVersionId );
+
+	IInterNetMinorVersionObj readCachedMinorVersionByNameIdx( ICFKeyHash256 MajorVersionId,
+		String Name );
+
+	void deepDisposeMinorVersionByIdIdx( ICFKeyHash256 Id );
+
+	void deepDisposeMinorVersionByTenantIdx( ICFKeyHash256 TenantId );
+
+	void deepDisposeMinorVersionByMajorVerIdx( ICFKeyHash256 MajorVersionId );
+
+	void deepDisposeMinorVersionByNameIdx( ICFKeyHash256 MajorVersionId,
+		String Name );
+
+	/**
+	 *	Internal use only.
+	 */
+	IInterNetMinorVersionObj updateMinorVersion( IInterNetMinorVersionObj Obj );
+
+	/**
+	 *	Internal use only.
+	 */
+	void deleteMinorVersion( IInterNetMinorVersionObj Obj );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	Id	The MinorVersion key attribute of the instance generating the id.
+	 */
+	void deleteMinorVersionByIdIdx( ICFKeyHash256 Id );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	TenantId	The MinorVersion key attribute of the instance generating the id.
+	 */
+	void deleteMinorVersionByTenantIdx( ICFKeyHash256 TenantId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	MajorVersionId	The MinorVersion key attribute of the instance generating the id.
+	 */
+	void deleteMinorVersionByMajorVerIdx( ICFKeyHash256 MajorVersionId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	MajorVersionId	The MinorVersion key attribute of the instance generating the id.
+	 *
+	 *	@param	Name	The MinorVersion key attribute of the instance generating the id.
+	 */
+	void deleteMinorVersionByNameIdx(ICFKeyHash256 MajorVersionId,
+		String Name );
+}

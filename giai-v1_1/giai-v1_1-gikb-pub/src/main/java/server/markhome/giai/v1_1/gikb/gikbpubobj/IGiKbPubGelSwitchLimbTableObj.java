@@ -1,0 +1,340 @@
+// Description: Java 25 Public Table Object interface for GiKbPub.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikbpubobj;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.giai.v1_1.gikb.gikbpub.*;
+
+public interface IGiKbPubGelSwitchLimbTableObj
+{
+	public IGiKbPubSchemaObj getSchema();
+	public void setSchema( IGiKbPubSchemaObj value );
+
+	public void minimizeMemory();
+
+	public String getTableName();
+	public String getTableDbName();
+
+	/**
+	 *	Get class code always returns the runtime class code for the objects, which is not stable until the application is done initializing and registering its objects.
+	 *
+	 *	@return runtime classcode
+	 */ 
+	public int getClassCode();
+
+	/**
+	 *	Get the backing store schema's class code, which is hard-coded into the object hierarchy.
+	 *
+	 *	@return The hardcoded backing store class code for this object, which is only valid in that schema.
+	 */
+	// public static int getBackingClassCode();
+
+	Class getObjQualifyingClass();
+
+	/**
+	 *	Instantiate a new GelSwitchLimb instance.
+	 *
+	 *	@return	A new instance.
+	 */
+	IGiKbPubGelSwitchLimbObj newInstance();
+
+	/**
+	 *	Instantiate a new GelSwitchLimb edition of the specified GelSwitchLimb instance.
+	 *
+	 *	@return	A new edition.
+	 */
+	IGiKbPubGelSwitchLimbEditObj newEditInstance( IGiKbPubGelSwitchLimbObj orig );
+
+	/**
+	 *	Construct an appropriate subclass instance based on the specified class code.
+	 *
+	 *	@param	backingClassCode	The backing store class code used to identify the proposed instance class.
+	 *
+	 *	@return	IGiKbPubGelSwitchLimbObj instance, which may be a subclass of a GelSwitchLimb instance.
+	 */
+	IGiKbPubGelSwitchLimbObj constructByClassCode( int backingClassCode );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbPubGelSwitchLimbObj realiseGelSwitchLimb( IGiKbPubGelSwitchLimbObj Obj );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbPubGelSwitchLimbObj createGelSwitchLimb( IGiKbPubGelSwitchLimbObj Obj );
+
+	/**
+	 *	Read a GelSwitchLimb-derived instance by it's primary key.
+	 *
+	 *	@param	pkey	The primary key identifying the instance to read.
+	 *
+	 *	@return	The GelSwitchLimb-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbPubGelSwitchLimbObj readGelSwitchLimb( IGiKbPubGelSwitchLimbPKey pkey );
+
+	/**
+	 *	Read a GelSwitchLimb-derived instance by it's primary key.
+	 *
+	 *	@param	pkey	The primary key identifying the instance to read.
+	 *
+	 *	@return	The GelSwitchLimb-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbPubGelSwitchLimbObj readGelSwitchLimb( IGiKbPubGelSwitchLimbPKey pkey,
+		boolean forceRead );
+
+	/**
+	 *	Read a GelSwitchLimb-derived instance by it's primary key.
+	 *
+	 *	@return	The GelSwitchLimb-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbPubGelSwitchLimbObj readGelSwitchLimb( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		String LimbName );
+
+	/**
+	 *	Read a GelSwitchLimb-derived instance by it's primary key.
+	 *
+	 *	@return	The GelSwitchLimb-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbPubGelSwitchLimbObj readGelSwitchLimb( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		String LimbName,
+		boolean forceRead );
+
+	IGiKbPubGelSwitchLimbObj readCachedGelSwitchLimb( IGiKbPubGelSwitchLimbPKey pkey );
+
+	public void reallyDeepDisposeGelSwitchLimb( IGiKbPubGelSwitchLimbObj obj );
+
+	void deepDisposeGelSwitchLimb( IGiKbPubGelSwitchLimbPKey pkey );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbPubGelSwitchLimbObj lockGelSwitchLimb( IGiKbPubGelSwitchLimbPKey pkey );
+
+	/**
+	 *	Return a sorted list of all the GelSwitchLimb-derived instances in the database.
+	 *
+	 *	@return	List of IGiKbPubGelSwitchLimbObj instance, sorted by their primary keys, which
+	 *		may include an empty set.
+	 */
+	List<IGiKbPubGelSwitchLimbObj> readAllGelSwitchLimb();
+
+	/**
+	 *	Return a sorted map of all the GelSwitchLimb-derived instances in the database.
+	 *
+	 *	@return	List of IGiKbPubGelSwitchLimbObj instance, sorted by their primary keys, which
+	 *		may include an empty set.
+	 */
+	List<IGiKbPubGelSwitchLimbObj> readAllGelSwitchLimb( boolean forceRead );
+
+	List<IGiKbPubGelSwitchLimbObj> readCachedAllGelSwitchLimb();
+
+	/**
+	 *	Get the GiKbPubGelSwitchLimbObj instance for the primary key attributes.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	LimbName	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@return	GiKbPubGelSwitchLimbObj cached instance for the primary key, or
+	 *		null if no such instance exists.
+	 */
+	IGiKbPubGelSwitchLimbObj readGelSwitchLimbByPIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		String LimbName );
+
+	/**
+	 *	Get the GiKbPubGelSwitchLimbObj instance for the primary key attributes.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	LimbName	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@return	GiKbPubGelSwitchLimbObj refreshed instance for the primary key, or
+	 *		null if no such instance exists.
+	 */
+	IGiKbPubGelSwitchLimbObj readGelSwitchLimbByPIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		String LimbName,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbPubGelSwitchLimbObj instances sorted by their primary keys for the duplicate TenantIdx key.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbPubGelSwitchLimbObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbPubGelSwitchLimbObj> readGelSwitchLimbByTenantIdx( long TenantId );
+
+	/**
+	 *	Get the map of GiKbPubGelSwitchLimbObj instances sorted by their primary keys for the duplicate TenantIdx key.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbPubGelSwitchLimbObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbPubGelSwitchLimbObj> readGelSwitchLimbByTenantIdx( long TenantId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbPubGelSwitchLimbObj instances sorted by their primary keys for the duplicate SwitchIdx key.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbPubGelSwitchLimbObj cached instances sorted by their primary keys for the duplicate SwitchIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbPubGelSwitchLimbObj> readGelSwitchLimbBySwitchIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId );
+
+	/**
+	 *	Get the map of GiKbPubGelSwitchLimbObj instances sorted by their primary keys for the duplicate SwitchIdx key.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbPubGelSwitchLimbObj cached instances sorted by their primary keys for the duplicate SwitchIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbPubGelSwitchLimbObj> readGelSwitchLimbBySwitchIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		boolean forceRead );
+
+	IGiKbPubGelSwitchLimbObj readCachedGelSwitchLimbByPIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		String LimbName );
+
+	List<IGiKbPubGelSwitchLimbObj> readCachedGelSwitchLimbByTenantIdx( long TenantId );
+
+	List<IGiKbPubGelSwitchLimbObj> readCachedGelSwitchLimbBySwitchIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId );
+
+	void deepDisposeGelSwitchLimbByPIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		String LimbName );
+
+	void deepDisposeGelSwitchLimbByTenantIdx( long TenantId );
+
+	void deepDisposeGelSwitchLimbBySwitchIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbPubGelSwitchLimbObj updateGelSwitchLimb( IGiKbPubGelSwitchLimbObj Obj );
+
+	/**
+	 *	Internal use only.
+	 */
+	void deleteGelSwitchLimb( IGiKbPubGelSwitchLimbObj Obj );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	LimbName	The GelSwitchLimb key attribute of the instance generating the id.
+	 */
+	void deleteGelSwitchLimbByPIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId,
+		String LimbName );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 */
+	void deleteGelSwitchLimbByTenantIdx( long TenantId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	TenantId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelSwitchLimb key attribute of the instance generating the id.
+	 *
+	 *	@param	GelInstId	The GelSwitchLimb key attribute of the instance generating the id.
+	 */
+	void deleteGelSwitchLimbBySwitchIdx( long TenantId,
+		long GelCacheId,
+		long GelInstId );
+}

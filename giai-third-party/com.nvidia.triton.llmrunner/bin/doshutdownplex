@@ -1,0 +1,7 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+sudo systemctl daemon-reload
+sudo systemctl stop plexmediaserver
+sleep 10
+echo "### PlexTV Media Server Processes ###"
+ps -ef | grep plexmediaserver | grep -v grep | grep -v bash | tail -10

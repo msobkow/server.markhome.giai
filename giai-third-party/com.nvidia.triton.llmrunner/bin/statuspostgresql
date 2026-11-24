@@ -1,0 +1,4 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+echo "### PostgreSQL Processes ###"
+ps -ef | grep postgres | grep -v grep | grep -v nexus | grep -v bash | tail -10

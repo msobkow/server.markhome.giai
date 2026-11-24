@@ -1,0 +1,8 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+$HOME/bin/dostartdockeremailserver
+sudo systemctl daemon-reload
+sudo systemctl restart postgresql
+sleep 10
+echo "### PostgreSQL Processes ###"
+ps -ef | grep postgres | grep -v grep | grep -v nexus | tail -10

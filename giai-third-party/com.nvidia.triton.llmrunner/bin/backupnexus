@@ -1,0 +1,20 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+export NEXUS_HOME=/opt/nexus-3.90.1-01
+export JAVA_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/
+export JDK_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/
+export JAVA="$JDK_HOME/bin/java"
+export JAVAC="$JDK_HOME/bin/javac"
+export DBNAME="nexus"
+export SCRIPTNAME="${bkproot}-ycf.markhome.server-postgresql-${DBNAME}.sql.xz"
+$HOME/bin/doshutdownnexus
+$HOME/bin/doshutdownpostgresql
+$HOME/bin/dostartdockeremailserver
+$HOME/bin/setup-conntrack
+$HOME/bin/dostartpostgresql
+$HOME/bin/backuppgdb nexus
+pushd /opt
+	echo "Backing up nexus files to ${bkproot}-ycf.markhome.server-opt-nexus.tar.xz ..."
+	tar cfJ "${bkproot}-ycf.markhome.server-opt-nexus.tar.xz" nexus-3.90.1-01 nexus-store.properties sonatype-work
+	lsm "${bkproot}-ycf.markhome.server-opt-nexus.tar.xz"
+popd

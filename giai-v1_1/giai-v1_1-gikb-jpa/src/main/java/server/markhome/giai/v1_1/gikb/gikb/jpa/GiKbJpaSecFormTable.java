@@ -1,0 +1,912 @@
+
+// Description: Java 25 DbIO implementation for SecForm.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikb.jpa;
+
+import java.lang.reflect.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.*;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+import server.markhome.giai.v1_1.gikb.gikbobj.*;
+import server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaHooksSchema;
+
+/*
+ *	GiKbJpaSecFormTable database implementation for SecForm
+ */
+public class GiKbJpaSecFormTable implements IGiKbSecFormTable
+{
+	protected GiKbJpaSchema schema;
+
+
+	public GiKbJpaSecFormTable(IGiKbSchema schema) {
+		if( schema == null ) {
+			throw new CFNullArgumentException(getClass(), "constructor", 1, "schema" );
+		}
+		if (schema instanceof GiKbJpaSchema) {
+			this.schema = (GiKbJpaSchema)schema;
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "constructor", "schema", schema, "GiKbJpaSchema");
+		}
+	}
+
+	protected boolean canCreateSecForm(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), Authorization.getSecClusterId(), "createsecform");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canReadSecForm(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), Authorization.getSecClusterId(), "readsecform");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canUpdateSecForm(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), IGiKbSchema.getSysClusterId(), "updatesecform");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canDeleteSecForm(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), IGiKbSchema.getSysClusterId(), "deletesecform");
+		}
+		return( permissionGranted );
+	}
+
+	/**
+	 *	Create the instance in the database, and update the specified record
+	 *	with the assigned primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be created.
+	 */
+	@Override
+	public IGiKbSecForm createSecForm( IGiKbAuthorization Authorization,
+		IGiKbSecForm rec )
+	{
+		final String S_ProcName = "createSecForm";
+		boolean permissionGranted = canCreateSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "createsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			throw new CFNullArgumentException(getClass(), "createSecForm", 1, "rec");
+		}
+		else if (rec instanceof GiKbJpaSecForm) {
+			GiKbJpaSecForm jparec = (GiKbJpaSecForm)rec;
+			jparec.setCreatedAt(LocalDateTime.now());
+			jparec.setUpdatedAt(jparec.getCreatedAt());
+			jparec.setCreatedByUserId(Authorization.getSecUserId());
+			jparec.setUpdatedByUserId(Authorization.getSecUserId());
+			GiKbJpaSecForm retval = schema.getJpaHooksSchema().getSecFormService().create(jparec);
+		return(retval);
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "createSecForm", "rec", rec, "GiKbJpaSecForm");
+		}
+	}
+
+	/**
+	 *	Update the instance in the database, and update the specified record
+	 *	with any calculated changes imposed by the associated stored procedure.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be updated
+	 */
+	@Override
+	public IGiKbSecForm updateSecForm( IGiKbAuthorization Authorization,
+		IGiKbSecForm rec )
+	{
+		final String S_ProcName = "updateSecForm";
+		boolean permissionGranted = canUpdateSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updatesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			throw new CFNullArgumentException(getClass(), "updateSecForm", 1, "rec");
+		}
+		else if (rec instanceof GiKbJpaSecForm) {
+			GiKbJpaSecForm jparec = (GiKbJpaSecForm)rec;
+			jparec.setUpdatedAt(LocalDateTime.now());
+			jparec.setUpdatedByUserId(Authorization.getSecUserId());
+			GiKbJpaSecForm retval = schema.getJpaHooksSchema().getSecFormService().update(jparec);
+		return(retval);
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "updateSecForm", "rec", rec, "GiKbJpaSecForm");
+		}
+	}
+
+	/**
+	 *	Delete the instance from the database.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be deleted.
+	 */
+	@Override
+	public void deleteSecForm( IGiKbAuthorization Authorization,
+		IGiKbSecForm rec )
+	{
+		final String S_ProcName = "deleteSecForm";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			return;
+		}
+		if (rec instanceof GiKbJpaSecForm) {
+			GiKbJpaSecForm jparec = (GiKbJpaSecForm)rec;
+			schema.getJpaHooksSchema().getSecFormService().deleteByIdIdx(jparec.getPKey());
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "deleteSecForm", "rec", rec, "GiKbJpaSecForm");
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "deleteSecForm");
+	}
+
+	/**
+	 *	Delete the SecForm instance identified by the primary key attributes.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecFormId	The SecForm key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteSecFormByIdIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecFormId )
+	{
+		final String S_ProcName = "deleteSecFormByIdIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteByIdIdx(argClusterId,
+		argSecFormId);
+	}
+
+	/**
+	 *	Delete the SecForm instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The primary key identifying the instance to be deleted.
+	 */
+	@Override
+	public void deleteSecFormByIdIdx( IGiKbAuthorization Authorization,
+		IGiKbSecFormPKey argKey )
+	{
+		final String S_ProcName = "deleteSecFormByIdIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteByIdIdx(argKey.getRequiredClusterId(),
+			argKey.getRequiredSecFormId());
+	}
+
+	/**
+	 *	Delete the SecForm instances identified by the key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteSecFormByClusterIdx( IGiKbAuthorization Authorization,
+		long argClusterId )
+	{
+		final String S_ProcName = "deleteSecFormByClusterIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteByClusterIdx(argClusterId);
+	}
+
+
+	/**
+	 *	Delete the SecForm instances identified by the key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	@Override
+	public void deleteSecFormByClusterIdx( IGiKbAuthorization Authorization,
+		IGiKbSecFormByClusterIdxKey argKey )
+	{
+		final String S_ProcName = "deleteSecFormByClusterIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteByClusterIdx(argKey.getRequiredClusterId());
+	}
+
+	/**
+	 *	Delete the SecForm instances identified by the key SecAppIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecForm key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteSecFormBySecAppIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "deleteSecFormBySecAppIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteBySecAppIdx(argClusterId,
+		argSecAppId);
+	}
+
+
+	/**
+	 *	Delete the SecForm instances identified by the key SecAppIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	@Override
+	public void deleteSecFormBySecAppIdx( IGiKbAuthorization Authorization,
+		IGiKbSecFormBySecAppIdxKey argKey )
+	{
+		final String S_ProcName = "deleteSecFormBySecAppIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteBySecAppIdx(argKey.getRequiredClusterId(),
+			argKey.getRequiredSecAppId());
+	}
+
+	/**
+	 *	Delete the SecForm instances identified by the key UJEEServletIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	JEEServletMapName	The SecForm key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteSecFormByUJEEServletIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId,
+		String argJEEServletMapName )
+	{
+		final String S_ProcName = "deleteSecFormByUJEEServletIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteByUJEEServletIdx(argClusterId,
+		argSecAppId,
+		argJEEServletMapName);
+	}
+
+
+	/**
+	 *	Delete the SecForm instances identified by the key UJEEServletIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	@Override
+	public void deleteSecFormByUJEEServletIdx( IGiKbAuthorization Authorization,
+		IGiKbSecFormByUJEEServletIdxKey argKey )
+	{
+		final String S_ProcName = "deleteSecFormByUJEEServletIdx";
+		boolean permissionGranted = canDeleteSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecFormService().deleteByUJEEServletIdx(argKey.getRequiredClusterId(),
+			argKey.getRequiredSecAppId(),
+			argKey.getRequiredJEEServletMapName());
+	}
+
+
+	/**
+	 *	Read the derived SecForm record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecForm instance to be read.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecForm readDerived( IGiKbAuthorization Authorization,
+		IGiKbSecFormPKey PKey )
+	{
+		final String S_ProcName = "readDerived";
+		boolean permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbSecForm retval = schema.getJpaHooksSchema().getSecFormService().find(PKey);
+		return(retval);
+	}
+
+	/**
+	 *	Read the derived SecForm record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecForm readDerived( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecFormId )
+	{
+		final String S_ProcName = "readDerived";
+		boolean permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbSecForm retval = schema.getJpaHooksSchema().getSecFormService().find(argClusterId,
+		argSecFormId);
+		return(retval);
+	}
+
+	/**
+	 *	Lock the derived SecForm record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecForm instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecForm lockDerived( IGiKbAuthorization Authorization,
+		IGiKbSecFormPKey PKey )
+	{
+		final String S_ProcName = "lockDerived";
+		boolean permissionGranted = canUpdateSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updatesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbSecForm retval = schema.getJpaHooksSchema().getSecFormService().lockByIdIdx(PKey);
+		return(retval);
+	}
+
+	/**
+	 *	Read all SecForm instances.
+	 *
+	 *	@param	Authorization	The session authorization information.	
+	 *
+	 *	@return An array of derived record instances, potentially with 0 elements in the set.
+	 */
+	@Override
+	public IGiKbSecForm[] readAllDerived( IGiKbAuthorization Authorization ) {
+		final String S_ProcName = "readAllDerived";
+		boolean permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		List<GiKbJpaSecForm> retlist = schema.getJpaHooksSchema().getSecFormService().findAll();
+		IGiKbSecForm[] retset = new IGiKbSecForm[retlist.size()];
+		int idx = 0;
+		for (GiKbJpaSecForm cur: retlist) {
+			retset[idx++] = cur;
+		}
+		return( retset );
+	}
+
+	/**
+	 *	Read the derived SecForm record instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecFormId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecForm readDerivedByIdIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecFormId )
+	{
+		final String S_ProcName = "readDerivedByIdIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		IGiKbSecForm retval = schema.getJpaHooksSchema().getSecFormService().find(argClusterId,
+		argSecFormId);
+		if(retval != null && !IGiKbSchema.getSystemId().equals(Authorization.getSecUserId())) {
+				IGiKbCluster cluster = retval.getRequiredOwnerCluster();
+			CFDbKeyHash256 effClusterId = cluster.getRequiredId();
+			if (!IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), effClusterId, "readsecform")) {
+				retval = null;
+			}
+		}
+		return(retval);
+	}
+
+	/**
+	 *	Read an array of the derived SecForm record instances identified by the duplicate key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	@Override
+	public IGiKbSecForm[] readDerivedByClusterIdx( IGiKbAuthorization Authorization,
+		long argClusterId )
+	{
+		final String S_ProcName = "readDerivedByClusterIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		List<GiKbJpaSecForm> retlist = schema.getJpaHooksSchema().getSecFormService().findByClusterIdx(argClusterId);
+		IGiKbSecForm[] retset = new IGiKbSecForm[retlist.size()];
+		int idx = 0;
+		for (GiKbJpaSecForm cur: retlist) {
+			retset[idx++] = cur;
+		}
+		return( retset );
+	}
+
+	/**
+	 *	Read an array of the derived SecForm record instances identified by the duplicate key SecAppIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	@Override
+	public IGiKbSecForm[] readDerivedBySecAppIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "readDerivedBySecAppIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		List<GiKbJpaSecForm> retlist = schema.getJpaHooksSchema().getSecFormService().findBySecAppIdx(argClusterId,
+		argSecAppId);
+		IGiKbSecForm[] retset = new IGiKbSecForm[retlist.size()];
+		int idx = 0;
+		for (GiKbJpaSecForm cur: retlist) {
+			retset[idx++] = cur;
+		}
+		return( retset );
+	}
+
+	/**
+	 *	Read the derived SecForm record instance identified by the unique key UJEEServletIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	JEEServletMapName	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecForm readDerivedByUJEEServletIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId,
+		String argJEEServletMapName )
+	{
+		final String S_ProcName = "readDerivedByUJEEServletIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		IGiKbSecForm retval = schema.getJpaHooksSchema().getSecFormService().findByUJEEServletIdx(argClusterId,
+		argSecAppId,
+		argJEEServletMapName);
+		if(retval != null && !IGiKbSchema.getSystemId().equals(Authorization.getSecUserId())) {
+				IGiKbCluster cluster = retval.getRequiredOwnerCluster();
+			CFDbKeyHash256 effClusterId = cluster.getRequiredId();
+			if (!IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), effClusterId, "readsecform")) {
+				retval = null;
+			}
+		}
+		return(retval);
+	}
+
+	/**
+	 *	Read the specific SecForm record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecForm instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecForm readRec( IGiKbAuthorization Authorization,
+		IGiKbSecFormPKey PKey )
+	{
+		final String S_ProcName = "readRec";
+		boolean permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readRec");
+	}
+
+	/**
+	 *	Read the specific SecForm record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecForm instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecForm readRec( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecFormId )
+	{
+		final String S_ProcName = "readRec";
+		boolean permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readRec-args");
+	}
+
+	/**
+	 *	Lock the specific SecForm record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecForm instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecForm lockRec( IGiKbAuthorization Authorization,
+		IGiKbSecFormPKey PKey )
+	{
+		final String S_ProcName = "lockRec";
+		boolean permissionGranted = canUpdateSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updatesecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "lockRec");
+	}
+
+	/**
+	 *	Read all the specific SecForm record instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return All the specific SecForm instances in the database accessible for the Authorization.
+	 */
+	@Override
+	public IGiKbSecForm[] readAllRec( IGiKbAuthorization Authorization ) {
+		final String S_ProcName = "readAllRec";
+		boolean permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readAllRec");
+	}
+
+
+	/**
+	 *	Read the specific SecForm record instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecFormId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecForm readRecByIdIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecFormId )
+	{
+		final String S_ProcName = "readRecByIdIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByIdIdx");
+	}
+
+	/**
+	 *	Read an array of the specific SecForm record instances identified by the duplicate key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecForm[] readRecByClusterIdx( IGiKbAuthorization Authorization,
+		long argClusterId )
+	{
+		final String S_ProcName = "readRecByClusterIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByClusterIdx");
+	}
+
+	/**
+	 *	Read an array of the specific SecForm record instances identified by the duplicate key SecAppIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecForm[] readRecBySecAppIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "readRecBySecAppIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecBySecAppIdx");
+	}
+
+	/**
+	 *	Read the specific SecForm record instance identified by the unique key UJEEServletIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@param	JEEServletMapName	The SecForm key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecForm readRecByUJEEServletIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId,
+		String argJEEServletMapName )
+	{
+		final String S_ProcName = "readRecByUJEEServletIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecForm(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecform", IGiKbSchema.SCHEMA_NAME, IGiKbSecFormTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByUJEEServletIdx");
+	}
+}

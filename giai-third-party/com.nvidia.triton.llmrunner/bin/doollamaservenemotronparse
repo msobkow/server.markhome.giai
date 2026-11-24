@@ -1,0 +1,3 @@
+#!/bin/bash
+llama serve --reasoning-preserve --parallel 4 -c 128000 --jinja -hf mlx-community/Nemotron-Parse-v1.2-4bit
+

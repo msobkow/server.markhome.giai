@@ -1,0 +1,9 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+export container=`docker ps | grep mail | cut -f 1 --delim " "`
+if [ "${container}" != "" ]; then
+	echo "docker email server is running"
+	docker ps | grep mail
+else
+	echo "docker email server is not running."
+fi

@@ -1,0 +1,57 @@
+#!/bin/bash
+if [ "$1" == "reset" ]
+then
+	unset dtm
+	unset dt_tens
+	unset dt_ones
+	unset curdate
+	unset bkpdir
+	unset bkproot
+	unset logroot
+fi
+if [ "$curdate" == "" ]; then
+	export dtm="`date +%M`"
+	export dt_tens="${dtm:0:1}"
+	export dt_ones="${dtm:1:1}"
+	export dtintro="`date +%Y%m%d%H`"
+	if [ "$dt_ones" == "0" ]
+	then
+		export curdate="${dtintro}${dt_tens}0"
+	elif [ "$dt_ones" == "1" ]
+	then
+		export curdate="${dtintro}${dt_tens}0"
+	elif [ "$dt_ones" == "2" ]
+	then
+		export curdate="${dtintro}${dt_tens}0"
+	elif [ "$dt_ones" == "3" ]
+	then
+		export curdate="${dtintro}${dt_tens}0"
+	elif [ "$dt_ones" == "4" ]
+	then
+		export curdate="${dtintro}${dt_tens}0"
+	else
+		export curdate="${dtintro}${dt_tens}5"
+	fi
+#	echo dtm="$dtm"
+#	echo dt_tens="$dt_tens"
+#	echo dt_ones="$dt_ones"
+#	echo dtintro="$dtintro"
+#	echo curdate="$curdate"
+fi
+#echo "Backup started ${curdate} ..."
+if [ "$bkpdir" == "" ]
+then
+	export bkpdir=/backups/Backups
+fi
+if [ "$bkproot" == "" ]
+then
+	export bkproot="${bkpdir}/${curdate}"
+fi
+if [ "$logroot" == "" ]
+then
+	export logroot="${HOME}/logs/${curdate}"
+fi
+if [ ! -d "$HOME/logs" ]
+then
+	mkdir $HOME/logs
+fi

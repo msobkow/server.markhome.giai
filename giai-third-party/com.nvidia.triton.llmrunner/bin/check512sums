@@ -1,0 +1,8 @@
+#!/bin/bash
+for afile in `ls -1 | grep -v sha512`
+do
+	echo "Checking $afile ..."
+	echo "`cat $afile.sha512` is server version"
+	sha512sum $afile
+done
+

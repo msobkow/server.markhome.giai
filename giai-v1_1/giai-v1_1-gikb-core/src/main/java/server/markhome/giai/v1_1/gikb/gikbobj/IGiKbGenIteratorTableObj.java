@@ -1,0 +1,612 @@
+// Description: Java 25 Table Object interface for GiKb.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikbobj;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.giai.v1_1.gikb.gikbpub.*;
+import server.markhome.giai.v1_1.gikb.gikbprot.*;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+import server.markhome.giai.v1_1.gikb.gikbpubobj.*;
+import server.markhome.giai.v1_1.gikb.gikbprotobj.*;
+
+public interface IGiKbGenIteratorTableObj
+{
+	public IGiKbSchemaObj getSchema();
+	public void setSchema( IGiKbSchemaObj value );
+
+	public void minimizeMemory();
+
+	public String getTableName();
+	public String getTableDbName();
+
+	/**
+	 *	Get class code always returns the runtime class code for the objects, which is not stable until the application is done initializing and registering its objects.
+	 *
+	 *	@return runtime classcode
+	 */ 
+	public int getClassCode();
+
+	/**
+	 *	Get the backing store schema's class code, which is hard-coded into the object hierarchy.
+	 *
+	 *	@return The hardcoded backing store class code for this object, which is only valid in that schema.
+	 */
+	// public static int getBackingClassCode();
+
+	Class getObjQualifyingClass();
+
+	/**
+	 *	Instantiate a new GenIterator instance.
+	 *
+	 *	@return	A new instance.
+	 */
+	IGiKbGenIteratorObj newInstance();
+
+	/**
+	 *	Instantiate a new GenIterator edition of the specified GenIterator instance.
+	 *
+	 *	@return	A new edition.
+	 */
+	IGiKbGenIteratorEditObj newEditInstance( IGiKbGenIteratorObj orig );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbGenIteratorObj realiseGenIterator( IGiKbGenIteratorObj Obj );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbGenIteratorObj createGenIterator( IGiKbGenIteratorObj Obj );
+
+	/**
+	 *	Read a GenIterator-derived instance by it's primary key.
+	 *
+	 *	@param	pkey	The primary key identifying the instance to read.
+	 *
+	 *	@return	The GenIterator-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbGenIteratorObj readGenIterator( IGiKbGenItemPKey pkey );
+
+	/**
+	 *	Read a GenIterator-derived instance by it's primary key.
+	 *
+	 *	@param	pkey	The primary key identifying the instance to read.
+	 *
+	 *	@return	The GenIterator-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbGenIteratorObj readGenIterator( IGiKbGenItemPKey pkey,
+		boolean forceRead );
+
+	/**
+	 *	Read a GenIterator-derived instance by it's primary key.
+	 *
+	 *	@return	The GenIterator-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbGenIteratorObj readGenIterator( long TenantId,
+		long CartridgeId,
+		long ItemId );
+
+	/**
+	 *	Read a GenIterator-derived instance by it's primary key.
+	 *
+	 *	@return	The GenIterator-derived instance identified by the primary key,
+	 *		or null if no such key value exists.
+	 */
+	IGiKbGenIteratorObj readGenIterator( long TenantId,
+		long CartridgeId,
+		long ItemId,
+		boolean forceRead );
+
+	IGiKbGenIteratorObj readCachedGenIterator( IGiKbGenItemPKey pkey );
+
+	public void reallyDeepDisposeGenIterator( IGiKbGenIteratorObj obj );
+
+	void deepDisposeGenIterator( IGiKbGenItemPKey pkey );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbGenIteratorObj lockGenIterator( IGiKbGenItemPKey pkey );
+
+	/**
+	 *	Return a sorted list of all the GenIterator-derived instances in the database.
+	 *
+	 *	@return	List of IGiKbGenIteratorObj instance, sorted by their primary keys, which
+	 *		may include an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readAllGenIterator();
+
+	/**
+	 *	Return a sorted map of all the GenIterator-derived instances in the database.
+	 *
+	 *	@return	List of IGiKbGenIteratorObj instance, sorted by their primary keys, which
+	 *		may include an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readAllGenIterator( boolean forceRead );
+
+	List<IGiKbGenIteratorObj> readCachedAllGenIterator();
+
+	/**
+	 *	Get the GiKbGenItemObj instance for the primary key attributes.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	CartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ItemId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	GiKbGenItemObj cached instance for the primary key, or
+	 *		null if no such instance exists.
+	 */
+	IGiKbGenIteratorObj readGenIteratorByItemIdIdx( long TenantId,
+		long CartridgeId,
+		long ItemId );
+
+	/**
+	 *	Get the GiKbGenItemObj instance for the primary key attributes.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	CartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ItemId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	GiKbGenItemObj refreshed instance for the primary key, or
+	 *		null if no such instance exists.
+	 */
+	IGiKbGenIteratorObj readGenIteratorByItemIdIdx( long TenantId,
+		long CartridgeId,
+		long ItemId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate TenantIdx key.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByTenantIdx( long TenantId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate TenantIdx key.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByTenantIdx( long TenantId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate CartIdx key.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	CartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate CartIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByCartIdx( long TenantId,
+		long CartridgeId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate CartIdx key.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	CartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate CartIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByCartIdx( long TenantId,
+		long CartridgeId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate RuleTypeIdx key.
+	 *
+	 *	@param	RuleTypeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate RuleTypeIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByRuleTypeIdx( short RuleTypeId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate RuleTypeIdx key.
+	 *
+	 *	@param	RuleTypeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate RuleTypeIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByRuleTypeIdx( short RuleTypeId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate ToolSetIdx key.
+	 *
+	 *	@param	ToolSetId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate ToolSetIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByToolSetIdx( short ToolSetId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate ToolSetIdx key.
+	 *
+	 *	@param	ToolSetId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate ToolSetIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByToolSetIdx( short ToolSetId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate ScopeIdx key.
+	 *
+	 *	@param	ScopeDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByScopeIdx( Short ScopeDefId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate ScopeIdx key.
+	 *
+	 *	@param	ScopeDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByScopeIdx( Short ScopeDefId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate GenDefIdx key.
+	 *
+	 *	@param	GenDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate GenDefIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByGenDefIdx( short GenDefId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate GenDefIdx key.
+	 *
+	 *	@param	GenDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate GenDefIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByGenDefIdx( short GenDefId,
+		boolean forceRead );
+
+	/**
+	 *	Get the GiKbGenItemObj instance for the unique AltIdx key.
+	 *
+	 *	@param	Name	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ToolSetId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ScopeDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GenDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	GiKbGenItemObj cached instance for the unique AltIdx key, or
+	 *		null if no such instance exists.
+	 */
+	IGiKbGenIteratorObj readGenIteratorByAltIdx( String Name,
+		short ToolSetId,
+		Short ScopeDefId,
+		short GenDefId );
+
+	/**
+	 *	Get the GiKbGenItemObj instance for the unique AltIdx key.
+	 *
+	 *	@param	Name	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ToolSetId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ScopeDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GenDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	GiKbGenItemObj refreshed instance for the unique AltIdx key, or
+	 *		null if no such instance exists.
+	 */
+	IGiKbGenIteratorObj readGenIteratorByAltIdx( String Name,
+		short ToolSetId,
+		Short ScopeDefId,
+		short GenDefId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate GelExecIdx key.
+	 *
+	 *	@param	GelExecutableTenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GelExecutableGelCacheId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GelExecutableId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate GelExecIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByGelExecIdx( Long GelExecutableTenantId,
+		Long GelExecutableGelCacheId,
+		Long GelExecutableId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate GelExecIdx key.
+	 *
+	 *	@param	GelExecutableTenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GelExecutableGelCacheId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GelExecutableId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate GelExecIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByGelExecIdx( Long GelExecutableTenantId,
+		Long GelExecutableGelCacheId,
+		Long GelExecutableId,
+		boolean forceRead );
+
+	/**
+	 *	Get the map of GiKbGenItemObj instances sorted by their primary keys for the duplicate ProbeIdx key.
+	 *
+	 *	@param	ProbeTenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ProbeCartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ProbeGenItemId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate ProbeIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByProbeIdx( Long ProbeTenantId,
+		Long ProbeCartridgeId,
+		Long ProbeGenItemId );
+
+	/**
+	 *	Get the map of GiKbGenIteratorObj instances sorted by their primary keys for the duplicate ProbeIdx key.
+	 *
+	 *	@param	ProbeTenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ProbeCartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ProbeGenItemId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@return	List of GiKbGenIteratorObj cached instances sorted by their primary keys for the duplicate ProbeIdx key,
+	 *		which may be an empty set.
+	 */
+	List<IGiKbGenIteratorObj> readGenIteratorByProbeIdx( Long ProbeTenantId,
+		Long ProbeCartridgeId,
+		Long ProbeGenItemId,
+		boolean forceRead );
+
+	IGiKbGenIteratorObj readCachedGenIteratorByItemIdIdx( long TenantId,
+		long CartridgeId,
+		long ItemId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByTenantIdx( long TenantId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByCartIdx( long TenantId,
+		long CartridgeId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByRuleTypeIdx( short RuleTypeId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByToolSetIdx( short ToolSetId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByScopeIdx( Short ScopeDefId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByGenDefIdx( short GenDefId );
+
+	IGiKbGenIteratorObj readCachedGenIteratorByAltIdx( String Name,
+		short ToolSetId,
+		Short ScopeDefId,
+		short GenDefId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByGelExecIdx( Long GelExecutableTenantId,
+		Long GelExecutableGelCacheId,
+		Long GelExecutableId );
+
+	List<IGiKbGenIteratorObj> readCachedGenIteratorByProbeIdx( Long ProbeTenantId,
+		Long ProbeCartridgeId,
+		Long ProbeGenItemId );
+
+	void deepDisposeGenIteratorByItemIdIdx( long TenantId,
+		long CartridgeId,
+		long ItemId );
+
+	void deepDisposeGenIteratorByTenantIdx( long TenantId );
+
+	void deepDisposeGenIteratorByCartIdx( long TenantId,
+		long CartridgeId );
+
+	void deepDisposeGenIteratorByRuleTypeIdx( short RuleTypeId );
+
+	void deepDisposeGenIteratorByToolSetIdx( short ToolSetId );
+
+	void deepDisposeGenIteratorByScopeIdx( Short ScopeDefId );
+
+	void deepDisposeGenIteratorByGenDefIdx( short GenDefId );
+
+	void deepDisposeGenIteratorByAltIdx( String Name,
+		short ToolSetId,
+		Short ScopeDefId,
+		short GenDefId );
+
+	void deepDisposeGenIteratorByGelExecIdx( Long GelExecutableTenantId,
+		Long GelExecutableGelCacheId,
+		Long GelExecutableId );
+
+	void deepDisposeGenIteratorByProbeIdx( Long ProbeTenantId,
+		Long ProbeCartridgeId,
+		Long ProbeGenItemId );
+
+	/**
+	 *	Internal use only.
+	 */
+	IGiKbGenIteratorObj updateGenIterator( IGiKbGenIteratorObj Obj );
+
+	/**
+	 *	Internal use only.
+	 */
+	void deleteGenIterator( IGiKbGenIteratorObj Obj );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	CartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ItemId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByItemIdIdx( long TenantId,
+		long CartridgeId,
+		long ItemId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByTenantIdx( long TenantId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	TenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	CartridgeId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByCartIdx( long TenantId,
+		long CartridgeId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	RuleTypeId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByRuleTypeIdx( short RuleTypeId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	ToolSetId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByToolSetIdx( short ToolSetId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	ScopeDefId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByScopeIdx( Short ScopeDefId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	GenDefId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByGenDefIdx( short GenDefId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	Name	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ToolSetId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ScopeDefId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GenDefId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByAltIdx( String Name,
+		short ToolSetId,
+		Short ScopeDefId,
+		short GenDefId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	GelExecutableTenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GelExecutableGelCacheId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	GelExecutableId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByGelExecIdx( Long GelExecutableTenantId,
+		Long GelExecutableGelCacheId,
+		Long GelExecutableId );
+
+	/**
+	 *	Internal use only.
+	 *
+	 *	@param	ProbeTenantId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ProbeCartridgeId	The GenIterator key attribute of the instance generating the id.
+	 *
+	 *	@param	ProbeGenItemId	The GenIterator key attribute of the instance generating the id.
+	 */
+	void deleteGenIteratorByProbeIdx( Long ProbeTenantId,
+		Long ProbeCartridgeId,
+		Long ProbeGenItemId );
+}

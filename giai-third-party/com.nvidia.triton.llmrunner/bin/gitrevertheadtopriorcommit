@@ -1,0 +1,27 @@
+#!/bin/bash
+if [ "$autoyes" != "" ]; then
+	unset autoyes
+fi
+#echo '$1 is "'$1'"'
+autoyes="$1"
+echo "Prior commit log message is:"
+git log --oneline | head -2 | tail -1
+export revhash=`git log --oneline | head -2 | tail -1 | cut -d' ' -f1`
+if [ "${autoyes}" == "yes" ]; then
+	echo "Reverting HEAD to $revhash..."
+	echo "run git reset --hard $revhash"
+	git reset --hard $revhash
+	echo 'run git reset --soft ORIG_HEAD'
+	git reset --soft ORIG_HEAD
+	echo 'run git commit -m "{date +%Y-%m-%d %H:%M} CST Revert HEAD to commit '$revhash' (one previous)"'
+	git commit -m "`date '+%Y-%m-%d %H:%M'` CST Revert HEAD to commit $revhash (one previous)"
+	echo 'run git push'
+	git push
+else
+	echo "Proposed commands for reverting HEAD to $revhash:"
+	echo '	git reset --hard $revhash'
+	echo '	git reset --soft ORIG_HEAD'
+	echo '	git commit -m "{date +%Y-%m-%d %H:%M} CST Revert HEAD to commit $revhash (one previous)"'
+	echo '	git push'
+	echo "Rerun this command specifing 'yes' as the first argument to proceed with reverting to this commit"
+fi

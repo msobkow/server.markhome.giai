@@ -1,0 +1,807 @@
+// Description: Java 25 Table Object implementation for SysCluster.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikbobj;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+
+import server.markhome.giai.v1_1.gikb.gikbpub.*;
+import server.markhome.giai.v1_1.gikb.gikbprot.*;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+import server.markhome.giai.v1_1.gikb.gikbpubobj.*;
+import server.markhome.giai.v1_1.gikb.gikbprotobj.*;
+
+public class GiKbSysClusterTableObj
+	implements IGiKbSysClusterTableObj
+{
+	protected IGiKbSchemaObj schema;
+	protected static int runtimeClassCode = IGiKbSysCluster.CLASS_CODE;
+	protected static final int backingClassCode = IGiKbSysCluster.CLASS_CODE;
+	private Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj> members;
+	private Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj> allSysCluster;
+	private Map< IGiKbSysClusterByClusterIdxKey,
+		Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj > > indexByClusterIdx;
+	public static String TABLE_NAME = "SysCluster";
+	public static String TABLE_DBNAME = "sysclus";
+
+	public GiKbSysClusterTableObj() {
+		schema = null;
+		members = new HashMap<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj>();
+		allSysCluster = null;
+		indexByClusterIdx = null;
+	}
+
+	public GiKbSysClusterTableObj( IGiKbSchemaObj argSchema ) {
+		schema = (IGiKbSchemaObj)argSchema;
+		members = new HashMap<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj>();
+		allSysCluster = null;
+		indexByClusterIdx = null;
+	}
+	
+	/**
+	 *	Get class code always returns the runtime class code for the objects, which is not stable until the application is done initializing and registering its objects.
+	 *
+	 *	@return runtime classcode
+	 */ 
+	@Override
+	public int getClassCode() {
+		return GiKbSysClusterTableObj.getRuntimeClassCode();
+	}	
+
+	/**
+	 *	Get the backing store schema's class code, which is hard-coded into the object hierarchy.
+	 *
+	 *	@return The hardcoded backing store class code for this object, which is only valid in that schema.
+	 */
+	public static int getBackingClassCode() {
+		return( backingClassCode );
+	}
+
+	/**
+	 *	Get the runtime class code for this table; this value is only stable after the application is fully initialized.
+	 *
+	 *	@return runtimeClassCode
+	 */
+	public static int getRuntimeClassCode() {
+		return( runtimeClassCode );
+	}
+
+	/**
+	 *	Set the runtime class code for this table; this is done only during application initialization by the SchemaObj's <tt>initClassCodes()</tt> static method,
+	 *	which will only set the class codes once and never again.  Once set, the class codes are immutable within the application.
+	 *	Application programmers should never invoke this method, so it has package access only.
+	 *
+	 *	@param	argNewClassCode	The runtime class code to be used by clients and integrated application logic to identify this table of this schema.
+	 */
+	static void setRuntimeClassCode(int argNewClassCode ) {
+		if (argNewClassCode <= 0) {
+			throw new CFArgumentUnderflowException(GiKbSysClusterTableObj.class, "setRuntimeClassCode", 1, "argNewClassCode", argNewClassCode, 1);
+		}
+		runtimeClassCode = argNewClassCode;
+	}
+
+	@Override
+	public IGiKbSchemaObj getSchema() {
+		return( schema );
+	}
+
+	@Override
+	public void setSchema( IGiKbSchemaObj value ) {
+		schema = (IGiKbSchemaObj)value;
+	}
+
+	@Override
+	public String getTableName() {
+		return( TABLE_NAME );
+	}
+
+	@Override
+	public String getTableDbName() {
+		return( TABLE_DBNAME );
+	}
+
+	@Override
+	public Class getObjQualifyingClass() {
+		return( null );
+	}
+
+
+	@Override
+	public void minimizeMemory() {
+		allSysCluster = null;
+		indexByClusterIdx = null;
+		List<IGiKbSysClusterObj> toForget = new LinkedList<IGiKbSysClusterObj>();
+		IGiKbSysClusterObj cur = null;
+		Iterator<IGiKbSysClusterObj> iter = members.values().iterator();
+		while( iter.hasNext() ) {
+			cur = iter.next();
+			toForget.add( cur );
+		}
+		iter = toForget.iterator();
+		while( iter.hasNext() ) {
+			cur = iter.next();
+			cur.forget();
+		}
+	}
+	/**
+	 *	If your implementation subclasses the objects,
+	 *	you'll want to overload the constructByClassCode()
+	 *	implementation to return your implementation's
+	 *	instances instead of the base implementation.
+	 *
+	 *	This is the sole factory for instances derived from
+	 *	GiKbSysClusterObj.
+	 */
+	@Override
+	public IGiKbSysClusterObj newInstance() {
+		IGiKbSysClusterObj inst = new GiKbSysClusterObj( schema );
+		return( inst );
+	}
+
+	/**
+	 *	If your implementation subclasses the objects,
+	 *	you'll want to overload the constructByClassCode()
+	 *	implementation to return your implementation's
+	 *	instances instead of the base implementation.
+	 *
+	 *	This is the sole factory for instances derived from
+	 *	GiKbSysClusterObj.
+	 */
+	@Override
+	public IGiKbSysClusterEditObj newEditInstance( IGiKbSysClusterObj orig ) {
+		IGiKbSysClusterEditObj edit = new GiKbSysClusterEditObj( orig );
+		return( edit );
+	}
+
+	@Override
+	public IGiKbSysClusterObj constructByClassCode( int backingClassCode ) {
+		IGiKbSysClusterObj obj = null;
+		if( backingClassCode == IGiKbSysCluster.CLASS_CODE) {
+			obj = ((IGiKbSchemaObj)schema).getSysClusterTableObj().newInstance();
+		}
+		return( obj );
+	}
+
+	@Override
+	public IGiKbSysClusterObj realiseSysCluster( IGiKbSysClusterObj Obj ) {
+		IGiKbSysClusterObj obj = Obj;
+		$implCommaIJavaOptAtomType$ pkey = obj.getPKey();
+		IGiKbSysClusterObj keepObj = null;
+		if( members.containsKey( pkey ) && ( null != members.get( pkey ) ) ) {
+			IGiKbSysClusterObj existingObj = members.get( pkey );
+			keepObj = existingObj;
+
+			/*
+			 *	We always rebind the data because if we're being called, some index has
+			 *	been updated and is refreshing it's data, which may or may not have changed
+			 */
+
+			// Detach object from alternate and duplicate indexes, leave PKey alone
+
+			if( indexByClusterIdx != null ) {
+				IGiKbSysClusterByClusterIdxKey keyClusterIdx =
+					schema.getGiKbBackingStore().getGiKbFactory().getFactorySysCluster().newByClusterIdxKey();
+				keyClusterIdx.setRequiredClusterId( keepObj.getRequiredClusterId() );
+				Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj > mapClusterIdx = indexByClusterIdx.get( keyClusterIdx );
+				if( mapClusterIdx != null ) {
+					mapClusterIdx.remove( keepObj.getPKey() );
+					if( mapClusterIdx.size() <= 0 ) {
+						indexByClusterIdx.remove( keyClusterIdx );
+					}
+				}
+			}
+
+			keepObj.setRec( Obj.getRec() );
+			// Attach new object to alternate and duplicate indexes -- PKey stay stable
+
+			if( indexByClusterIdx != null ) {
+				IGiKbSysClusterByClusterIdxKey keyClusterIdx =
+					schema.getGiKbBackingStore().getGiKbFactory().getFactorySysCluster().newByClusterIdxKey();
+				keyClusterIdx.setRequiredClusterId( keepObj.getRequiredClusterId() );
+				Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj > mapClusterIdx = indexByClusterIdx.get( keyClusterIdx );
+				if( mapClusterIdx != null ) {
+					mapClusterIdx.put( keepObj.getPKey(), keepObj );
+				}
+			}
+
+			if( allSysCluster != null ) {
+				allSysCluster.put( keepObj.getPKey(), keepObj );
+			}
+		}
+		else {
+			keepObj = obj;
+			keepObj.setIsNew( false );
+
+			// Attach new object to PKey, all, alternate, and duplicate indexes
+			members.put( keepObj.getPKey(), keepObj );
+			if( allSysCluster != null ) {
+				allSysCluster.put( keepObj.getPKey(), keepObj );
+			}
+
+			if( indexByClusterIdx != null ) {
+				IGiKbSysClusterByClusterIdxKey keyClusterIdx =
+					schema.getGiKbBackingStore().getGiKbFactory().getFactorySysCluster().newByClusterIdxKey();
+				keyClusterIdx.setRequiredClusterId( keepObj.getRequiredClusterId() );
+				Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj > mapClusterIdx = indexByClusterIdx.get( keyClusterIdx );
+				if( mapClusterIdx != null ) {
+					mapClusterIdx.put( keepObj.getPKey(), keepObj );
+				}
+			}
+
+		}
+		return( keepObj );
+	}
+
+	@Override
+	public IGiKbSysClusterObj createSysCluster( IGiKbSysClusterObj Obj ) {
+		IGiKbSysClusterObj obj = Obj;
+		IGiKbSysCluster rec = obj.getSysClusterRec();
+		schema.getGiKbBackingStore().getTableSysCluster().createSysCluster(
+			null,
+			rec );
+		obj.copyRecToPKey();
+		obj = obj.realise();
+		obj.endEdit();
+		return( obj );
+	}
+
+	@Override
+	public IGiKbSysClusterObj readSysCluster( $implCommaIJavaOptAtomType$ pkey ) {
+		return( readSysCluster( pkey, false ) );
+	}
+
+	@Override
+	public IGiKbSysClusterObj readSysCluster( $implCommaIJavaOptAtomType$ pkey, boolean forceRead ) {
+		IGiKbSysClusterObj obj = null;
+		if( ( ! forceRead ) && members.containsKey( pkey ) ) {
+			obj = members.get( pkey );
+		}
+		else {
+			IGiKbSysCluster readRec = schema.getGiKbBackingStore().getTableSysCluster().readDerivedByIdIdx( null,
+						pkey );
+			if( readRec != null ) {
+				obj = schema.getSysClusterTableObj().newInstance();
+				obj.setPKey( readRec.getPKey() );
+				obj.setRec( readRec );
+				obj = (IGiKbSysClusterObj)obj.realise();
+			}
+		}
+		return( obj );
+	}
+
+	@Override
+	public IGiKbSysClusterObj readCachedSysCluster( $implCommaIJavaOptAtomType$ pkey ) {
+		IGiKbSysClusterObj obj = null;
+		if( members.containsKey( pkey ) ) {
+			obj = members.get( pkey );
+		}
+		return( obj );
+	}
+
+	@Override
+	public void reallyDeepDisposeSysCluster( IGiKbSysClusterObj obj )
+	{
+		final String S_ProcName = "GiKbSysClusterTableObj.reallyDeepDisposeSysCluster() ";
+		String classCode;
+		if( obj == null ) {
+			return;
+		}
+		$implCommaIJavaOptAtomType$ pkey = obj.getPKey();
+		IGiKbSysClusterObj existing = readCachedSysCluster( pkey );
+		if( existing == null ) {
+			return;
+		}
+		members.remove( pkey );
+		IGiKbSysClusterByClusterIdxKey keyClusterIdx = schema.getGiKbBackingStore().getGiKbFactory().getFactorySysCluster().newByClusterIdxKey();
+		keyClusterIdx.setRequiredClusterId( existing.getRequiredClusterId() );
+
+
+
+		if( indexByClusterIdx != null ) {
+			if( indexByClusterIdx.containsKey( keyClusterIdx ) ) {
+				indexByClusterIdx.get( keyClusterIdx ).remove( pkey );
+				if( indexByClusterIdx.get( keyClusterIdx ).size() <= 0 ) {
+					indexByClusterIdx.remove( keyClusterIdx );
+				}
+			}
+		}
+
+
+	}
+	@Override
+	public void deepDisposeSysCluster( $implCommaIJavaOptAtomType$ pkey ) {
+		IGiKbSysClusterObj obj = readCachedSysCluster( pkey );
+		if( obj != null ) {
+			obj.forget();
+		}
+	}
+
+	@Override
+	public IGiKbSysClusterObj lockSysCluster( $implCommaIJavaOptAtomType$ pkey ) {
+		IGiKbSysClusterObj locked = null;
+		IGiKbSysCluster lockRec = schema.getGiKbBackingStore().getTableSysCluster().lockDerived( null, pkey );
+		if( lockRec != null ) {
+				locked = schema.getSysClusterTableObj().newInstance();
+			locked.setRec( lockRec );
+			locked.setPKey( lockRec.getPKey() );
+			locked = (IGiKbSysClusterObj)locked.realise();
+		}
+		else {
+			throw new CFCollisionDetectedException( getClass(), "lockSysCluster", pkey );
+		}
+		return( locked );
+	}
+
+	@Override
+	public List<IGiKbSysClusterObj> readAllSysCluster() {
+		return( readAllSysCluster( false ) );
+	}
+
+	@Override
+	public List<IGiKbSysClusterObj> readAllSysCluster( boolean forceRead ) {
+		final String S_ProcName = "readAllSysCluster";
+		if( ( allSysCluster == null ) || forceRead ) {
+			Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj> map = new HashMap<$implCommaIJavaOptAtomType$,IGiKbSysClusterObj>();
+			allSysCluster = map;
+			IGiKbSysCluster[] recList = schema.getGiKbBackingStore().getTableSysCluster().readAllDerived( null );
+			IGiKbSysCluster rec;
+			IGiKbSysClusterObj obj;
+			for( int idx = 0; idx < recList.length; idx ++ ) {
+				rec = recList[ idx ];
+				obj = newInstance();
+				obj.setPKey( rec.getPKey() );
+				obj.setRec( rec );
+				IGiKbSysClusterObj realised = (IGiKbSysClusterObj)obj.realise();
+			}
+		}
+		int len = allSysCluster.size();
+		IGiKbSysClusterObj arr[] = new IGiKbSysClusterObj[len];
+		Iterator<IGiKbSysClusterObj> valIter = allSysCluster.values().iterator();
+		int idx = 0;
+		while( ( idx < len ) && valIter.hasNext() ) {
+			arr[idx++] = valIter.next();
+		}
+		if( idx < len ) {
+			throw new CFArgumentUnderflowException( getClass(),
+				S_ProcName,
+				0,
+				"idx",
+				idx,
+				len );
+		}
+		else if( valIter.hasNext() ) {
+			throw new CFArgumentOverflowException( getClass(),
+					S_ProcName,
+					0,
+					"idx",
+					idx,
+					len );
+		}
+		ArrayList<IGiKbSysClusterObj> arrayList = new ArrayList<IGiKbSysClusterObj>(len);
+		for( idx = 0; idx < len; idx ++ ) {
+			arrayList.add( arr[idx] );
+		}
+
+		Comparator<IGiKbSysClusterObj> cmp = new Comparator<IGiKbSysClusterObj>() {
+			@Override
+			public int compare( IGiKbSysClusterObj lhs, IGiKbSysClusterObj rhs ) {
+				if( lhs == null ) {
+					if( rhs == null ) {
+						return( 0 );
+					}
+					else {
+						return( -1 );
+					}
+				}
+				else if( rhs == null ) {
+					return( 1 );
+				}
+				else {
+					$implCommaIJavaOptAtomType$ lhsPKey = lhs.getPKey();
+					$implCommaIJavaOptAtomType$ rhsPKey = rhs.getPKey();
+					int ret = lhsPKey.compareTo( rhsPKey );
+					return( ret );
+				}
+			}
+		};
+		Collections.sort( arrayList, cmp );
+		List<IGiKbSysClusterObj> sortedList = arrayList;
+		return( sortedList );
+	}
+
+	@Override
+	public List<IGiKbSysClusterObj> readCachedAllSysCluster() {
+		final String S_ProcName = "readCachedAllSysCluster";
+		ArrayList<IGiKbSysClusterObj> arrayList = new ArrayList<IGiKbSysClusterObj>();
+		if( allSysCluster != null ) {
+			int len = allSysCluster.size();
+			IGiKbSysClusterObj arr[] = new IGiKbSysClusterObj[len];
+			Iterator<IGiKbSysClusterObj> valIter = allSysCluster.values().iterator();
+			int idx = 0;
+			while( ( idx < len ) && valIter.hasNext() ) {
+				arr[idx++] = valIter.next();
+			}
+			if( idx < len ) {
+				throw new CFArgumentUnderflowException( getClass(),
+					S_ProcName,
+					0,
+					"idx",
+					idx,
+					len );
+			}
+			else if( valIter.hasNext() ) {
+				throw new CFArgumentOverflowException( getClass(),
+						S_ProcName,
+						0,
+						"idx",
+						idx,
+						len );
+			}
+			for( idx = 0; idx < len; idx ++ ) {
+				arrayList.add( arr[idx] );
+			}
+		}
+		Comparator<IGiKbSysClusterObj> cmp = new Comparator<IGiKbSysClusterObj>() {
+			public int compare( IGiKbSysClusterObj lhs, IGiKbSysClusterObj rhs ) {
+				if( lhs == null ) {
+					if( rhs == null ) {
+						return( 0 );
+					}
+					else {
+						return( -1 );
+					}
+				}
+				else if( rhs == null ) {
+					return( 1 );
+				}
+				else {
+					$implCommaIJavaOptAtomType$ lhsPKey = lhs.getPKey();
+					$implCommaIJavaOptAtomType$ rhsPKey = rhs.getPKey();
+					int ret = lhsPKey.compareTo( rhsPKey );
+					return( ret );
+				}
+			}
+		};
+		Collections.sort( arrayList, cmp );
+		return( arrayList );
+	}
+
+	@Override
+	public IGiKbSysClusterObj readSysClusterByIdIdx( int SingletonId )
+	{
+		return( readSysClusterByIdIdx( SingletonId,
+			false ) );
+	}
+
+	@Override
+	public IGiKbSysClusterObj readSysClusterByIdIdx( int SingletonId, boolean forceRead )
+	{
+		IGiKbSysClusterObj obj = readSysCluster( SingletonId, forceRead );
+		return( obj );
+	}
+
+	@Override
+	public List<IGiKbSysClusterObj> readSysClusterByClusterIdx( long ClusterId )
+	{
+		return( readSysClusterByClusterIdx( ClusterId,
+			false ) );
+	}
+
+	@Override
+	public List<IGiKbSysClusterObj> readSysClusterByClusterIdx( long ClusterId,
+		boolean forceRead )
+	{
+		final String S_ProcName = "readSysClusterByClusterIdx";
+		IGiKbSysClusterByClusterIdxKey key = schema.getGiKbBackingStore().getGiKbFactory().getFactorySysCluster().newByClusterIdxKey();
+		key.setRequiredClusterId( ClusterId );
+		Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj> dict;
+		if( indexByClusterIdx == null ) {
+			indexByClusterIdx = new HashMap< IGiKbSysClusterByClusterIdxKey,
+				Map< $implCommaIJavaOptAtomType$, IGiKbSysClusterObj > >();
+		}
+		if( ( ! forceRead ) && indexByClusterIdx.containsKey( key ) ) {
+			dict = indexByClusterIdx.get( key );
+		}
+		else {
+			dict = new HashMap<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj>();
+			IGiKbSysClusterObj obj;
+			IGiKbSysCluster[] recList = schema.getGiKbBackingStore().getTableSysCluster().readDerivedByClusterIdx( null,
+				ClusterId );
+			IGiKbSysCluster rec;
+			for( int idx = 0; idx < recList.length; idx ++ ) {
+				rec = recList[ idx ];
+				obj = schema.getSysClusterTableObj().newInstance();
+				obj.setPKey( rec.getPKey() );
+				obj.setRec( rec );
+				IGiKbSysClusterObj realised = (IGiKbSysClusterObj)obj.realise();
+				dict.put( realised.getPKey(), realised );
+			}
+			indexByClusterIdx.put( key, dict );
+		}
+		int len = dict.size();
+		IGiKbSysClusterObj arr[] = new IGiKbSysClusterObj[len];
+		Iterator<IGiKbSysClusterObj> valIter = dict.values().iterator();
+		int idx = 0;
+		while( ( idx < len ) && valIter.hasNext() ) {
+			arr[idx++] = valIter.next();
+		}
+		if( idx < len ) {
+			throw new CFArgumentUnderflowException( getClass(),
+				S_ProcName,
+				0,
+				"idx",
+				idx,
+				len );
+		}
+		else if( valIter.hasNext() ) {
+			throw new CFArgumentOverflowException( getClass(),
+					S_ProcName,
+					0,
+					"idx",
+					idx,
+					len );
+		}
+		ArrayList<IGiKbSysClusterObj> arrayList = new ArrayList<IGiKbSysClusterObj>(len);
+		for( idx = 0; idx < len; idx ++ ) {
+			arrayList.add( arr[idx] );
+		}
+
+		Comparator<IGiKbSysClusterObj> cmp = new Comparator<IGiKbSysClusterObj>() {
+			@Override
+			public int compare( IGiKbSysClusterObj lhs, IGiKbSysClusterObj rhs ) {
+				if( lhs == null ) {
+					if( rhs == null ) {
+						return( 0 );
+					}
+					else {
+						return( -1 );
+					}
+				}
+				else if( rhs == null ) {
+					return( 1 );
+				}
+				else {
+					$implCommaIJavaOptAtomType$ lhsPKey = lhs.getPKey();
+					$implCommaIJavaOptAtomType$ rhsPKey = rhs.getPKey();
+					int ret = lhsPKey.compareTo( rhsPKey );
+					return( ret );
+				}
+			}
+		};
+		Collections.sort( arrayList, cmp );
+		List<IGiKbSysClusterObj> sortedList = arrayList;
+		return( sortedList );
+	}
+
+	@Override
+	public IGiKbSysClusterObj readCachedSysClusterByIdIdx( int SingletonId )
+	{
+		IGiKbSysClusterObj obj = null;
+		obj = readCachedSysCluster( SingletonId );
+		return( obj );
+	}
+
+	@Override
+	public List<IGiKbSysClusterObj> readCachedSysClusterByClusterIdx( long ClusterId )
+	{
+		final String S_ProcName = "readCachedSysClusterByClusterIdx";
+		IGiKbSysClusterByClusterIdxKey key = schema.getGiKbBackingStore().getGiKbFactory().getFactorySysCluster().newByClusterIdxKey();
+		key.setRequiredClusterId( ClusterId );
+		ArrayList<IGiKbSysClusterObj> arrayList = new ArrayList<IGiKbSysClusterObj>();
+		if( indexByClusterIdx != null ) {
+			Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj> dict;
+			if( indexByClusterIdx.containsKey( key ) ) {
+				dict = indexByClusterIdx.get( key );
+				int len = dict.size();
+				IGiKbSysClusterObj arr[] = new IGiKbSysClusterObj[len];
+				Iterator<IGiKbSysClusterObj> valIter = dict.values().iterator();
+				int idx = 0;
+				while( ( idx < len ) && valIter.hasNext() ) {
+					arr[idx++] = valIter.next();
+				}
+				if( idx < len ) {
+					throw new CFArgumentUnderflowException( getClass(),
+						S_ProcName,
+						0,
+						"idx",
+						idx,
+						len );
+				}
+				else if( valIter.hasNext() ) {
+					throw new CFArgumentOverflowException( getClass(),
+							S_ProcName,
+							0,
+							"idx",
+							idx,
+							len );
+				}
+				for( idx = 0; idx < len; idx ++ ) {
+					arrayList.add( arr[idx] );
+				}
+			}
+		}
+		else {
+			IGiKbSysClusterObj obj;
+			Iterator<IGiKbSysClusterObj> valIter = members.values().iterator();
+			while( valIter.hasNext() ) {
+				obj = valIter.next();
+				if( obj != null ) {
+					if( obj.getRec().compareTo( key ) == 0 ) {
+						arrayList.add( obj );
+					}
+				}
+			}
+		}
+		Comparator<IGiKbSysClusterObj> cmp = new Comparator<IGiKbSysClusterObj>() {
+			@Override
+			public int compare( IGiKbSysClusterObj lhs, IGiKbSysClusterObj rhs ) {
+				if( lhs == null ) {
+					if( rhs == null ) {
+						return( 0 );
+					}
+					else {
+						return( -1 );
+					}
+				}
+				else if( rhs == null ) {
+					return( 1 );
+				}
+				else {
+					$implCommaIJavaOptAtomType$ lhsPKey = lhs.getPKey();
+					$implCommaIJavaOptAtomType$ rhsPKey = rhs.getPKey();
+					int ret = lhsPKey.compareTo( rhsPKey );
+					return( ret );
+				}
+			}
+		};
+		Collections.sort( arrayList, cmp );
+		return( arrayList );
+	}
+
+	@Override
+	public void deepDisposeSysClusterByIdIdx( int SingletonId )
+	{
+		IGiKbSysClusterObj obj = readCachedSysClusterByIdIdx( SingletonId );
+		if( obj != null ) {
+			obj.forget();
+		}
+	}
+
+	@Override
+	public void deepDisposeSysClusterByClusterIdx( long ClusterId )
+	{
+		final String S_ProcName = "deepDisposeSysClusterByClusterIdx";
+		IGiKbSysClusterObj obj;
+		List<IGiKbSysClusterObj> arrayList = readCachedSysClusterByClusterIdx( ClusterId );
+		if( arrayList != null )  {
+			Iterator<IGiKbSysClusterObj> arrayIter = arrayList.iterator();
+			while( arrayIter.hasNext() ) {
+				obj = arrayIter.next();
+				if( obj != null ) {
+					obj.forget();
+				}
+			}
+		}
+	}
+
+	@Override
+	public IGiKbSysClusterObj updateSysCluster( IGiKbSysClusterObj Obj ) {
+		IGiKbSysClusterObj obj = Obj;
+		schema.getGiKbBackingStore().getTableSysCluster().updateSysCluster( null,
+			Obj.getSysClusterRec() );
+		obj = (IGiKbSysClusterObj)Obj.realise();
+		obj.endEdit();
+		return( obj );
+	}
+
+	@Override
+	public void deleteSysCluster( IGiKbSysClusterObj Obj ) {
+		IGiKbSysClusterObj obj = Obj;
+		schema.getGiKbBackingStore().getTableSysCluster().deleteSysCluster( null,
+			obj.getSysClusterRec() );
+		Obj.forget();
+	}
+
+	@Override
+	public void deleteSysClusterByIdIdx( int SingletonId )
+	{
+		IGiKbSysClusterObj obj = readSysCluster(SingletonId);
+		if( obj != null ) {
+			IGiKbSysClusterEditObj editObj = (IGiKbSysClusterEditObj)obj.getEdit();
+			boolean editStarted;
+			if( editObj == null ) {
+				editObj = (IGiKbSysClusterEditObj)obj.beginEdit();
+				if( editObj != null ) {
+					editStarted = true;
+				}
+				else {
+					editStarted = false;
+				}
+			}
+			else {
+				editStarted = false;
+			}
+			if( editObj != null ) {
+				editObj.deleteInstance();
+				if( editStarted ) {
+					editObj.endEdit();
+				}
+			}
+			obj.forget();
+		}
+		deepDisposeSysClusterByIdIdx( SingletonId );
+	}
+
+	@Override
+	public void deleteSysClusterByClusterIdx( long ClusterId )
+	{
+		IGiKbSysClusterByClusterIdxKey key = schema.getGiKbBackingStore().getGiKbFactory().getFactorySysCluster().newByClusterIdxKey();
+		key.setRequiredClusterId( ClusterId );
+		if( indexByClusterIdx == null ) {
+			indexByClusterIdx = new HashMap< IGiKbSysClusterByClusterIdxKey,
+				Map< $implCommaIJavaOptAtomType$, IGiKbSysClusterObj > >();
+		}
+		if( indexByClusterIdx.containsKey( key ) ) {
+			Map<$implCommaIJavaOptAtomType$, IGiKbSysClusterObj> dict = indexByClusterIdx.get( key );
+			schema.getGiKbBackingStore().getTableSysCluster().deleteSysClusterByClusterIdx( null,
+				ClusterId );
+			Iterator<IGiKbSysClusterObj> iter = dict.values().iterator();
+			IGiKbSysClusterObj obj;
+			List<IGiKbSysClusterObj> toForget = new LinkedList<IGiKbSysClusterObj>();
+			while( iter.hasNext() ) {
+				obj = iter.next();
+				toForget.add( obj );
+			}
+			iter = toForget.iterator();
+			while( iter.hasNext() ) {
+				obj = iter.next();
+				obj.forget();
+			}
+			indexByClusterIdx.remove( key );
+		}
+		else {
+			schema.getGiKbBackingStore().getTableSysCluster().deleteSysClusterByClusterIdx( null,
+				ClusterId );
+		}
+		deepDisposeSysClusterByClusterIdx( ClusterId );
+	}
+}

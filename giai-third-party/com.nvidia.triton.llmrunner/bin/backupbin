@@ -1,0 +1,4 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+rm -Rf ${bkpdir}/bin/*
+cp -Rv $HOME/bin/* ${bkpdir}/bin/

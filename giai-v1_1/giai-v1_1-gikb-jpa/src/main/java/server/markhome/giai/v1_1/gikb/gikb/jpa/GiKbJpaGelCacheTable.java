@@ -1,0 +1,789 @@
+
+// Description: Java 25 DbIO implementation for GelCache.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikb.jpa;
+
+import java.lang.reflect.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.*;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+import server.markhome.giai.v1_1.gikb.gikbobj.*;
+import server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaHooksSchema;
+
+/*
+ *	GiKbJpaGelCacheTable database implementation for GelCache
+ */
+public class GiKbJpaGelCacheTable implements IGiKbGelCacheTable
+{
+	protected GiKbJpaSchema schema;
+
+
+	public GiKbJpaGelCacheTable(IGiKbSchema schema) {
+		if( schema == null ) {
+			throw new CFNullArgumentException(getClass(), "constructor", 1, "schema" );
+		}
+		if (schema instanceof GiKbJpaSchema) {
+			this.schema = (GiKbJpaSchema)schema;
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "constructor", "schema", schema, "GiKbJpaSchema");
+		}
+	}
+
+	protected boolean canCreateGelCache(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfTenantGroup(Authorization.getSecUserId(), Authorization.getSecClusterId(), Authorization.getSecTenantId(), "creategelcache");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canReadGelCache(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfTenantGroup(Authorization.getSecUserId(), Authorization.getSecClusterId(), Authorization.getSecTenantId(), "readgelcache");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canUpdateGelCache(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfTenantGroup(Authorization.getSecUserId(), IGiKbSchema.getSysClusterId(), IGiKbSchema.getSysTenantId(), "updategelcache");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canDeleteGelCache(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfTenantGroup(Authorization.getSecUserId(), IGiKbSchema.getSysClusterId(), IGiKbSchema.getSysTenantId(), "deletegelcache");
+		}
+		return( permissionGranted );
+	}
+
+	/**
+	 *	Create the instance in the database, and update the specified record
+	 *	with the assigned primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be created.
+	 */
+	@Override
+	public IGiKbGelCache createGelCache( IGiKbAuthorization Authorization,
+		IGiKbGelCache rec )
+	{
+		final String S_ProcName = "createGelCache";
+		boolean permissionGranted = canCreateGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "creategelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			throw new CFNullArgumentException(getClass(), "createGelCache", 1, "rec");
+		}
+		else if (rec instanceof GiKbJpaGelCache) {
+			GiKbJpaGelCache jparec = (GiKbJpaGelCache)rec;
+			GiKbJpaGelCache retval = schema.getJpaHooksSchema().getGelCacheService().create(jparec);
+		return(retval);
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "createGelCache", "rec", rec, "GiKbJpaGelCache");
+		}
+	}
+
+	/**
+	 *	Update the instance in the database, and update the specified record
+	 *	with any calculated changes imposed by the associated stored procedure.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be updated
+	 */
+	@Override
+	public IGiKbGelCache updateGelCache( IGiKbAuthorization Authorization,
+		IGiKbGelCache rec )
+	{
+		final String S_ProcName = "updateGelCache";
+		boolean permissionGranted = canUpdateGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updategelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			throw new CFNullArgumentException(getClass(), "updateGelCache", 1, "rec");
+		}
+		else if (rec instanceof GiKbJpaGelCache) {
+			GiKbJpaGelCache jparec = (GiKbJpaGelCache)rec;
+			GiKbJpaGelCache retval = schema.getJpaHooksSchema().getGelCacheService().update(jparec);
+		return(retval);
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "updateGelCache", "rec", rec, "GiKbJpaGelCache");
+		}
+	}
+
+	/**
+	 *	Delete the instance from the database.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be deleted.
+	 */
+	@Override
+	public void deleteGelCache( IGiKbAuthorization Authorization,
+		IGiKbGelCache rec )
+	{
+		final String S_ProcName = "deleteGelCache";
+		boolean permissionGranted = canDeleteGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletegelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			return;
+		}
+		if (rec instanceof GiKbJpaGelCache) {
+			GiKbJpaGelCache jparec = (GiKbJpaGelCache)rec;
+			schema.getJpaHooksSchema().getGelCacheService().deleteByIdIdx(jparec.getPKey());
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "deleteGelCache", "rec", rec, "GiKbJpaGelCache");
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "deleteGelCache");
+	}
+
+	/**
+	 *	Delete the GelCache instance identified by the primary key attributes.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelCache key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteGelCacheByIdIdx( IGiKbAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId )
+	{
+		final String S_ProcName = "deleteGelCacheByIdIdx";
+		boolean permissionGranted = canDeleteGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletegelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getGelCacheService().deleteByIdIdx(argTenantId,
+		argGelCacheId);
+	}
+
+	/**
+	 *	Delete the GelCache instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The primary key identifying the instance to be deleted.
+	 */
+	@Override
+	public void deleteGelCacheByIdIdx( IGiKbAuthorization Authorization,
+		IGiKbGelCachePKey argKey )
+	{
+		final String S_ProcName = "deleteGelCacheByIdIdx";
+		boolean permissionGranted = canDeleteGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletegelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getGelCacheService().deleteByIdIdx(argKey.getRequiredTenantId(),
+			argKey.getRequiredGelCacheId());
+	}
+
+	/**
+	 *	Delete the GelCache instances identified by the key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteGelCacheByTenantIdx( IGiKbAuthorization Authorization,
+		long argTenantId )
+	{
+		final String S_ProcName = "deleteGelCacheByTenantIdx";
+		boolean permissionGranted = canDeleteGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletegelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getGelCacheService().deleteByTenantIdx(argTenantId);
+	}
+
+
+	/**
+	 *	Delete the GelCache instances identified by the key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	@Override
+	public void deleteGelCacheByTenantIdx( IGiKbAuthorization Authorization,
+		IGiKbGelCacheByTenantIdxKey argKey )
+	{
+		final String S_ProcName = "deleteGelCacheByTenantIdx";
+		boolean permissionGranted = canDeleteGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletegelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getGelCacheService().deleteByTenantIdx(argKey.getRequiredTenantId());
+	}
+
+	/**
+	 *	Delete the GelCache instances identified by the key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@param	CacheName	The GelCache key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteGelCacheByAltIdx( IGiKbAuthorization Authorization,
+		long argTenantId,
+		String argCacheName )
+	{
+		final String S_ProcName = "deleteGelCacheByAltIdx";
+		boolean permissionGranted = canDeleteGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletegelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getGelCacheService().deleteByAltIdx(argTenantId,
+		argCacheName);
+	}
+
+
+	/**
+	 *	Delete the GelCache instances identified by the key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	@Override
+	public void deleteGelCacheByAltIdx( IGiKbAuthorization Authorization,
+		IGiKbGelCacheByAltIdxKey argKey )
+	{
+		final String S_ProcName = "deleteGelCacheByAltIdx";
+		boolean permissionGranted = canDeleteGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletegelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getGelCacheService().deleteByAltIdx(argKey.getRequiredTenantId(),
+			argKey.getRequiredCacheName());
+	}
+
+
+	/**
+	 *	Read the derived GelCache record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelCache instance to be read.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbGelCache readDerived( IGiKbAuthorization Authorization,
+		IGiKbGelCachePKey PKey )
+	{
+		final String S_ProcName = "readDerived";
+		boolean permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbGelCache retval = schema.getJpaHooksSchema().getGelCacheService().find(PKey);
+		return(retval);
+	}
+
+	/**
+	 *	Read the derived GelCache record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbGelCache readDerived( IGiKbAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId )
+	{
+		final String S_ProcName = "readDerived";
+		boolean permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbGelCache retval = schema.getJpaHooksSchema().getGelCacheService().find(argTenantId,
+		argGelCacheId);
+		return(retval);
+	}
+
+	/**
+	 *	Lock the derived GelCache record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelCache instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbGelCache lockDerived( IGiKbAuthorization Authorization,
+		IGiKbGelCachePKey PKey )
+	{
+		final String S_ProcName = "lockDerived";
+		boolean permissionGranted = canUpdateGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updategelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbGelCache retval = schema.getJpaHooksSchema().getGelCacheService().lockByIdIdx(PKey);
+		return(retval);
+	}
+
+	/**
+	 *	Read all GelCache instances.
+	 *
+	 *	@param	Authorization	The session authorization information.	
+	 *
+	 *	@return An array of derived record instances, potentially with 0 elements in the set.
+	 */
+	@Override
+	public IGiKbGelCache[] readAllDerived( IGiKbAuthorization Authorization ) {
+		final String S_ProcName = "readAllDerived";
+		boolean permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		List<GiKbJpaGelCache> retlist = schema.getJpaHooksSchema().getGelCacheService().findAll();
+		IGiKbGelCache[] retset = new IGiKbGelCache[retlist.size()];
+		int idx = 0;
+		for (GiKbJpaGelCache cur: retlist) {
+			retset[idx++] = cur;
+		}
+		return( retset );
+	}
+
+	/**
+	 *	Read the derived GelCache record instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbGelCache readDerivedByIdIdx( IGiKbAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId )
+	{
+		final String S_ProcName = "readDerivedByIdIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		IGiKbGelCache retval = schema.getJpaHooksSchema().getGelCacheService().find(argTenantId,
+		argGelCacheId);
+		if(retval != null && !IGiKbSchema.getSystemId().equals(Authorization.getSecUserId())) {
+				IGiKbTenant tenant = retval.getRequiredOwnerTenant();
+				IGiKbCluster cluster = tenant.getRequiredContainerCluster();
+			CFDbKeyHash256 effClusterId = cluster.getRequiredId();
+			CFDbKeyHash256 effTenantId = tenant.getRequiredId();
+			if (!IGiKbSchema.getSecurityService().isMemberOfTenantGroup(Authorization.getSecUserId(), effClusterId, effTenantId, "readgelcache")) {
+				retval = null;
+			}
+		}
+		return(retval);
+	}
+
+	/**
+	 *	Read an array of the derived GelCache record instances identified by the duplicate key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	@Override
+	public IGiKbGelCache[] readDerivedByTenantIdx( IGiKbAuthorization Authorization,
+		long argTenantId )
+	{
+		final String S_ProcName = "readDerivedByTenantIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		List<GiKbJpaGelCache> retlist = schema.getJpaHooksSchema().getGelCacheService().findByTenantIdx(argTenantId);
+		IGiKbGelCache[] retset = new IGiKbGelCache[retlist.size()];
+		int idx = 0;
+		for (GiKbJpaGelCache cur: retlist) {
+			retset[idx++] = cur;
+		}
+		return( retset );
+	}
+
+	/**
+	 *	Read the derived GelCache record instance identified by the unique key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@param	CacheName	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbGelCache readDerivedByAltIdx( IGiKbAuthorization Authorization,
+		long argTenantId,
+		String argCacheName )
+	{
+		final String S_ProcName = "readDerivedByAltIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		IGiKbGelCache retval = schema.getJpaHooksSchema().getGelCacheService().findByAltIdx(argTenantId,
+		argCacheName);
+		if(retval != null && !IGiKbSchema.getSystemId().equals(Authorization.getSecUserId())) {
+				IGiKbTenant tenant = retval.getRequiredOwnerTenant();
+				IGiKbCluster cluster = tenant.getRequiredContainerCluster();
+			CFDbKeyHash256 effClusterId = cluster.getRequiredId();
+			CFDbKeyHash256 effTenantId = tenant.getRequiredId();
+			if (!IGiKbSchema.getSecurityService().isMemberOfTenantGroup(Authorization.getSecUserId(), effClusterId, effTenantId, "readgelcache")) {
+				retval = null;
+			}
+		}
+		return(retval);
+	}
+
+	/**
+	 *	Read the specific GelCache record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelCache instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbGelCache readRec( IGiKbAuthorization Authorization,
+		IGiKbGelCachePKey PKey )
+	{
+		final String S_ProcName = "readRec";
+		boolean permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readRec");
+	}
+
+	/**
+	 *	Read the specific GelCache record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelCache instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbGelCache readRec( IGiKbAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId )
+	{
+		final String S_ProcName = "readRec";
+		boolean permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readRec-args");
+	}
+
+	/**
+	 *	Lock the specific GelCache record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GelCache instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbGelCache lockRec( IGiKbAuthorization Authorization,
+		IGiKbGelCachePKey PKey )
+	{
+		final String S_ProcName = "lockRec";
+		boolean permissionGranted = canUpdateGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updategelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "lockRec");
+	}
+
+	/**
+	 *	Read all the specific GelCache record instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return All the specific GelCache instances in the database accessible for the Authorization.
+	 */
+	@Override
+	public IGiKbGelCache[] readAllRec( IGiKbAuthorization Authorization ) {
+		final String S_ProcName = "readAllRec";
+		boolean permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readAllRec");
+	}
+
+
+	/**
+	 *	Read the specific GelCache record instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@param	GelCacheId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbGelCache readRecByIdIdx( IGiKbAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId )
+	{
+		final String S_ProcName = "readRecByIdIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByIdIdx");
+	}
+
+	/**
+	 *	Read an array of the specific GelCache record instances identified by the duplicate key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbGelCache[] readRecByTenantIdx( IGiKbAuthorization Authorization,
+		long argTenantId )
+	{
+		final String S_ProcName = "readRecByTenantIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByTenantIdx");
+	}
+
+	/**
+	 *	Read the specific GelCache record instance identified by the unique key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	TenantId	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@param	CacheName	The GelCache key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbGelCache readRecByAltIdx( IGiKbAuthorization Authorization,
+		long argTenantId,
+		String argCacheName )
+	{
+		final String S_ProcName = "readRecByAltIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadGelCache(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readgelcache", IGiKbSchema.SCHEMA_NAME, IGiKbGelCacheTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByAltIdx");
+	}
+}

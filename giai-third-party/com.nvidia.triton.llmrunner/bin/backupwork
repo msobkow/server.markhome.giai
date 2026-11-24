@@ -1,0 +1,21 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+echo "Backup msobkow's work on ycf.markhome.server starting ${curdate} ..."
+$HOME/bin/backuproot
+$HOME/bin/backupnexus
+$HOME/bin/backuppgdb cfsecdb
+$HOME/bin/backuppgdb cfintdb
+$HOME/bin/backuppgdb cfbamdb
+$HOME/bin/doshutdownall
+#$HOME/bin/backuptools
+#$HOME/bin/backupdockermail
+sudo chown msobkow:msobkow "${bkproot}"*
+$HOME/bin/backupbin
+#$HOME/bin/backuphome
+$HOME/bin/backupycf
+chmod 644 "${bkproot}"*
+$HOME/bin/dostartall
+echo "#"
+echo "# Backup set complete:"
+echo "#"
+lsm "${bkproot}"*

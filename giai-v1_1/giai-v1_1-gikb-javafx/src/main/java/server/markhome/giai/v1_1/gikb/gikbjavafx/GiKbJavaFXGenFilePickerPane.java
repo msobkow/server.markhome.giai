@@ -1,0 +1,1413 @@
+// Description: Java 25 JavaFX Picker of Obj Pane implementation for GenFile.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikbjavafx;
+
+import java.math.*;
+import java.time.*;
+import java.text.*;
+import java.util.*;
+import java.util.List;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.scene.Parent;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ScrollPane.ScrollBarPolicy;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableColumn.CellDataFeatures;
+import javafx.scene.control.TableView;
+import javafx.util.Callback;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.Inz;
+import server.markhome.cf.javafx.*;
+import org.apache.commons.codec.binaryCFCore64;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+import server.markhome.giai.v1_1.gikb.gikbobj.*;
+
+/**
+ *	GiKbJavaFXGenFilePickerPane JavaFX Pick Obj Pane implementation
+ *	for GenFile.
+ */
+public class GiKbJavaFXGenFilePickerPane
+extends CFBorderPane
+implements IGiKbJavaFXGenFilePaneList
+{
+	public static String S_FormName = "Choose Generation File";
+	protected IGiKbJavaFXSchema javafxSchema = null;
+	protected Collection<IGiKbGenFileObj> javafxDataCollection = null;
+	protected ObservableList<IGiKbGenFileObj> observableListOfGenFile = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnItemId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnName = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnGelExecutableTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnGelExecutableGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnGelExecutableId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnDefinedNear = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnBody = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnBodyTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnBodyGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnBodyGelId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnGenerateOnce = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnSourceBundle = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnSourceBundleTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnSourceBundleGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnSourceBundleGelId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnModuleName = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnModuleNameTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnModuleNameGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnModuleNameGelId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnBasePackageName = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnBasePackageTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnBasePackageGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnBasePackageGelId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnSubPackageName = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnSubPackageTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnSubPackageGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnSubPackageGelId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnExpansionClassName = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionClassNameTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionClassNameGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionClassNameGelId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnExpansionKeyName = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionKeyNameTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionKeyNameGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionKeyNameGelId = null;
+	protected TableColumn<IGiKbGenFileObj, String> tableColumnExpansionFileName = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionFileNameTenantId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionFileNameGelCacheId = null;
+	protected TableColumn<IGiKbGenFileObj, Long> tableColumnExpansionFileNameGelId = null;
+	protected TableColumn<IGiKbGenFileObj, IGiKbRuleTypeObj> tableColumnLookupRuleType = null;
+	protected TableColumn<IGiKbGenFileObj, IGiKbToolSetObj> tableColumnLookupToolSet = null;
+	protected TableColumn<IGiKbGenFileObj, IGiKbDefClassObj> tableColumnLookupScopeDef = null;
+	protected TableColumn<IGiKbGenFileObj, IGiKbDefClassObj> tableColumnLookupGenDef = null;
+	protected TableColumn<IGiKbGenFileObj, IGiKbGenItemObj> tableColumnLookupProbe = null;
+	protected TableView<IGiKbGenFileObj> dataTable = null;
+	protected CFHBox hboxMenu = null;
+	public final String S_ColumnNames[] = { "Name" };
+	protected ICFFormManager cfFormManager = null;
+	protected IGiKbJavaFXGenFileChosen invokeWhenChosen = null;
+	protected IGiKbRuleCartObj javafxContainer = null;
+	protected CFButton buttonCancel = null;
+	protected CFButton buttonChooseNone = null;
+	protected CFButton buttonChooseSelected = null;
+	protected ScrollPane scrollMenu = null;
+	public GiKbJavaFXGenFilePickerPane( ICFFormManager formManager,
+		IGiKbJavaFXSchema argSchema,
+		IGiKbGenFileObj argFocus,
+		IGiKbRuleCartObj argContainer,
+		Collection<IGiKbGenFileObj> argDataCollection,
+		IGiKbJavaFXGenFileChosen whenChosen )
+	{
+		super();
+		final String S_ProcName = "construct-schema-focus";
+		if( formManager == null ) {
+			throw IYCFNullArgumentException.getService().getInstance( getClass(),
+				S_ProcName,
+				1,
+				"formManager" );
+		}
+		cfFormManager = formManager;
+		if( argSchema == null ) {
+			throw IYCFNullArgumentException.getService().getInstance( getClass(),
+				S_ProcName,
+				2,
+				"argSchema" );
+		}
+		if( whenChosen == null ) {
+			throw IYCFNullArgumentException.getService().getInstance( getClass(),
+				S_ProcName,
+				6,
+				"whenChosen" );
+		}
+		invokeWhenChosen = whenChosen;
+		// argFocus is optional; focus may be set later during execution as
+		// conditions of the runtime change.
+		javafxSchema = argSchema;
+		javaFXFocus = argFocus;
+		javafxContainer = argContainer;
+		setJavaFXDataCollection( argDataCollection );
+		dataTable = new TableView<IGiKbGenFileObj>();
+		tableColumnItemId = new TableColumn<IGiKbGenFileObj,Long>( "Item Id" );
+		tableColumnItemId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenItemObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					long value = obj.getRequiredItemId();
+					Long wrapped = Long.valueOf( value );
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( wrapped );
+					return( observable );
+				}
+			}
+		});
+		tableColumnItemId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnItemId );
+		tableColumnName = new TableColumn<IGiKbGenFileObj,String>( "Name" );
+		tableColumnName.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenItemObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getRequiredName();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnName.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnName );
+		tableColumnGelExecutableTenantId = new TableColumn<IGiKbGenFileObj,Long>( "GelExecutableTenantId" );
+		tableColumnGelExecutableTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenItemObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalGelExecutableTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnGelExecutableTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnGelExecutableTenantId );
+		tableColumnGelExecutableGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "GelCache Id" );
+		tableColumnGelExecutableGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenItemObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalGelExecutableGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnGelExecutableGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnGelExecutableGelCacheId );
+		tableColumnGelExecutableId = new TableColumn<IGiKbGenFileObj,Long>( "GEL Executable Id" );
+		tableColumnGelExecutableId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenItemObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalGelExecutableId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnGelExecutableId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnGelExecutableId );
+		tableColumnDefinedNear = new TableColumn<IGiKbGenFileObj,String>( "Defined Near" );
+		tableColumnDefinedNear.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenRuleObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getRequiredDefinedNear();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnDefinedNear.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnDefinedNear );
+		tableColumnBody = new TableColumn<IGiKbGenFileObj,String>( "Body" );
+		tableColumnBody.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenRuleObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getRequiredBody();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBody.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFTextTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBody );
+		tableColumnBodyTenantId = new TableColumn<IGiKbGenFileObj,Long>( "BodyTenantId" );
+		tableColumnBodyTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenRuleObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalBodyTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBodyTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBodyTenantId );
+		tableColumnBodyGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "BodyGelCacheId" );
+		tableColumnBodyGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenRuleObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalBodyGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBodyGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBodyGelCacheId );
+		tableColumnBodyGelId = new TableColumn<IGiKbGenFileObj,Long>( "BodyGelId" );
+		tableColumnBodyGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenRuleObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalBodyGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBodyGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBodyGelId );
+		tableColumnGenerateOnce = new TableColumn<IGiKbGenFileObj,String>( "Generate Once" );
+		tableColumnGenerateOnce.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalGenerateOnce();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnGenerateOnce.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnGenerateOnce );
+		tableColumnSourceBundle = new TableColumn<IGiKbGenFileObj,String>( "Source Bundle" );
+		tableColumnSourceBundle.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalSourceBundle();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSourceBundle.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSourceBundle );
+		tableColumnSourceBundleTenantId = new TableColumn<IGiKbGenFileObj,Long>( "SourceBundleTenantId" );
+		tableColumnSourceBundleTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalSourceBundleTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSourceBundleTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSourceBundleTenantId );
+		tableColumnSourceBundleGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "SourceBundleGelCacheId" );
+		tableColumnSourceBundleGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalSourceBundleGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSourceBundleGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSourceBundleGelCacheId );
+		tableColumnSourceBundleGelId = new TableColumn<IGiKbGenFileObj,Long>( "SourceBundleGelId" );
+		tableColumnSourceBundleGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalSourceBundleGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSourceBundleGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSourceBundleGelId );
+		tableColumnModuleName = new TableColumn<IGiKbGenFileObj,String>( "ModuleName" );
+		tableColumnModuleName.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalModuleName();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnModuleName.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnModuleName );
+		tableColumnModuleNameTenantId = new TableColumn<IGiKbGenFileObj,Long>( "ModuleNameTenantId" );
+		tableColumnModuleNameTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalModuleNameTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnModuleNameTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnModuleNameTenantId );
+		tableColumnModuleNameGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "ModuleNameGelCacheId" );
+		tableColumnModuleNameGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalModuleNameGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnModuleNameGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnModuleNameGelCacheId );
+		tableColumnModuleNameGelId = new TableColumn<IGiKbGenFileObj,Long>( "ModuleNameGelId" );
+		tableColumnModuleNameGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalModuleNameGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnModuleNameGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnModuleNameGelId );
+		tableColumnBasePackageName = new TableColumn<IGiKbGenFileObj,String>( "Base Package Name" );
+		tableColumnBasePackageName.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalBasePackageName();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBasePackageName.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBasePackageName );
+		tableColumnBasePackageTenantId = new TableColumn<IGiKbGenFileObj,Long>( "BasePackageTenantId" );
+		tableColumnBasePackageTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalBasePackageTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBasePackageTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBasePackageTenantId );
+		tableColumnBasePackageGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "BasePackageGelCacheId" );
+		tableColumnBasePackageGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalBasePackageGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBasePackageGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBasePackageGelCacheId );
+		tableColumnBasePackageGelId = new TableColumn<IGiKbGenFileObj,Long>( "BasePackageGelId" );
+		tableColumnBasePackageGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalBasePackageGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnBasePackageGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnBasePackageGelId );
+		tableColumnSubPackageName = new TableColumn<IGiKbGenFileObj,String>( "Sub Package Name" );
+		tableColumnSubPackageName.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalSubPackageName();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSubPackageName.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSubPackageName );
+		tableColumnSubPackageTenantId = new TableColumn<IGiKbGenFileObj,Long>( "SubPackageTenantId" );
+		tableColumnSubPackageTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalSubPackageTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSubPackageTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSubPackageTenantId );
+		tableColumnSubPackageGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "SubPackageGelCacheId" );
+		tableColumnSubPackageGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalSubPackageGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSubPackageGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSubPackageGelCacheId );
+		tableColumnSubPackageGelId = new TableColumn<IGiKbGenFileObj,Long>( "SubPackageGelId" );
+		tableColumnSubPackageGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalSubPackageGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnSubPackageGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnSubPackageGelId );
+		tableColumnExpansionClassName = new TableColumn<IGiKbGenFileObj,String>( "Expansion Class Name" );
+		tableColumnExpansionClassName.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalExpansionClassName();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionClassName.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionClassName );
+		tableColumnExpansionClassNameTenantId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionClassNameTenantId" );
+		tableColumnExpansionClassNameTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionClassNameTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionClassNameTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionClassNameTenantId );
+		tableColumnExpansionClassNameGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionClassNameGelCacheId" );
+		tableColumnExpansionClassNameGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionClassNameGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionClassNameGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionClassNameGelCacheId );
+		tableColumnExpansionClassNameGelId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionClassNameGelId" );
+		tableColumnExpansionClassNameGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionClassNameGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionClassNameGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionClassNameGelId );
+		tableColumnExpansionKeyName = new TableColumn<IGiKbGenFileObj,String>( "Expansion Key Name" );
+		tableColumnExpansionKeyName.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalExpansionKeyName();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionKeyName.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionKeyName );
+		tableColumnExpansionKeyNameTenantId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionKeyNameTenantId" );
+		tableColumnExpansionKeyNameTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionKeyNameTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionKeyNameTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionKeyNameTenantId );
+		tableColumnExpansionKeyNameGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionKeyNameGelCacheId" );
+		tableColumnExpansionKeyNameGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionKeyNameGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionKeyNameGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionKeyNameGelCacheId );
+		tableColumnExpansionKeyNameGelId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionKeyNameGelId" );
+		tableColumnExpansionKeyNameGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionKeyNameGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionKeyNameGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionKeyNameGelId );
+		tableColumnExpansionFileName = new TableColumn<IGiKbGenFileObj,String>( "Expansion File Name" );
+		tableColumnExpansionFileName.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,String>,ObservableValue<String> >() {
+			public ObservableValue<String> call( CellDataFeatures<IGiKbGenFileObj, String> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					String value = obj.getOptionalExpansionFileName();
+					ReadOnlyObjectWrapper<String> observable = new ReadOnlyObjectWrapper<String>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionFileName.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,String>,TableCell<IGiKbGenFileObj,String>>() {
+			@Override public TableCell<IGiKbGenFileObj,String> call(
+				TableColumn<IGiKbGenFileObj,String> arg)
+			{
+				return new CFStringTableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionFileName );
+		tableColumnExpansionFileNameTenantId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionFileNameTenantId" );
+		tableColumnExpansionFileNameTenantId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionFileNameTenantId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionFileNameTenantId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionFileNameTenantId );
+		tableColumnExpansionFileNameGelCacheId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionFileNameGelCacheId" );
+		tableColumnExpansionFileNameGelCacheId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionFileNameGelCacheId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionFileNameGelCacheId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionFileNameGelCacheId );
+		tableColumnExpansionFileNameGelId = new TableColumn<IGiKbGenFileObj,Long>( "ExpansionFileNameGelId" );
+		tableColumnExpansionFileNameGelId.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,Long>,ObservableValue<Long> >() {
+			public ObservableValue<Long> call( CellDataFeatures<IGiKbGenFileObj, Long> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					Long value = obj.getOptionalExpansionFileNameGelId();
+					ReadOnlyObjectWrapper<Long> observable = new ReadOnlyObjectWrapper<Long>();
+					observable.setValue( value );
+					return( observable );
+				}
+			}
+		});
+		tableColumnExpansionFileNameGelId.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,Long>,TableCell<IGiKbGenFileObj,Long>>() {
+			@Override public TableCell<IGiKbGenFileObj,Long> call(
+				TableColumn<IGiKbGenFileObj,Long> arg)
+			{
+				return new CFInt64TableCell<IGiKbGenFileObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnExpansionFileNameGelId );
+		tableColumnLookupRuleType = new TableColumn<IGiKbGenFileObj, IGiKbRuleTypeObj>( "RuleType" );
+		tableColumnLookupRuleType.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,IGiKbRuleTypeObj>,ObservableValue<IGiKbRuleTypeObj> >() {
+			public ObservableValue<IGiKbRuleTypeObj> call( CellDataFeatures<IGiKbGenFileObj, IGiKbRuleTypeObj> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					IGiKbRuleTypeObj ref = obj.getRequiredLookupRuleType();
+					ReadOnlyObjectWrapper<IGiKbRuleTypeObj> observable = new ReadOnlyObjectWrapper<IGiKbRuleTypeObj>();
+					observable.setValue( ref );
+					return( observable );
+				}
+			}
+		});
+		tableColumnLookupRuleType.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,IGiKbRuleTypeObj>,TableCell<IGiKbGenFileObj,IGiKbRuleTypeObj>>() {
+			@Override public TableCell<IGiKbGenFileObj,IGiKbRuleTypeObj> call(
+				TableColumn<IGiKbGenFileObj,IGiKbRuleTypeObj> arg)
+			{
+				return new CFReferenceTableCell<IGiKbGenFileObj,IGiKbRuleTypeObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnLookupRuleType );
+		tableColumnLookupToolSet = new TableColumn<IGiKbGenFileObj, IGiKbToolSetObj>( "ToolSet" );
+		tableColumnLookupToolSet.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,IGiKbToolSetObj>,ObservableValue<IGiKbToolSetObj> >() {
+			public ObservableValue<IGiKbToolSetObj> call( CellDataFeatures<IGiKbGenFileObj, IGiKbToolSetObj> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					IGiKbToolSetObj ref = obj.getRequiredLookupToolSet();
+					ReadOnlyObjectWrapper<IGiKbToolSetObj> observable = new ReadOnlyObjectWrapper<IGiKbToolSetObj>();
+					observable.setValue( ref );
+					return( observable );
+				}
+			}
+		});
+		tableColumnLookupToolSet.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,IGiKbToolSetObj>,TableCell<IGiKbGenFileObj,IGiKbToolSetObj>>() {
+			@Override public TableCell<IGiKbGenFileObj,IGiKbToolSetObj> call(
+				TableColumn<IGiKbGenFileObj,IGiKbToolSetObj> arg)
+			{
+				return new CFReferenceTableCell<IGiKbGenFileObj,IGiKbToolSetObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnLookupToolSet );
+		tableColumnLookupScopeDef = new TableColumn<IGiKbGenFileObj, IGiKbDefClassObj>( "ScopeDef" );
+		tableColumnLookupScopeDef.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,IGiKbDefClassObj>,ObservableValue<IGiKbDefClassObj> >() {
+			public ObservableValue<IGiKbDefClassObj> call( CellDataFeatures<IGiKbGenFileObj, IGiKbDefClassObj> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					IGiKbDefClassObj ref = obj.getOptionalLookupScopeDef();
+					ReadOnlyObjectWrapper<IGiKbDefClassObj> observable = new ReadOnlyObjectWrapper<IGiKbDefClassObj>();
+					observable.setValue( ref );
+					return( observable );
+				}
+			}
+		});
+		tableColumnLookupScopeDef.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,IGiKbDefClassObj>,TableCell<IGiKbGenFileObj,IGiKbDefClassObj>>() {
+			@Override public TableCell<IGiKbGenFileObj,IGiKbDefClassObj> call(
+				TableColumn<IGiKbGenFileObj,IGiKbDefClassObj> arg)
+			{
+				return new CFReferenceTableCell<IGiKbGenFileObj,IGiKbDefClassObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnLookupScopeDef );
+		tableColumnLookupGenDef = new TableColumn<IGiKbGenFileObj, IGiKbDefClassObj>( "GenDef" );
+		tableColumnLookupGenDef.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,IGiKbDefClassObj>,ObservableValue<IGiKbDefClassObj> >() {
+			public ObservableValue<IGiKbDefClassObj> call( CellDataFeatures<IGiKbGenFileObj, IGiKbDefClassObj> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					IGiKbDefClassObj ref = obj.getRequiredLookupGenDef();
+					ReadOnlyObjectWrapper<IGiKbDefClassObj> observable = new ReadOnlyObjectWrapper<IGiKbDefClassObj>();
+					observable.setValue( ref );
+					return( observable );
+				}
+			}
+		});
+		tableColumnLookupGenDef.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,IGiKbDefClassObj>,TableCell<IGiKbGenFileObj,IGiKbDefClassObj>>() {
+			@Override public TableCell<IGiKbGenFileObj,IGiKbDefClassObj> call(
+				TableColumn<IGiKbGenFileObj,IGiKbDefClassObj> arg)
+			{
+				return new CFReferenceTableCell<IGiKbGenFileObj,IGiKbDefClassObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnLookupGenDef );
+		tableColumnLookupProbe = new TableColumn<IGiKbGenFileObj, IGiKbGenItemObj>( "GenItem Probe Link" );
+		tableColumnLookupProbe.setCellValueFactory( new Callback<CellDataFeatures<IGiKbGenFileObj,IGiKbGenItemObj>,ObservableValue<IGiKbGenItemObj> >() {
+			public ObservableValue<IGiKbGenItemObj> call( CellDataFeatures<IGiKbGenFileObj, IGiKbGenItemObj> p ) {
+				IGiKbGenFileObj obj = p.getValue();
+				if( obj == null ) {
+					return( null );
+				}
+				else {
+					IGiKbGenItemObj ref = obj.getOptionalLookupProbe();
+					ReadOnlyObjectWrapper<IGiKbGenItemObj> observable = new ReadOnlyObjectWrapper<IGiKbGenItemObj>();
+					observable.setValue( ref );
+					return( observable );
+				}
+			}
+		});
+		tableColumnLookupProbe.setCellFactory( new Callback<TableColumn<IGiKbGenFileObj,IGiKbGenItemObj>,TableCell<IGiKbGenFileObj,IGiKbGenItemObj>>() {
+			@Override public TableCell<IGiKbGenFileObj,IGiKbGenItemObj> call(
+				TableColumn<IGiKbGenFileObj,IGiKbGenItemObj> arg)
+			{
+				return new CFReferenceTableCell<IGiKbGenFileObj,IGiKbGenItemObj>();
+			}
+		});
+		dataTable.getColumns().add( tableColumnLookupProbe );
+		dataTable.getSelectionModel().selectedItemProperty().addListener(
+			new ChangeListener<IGiKbGenFileObj>() {
+				@Override public void changed( ObservableValue<? extends IGiKbGenFileObj> observable,
+					IGiKbGenFileObj oldValue,
+					IGiKbGenFileObj newValue )
+				{
+					setJavaFXFocus( newValue );
+					if( buttonChooseSelected != null ) {
+						if( newValue != null ) {
+							buttonChooseSelected.setDisable( false );
+						}
+						else {
+							buttonChooseSelected.setDisable( true );
+						}
+					}
+				}
+			});
+		hboxMenu = new CFHBox( 10 );
+		buttonCancel = new CFButton();
+		buttonCancel.setMinWidth( 200 );
+		buttonCancel.setText( "Cancel" );
+		buttonCancel.setOnAction( new EventHandler<ActionEvent>() {
+			@Override public void handle( ActionEvent e ) {
+				final String S_ProcName = "handle";
+				try {
+					cfFormManager.closeCurrentForm();
+				}
+				catch( Throwable t ) {
+					CFConsole.formException( S_FormName, ((CFButton)e.getSource()).getText(), t );
+				}
+			}
+		});
+		hboxMenu.getChildren().add( buttonCancel );
+		buttonChooseNone = new CFButton();
+		buttonChooseNone.setMinWidth( 200 );
+		buttonChooseNone.setText( "ChooseNone" );
+		buttonChooseNone.setOnAction( new EventHandler<ActionEvent>() {
+			@Override public void handle( ActionEvent e ) {
+				final String S_ProcName = "handle";
+				try {
+					IGiKbSchemaObj schemaObj = (IGiKbSchemaObj)javafxSchema.getSchema();
+					if( schemaObj == null ) {
+						throw IYCFNullArgumentException.getService().getInstance( getClass(),
+							S_ProcName,
+							0,
+							"schemaObj" );
+					}
+					invokeWhenChosen.choseGenFile( null );
+					cfFormManager.closeCurrentForm();
+				}
+				catch( Throwable t ) {
+					CFConsole.formException( S_FormName, ((CFButton)e.getSource()).getText(), t );
+				}
+			}
+		});
+		hboxMenu.getChildren().add( buttonChooseNone );
+		buttonChooseSelected = new CFButton();
+		buttonChooseSelected.setMinWidth( 200 );
+		buttonChooseSelected.setText( "ChooseSelected" );
+		buttonChooseSelected.setOnAction( new EventHandler<ActionEvent>() {
+			@Override public void handle( ActionEvent e ) {
+				final String S_ProcName = "handle";
+				try {
+					IGiKbSchemaObj schemaObj = (IGiKbSchemaObj)javafxSchema.getSchema();
+					if( schemaObj == null ) {
+						throw IYCFNullArgumentException.getService().getInstance( getClass(),
+							S_ProcName,
+							0,
+							"schemaObj" );
+					}
+					IGiKbGenFileObj selectedInstance = getJavaFXFocusAsGenFile();
+					invokeWhenChosen.choseGenFile( selectedInstance );
+					cfFormManager.closeCurrentForm();
+				}
+				catch( Throwable t ) {
+					CFConsole.formException( S_FormName, ((CFButton)e.getSource()).getText(), t );
+				}
+			}
+		});
+		hboxMenu.getChildren().add( buttonChooseSelected );
+		if( argFocus != null ) {
+			dataTable.getSelectionModel().select( argFocus );
+		}
+
+		scrollMenu = new ScrollPane();
+		scrollMenu.setVbarPolicy( ScrollBarPolicy.NEVER );
+		scrollMenu.setHbarPolicy( ScrollBarPolicy.AS_NEEDED );
+		scrollMenu.setFitToHeight( true );
+		scrollMenu.setContent( hboxMenu );
+
+		setTop( scrollMenu );
+		setCenter( dataTable );
+		adjustListButtons();
+	}
+
+	public ICFFormManager getCFFormManager() {
+		return( cfFormManager );
+	}
+
+	public void setCFFormManager( ICFFormManager value ) {
+		final String S_ProcName = "setCFFormManager";
+		if( value == null ) {
+			throw IYCFNullArgumentException.getService().getInstance( getClass(),
+				S_ProcName,
+				1,
+				"value" );
+		}
+		cfFormManager = value;
+	}
+
+	public IGiKbJavaFXSchema getJavaFXSchema() {
+		return( javafxSchema );
+	}
+
+	public void setJavaFXFocus( ICFLibAnyObj value ) {
+		final String S_ProcName = "setJavaFXFocus";
+		if( ( value == null ) || ( value instanceof IGiKbGenFileObj ) ) {
+			super.setJavaFXFocus( value );
+		}
+		else {
+			throw IYCFUnsupportedClassException.getService().getInstance( getClass(),
+				S_ProcName,
+				"value",
+				value,
+				"IGiKbGenFileObj" );
+		}
+		if( dataTable == null ) {
+			return;
+		}
+	}
+
+	public IGiKbGenFileObj getJavaFXFocusAsGenFile() {
+		return( (IGiKbGenFileObj)getJavaFXFocus() );
+	}
+
+	public void setJavaFXFocusAsGenFile( IGiKbGenFileObj value ) {
+		setJavaFXFocus( value );
+	}
+
+	public class GenFileByQualNameComparator
+	implements Comparator<IGiKbGenFileObj>
+	{
+		public GenFileByQualNameComparator() {
+		}
+
+		public int compare( IGiKbGenFileObj lhs, IGiKbGenFileObj rhs ) {
+			if( lhs == null ) {
+				if( rhs == null ) {
+					return( 0 );
+				}
+				else {
+					return( -1 );
+				}
+			}
+			else if( rhs == null ) {
+				return( 1 );
+			}
+			else {
+				String lhsValue = lhs.getObjQualifiedName();
+				String rhsValue = rhs.getObjQualifiedName();
+				if( lhsValue == null ) {
+					if( rhsValue == null ) {
+						return( 0 );
+					}
+					else {
+						return( -1 );
+					}
+				}
+				else if( rhsValue == null ) {
+					return( 1 );
+				}
+				else {
+					return( lhsValue.compareTo( rhsValue ) );
+				}
+			}
+		}
+	}
+
+	protected GenFileByQualNameComparator compareGenFileByQualName = new GenFileByQualNameComparator();
+
+	public Collection<IGiKbGenFileObj> getJavaFXDataCollection() {
+		return( javafxDataCollection );
+	}
+
+	public void setJavaFXDataCollection( Collection<IGiKbGenFileObj> value ) {
+		final String S_ProcName = "setJavaFXDataCollection";
+		javafxDataCollection = value;
+		observableListOfGenFile = FXCollections.observableArrayList();
+		if( javafxDataCollection != null ) {
+				Iterator<IGiKbGenFileObj> iter = javafxDataCollection.iterator();
+				while( iter.hasNext() ) {
+					observableListOfGenFile.add( iter.next() );
+				}
+				observableListOfGenFile.sort( compareGenFileByQualName );
+		}
+		if( dataTable != null ) {
+			dataTable.setItems( observableListOfGenFile );
+			// Hack from stackoverflow to fix JavaFX TableView refresh issue
+			((TableColumn)dataTable.getColumns().get(0)).setVisible( false );
+			((TableColumn)dataTable.getColumns().get(0)).setVisible( true );
+		}
+	}
+
+	public IGiKbRuleCartObj getJavaFXContainer() {
+		return( javafxContainer );
+	}
+
+	public void setJavaFXContainer( IGiKbRuleCartObj value ) {
+		javafxContainer = value;
+	}
+
+	public void adjustListButtons() {
+		boolean enableState;
+		IGiKbGenFileObj selectedObj = getJavaFXFocusAsGenFile();
+		if( selectedObj == null ) {
+			enableState = false;
+		}
+		else {
+			enableState = true;
+		}
+
+		if( buttonChooseSelected != null ) {
+			buttonChooseSelected.setDisable( ! enableState );
+		}
+		if( buttonChooseNone != null ) {
+			buttonChooseNone.setDisable( false );
+		}
+		if( buttonCancel != null ) {
+			buttonCancel.setDisable( false );
+		}
+
+	}
+}
+

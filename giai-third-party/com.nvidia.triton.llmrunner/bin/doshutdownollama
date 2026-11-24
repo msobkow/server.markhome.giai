@@ -1,0 +1,7 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+sudo systemctl daemon-reload
+sudo systemctl stop ollama
+sleep 3
+echo "### Ollama Processes ###"
+ps -ef | grep ollama | grep -v grep | grep -v bash | tail -10

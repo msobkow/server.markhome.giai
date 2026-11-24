@@ -1,0 +1,104 @@
+
+// Description: Spring StartupListener for the JpaTest program
+
+/*
+ *	server.markhome.giai.Secure
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Secure - Security Services
+ *	
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow mark.sobkow@gmail.com
+ *	
+ *	These files are part of Guided Intelligence Architecture Implementation Security Services.
+ *	
+ *	Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
+ *	file except in compliance with the License.  You may obtain a copy of the License at
+ *	
+ *	http://www.apache.org/licenses/LICENSE-2.0
+ *	
+ *	Yorkton Code Fractal Security Services is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ *	or FITNESS FOR A PARTICULAR PURPOSE express or implied unless required by
+ *	Canadian Software Standards or International Law or Treaties.
+ *	
+ *	See the License for the specific language governing permissions and limitations under
+ *	the License.
+ *	
+ */
+
+package server.markhome.giai.v1_1.secure.securejpatest.spring;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Qualifier;
+import java.util.concurrent.atomic.*;
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+
+import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.secure.secure.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.secure.secure.jpa.*;
+
+@Component
+public class SecureJpaTestStartupListener implements ApplicationContextAware {
+    @Autowired
+    // @Qualifier("TestSecure")
+    private SecureJpaTestTestSchema testSecure;
+
+
+	static final AtomicReference<ApplicationContext> arApplicationContext = new AtomicReference<>(null);
+
+	@Override
+	public void setApplicationContext(final ApplicationContext applicationContext) throws BeansException {
+		arApplicationContext.compareAndSet(arApplicationContext.get(), applicationContext);
+	}
+
+	public static ApplicationContext getApplicationContext() {
+		return( arApplicationContext.get() );
+	}
+
+
+	@Autowired
+	@Qualifier("secure11JpaHooksSchema")
+	private SecureJpaHooksSchema secureJpaHooksSchema;
+
+	@EventListener
+    public void onApplicationReady(ApplicationReadyEvent event) {
+        System.err.println("SecureJpaTest StartupListener tests beginning...");
+
+		ISecureSchema.getBackingSecure().setApplicationContext(getApplicationContext());
+
+		((SecureJpaSchema)ISecureSchema.getBackingSecure()).setJpaHooksSchema(secureJpaHooksSchema);
+
+
+		ISecureSchema.getBackingSecure().wireTableTableInstances();
+		ISecureSchema.setSecurityControl(new SecureJpaSecurityCache());
+
+		ISecureSchema.getBackingSecure().bootstrapSchema(ISecureSchema.getConsolidatedTableData());
+
+        System.err.println("Executing testSecure.performTests()");
+        try {
+            String response = testSecure.performTests(null);
+            if (response != null) {
+                System.err.println("SecureJpaTestTestSchema.performTests() responded: " + response);
+            }
+            else {
+                System.err.println("SecureJpaTestTestSchema.performTests() did not return a response");
+            }
+        }
+        catch (Throwable th) {
+            System.err.println("testSecure.performTests() threw " + th.getClass().getCanonicalName() + " - " + th.getMessage());
+            th.printStackTrace(System.err);
+        }
+
+        System.err.println("SecureJpaTest StartupListener tests complete.");
+    }
+}

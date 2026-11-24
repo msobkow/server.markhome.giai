@@ -1,0 +1,14 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+export container=`docker ps | grep docker-mailserver | cut -f 1 --delim " "`
+if [ "$container" == "" ]; then
+	# Start the dockermail server in the background
+	cd $HOME/dockermail
+	echo "Start dockermail server..."
+	nohup docker compose up >$HOME/logs/${curdate}-dockermail.log 2>&1 &
+	sleep 10
+else
+	echo "Dockermail server is already running."
+fi
+$HOME/bin/setup-conntrack
+docker ps

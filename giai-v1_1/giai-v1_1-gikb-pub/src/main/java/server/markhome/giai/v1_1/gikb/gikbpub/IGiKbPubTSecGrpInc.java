@@ -1,0 +1,134 @@
+// Description: Java 25 public interface for a TSecGrpInc record implementation
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikbpub;
+
+import java.io.Serializable;
+import java.math.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.CFXmlUtil;
+//import server.markhome.giai.v1_1.gikb.gikbpub.*;
+
+/**
+ *	IGiKbPubTSecGrpInc persistence instances have CodeVis Public, meaning that any user interface or referencing schema can access it.
+ */
+public interface IGiKbPubTSecGrpInc
+{
+	public static final long TENANTID_MIN_VALUE = 0L;
+	public static final long TSECGRPINCID_MIN_VALUE = 0L;
+	public static final int TSECGROUPID_MIN_VALUE = 0;
+	public static final int INCLUDEGROUPID_MIN_VALUE = 0;
+	public static final String S_INIT_CREATED_BY = "0000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash256 INIT_CREATED_BY = CFDbKeyHash256.fromHex(S_INIT_CREATED_BY);
+	public static final String S_INIT_UPDATED_BY = "0000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash256 INIT_UPDATED_BY = CFDbKeyHash256.fromHex(S_INIT_UPDATED_BY);
+	public static final long TENANTID_INIT_VALUE = 0L;
+	public static final long TSECGRPINCID_INIT_VALUE = 0L;
+	public static final int TSECGROUPID_INIT_VALUE = 0;
+	public static final int INCLUDEGROUPID_INIT_VALUE = 0;
+	public final static int CLASS_CODE = 0xa912;
+	public final static String S_CLASS_CODE = "a912";
+
+	public int getClassCode();
+
+	public CFDbKeyHash256 getCreatedByUserId();
+
+	public void setCreatedByUserId( CFDbKeyHash256 value );
+
+	public LocalDateTime getCreatedAt();
+
+	public void setCreatedAt( LocalDateTime value );
+
+	public CFDbKeyHash256 getUpdatedByUserId();
+
+	public void setUpdatedByUserId( CFDbKeyHash256 value );
+
+	public LocalDateTime getUpdatedAt();
+
+	public void setUpdatedAt( LocalDateTime value );
+
+	public IGiKbPubTSecGrpIncPKey getPKey();
+	public void setPKey(IGiKbPubTSecGrpIncPKey pkey );
+	public IGiKbPubTenant getRequiredOwnerTenant();
+
+	public void setRequiredOwnerTenant(IGiKbPubTenant argObj);
+	public long getRequiredTenantId();
+
+	public void setRequiredTenantId(long value);
+
+	public long getRequiredTSecGrpIncId();
+
+	public void setRequiredTSecGrpIncId(long value);
+
+	public int getRequiredRevision();
+	public void setRequiredRevision( int value );
+
+	public IGiKbPubTSecGroup getRequiredContainerGroup();
+
+	public void setRequiredContainerGroup(IGiKbPubTSecGroup argObj);
+	public void setRequiredContainerGroup(long argTenantId,
+		int argTSecGroupId);
+
+	public IGiKbPubTSecGroup getRequiredParentSubGroup();
+
+	public void setRequiredParentSubGroup(IGiKbPubTSecGroup argObj);
+	public void setRequiredParentSubGroup(long argTenantId,
+		int argIncludeGroupId);
+
+	public int getRequiredTSecGroupId();
+	public void setRequiredTSecGroupId( int value );
+	public int getRequiredIncludeGroupId();
+	public void setRequiredIncludeGroupId( int value );
+	public boolean equals( Object obj );
+
+	public int hashCode();
+
+	public int compareTo( Object obj );
+
+	public void set( IGiKbPubTSecGrpInc src );
+
+	public void setTSecGrpInc( IGiKbPubTSecGrpInc src );
+
+	public void set( IGiKbPubTSecGrpIncH src );
+
+	public void setTSecGrpInc( IGiKbPubTSecGrpIncH src );
+
+	public String getXmlAttrFragment();
+
+	public String toString();
+}

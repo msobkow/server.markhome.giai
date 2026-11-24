@@ -1,0 +1,1728 @@
+// Description: Java 25 Spring JPA Service for GiKb
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikb.jpa;
+
+import java.io.Serializable;
+import java.math.*;
+import java.net.InetAddress;
+import java.time.*;
+import java.util.*;
+import jakarta.persistence.*;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.CFXmlUtil;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import server.markhome.giai.v1_1.gikb.gikbpub.*;
+import server.markhome.giai.v1_1.gikb.gikbpubobj.*;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+import server.markhome.giai.v1_1.gikb.gikbpubobj.*;
+
+/**
+ *	Services for schema GiKb defined in server.markhome.giai.v1_1.gikb.gikb.jpa
+ *	using the GiKb*Repository objects to access the data directly, bypassing normal application security for the bootstrap and login processing.
+ */
+@Service("gikb11JpaSchemaService")
+public class GiKbJpaSchemaService {
+
+	@Autowired
+	@Qualifier("gikb11EntityManagerFactory")
+	private LocalContainerEntityManagerFactoryBean gikb11EntityManagerFactory;
+	@Autowired
+	private GiKbJpaClusterService clusterService;
+
+	@Autowired
+	private GiKbJpaHostNodeService hostnodeService;
+
+	@Autowired
+	private GiKbJpaSecAppService secappService;
+
+	@Autowired
+	private GiKbJpaSecDeviceService secdeviceService;
+
+	@Autowired
+	private GiKbJpaSecFormService secformService;
+
+	@Autowired
+	private GiKbJpaSecGroupService secgroupService;
+
+	@Autowired
+	private GiKbJpaSecGroupFormService secgroupformService;
+
+	@Autowired
+	private GiKbJpaSecGrpIncService secgrpincService;
+
+	@Autowired
+	private GiKbJpaSecGrpMembService secgrpmembService;
+
+	@Autowired
+	private GiKbJpaSecSessionService secsessionService;
+
+	@Autowired
+	private GiKbJpaSecUserService secuserService;
+
+	@Autowired
+	private GiKbJpaSysClusterService sysclusterService;
+
+	@Autowired
+	private GiKbJpaTenantService tenantService;
+
+	@Autowired
+	private GiKbJpaTSecGroupService tsecgroupService;
+
+	@Autowired
+	private GiKbJpaTSecGrpIncService tsecgrpincService;
+
+	@Autowired
+	private GiKbJpaTSecGrpMembService tsecgrpmembService;
+
+	@Autowired
+	private GiKbJpaDefClassService defclassService;
+
+	@Autowired
+	private GiKbJpaGelCacheService gelcacheService;
+
+	@Autowired
+	private GiKbJpaGelInstructionService gelinstructionService;
+
+	@Autowired
+	private GiKbJpaGelIteratorService geliteratorService;
+
+	@Autowired
+	private GiKbJpaGelSpreadService gelspreadService;
+
+	@Autowired
+	private GiKbJpaGelPopService gelpopService;
+
+	@Autowired
+	private GiKbJpaGelPrefixLineService gelprefixlineService;
+
+	@Autowired
+	private GiKbJpaGelReferenceService gelreferenceService;
+
+	@Autowired
+	private GiKbJpaGelCallService gelcallService;
+
+	@Autowired
+	private GiKbJpaGelSequenceService gelsequenceService;
+
+	@Autowired
+	private GiKbJpaGelSwitchService gelswitchService;
+
+	@Autowired
+	private GiKbJpaGelSwitchLimbService gelswitchlimbService;
+
+	@Autowired
+	private GiKbJpaGenItemService genitemService;
+
+	@Autowired
+	private GiKbJpaGenIteratorService geniteratorService;
+
+	@Autowired
+	private GiKbJpaGenReferenceService genreferenceService;
+
+	@Autowired
+	private GiKbJpaGenRuleService genruleService;
+
+	@Autowired
+	private GiKbJpaGenTruncService gentruncService;
+
+	@Autowired
+	private GiKbJpaRuleCartService rulecartService;
+
+	@Autowired
+	private GiKbJpaRuleTypeService ruletypeService;
+
+	@Autowired
+	private GiKbJpaToolService toolService;
+
+	@Autowired
+	private GiKbJpaToolSetService toolsetService;
+
+	@Autowired
+	private GiKbJpaGelBoilerplateService gelboilerplateService;
+
+	@Autowired
+	private GiKbJpaGelErrorService gelerrorService;
+
+	@Autowired
+	private GiKbJpaGelBuiltinService gelbuiltinService;
+
+	@Autowired
+	private GiKbJpaGelConstrainService gelconstrainService;
+
+	@Autowired
+	private GiKbJpaGelCounterService gelcounterService;
+
+	@Autowired
+	private GiKbJpaGelExecutableService gelexecutableService;
+
+	@Autowired
+	private GiKbJpaGelExpansionService gelexpansionService;
+
+	@Autowired
+	private GiKbJpaGelModifierService gelmodifierService;
+
+	@Autowired
+	private GiKbJpaGenBindService genbindService;
+
+	@Autowired
+	private GiKbJpaGenFileService genfileService;
+
+
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public void bootstrapSchema(GiKbPubTableData tableData[]) {
+		bootstrapSecurity();
+		bootstrapAllTablesSecurity(tableData);
+	}
+
+	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public void bootstrapSecurity() {
+		GiKbJpaSysCluster sysCluster;
+		CFDbKeyHash256 systemClusterID;
+		GiKbJpaCluster systemCluster;
+		GiKbJpaSecUser systemUser;
+		CFDbKeyHash256 systemUID;
+		GiKbJpaSecUser systemAdminUser;
+		CFDbKeyHash256 systemAdminUID;
+		GiKbJpaSecSession bootstrapSession;
+		CFDbKeyHash256 bootstrapSessionID;
+		GiKbJpaTenant systemTenant;
+		CFDbKeyHash256 systemTenantID;
+		GiKbJpaSecSysGrp secSystemAdminGroup;
+		CFDbKeyHash256 secSystemAdminGroupID;
+		GiKbJpaSecSysGrpMemb secSystemAdminGroupMembSystemAdmin;
+		GiKbJpaSecSysGrp secSysGroupPublic;
+		CFDbKeyHash256 secSysGroupPublicID;
+		GiKbJpaSecSysGrpInc secSysGroupPublicIncSystemAdmin;
+		systemUser = secuserService.findByULoginIdx("system");
+		if (systemUser != null) {
+			systemUID = systemUser.getRequiredSecUserId();
+			IGiKbSchema.setSystemId(systemUID);
+
+			IGiKbSchema.setAuthorizationCallback( new IGiKbAuthorizationCallback() {
+				GiKbAuthorization auth = new GiKbAuthorization();
+				@Override
+				public IGiKbAuthorization getEffectiveAuthorization() {
+					return(auth);
+				}
+			});
+			GiKbAuthorization auth = (GiKbAuthorization)IGiKbSchema.getAuthorizationCallback().getEffectiveAuthorization();
+			auth.setAuthUuid6(CFUuid6.generateUuid6());
+			auth.setSecUserId(systemUID);
+		
+			systemAdminUser = secuserService.findByULoginIdx("systemadmin");
+			if (systemAdminUser == null) {
+				throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "findByULoginIdx('systemadmin')");
+			}
+			systemAdminUID = systemAdminUser.getRequiredSecUserId();
+
+			List<GiKbJpaSysCluster> sysClusters = sysclusterService.findAll();
+			if (sysClusters != null && sysClusters.size() == 1) {
+				sysCluster = sysClusters.get(0);
+				systemClusterID = sysCluster.getRequiredClusterId();
+				if(systemClusterID == null || systemClusterID.isNull()) {
+					throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "systemClusterID");
+				}
+				systemCluster = clusterService.find(systemClusterID);
+				if (systemCluster == null) {
+					throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "systemCluster");
+				}
+				systemTenant = tenantService.findByUNameIdx(systemClusterID, "system");
+				if( systemTenant == null) {
+					systemTenantID = null;
+					throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "systemTenant");
+				}
+				else {
+					systemTenantID = systemTenant.getPKey();
+				}
+				bootstrapSession = secsessionService.findByStartIdx(systemUID, systemCluster.getCreatedAt());
+				if (bootstrapSession == null) {
+					List<GiKbJpaSecSession> sessions = secsessionService.findBySecUserIdx(systemUID);
+					if (sessions != null) {
+						for (GiKbJpaSecSession cursess: sessions) {
+							if (bootstrapSession == null || (bootstrapSession != null && (cursess.getRequiredStart().compareTo(bootstrapSession.getRequiredStart()) < 0))) {
+								bootstrapSession = cursess;
+							}
+						}
+					}
+					if (bootstrapSession == null) {
+						throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "bootstrapSession");
+					}
+				}
+				bootstrapSessionID = bootstrapSession.getPKey();
+
+				auth.setSecSessionId(bootstrapSessionID);
+				auth.setSecClusterId(systemClusterID);
+				auth.setSecTenantId(systemTenantID);
+
+				secSystemAdminGroup = (GiKbJpaSecSysGrp)(secsysgrpService.findByUNameIdx( "systemadmin"));
+				if (secSystemAdminGroup == null) {
+					throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "secSystemAdminGroup");
+				}
+				secSystemAdminGroupID = secSystemAdminGroup.getRequiredSecSysGrpId();
+
+				secSysGroupPublic = (GiKbJpaSecSysGrp)(secsysgrpService.findByUNameIdx( "public"));
+				if (secSysGroupPublic == null) {
+					throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "secSysGroupPublic");
+				}
+				secSysGroupPublicID = secSysGroupPublic.getRequiredSecSysGrpId();
+
+				secSystemAdminGroupMembSystemAdmin = (GiKbJpaSecSysGrpMemb)(secsysgrpmembService.find(secSystemAdminGroupID, systemUser.getRequiredLoginId()));
+				if (secSystemAdminGroupMembSystemAdmin == null) {
+					throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "secSystemAdminGroupMembSystemAdmin");
+				}
+
+				secSysGroupPublicIncSystemAdmin = (GiKbJpaSecSysGrpInc)(secsysgrpincService.find(secSysGroupPublicID, secSystemAdminGroup.getRequiredName()));
+				if (secSysGroupPublicIncSystemAdmin == null) {
+					throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "secSysGroupPublicIncSystemAdmin");
+				}
+			}
+			else {
+				throw new CFNullArgumentException(getClass(), "bootstrapSecurity", 0, "SysClusterSingleton");
+			}
+		}
+		else {
+			systemUID = null;
+			systemAdminUID = null;
+			systemAdminUser = null;
+			sysCluster = null;
+			systemCluster = null;
+			systemClusterID = null;
+			bootstrapSession = null;
+			bootstrapSessionID = null;
+			systemTenant = null;
+			systemTenantID = null;
+			secSystemAdminGroup = null;
+			secSystemAdminGroupID = null;
+			secSystemAdminGroupMembSystemAdmin = null;
+			secSysGroupPublic = null;
+			secSysGroupPublicID = null;
+			secSysGroupPublicIncSystemAdmin = null;
+		}
+		LocalDateTime now = LocalDateTime.now();
+		if (systemUID == null || systemUID.isNull()) {
+			systemUID = new CFDbKeyHash256(0);
+		}
+		if (systemAdminUID == null || systemAdminUID.isNull()) {
+			systemAdminUID = new CFDbKeyHash256(0);
+		}
+		if (bootstrapSessionID == null || bootstrapSessionID.isNull()) {
+			bootstrapSessionID = new CFDbKeyHash256(0);
+		}
+		if (systemClusterID == null || systemClusterID.isNull()) {
+			systemClusterID = new CFDbKeyHash256(0);
+		}
+		if (systemTenantID == null || systemTenantID.isNull()) {
+			systemTenantID = new CFDbKeyHash256(0);
+		}
+		if (secSystemAdminGroupID == null || secSystemAdminGroupID.isNull()) {
+			secSystemAdminGroupID = new CFDbKeyHash256(0);
+		}
+		if (secSysGroupPublicID == null || secSysGroupPublicID.isNull()) {
+			secSysGroupPublicID = new CFDbKeyHash256(0);
+		}
+		if (IGiKbSchema.getSysClusterId() == null || IGiKbSchema.getSysClusterId().isNull()) {
+			IGiKbSchema.setSysClusterId(systemClusterID);
+		}
+		else if ( ! IGiKbSchema.getSysClusterId().equals( systemClusterID )) {
+			throw new CFInvalidArgumentException(getClass(), "bootstrapSecurity", "Previously set system cluster id disagrees with new system cluster id", "Previously set system cluster id disagrees with new system cluster id");
+		}
+		if (IGiKbSchema.getSysTenantId() == null || IGiKbSchema.getSysTenantId().isNull()) {
+			IGiKbSchema.setSysTenantId(systemTenantID);
+		}
+		else if ( ! IGiKbSchema.getSysTenantId().equals( systemTenantID )) {
+			throw new CFInvalidArgumentException(getClass(), "bootstrapSecurity", "Previously set system tenant id disagrees with new system tenant id", "Previously set system tenant id disagrees with new system tenant id");
+		}
+		if (!systemUID.equals(IGiKbSchema.getSystemId())) {
+			IGiKbSchema.setSystemId(systemUID);
+		}
+
+		String fqdn;
+		try {
+			InetAddress localHost = InetAddress.getLocalHost();
+			fqdn = localHost.getCanonicalHostName();
+		} catch (java.net.UnknownHostException e) {
+			fqdn = "localhost";
+		}
+		
+		IGiKbSchema.setAuthorizationCallback( new IGiKbAuthorizationCallback() {
+			GiKbAuthorization auth = new GiKbAuthorization();
+			@Override
+			public IGiKbAuthorization getEffectiveAuthorization() {
+				return(auth);
+			}
+		});
+		GiKbAuthorization auth = (GiKbAuthorization)IGiKbSchema.getAuthorizationCallback().getEffectiveAuthorization();
+		auth.setAuthUuid6(CFUuid6.generateUuid6());
+		auth.setSecUserId(systemUID);
+		auth.setSecSessionId(bootstrapSessionID);
+		auth.setSecClusterId(systemClusterID);
+		auth.setSecTenantId(systemTenantID);
+
+		if (systemCluster == null) {
+			systemCluster = new GiKbJpaCluster();
+			systemCluster.setRequiredRevision(1);
+			systemCluster.setRequiredId(systemClusterID);
+			systemCluster.setCreatedByUserId(systemUID);
+			systemCluster.setUpdatedByUserId(systemUID);
+			systemCluster.setCreatedAt(now);
+			systemCluster.setUpdatedAt(now);
+			systemCluster.setRequiredFullDomName(fqdn);
+			systemCluster.setRequiredDescription("system");
+			systemCluster = clusterService.create(systemCluster);
+			systemClusterID = systemCluster.getPKey();
+		}
+
+		if (systemUser == null) {
+			systemUser = new GiKbJpaSecUser();
+			systemUser.setRequiredRevision(1);
+			systemUser.setCreatedByUserId(systemUID);
+			systemUser.setUpdatedByUserId(systemUID);
+			systemUser.setCreatedAt(now);
+			systemUser.setUpdatedAt(now);
+			systemUser.setRequiredSecUserId(systemUID);
+			systemUser.setRequiredLoginId("system");
+			systemUser.setRequiredEMailAddress("system@" + fqdn);
+			systemUser.setRequiredAccountStatus(IGiKbPubSchema.SecAccountStatusEnum.System);
+			systemUser = secuserService.create(systemUser);
+			systemUID = systemUser.getPKey();
+		}
+
+		if (systemAdminUser == null) {
+			systemAdminUser = new GiKbJpaSecUser();
+			systemAdminUser.setRequiredRevision(1);
+			systemAdminUser.setCreatedByUserId(systemUID);
+			systemAdminUser.setUpdatedByUserId(systemUID);
+			systemAdminUser.setCreatedAt(now);
+			systemAdminUser.setUpdatedAt(now);
+			systemAdminUser.setRequiredSecUserId(systemAdminUID);
+			systemAdminUser.setRequiredLoginId("systemadmin");
+			systemAdminUser.setRequiredEMailAddress("systemadmin@" + fqdn);
+			systemAdminUser.setRequiredAccountStatus(IGiKbPubSchema.SecAccountStatusEnum.ResettingPassword);
+			systemAdminUser = secuserService.create(systemAdminUser);
+			systemAdminUID = systemAdminUser.getPKey();
+			
+			GiKbJpaSecUserPassword systemAdminUserPassword = secuserpasswordService.find(systemAdminUID);
+			if (systemAdminUserPassword == null) {
+				systemAdminUserPassword = new GiKbJpaSecUserPassword();
+				systemAdminUserPassword.setRequiredRevision(1);
+				systemAdminUserPassword.setPKey(systemAdminUID);
+				systemAdminUserPassword.setRequiredContainerUser(systemAdminUser);
+				systemAdminUserPassword.setRequiredPWSetStamp(now);
+				systemAdminUserPassword.setRequiredPasswordHash(IGiKbSchema.getPasswordHash("ChangeOnInstall"));
+				systemAdminUserPassword = secuserpasswordService.create(systemAdminUserPassword);
+			}
+		}
+
+		if (systemTenant == null) {
+			systemTenant = new GiKbJpaTenant();
+			systemTenant.setRequiredRevision(1);
+			systemTenant.setRequiredId(systemTenantID);
+			systemTenant.setCreatedByUserId(systemUID);
+			systemTenant.setUpdatedByUserId(systemUID);
+			systemTenant.setCreatedAt(now);
+			systemTenant.setUpdatedAt(now);
+			systemTenant.setRequiredContainerCluster(systemClusterID);
+			systemTenant.setRequiredTenantName("system");
+			systemTenant = tenantService.create(systemTenant);
+			systemTenantID = systemTenant.getPKey();
+		}
+
+		if (bootstrapSession == null) {
+			bootstrapSession = new GiKbJpaSecSession();
+			bootstrapSession.setRequiredRevision(1);
+			bootstrapSession.setRequiredSecSessionId(bootstrapSessionID);
+			bootstrapSession.setRequiredSecUserId(systemUID);
+			bootstrapSession.setOptionalSecProxyId(systemUID);
+			bootstrapSession.setRequiredStart(now);
+			bootstrapSession.setOptionalFinish(null);
+			bootstrapSession = secsessionService.create(bootstrapSession);
+		}
+
+		if (sysCluster == null) {
+			sysCluster = new GiKbJpaSysCluster();
+			sysCluster.setRequiredContainerCluster(systemClusterID);
+			sysCluster = sysclusterService.create(sysCluster);
+		}
+
+		if (secSystemAdminGroup == null) {
+			secSystemAdminGroup = new GiKbJpaSecSysGrp();
+			secSystemAdminGroup.setPKey(secSystemAdminGroupID);
+			secSystemAdminGroup.setRequiredRevision(1);
+			secSystemAdminGroup.setCreatedAt(now);
+			secSystemAdminGroup.setCreatedByUserId(systemUID);
+			secSystemAdminGroup.setUpdatedAt(now);
+			secSystemAdminGroup.setUpdatedByUserId(systemUID);
+			secSystemAdminGroup.setRequiredName("systemadmin");
+			secSystemAdminGroup.setRequiredSecLevel(IGiKbPubSchema.SecLevelEnum.System);
+			secSystemAdminGroup.setRequiredSecSysGrpId(secSystemAdminGroupID);
+			secSystemAdminGroup = (GiKbJpaSecSysGrp)(secsysgrpService.create(secSystemAdminGroup));
+			secSystemAdminGroupID = secSystemAdminGroup.getRequiredSecSysGrpId();
+		}
+
+		if (secSystemAdminGroupMembSystemAdmin == null) {
+			secSystemAdminGroupMembSystemAdmin = new GiKbJpaSecSysGrpMemb();
+			secSystemAdminGroupMembSystemAdmin.setRequiredRevision(1);
+			secSystemAdminGroupMembSystemAdmin.setRequiredContainerGroup(secSystemAdminGroupID);
+			secSystemAdminGroupMembSystemAdmin.setRequiredParentUser(systemAdminUser.getRequiredLoginId());
+			secSystemAdminGroupMembSystemAdmin = (GiKbJpaSecSysGrpMemb)(secsysgrpmembService.create(secSystemAdminGroupMembSystemAdmin));
+		}
+
+		if (secSysGroupPublic == null) {
+			secSysGroupPublic = new GiKbJpaSecSysGrp();
+			secSysGroupPublic.setRequiredRevision(1);
+			secSysGroupPublic.setCreatedAt(now);
+			secSysGroupPublic.setCreatedByUserId(systemUID);
+			secSysGroupPublic.setUpdatedAt(now);
+			secSysGroupPublic.setUpdatedByUserId(systemUID);
+			secSysGroupPublic.setRequiredName("public");
+			secSysGroupPublic.setRequiredSecLevel(IGiKbPubSchema.SecLevelEnum.System);
+			secSysGroupPublic.setRequiredSecSysGrpId(secSysGroupPublicID);
+			secSysGroupPublic = (GiKbJpaSecSysGrp)(secsysgrpService.create(secSysGroupPublic));
+			secSysGroupPublicID = secSysGroupPublic.getRequiredSecSysGrpId();
+		}
+
+		if (secSysGroupPublicIncSystemAdmin == null) {
+			secSysGroupPublicIncSystemAdmin = new GiKbJpaSecSysGrpInc();
+			secSysGroupPublicIncSystemAdmin.setRequiredContainerGroup(secSysGroupPublicID);
+			secSysGroupPublicIncSystemAdmin.setCreatedAt(now);
+			secSysGroupPublicIncSystemAdmin.setCreatedByUserId(systemUID);
+			secSysGroupPublicIncSystemAdmin.setUpdatedAt(now);
+			secSysGroupPublicIncSystemAdmin.setUpdatedByUserId(systemUID);
+			secSysGroupPublicIncSystemAdmin.setRequiredParentSubGroup(secSystemAdminGroup.getRequiredName());
+			secSysGroupPublicIncSystemAdmin.setRequiredRevision(1);
+			secSysGroupPublicIncSystemAdmin = (GiKbJpaSecSysGrpInc)(secsysgrpincService.create(secSysGroupPublicIncSystemAdmin));
+		}
+
+		if (bootstrapSession != null && bootstrapSessionID != null && !bootstrapSessionID.isNull() && bootstrapSession.getOptionalFinish() == null) {
+			bootstrapSession.setOptionalFinish(LocalDateTime.now());
+			bootstrapSession = secsessionService.update(bootstrapSession);
+			IGiKbSchema.setAuthorizationCallback( new IGiKbAuthorizationCallback() {
+				@Override
+				public IGiKbAuthorization getEffectiveAuthorization() {
+					return(null);
+				}
+			});
+		}
+	}
+
+	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public void bootstrapTableSecurity(IGiKbAuthorization auth,
+		LocalDateTime now,
+		String tableName,
+		boolean hasHistory,
+		boolean isMutable,
+		String secScope,
+		IGiKbSecSysGrp secSysGroupPublic,
+		IGiKbSecSysGrp secSystemAdminGroup,
+		IGiKbSecClusGrp secSysClusGroupSysAdmin,
+		IGiKbSecTentGrp secSysTentGroupSysAdmin )
+	{
+		IGiKbPubSchema.SecLevelEnum level;
+		if (secScope.equalsIgnoreCase("global")) {
+			level = IGiKbPubSchema.SecLevelEnum.Global;
+		}
+		else if (secScope.toLowerCase().startsWith("cluster")) {
+			level = IGiKbPubSchema.SecLevelEnum.Cluster;
+		}
+		else if (secScope.toLowerCase().startsWith("tenant")) {
+			level = IGiKbPubSchema.SecLevelEnum.Tenant;
+		}
+		else {
+			level = IGiKbPubSchema.SecLevelEnum.System;
+		}
+			
+		String lowerTableName = tableName.toLowerCase();
+		String createPermName = "create" + lowerTableName;
+		String readPermName = "read" + lowerTableName;
+		String updatePermName = "update" + lowerTableName;
+		String deletePermName = "delete" + lowerTableName;
+		String restorePermName = "restore" + lowerTableName;
+		String mutatePermName = "mutate" + lowerTableName;
+		String systemGroup = secSystemAdminGroup.getRequiredName();
+		String sysclusadminGroup = secSysClusGroupSysAdmin.getRequiredName();
+		String systentadminGroup = secSysTentGroupSysAdmin.getRequiredName();
+		String publicGroup = secSysGroupPublic.getRequiredName();
+		
+		IGiKbSecSysGrp secGroupCreate;
+		CFDbKeyHash256 secGroupCreateID;
+		IGiKbSecSysGrpInc secGroupCreateIncSystemAdmin;
+		IGiKbSecSysGrp secGroupRead;
+		CFDbKeyHash256 secGroupReadID;
+		IGiKbSecSysGrpInc secGroupReadIncSystemAdmin;
+		IGiKbSecSysGrpInc secGroupReadIncPublic;
+		IGiKbSecSysGrp secGroupUpdate;
+		CFDbKeyHash256 secGroupUpdateID;
+		IGiKbSecSysGrpInc secGroupUpdateIncSystemAdmin;
+		IGiKbSecSysGrp secGroupDelete;
+		CFDbKeyHash256 secGroupDeleteID;
+		IGiKbSecSysGrpInc secGroupDeleteIncSystemAdmin;
+		IGiKbSecSysGrp secGroupRestore;
+		CFDbKeyHash256 secGroupRestoreID;
+		IGiKbSecSysGrpInc secGroupRestoreIncSystemAdmin;
+		IGiKbSecSysGrp secGroupMutate;
+		CFDbKeyHash256 secGroupMutateID;
+		IGiKbSecSysGrpInc secGroupMutateIncSystemAdmin;
+
+		IGiKbSecClusGrp csecGroupCreate;
+		CFDbKeyHash256 csecGroupCreateID;
+		IGiKbSecClusGrp csecGroupRead;
+		CFDbKeyHash256 csecGroupReadID;
+		IGiKbSecClusGrp csecGroupUpdate;
+		CFDbKeyHash256 csecGroupUpdateID;
+		IGiKbSecClusGrp csecGroupDelete;
+		CFDbKeyHash256 csecGroupDeleteID;
+		IGiKbSecClusGrp csecGroupRestore;
+		CFDbKeyHash256 csecGroupRestoreID;
+		IGiKbSecClusGrp csecGroupMutate;
+		CFDbKeyHash256 csecGroupMutateID;
+		
+		IGiKbSecTentGrp tsecGroupCreate;
+		CFDbKeyHash256 tsecGroupCreateID;
+		IGiKbSecTentGrp tsecGroupRead;
+		CFDbKeyHash256 tsecGroupReadID;
+		IGiKbSecTentGrp tsecGroupUpdate;
+		CFDbKeyHash256 tsecGroupUpdateID;
+		IGiKbSecTentGrp tsecGroupDelete;
+		CFDbKeyHash256 tsecGroupDeleteID;
+		IGiKbSecTentGrp tsecGroupRestore;
+		CFDbKeyHash256 tsecGroupRestoreID;
+		IGiKbSecTentGrp tsecGroupMutate;
+		CFDbKeyHash256 tsecGroupMutateID;
+
+		secGroupCreate = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, createPermName);
+		if (secGroupCreate != null) {
+			secGroupCreateID = secGroupCreate.getRequiredSecSysGrpId();
+			secGroupCreateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().readDerived(auth, secGroupCreateID, systemGroup);
+		}
+		else {
+			secGroupCreateID = null;
+			secGroupCreateIncSystemAdmin = null;
+		}
+
+		secGroupRead = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, readPermName);
+		if (secGroupRead != null) {
+			secGroupReadID = secGroupRead.getRequiredSecSysGrpId();
+			secGroupReadIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().readDerived(auth, secGroupReadID, systemGroup);
+		}
+		else {
+			secGroupReadID = null;
+			secGroupReadIncSystemAdmin = null;
+		}
+
+		if (secGroupRead != null && level == IGiKbPubSchema.SecLevelEnum.Global) {
+			secGroupReadIncPublic = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().readDerived(auth, secGroupReadID, publicGroup);
+		}
+		else {
+			secGroupReadIncPublic = null;
+		}
+
+		secGroupUpdate = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, updatePermName);
+		if (secGroupUpdate != null) {
+			secGroupUpdateID = secGroupUpdate.getRequiredSecSysGrpId();
+			secGroupUpdateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().readDerived(auth, secGroupUpdateID, systemGroup);
+		}
+		else {
+			secGroupUpdateID = null;
+			secGroupUpdateIncSystemAdmin = null;
+		}
+
+		secGroupDelete = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, deletePermName);
+		if (secGroupDelete != null) {
+			secGroupDeleteID = secGroupDelete.getRequiredSecSysGrpId();
+			secGroupDeleteIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().readDerived(auth, secGroupDeleteID, systemGroup);
+		}
+		else {
+			secGroupDeleteID = null;
+			secGroupDeleteIncSystemAdmin = null;
+		}
+		
+		if (hasHistory) {
+			secGroupRestore = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, restorePermName);
+			if (secGroupRestore != null) {
+				secGroupRestoreID = secGroupRestore.getRequiredSecSysGrpId();
+				secGroupRestoreIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().readDerived(auth, secGroupRestoreID, systemGroup);
+			}
+			else {
+				secGroupRestoreID = null;
+				secGroupRestoreIncSystemAdmin = null;
+			}
+		}
+		else {
+			secGroupRestore = null;
+			secGroupRestoreID = null;
+			secGroupRestoreIncSystemAdmin = null;
+		}
+		
+		if (isMutable) {
+			secGroupMutate = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, mutatePermName);
+			if (secGroupMutate != null) {
+				secGroupMutateID = secGroupMutate.getRequiredSecSysGrpId();
+				secGroupMutateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().readDerived(auth, secGroupMutateID, systemGroup);
+			}
+			else {
+				secGroupMutateID = null;
+				secGroupMutateIncSystemAdmin = null;
+			}
+		}
+		else {
+			secGroupMutate = null;
+			secGroupMutateID = null;
+			secGroupMutateIncSystemAdmin = null;
+		}
+
+		if (secGroupCreateID == null || secGroupCreateID.isNull()) {
+			secGroupCreateID = new CFDbKeyHash256(0);
+		}
+		if (secGroupReadID == null || secGroupReadID.isNull()) {
+			secGroupReadID = new CFDbKeyHash256(0);
+		}
+		if (secGroupUpdateID == null || secGroupUpdateID.isNull()) {
+			secGroupUpdateID = new CFDbKeyHash256(0);
+		}
+		if (secGroupDeleteID == null || secGroupDeleteID.isNull()) {
+			secGroupDeleteID = new CFDbKeyHash256(0);
+		}
+		if (hasHistory) {
+			if (secGroupRestoreID == null || secGroupRestoreID.isNull()) {
+				secGroupRestoreID = new CFDbKeyHash256(0);
+			}
+		}
+		if (isMutable) {
+			if (secGroupMutateID == null || secGroupMutateID.isNull()) {
+				secGroupMutateID = new CFDbKeyHash256(0);
+			}
+		}
+
+		if (secGroupCreate == null) {
+			secGroupCreate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+			secGroupCreate.setRequiredRevision(1);
+			secGroupCreate.setCreatedAt(now);
+			secGroupCreate.setCreatedByUserId(auth.getSecUserId());
+			secGroupCreate.setUpdatedAt(now);
+			secGroupCreate.setUpdatedByUserId(auth.getSecUserId());
+			secGroupCreate.setRequiredName(createPermName);
+			secGroupCreate.setRequiredSecLevel(level);
+			secGroupCreate.setRequiredSecSysGrpId(secGroupCreateID);
+			secGroupCreate = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secGroupCreate);
+			secGroupCreateID = secGroupCreate.getRequiredSecSysGrpId();
+		}
+
+		if (secGroupCreateIncSystemAdmin == null) {
+			secGroupCreateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrpInc().newRec();
+			secGroupCreateIncSystemAdmin.setRequiredRevision(1);
+			secGroupCreateIncSystemAdmin.setCreatedAt(now);
+			secGroupCreateIncSystemAdmin.setCreatedByUserId(auth.getSecUserId());
+			secGroupCreateIncSystemAdmin.setUpdatedAt(now);
+			secGroupCreateIncSystemAdmin.setUpdatedByUserId(auth.getSecUserId());
+			secGroupCreateIncSystemAdmin.setRequiredContainerGroup(secGroupCreateID);
+			secGroupCreateIncSystemAdmin.setRequiredParentSubGroup(systemGroup);
+			secGroupCreateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().createSecSysGrpInc(auth, secGroupCreateIncSystemAdmin);
+		}
+
+		if (secGroupRead == null) {
+			secGroupRead = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+			secGroupRead.setRequiredRevision(1);
+			secGroupRead.setCreatedAt(now);
+			secGroupRead.setCreatedByUserId(auth.getSecUserId());
+			secGroupRead.setUpdatedAt(now);
+			secGroupRead.setUpdatedByUserId(auth.getSecUserId());
+			secGroupRead.setRequiredName(readPermName);
+			secGroupRead.setRequiredSecLevel(level);
+			secGroupRead.setRequiredSecSysGrpId(secGroupReadID);
+			secGroupRead = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secGroupRead);
+			secGroupReadID = secGroupRead.getRequiredSecSysGrpId();
+		}
+
+		if (secGroupReadIncSystemAdmin == null) {
+			secGroupReadIncSystemAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrpInc().newRec();
+			secGroupReadIncSystemAdmin.setRequiredRevision(1);
+			secGroupReadIncSystemAdmin.setCreatedAt(now);
+			secGroupReadIncSystemAdmin.setCreatedByUserId(auth.getSecUserId());
+			secGroupReadIncSystemAdmin.setUpdatedAt(now);
+			secGroupReadIncSystemAdmin.setUpdatedByUserId(auth.getSecUserId());
+			secGroupReadIncSystemAdmin.setRequiredContainerGroup(secGroupReadID);
+			secGroupReadIncSystemAdmin.setRequiredParentSubGroup(systemGroup);
+			secGroupReadIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().createSecSysGrpInc(auth, secGroupReadIncSystemAdmin);
+		}
+
+		if (secGroupRead != null && level == IGiKbPubSchema.SecLevelEnum.Global && secGroupReadIncPublic == null) {
+			secGroupReadIncPublic = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrpInc().newRec();
+			secGroupReadIncPublic.setRequiredRevision(1);
+			secGroupReadIncPublic.setCreatedAt(now);
+			secGroupReadIncPublic.setCreatedByUserId(auth.getSecUserId());
+			secGroupReadIncPublic.setUpdatedAt(now);
+			secGroupReadIncPublic.setUpdatedByUserId(auth.getSecUserId());
+			secGroupReadIncPublic.setRequiredContainerGroup(secGroupReadID);
+			secGroupReadIncPublic.setRequiredParentSubGroup(publicGroup);
+			secGroupReadIncPublic = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().createSecSysGrpInc(auth, secGroupReadIncPublic);
+		}
+		else {
+			secGroupReadIncPublic = null;
+		}
+
+		if (secGroupUpdate == null) {
+			secGroupUpdate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+			secGroupUpdate.setRequiredRevision(1);
+			secGroupUpdate.setCreatedAt(now);
+			secGroupUpdate.setCreatedByUserId(auth.getSecUserId());
+			secGroupUpdate.setUpdatedAt(now);
+			secGroupUpdate.setUpdatedByUserId(auth.getSecUserId());
+			secGroupUpdate.setRequiredName(updatePermName);
+			secGroupUpdate.setRequiredSecLevel(level);
+			secGroupUpdate.setRequiredSecSysGrpId(secGroupUpdateID);
+			secGroupUpdate = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secGroupUpdate);
+			secGroupUpdateID = secGroupUpdate.getRequiredSecSysGrpId();
+		}
+
+		if (secGroupUpdateIncSystemAdmin == null) {
+			secGroupUpdateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrpInc().newRec();
+			secGroupUpdateIncSystemAdmin.setRequiredRevision(1);
+			secGroupUpdateIncSystemAdmin.setCreatedAt(now);
+			secGroupUpdateIncSystemAdmin.setCreatedByUserId(auth.getSecUserId());
+			secGroupUpdateIncSystemAdmin.setUpdatedAt(now);
+			secGroupUpdateIncSystemAdmin.setUpdatedByUserId(auth.getSecUserId());
+			secGroupUpdateIncSystemAdmin.setRequiredContainerGroup(secGroupUpdateID);
+			secGroupUpdateIncSystemAdmin.setRequiredParentSubGroup(systemGroup);
+			secGroupUpdateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().createSecSysGrpInc(auth, secGroupUpdateIncSystemAdmin);
+		}
+
+		if (secGroupDelete == null) {
+			secGroupDelete = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+			secGroupDelete.setRequiredRevision(1);
+			secGroupDelete.setCreatedAt(now);
+			secGroupDelete.setCreatedByUserId(auth.getSecUserId());
+			secGroupDelete.setUpdatedAt(now);
+			secGroupDelete.setUpdatedByUserId(auth.getSecUserId());
+			secGroupDelete.setRequiredName(deletePermName);
+			secGroupDelete.setRequiredSecLevel(level);
+			secGroupDelete.setRequiredSecSysGrpId(secGroupDeleteID);
+			secGroupDelete = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secGroupDelete);
+			secGroupDeleteID = secGroupDelete.getRequiredSecSysGrpId();
+		}
+
+		if (secGroupDeleteIncSystemAdmin == null) {
+			secGroupDeleteIncSystemAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrpInc().newRec();
+			secGroupDeleteIncSystemAdmin.setRequiredRevision(1);
+			secGroupDeleteIncSystemAdmin.setCreatedAt(now);
+			secGroupDeleteIncSystemAdmin.setCreatedByUserId(auth.getSecUserId());
+			secGroupDeleteIncSystemAdmin.setUpdatedAt(now);
+			secGroupDeleteIncSystemAdmin.setUpdatedByUserId(auth.getSecUserId());
+			secGroupDeleteIncSystemAdmin.setRequiredContainerGroup(secGroupDeleteID);
+			secGroupDeleteIncSystemAdmin.setRequiredParentSubGroup(systemGroup);
+			secGroupDeleteIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().createSecSysGrpInc(auth, secGroupDeleteIncSystemAdmin);
+		}
+		
+		if (hasHistory) {
+			if (secGroupRestore == null) {
+				secGroupRestore = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+				secGroupRestore.setRequiredRevision(1);
+				secGroupRestore.setCreatedAt(now);
+				secGroupRestore.setCreatedByUserId(auth.getSecUserId());
+				secGroupRestore.setUpdatedAt(now);
+				secGroupRestore.setUpdatedByUserId(auth.getSecUserId());
+				secGroupRestore.setRequiredName(restorePermName);
+				secGroupRestore.setRequiredSecLevel(level);
+				secGroupRestore.setRequiredSecSysGrpId(secGroupRestoreID);
+				secGroupRestore = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secGroupRestore);
+				secGroupRestoreID = secGroupRestore.getRequiredSecSysGrpId();
+			}
+
+			if (secGroupRestoreIncSystemAdmin == null) {
+				secGroupRestoreIncSystemAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrpInc().newRec();
+				secGroupRestoreIncSystemAdmin.setRequiredRevision(1);
+				secGroupRestoreIncSystemAdmin.setCreatedAt(now);
+				secGroupRestoreIncSystemAdmin.setCreatedByUserId(auth.getSecUserId());
+				secGroupRestoreIncSystemAdmin.setUpdatedAt(now);
+				secGroupRestoreIncSystemAdmin.setUpdatedByUserId(auth.getSecUserId());
+				secGroupRestoreIncSystemAdmin.setRequiredContainerGroup(secGroupRestoreID);
+				secGroupRestoreIncSystemAdmin.setRequiredParentSubGroup(systemGroup);
+				secGroupRestoreIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().createSecSysGrpInc(auth, secGroupRestoreIncSystemAdmin);
+			}
+		}
+		
+		if (isMutable) {
+			if (secGroupMutate == null) {
+				secGroupMutate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+				secGroupMutate.setRequiredRevision(1);
+				secGroupMutate.setCreatedAt(now);
+				secGroupMutate.setCreatedByUserId(auth.getSecUserId());
+				secGroupMutate.setUpdatedAt(now);
+				secGroupMutate.setUpdatedByUserId(auth.getSecUserId());
+				secGroupMutate.setRequiredName(mutatePermName);
+				secGroupMutate.setRequiredSecLevel(level);
+				secGroupMutate.setRequiredSecSysGrpId(secGroupMutateID);
+				secGroupMutate = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secGroupMutate);
+				secGroupMutateID = secGroupMutate.getRequiredSecSysGrpId();
+			}
+
+			if (secGroupMutateIncSystemAdmin == null) {
+				secGroupMutateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrpInc().newRec();
+				secGroupMutateIncSystemAdmin.setRequiredRevision(1);
+				secGroupMutateIncSystemAdmin.setCreatedAt(now);
+				secGroupMutateIncSystemAdmin.setCreatedByUserId(auth.getSecUserId());
+				secGroupMutateIncSystemAdmin.setUpdatedAt(now);
+				secGroupMutateIncSystemAdmin.setUpdatedByUserId(auth.getSecUserId());
+				secGroupMutateIncSystemAdmin.setRequiredContainerGroup(secGroupMutateID);
+				secGroupMutateIncSystemAdmin.setRequiredParentSubGroup(systemGroup);
+				secGroupMutateIncSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrpInc().createSecSysGrpInc(auth, secGroupMutateIncSystemAdmin);
+			}
+		}
+		
+		if (level == IGiKbPubSchema.SecLevelEnum.Cluster || level == IGiKbPubSchema.SecLevelEnum.Tenant) {
+			csecGroupCreate = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysClusterId(), createPermName);
+			if (csecGroupCreate != null) {
+				csecGroupCreateID = csecGroupCreate.getRequiredSecClusGrpId();
+			}
+			else {
+				csecGroupCreateID = null;
+			}
+
+			csecGroupRead = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysClusterId(), readPermName);
+			if (csecGroupRead != null) {
+				csecGroupReadID = csecGroupRead.getRequiredSecClusGrpId();
+			}
+			else {
+				csecGroupReadID = null;
+			}
+
+			csecGroupUpdate = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysClusterId(), updatePermName);
+			if (csecGroupUpdate != null) {
+				csecGroupUpdateID = csecGroupUpdate.getRequiredSecClusGrpId();
+			}
+			else {
+				csecGroupUpdateID = null;
+			}
+
+			csecGroupDelete = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysClusterId(), deletePermName);
+			if (csecGroupDelete != null) {
+				csecGroupDeleteID = csecGroupDelete.getRequiredSecClusGrpId();
+			}
+			else {
+				csecGroupDeleteID = null;
+			}
+
+			if (hasHistory) {
+				csecGroupRestore = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysClusterId(), restorePermName);
+				if (csecGroupRestore != null) {
+					csecGroupRestoreID = csecGroupRestore.getRequiredSecClusGrpId();
+				}
+				else {
+					csecGroupRestoreID = null;
+				}
+			}
+			else {
+				csecGroupRestore = null;
+				csecGroupRestoreID = null;
+			}
+
+			if (isMutable) {
+				csecGroupMutate = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysClusterId(), mutatePermName);
+				if (csecGroupMutate != null) {
+					csecGroupMutateID = csecGroupMutate.getRequiredSecClusGrpId();
+				}
+				else {
+					csecGroupMutateID = null;
+				}
+			}
+			else {
+				csecGroupMutate = null;
+				csecGroupMutateID = null;
+			}
+
+			if (csecGroupCreateID == null || csecGroupCreateID.isNull()) {
+				csecGroupCreateID = new CFDbKeyHash256(0);
+			}
+			if (csecGroupReadID == null || csecGroupReadID.isNull()) {
+				csecGroupReadID = new CFDbKeyHash256(0);
+			}
+			if (csecGroupUpdateID == null || csecGroupUpdateID.isNull()) {
+				csecGroupUpdateID = new CFDbKeyHash256(0);
+			}
+			if (csecGroupDeleteID == null || csecGroupDeleteID.isNull()) {
+				csecGroupDeleteID = new CFDbKeyHash256(0);
+			}
+			if (hasHistory) {
+				if (csecGroupRestoreID == null || csecGroupRestoreID.isNull()) {
+					csecGroupRestoreID = new CFDbKeyHash256(0);
+				}
+			}
+			if (isMutable) {
+				if (csecGroupMutateID == null || csecGroupMutateID.isNull()) {
+					csecGroupMutateID = new CFDbKeyHash256(0);
+				}
+			}
+
+			if (csecGroupCreate == null) {
+				csecGroupCreate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecClusGrp().newRec();
+				csecGroupCreate.setRequiredRevision(1);
+				csecGroupCreate.setCreatedAt(now);
+				csecGroupCreate.setCreatedByUserId(auth.getSecUserId());
+				csecGroupCreate.setUpdatedAt(now);
+				csecGroupCreate.setUpdatedByUserId(auth.getSecUserId());
+				csecGroupCreate.setRequiredContainerSysGrp(createPermName);
+				csecGroupCreate.setRequiredSecClusGrpId(csecGroupCreateID);
+				csecGroupCreate.setRequiredOwnerCluster(secSysClusGroupSysAdmin.getRequiredOwnerCluster());
+				csecGroupCreate = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().createSecClusGrp(auth, csecGroupCreate);
+				csecGroupCreateID = csecGroupCreate.getRequiredSecClusGrpId();
+			}
+
+			if (csecGroupRead == null) {
+				csecGroupRead = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecClusGrp().newRec();
+				csecGroupRead.setRequiredRevision(1);
+				csecGroupRead.setCreatedAt(now);
+				csecGroupRead.setCreatedByUserId(auth.getSecUserId());
+				csecGroupRead.setUpdatedAt(now);
+				csecGroupRead.setUpdatedByUserId(auth.getSecUserId());
+				csecGroupRead.setRequiredContainerSysGrp(readPermName);
+				csecGroupRead.setRequiredSecClusGrpId(csecGroupReadID);
+				csecGroupRead.setRequiredOwnerCluster(secSysClusGroupSysAdmin.getRequiredOwnerCluster());
+				csecGroupRead = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().createSecClusGrp(auth, csecGroupRead);
+				csecGroupReadID = csecGroupRead.getRequiredSecClusGrpId();
+			}
+
+			if (csecGroupUpdate == null) {
+				csecGroupUpdate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecClusGrp().newRec();
+				csecGroupUpdate.setRequiredRevision(1);
+				csecGroupUpdate.setCreatedAt(now);
+				csecGroupUpdate.setCreatedByUserId(auth.getSecUserId());
+				csecGroupUpdate.setUpdatedAt(now);
+				csecGroupUpdate.setUpdatedByUserId(auth.getSecUserId());
+				csecGroupUpdate.setRequiredContainerSysGrp(updatePermName);
+				csecGroupUpdate.setRequiredSecClusGrpId(csecGroupUpdateID);
+				csecGroupUpdate.setRequiredOwnerCluster(secSysClusGroupSysAdmin.getRequiredOwnerCluster());
+				csecGroupUpdate = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().createSecClusGrp(auth, csecGroupUpdate);
+				csecGroupUpdateID = csecGroupUpdate.getRequiredSecClusGrpId();
+			}
+
+			if (csecGroupDelete == null) {
+				csecGroupDelete = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecClusGrp().newRec();
+				csecGroupDelete.setRequiredRevision(1);
+				csecGroupDelete.setCreatedAt(now);
+				csecGroupDelete.setCreatedByUserId(auth.getSecUserId());
+				csecGroupDelete.setUpdatedAt(now);
+				csecGroupDelete.setUpdatedByUserId(auth.getSecUserId());
+				csecGroupDelete.setRequiredContainerSysGrp(deletePermName);
+				csecGroupDelete.setRequiredSecClusGrpId(csecGroupDeleteID);
+				csecGroupDelete.setRequiredOwnerCluster(secSysClusGroupSysAdmin.getRequiredOwnerCluster());
+				csecGroupDelete = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().createSecClusGrp(auth, csecGroupDelete);
+				csecGroupDeleteID = csecGroupDelete.getRequiredSecClusGrpId();
+			}
+
+			if (hasHistory) {
+				if (csecGroupRestore == null) {
+					csecGroupRestore = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecClusGrp().newRec();
+					csecGroupRestore.setRequiredRevision(1);
+					csecGroupRestore.setCreatedAt(now);
+					csecGroupRestore.setCreatedByUserId(auth.getSecUserId());
+					csecGroupRestore.setUpdatedAt(now);
+					csecGroupRestore.setUpdatedByUserId(auth.getSecUserId());
+					csecGroupRestore.setRequiredContainerSysGrp(restorePermName);
+					csecGroupRestore.setRequiredSecClusGrpId(csecGroupRestoreID);
+					csecGroupRestore.setRequiredOwnerCluster(secSysClusGroupSysAdmin.getRequiredOwnerCluster());
+					csecGroupRestore = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().createSecClusGrp(auth, csecGroupRestore);
+					csecGroupRestoreID = csecGroupRestore.getRequiredSecClusGrpId();
+				}
+			}
+
+			if (isMutable) {
+				if (csecGroupMutate == null) {
+					csecGroupMutate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecClusGrp().newRec();
+					csecGroupMutate.setRequiredRevision(1);
+					csecGroupMutate.setCreatedAt(now);
+					csecGroupMutate.setCreatedByUserId(auth.getSecUserId());
+					csecGroupMutate.setUpdatedAt(now);
+					csecGroupMutate.setUpdatedByUserId(auth.getSecUserId());
+					csecGroupMutate.setRequiredContainerSysGrp(mutatePermName);
+					csecGroupMutate.setRequiredSecClusGrpId(csecGroupMutateID);
+					csecGroupMutate.setRequiredOwnerCluster(secSysClusGroupSysAdmin.getRequiredOwnerCluster());
+					csecGroupMutate = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().createSecClusGrp(auth, csecGroupMutate);
+					csecGroupMutateID = csecGroupMutate.getRequiredSecClusGrpId();
+				}
+			}
+		}
+
+		if (level == IGiKbPubSchema.SecLevelEnum.Tenant ) {
+			tsecGroupCreate = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysTenantId(), createPermName);
+			if (tsecGroupCreate != null) {
+				tsecGroupCreateID = tsecGroupCreate.getRequiredSecTentGrpId();
+			}
+			else {
+				tsecGroupCreateID = null;
+			}
+
+			tsecGroupRead = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysTenantId(), readPermName);
+			if (tsecGroupRead != null) {
+				tsecGroupReadID = tsecGroupRead.getRequiredSecTentGrpId();
+			}
+			else {
+				tsecGroupReadID = null;
+			}
+
+			tsecGroupUpdate = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysTenantId(), updatePermName);
+			if (tsecGroupUpdate != null) {
+				tsecGroupUpdateID = tsecGroupUpdate.getRequiredSecTentGrpId();
+			}
+			else {
+				tsecGroupUpdateID = null;
+			}
+
+			tsecGroupDelete = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysTenantId(), deletePermName);
+			if (tsecGroupDelete != null) {
+				tsecGroupDeleteID = tsecGroupDelete.getRequiredSecTentGrpId();
+			}
+			else {
+				tsecGroupDeleteID = null;
+			}
+
+			if (hasHistory) {
+				tsecGroupRestore = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysTenantId(), restorePermName);
+				if (tsecGroupRestore != null) {
+					tsecGroupRestoreID = tsecGroupRestore.getRequiredSecTentGrpId();
+				}
+				else {
+					tsecGroupRestoreID = null;
+				}
+			}
+			else {
+				tsecGroupRestore = null;
+				tsecGroupRestoreID = null;
+			}
+
+			if (isMutable) {
+				tsecGroupMutate = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().readDerivedByUNameIdx(auth, IGiKbSchema.getSysTenantId(), mutatePermName);
+				if (tsecGroupMutate != null) {
+					tsecGroupMutateID = tsecGroupMutate.getRequiredSecTentGrpId();
+				}
+				else {
+					tsecGroupMutateID = null;
+				}
+			}
+			else {
+				tsecGroupMutate = null;
+				tsecGroupMutateID = null;
+			}
+
+			if (tsecGroupCreateID == null || tsecGroupCreateID.isNull()) {
+				tsecGroupCreateID = new CFDbKeyHash256(0);
+			}
+			if (tsecGroupReadID == null || tsecGroupReadID.isNull()) {
+				tsecGroupReadID = new CFDbKeyHash256(0);
+			}
+			if (tsecGroupUpdateID == null || tsecGroupUpdateID.isNull()) {
+				tsecGroupUpdateID = new CFDbKeyHash256(0);
+			}
+			if (tsecGroupDeleteID == null || tsecGroupDeleteID.isNull()) {
+				tsecGroupDeleteID = new CFDbKeyHash256(0);
+			}
+			if (hasHistory) {
+				if (tsecGroupRestoreID == null || tsecGroupRestoreID.isNull()) {
+					tsecGroupRestoreID = new CFDbKeyHash256(0);
+				}
+			}
+			if (isMutable) {
+				if (tsecGroupMutateID == null || tsecGroupMutateID.isNull()) {
+					tsecGroupMutateID = new CFDbKeyHash256(0);
+				}
+			}
+
+			if (tsecGroupCreate == null) {
+				tsecGroupCreate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecTentGrp().newRec();
+				tsecGroupCreate.setRequiredRevision(1);
+				tsecGroupCreate.setCreatedAt(now);
+				tsecGroupCreate.setCreatedByUserId(auth.getSecUserId());
+				tsecGroupCreate.setUpdatedAt(now);
+				tsecGroupCreate.setUpdatedByUserId(auth.getSecUserId());
+				tsecGroupCreate.setRequiredContainerSysGrp(createPermName);
+				tsecGroupCreate.setRequiredSecTentGrpId(tsecGroupCreateID);
+				tsecGroupCreate.setRequiredOwnerTenant(secSysTentGroupSysAdmin.getRequiredOwnerTenant());
+				tsecGroupCreate = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().createSecTentGrp(auth, tsecGroupCreate);
+				tsecGroupCreateID = tsecGroupCreate.getRequiredSecTentGrpId();
+			}
+
+			if (tsecGroupRead == null) {
+				tsecGroupRead = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecTentGrp().newRec();
+				tsecGroupRead.setRequiredRevision(1);
+				tsecGroupRead.setCreatedAt(now);
+				tsecGroupRead.setCreatedByUserId(auth.getSecUserId());
+				tsecGroupRead.setUpdatedAt(now);
+				tsecGroupRead.setUpdatedByUserId(auth.getSecUserId());
+				tsecGroupRead.setRequiredContainerSysGrp(readPermName);
+				tsecGroupRead.setRequiredSecTentGrpId(tsecGroupReadID);
+				tsecGroupRead.setRequiredOwnerTenant(secSysTentGroupSysAdmin.getRequiredOwnerTenant());
+				tsecGroupRead = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().createSecTentGrp(auth, tsecGroupRead);
+				tsecGroupReadID = tsecGroupRead.getRequiredSecTentGrpId();
+			}
+
+			if (tsecGroupUpdate == null) {
+				tsecGroupUpdate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecTentGrp().newRec();
+				tsecGroupUpdate.setRequiredRevision(1);
+				tsecGroupUpdate.setCreatedAt(now);
+				tsecGroupUpdate.setCreatedByUserId(auth.getSecUserId());
+				tsecGroupUpdate.setUpdatedAt(now);
+				tsecGroupUpdate.setUpdatedByUserId(auth.getSecUserId());
+				tsecGroupUpdate.setRequiredContainerSysGrp(updatePermName);
+				tsecGroupUpdate.setRequiredSecTentGrpId(tsecGroupUpdateID);
+				tsecGroupUpdate.setRequiredOwnerTenant(secSysTentGroupSysAdmin.getRequiredOwnerTenant());
+				tsecGroupUpdate = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().createSecTentGrp(auth, tsecGroupUpdate);
+				tsecGroupUpdateID = tsecGroupUpdate.getRequiredSecTentGrpId();
+			}
+
+			if (tsecGroupDelete == null) {
+				tsecGroupDelete = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecTentGrp().newRec();
+				tsecGroupDelete.setRequiredRevision(1);
+				tsecGroupDelete.setCreatedAt(now);
+				tsecGroupDelete.setCreatedByUserId(auth.getSecUserId());
+				tsecGroupDelete.setUpdatedAt(now);
+				tsecGroupDelete.setUpdatedByUserId(auth.getSecUserId());
+				tsecGroupDelete.setRequiredContainerSysGrp(deletePermName);
+				tsecGroupDelete.setRequiredSecTentGrpId(tsecGroupDeleteID);
+				tsecGroupDelete.setRequiredOwnerTenant(secSysTentGroupSysAdmin.getRequiredOwnerTenant());
+				tsecGroupDelete = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().createSecTentGrp(auth, tsecGroupDelete);
+				tsecGroupDeleteID = tsecGroupDelete.getRequiredSecTentGrpId();
+			}
+
+			if (hasHistory) {
+				if (tsecGroupRestore == null) {
+					tsecGroupRestore = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecTentGrp().newRec();
+					tsecGroupRestore.setRequiredRevision(1);
+					tsecGroupRestore.setCreatedAt(now);
+					tsecGroupRestore.setCreatedByUserId(auth.getSecUserId());
+					tsecGroupRestore.setUpdatedAt(now);
+					tsecGroupRestore.setUpdatedByUserId(auth.getSecUserId());
+					tsecGroupRestore.setRequiredContainerSysGrp(restorePermName);
+					tsecGroupRestore.setRequiredSecTentGrpId(tsecGroupRestoreID);
+					tsecGroupRestore.setRequiredOwnerTenant(secSysTentGroupSysAdmin.getRequiredOwnerTenant());
+					tsecGroupRestore = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().createSecTentGrp(auth, tsecGroupRestore);
+					tsecGroupRestoreID = tsecGroupRestore.getRequiredSecTentGrpId();
+				}
+			}
+
+			if (isMutable) {
+				if (tsecGroupMutate == null) {
+					tsecGroupMutate = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecTentGrp().newRec();
+					tsecGroupMutate.setRequiredRevision(1);
+					tsecGroupMutate.setCreatedAt(now);
+					tsecGroupMutate.setCreatedByUserId(auth.getSecUserId());
+					tsecGroupMutate.setUpdatedAt(now);
+					tsecGroupMutate.setUpdatedByUserId(auth.getSecUserId());
+					tsecGroupMutate.setRequiredContainerSysGrp(mutatePermName);
+					tsecGroupMutate.setRequiredSecTentGrpId(tsecGroupMutateID);
+					tsecGroupMutate.setRequiredOwnerTenant(secSysTentGroupSysAdmin.getRequiredOwnerTenant());
+					tsecGroupMutate = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().createSecTentGrp(auth, tsecGroupMutate);
+					tsecGroupMutateID = tsecGroupMutate.getRequiredSecTentGrpId();
+				}
+			}
+		}
+	}		
+
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public void bootstrapAllTablesSecurity(GiKbPubTableData tableData[]) {
+		bootstrapAllTablesSecurity(IGiKbSchema.getSysClusterId(), IGiKbSchema.getSysTenantId(), tableData);
+	}
+
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public void bootstrapAllTablesSecurity(CFDbKeyHash256 clusterId, CFDbKeyHash256 tenantId, GiKbPubTableData tableData[]) {
+		LocalDateTime now = LocalDateTime.now();
+		IGiKbSecSession bootstrapSession;
+		CFDbKeyHash256 bootstrapSessionID = new CFDbKeyHash256(0);
+		CFDbKeyHash256 systemUID = IGiKbSchema.getSystemId();
+
+		GiKbAuthorization auth = new GiKbAuthorization();
+		auth.setSecUserId(systemUID);
+		auth.setAuthUuid6(CFUuid6.generateUuid6());
+		auth.setSecClusterId(clusterId);
+		auth.setSecTenantId(tenantId);
+		auth.setSecSessionId(bootstrapSessionID);
+		IGiKbSchema.setAuthorizationCallback( new IGiKbAuthorizationCallback() {
+			GiKbAuthorization myauth = auth;
+			@Override
+			public IGiKbAuthorization getEffectiveAuthorization() {
+				return(myauth);
+			}
+		});
+
+//IGiKbSchema.getSysTenantId(), IGiKbSchema.getSystemId()
+		bootstrapSession = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSession().newRec();
+		bootstrapSession.setRequiredRevision(1);
+		bootstrapSession.setRequiredSecSessionId(bootstrapSessionID);
+		bootstrapSession.setRequiredSecUserId(systemUID);
+		bootstrapSession.setOptionalSecProxyId(systemUID);
+		bootstrapSession.setRequiredStart(now);
+		bootstrapSession.setOptionalFinish(null);
+		bootstrapSession = IGiKbSchema.getBackingGiKb().getTableSecSession().createSecSession(auth, bootstrapSession);
+		bootstrapSessionID = bootstrapSession.getRequiredSecSessionId();
+
+		IGiKbSecSysGrp secSystemAdminGroup = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx( auth, "systemadmin");
+		if (secSystemAdminGroup == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secSystemAdminGroup");
+		}
+
+		IGiKbSecSysGrp secSysGroupPublic = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx( auth, "public");
+		if (secSysGroupPublic == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secSysGroupPublic");
+		}
+		
+		IGiKbCluster secCluster = IGiKbSchema.getBackingGiKb().getTableCluster().readDerived(auth, clusterId);
+		if (secCluster == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secCluster<" + clusterId.toString() + ">");
+		}
+		
+		IGiKbTenant secTenant = IGiKbSchema.getBackingGiKb().getTableTenant().readDerived(auth, tenantId);
+		if (secTenant == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secTenant<" + tenantId.toString() + ">");
+		}
+	
+		bootstrapAllTablesSecurity(auth, systemUID, bootstrapSession, secSystemAdminGroup, secSysGroupPublic, secCluster, secTenant, tableData);
+
+		if (bootstrapSession != null && bootstrapSessionID != null && !bootstrapSessionID.isNull() && bootstrapSession.getOptionalFinish() == null) {
+			bootstrapSession.setOptionalFinish(LocalDateTime.now());
+			bootstrapSession = IGiKbSchema.getBackingGiKb().getTableSecSession().updateSecSession(auth, bootstrapSession);
+			IGiKbSchema.setAuthorizationCallback( new IGiKbAuthorizationCallback() {
+				@Override
+				public IGiKbAuthorization getEffectiveAuthorization() {
+					return(null);
+				}
+			});
+		}
+	}
+
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public void bootstrapAllTablesSecurity(IGiKbAuthorization auth,
+		CFDbKeyHash256 systemUID,
+		IGiKbSecSession bootstrapSession,
+		IGiKbSecSysGrp secSystemAdminGroup,
+		IGiKbSecSysGrp secSysGroupPublic,
+		IGiKbCluster secCluster,
+		IGiKbTenant secTenant,
+		GiKbPubTableData tableData[])
+	{
+		LocalDateTime now = LocalDateTime.now();
+
+		CFDbKeyHash256 bootstrapSessionID = bootstrapSession.getRequiredSecSessionId();
+		if (secSystemAdminGroup == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secSystemAdminGroup");
+		}
+		if (secSysGroupPublic == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secSysGroupPublic");
+		}
+		if (secCluster == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secCluster");
+		}
+		if (secTenant == null) {
+			throw new CFNullArgumentException(getClass(), "bootstrapAllTablesSecurity", 0, "secTenant");
+		}
+
+		IGiKbSecSysGrp secSysClusGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, secCluster.getRequiredDescription().toLowerCase() + "clusteradmin");
+		if (secSysClusGroupSysAdmin == null) {
+			secSysClusGroupSysAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+			secSysClusGroupSysAdmin.setCreatedAt(now);
+			secSysClusGroupSysAdmin.setCreatedByUserId(systemUID);
+			secSysClusGroupSysAdmin.setUpdatedAt(now);
+			secSysClusGroupSysAdmin.setUpdatedByUserId(systemUID);
+			secSysClusGroupSysAdmin.setRequiredName(secCluster.getRequiredDescription().toLowerCase() + "clusteradmin");
+			secSysClusGroupSysAdmin.setRequiredRevision(1);
+			secSysClusGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secSysClusGroupSysAdmin);
+		}
+
+		IGiKbSecSysGrp secSysTentGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().readDerivedByUNameIdx(auth, secTenant.getRequiredTenantName().toLowerCase() + "tenantadmin");
+		if (secSysTentGroupSysAdmin == null) {
+			secSysTentGroupSysAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecSysGrp().newRec();
+			secSysTentGroupSysAdmin.setCreatedAt(now);
+			secSysTentGroupSysAdmin.setCreatedByUserId(systemUID);
+			secSysTentGroupSysAdmin.setUpdatedAt(now);
+			secSysTentGroupSysAdmin.setUpdatedByUserId(systemUID);
+			secSysTentGroupSysAdmin.setRequiredName(secTenant.getRequiredTenantName().toLowerCase() + "tenantadmin");
+			secSysTentGroupSysAdmin.setRequiredRevision(1);
+			secSysTentGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecSysGrp().createSecSysGrp(auth, secSysTentGroupSysAdmin);
+		}
+
+		IGiKbSecClusGrp secClusGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().readDerivedByUNameIdx(auth, secCluster.getRequiredId(), secCluster.getRequiredDescription().toLowerCase() + "clusteradmin");
+		if (secClusGroupSysAdmin == null) {
+			secClusGroupSysAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecClusGrp().newRec();
+			secClusGroupSysAdmin.setCreatedAt(now);
+			secClusGroupSysAdmin.setCreatedByUserId(systemUID);
+			secClusGroupSysAdmin.setUpdatedAt(now);
+			secClusGroupSysAdmin.setUpdatedByUserId(systemUID);
+			secClusGroupSysAdmin.setRequiredContainerSysGrp(secCluster.getRequiredDescription().toLowerCase() + "clusteradmin");
+			secClusGroupSysAdmin.setRequiredOwnerCluster(secCluster);
+			secClusGroupSysAdmin.setRequiredRevision(1);
+			secClusGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecClusGrp().createSecClusGrp(auth, secClusGroupSysAdmin);
+		}
+
+		IGiKbSecClusGrpMemb secClusGroupMembSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecClusGrpMemb().readDerivedByIdIdx(auth, secClusGroupSysAdmin.getRequiredSecClusGrpId(), "systemadmin");
+		if (secClusGroupMembSystemAdmin == null) {
+			secClusGroupMembSystemAdmin = new GiKbJpaSecClusGrpMemb();
+			secClusGroupMembSystemAdmin.setRequiredContainerGroup(secClusGroupSysAdmin);
+			secClusGroupMembSystemAdmin.setCreatedAt(now);
+			secClusGroupMembSystemAdmin.setCreatedByUserId(systemUID);
+			secClusGroupMembSystemAdmin.setUpdatedAt(now);
+			secClusGroupMembSystemAdmin.setUpdatedByUserId(systemUID);
+			secClusGroupMembSystemAdmin.setRequiredParentUser("systemadmin");
+			secClusGroupMembSystemAdmin.setRequiredRevision(1);
+			secClusGroupMembSystemAdmin = (GiKbJpaSecClusGrpMemb)(secclusgrpmembService.create((GiKbJpaSecClusGrpMemb)secClusGroupMembSystemAdmin));
+		}
+		
+		IGiKbSecTentGrp secTentGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().readDerivedByUNameIdx(auth, secTenant.getRequiredId(), secTenant.getRequiredTenantName().toLowerCase() + "tenantadmin");
+		if (secTentGroupSysAdmin == null) {
+			secTentGroupSysAdmin = IGiKbSchema.getBackingGiKb().getGiKbFactory().getFactorySecTentGrp().newRec();
+			secTentGroupSysAdmin.setCreatedAt(now);
+			secTentGroupSysAdmin.setCreatedByUserId(systemUID);
+			secTentGroupSysAdmin.setUpdatedAt(now);
+			secTentGroupSysAdmin.setUpdatedByUserId(systemUID);
+			secTentGroupSysAdmin.setRequiredContainerSysGrp(secTenant.getRequiredTenantName().toLowerCase() + "tenantadmin");
+			secTentGroupSysAdmin.setRequiredOwnerTenant(secTenant);
+			secTentGroupSysAdmin.setRequiredRevision(1);
+			secTentGroupSysAdmin = IGiKbSchema.getBackingGiKb().getTableSecTentGrp().createSecTentGrp(auth, secTentGroupSysAdmin);
+		}
+
+		IGiKbSecTentGrpMemb secTentGroupMembSystemAdmin = IGiKbSchema.getBackingGiKb().getTableSecTentGrpMemb().readDerivedByIdIdx(auth, secTentGroupSysAdmin.getRequiredSecTentGrpId(), "systemadmin");
+		if (secTentGroupMembSystemAdmin == null) {
+			secTentGroupMembSystemAdmin = new GiKbJpaSecTentGrpMemb();
+			secTentGroupMembSystemAdmin.setRequiredContainerGroup(secTentGroupSysAdmin);
+			secTentGroupMembSystemAdmin.setCreatedAt(now);
+			secTentGroupMembSystemAdmin.setCreatedByUserId(systemUID);
+			secTentGroupMembSystemAdmin.setUpdatedAt(now);
+			secTentGroupMembSystemAdmin.setUpdatedByUserId(systemUID);
+			secTentGroupMembSystemAdmin.setRequiredParentUser("systemadmin");
+			secTentGroupMembSystemAdmin.setRequiredRevision(1);
+			secTentGroupMembSystemAdmin = (GiKbJpaSecTentGrpMemb)(sectentgrpmembService.create((GiKbJpaSecTentGrpMemb)secTentGroupMembSystemAdmin));
+		}
+
+		for( GiKbPubTableData data: tableData) {
+			bootstrapTableSecurity(auth, LocalDateTime.now(), data.getTableName(), data.hasHistory(), data.isMutable(), data.getScope(), secSysGroupPublic, secSystemAdminGroup, secClusGroupSysAdmin, secTentGroupSysAdmin);
+		}
+	}
+
+
+	/***** Internal low-level security service methods to satisfy SecurityCache implementations */
+
+	/**
+	 *	Count system-level security access for permission granted to a specific user by LoginId.
+	 *
+	 *		@param parmPermName The name of the permission to be checked (all lowercase in the case of generated permission names; custom roles might be mixed-case)
+	 *		@param parmLoginId The LoginId of the user being authorized.
+	 *		@return The number of authorizations for the specified permission and user, with an 8-level deep union in play.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	long countSysSecurityPermsByLoginId(String parmPermName, String parmLoginId) {
+		EntityManager em = gikb11EntityManagerFactory.getNativeEntityManagerFactory().createEntityManager();
+		TypedQuery<Long> query = em.createNamedQuery("giKb11SecUser.countSysSecurityPermsByLoginId", Long.class);
+		query.setParameter("parmPermName", parmPermName);
+		query.setParameter("parmLoginId", parmLoginId);
+		Long val = query.getSingleResult();
+		em.close();
+		if (val != null) {
+			return(val);
+		}
+		else {
+			return(0L);
+		}
+	}
+
+	/**
+	 *	Count system-level security access for permission granted to a specific user by SecUserId.
+	 *
+	 *		@param parmPermName The name of the permission to be checked (all lowercase in the case of generated permission names; custom roles might be mixed-case)
+	 *		@param parmUserId The UserId of the user being authorized.
+	 *		@return The number of authorizations for the specified permission and user, with an 8-level deep union in play.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	long countSysSecurityPermsByUserId(String parmPermName, CFDbKeyHash256 parmUserId) {
+		EntityManager em = gikb11EntityManagerFactory.getNativeEntityManagerFactory().createEntityManager();
+		TypedQuery<Long> query = em.createNamedQuery("giKb11SecUser.countSysSecurityPermsByUserId", Long.class);
+		query.setParameter("parmPermName", parmPermName);
+		query.setParameter("parmUserId", parmUserId);
+		Long val = query.getSingleResult();
+		em.close();
+		if (val != null) {
+			return(val);
+		}
+		else {
+			return(0L);
+		}
+	}
+
+	/**
+	 *	Count cluster-level security access for permission granted to a specific user by LoginId for the specified ClusterId.
+	 *
+	 *		@param parmPermName The name of the permission to be checked (all lowercase in the case of generated permission names; custom roles might be mixed-case)
+	 *		@param parmLoginId The LoginId of the user being authorized.
+	 *		@param parmClusterId The ClusterId of the permission to be checked (not necessarily the user's current cluster)
+	 *		@return The number of authorizations for the specified permission and user, with an 8-level deep union in play.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	long countClusSecurityPermsByLoginId(String parmPermName, String parmLoginId, CFDbKeyHash256 parmClusterId) {
+		EntityManager em = gikb11EntityManagerFactory.getNativeEntityManagerFactory().createEntityManager();
+		TypedQuery<Long> query = em.createNamedQuery("giKb11SecUser.countClusSecurityPermsByLoginId", Long.class);
+		query.setParameter("parmPermName", parmPermName);
+		query.setParameter("parmLoginId", parmLoginId);
+		query.setParameter("parmClusterId", parmClusterId);
+		Long val = query.getSingleResult();
+		em.close();
+		if (val != null) {
+			return(val);
+		}
+		else {
+			return(0L);
+		}
+	}
+
+	/**
+	 *	Count cluster-level security access for permission granted to a specific user by SecUserId for the specified ClusterId.
+	 *
+	 *		@param parmPermName The name of the permission to be checked (all lowercase in the case of generated permission names; custom roles might be mixed-case)
+	 *		@param parmLoginId The LoginId of the user being authorized.
+	 *		@param parmClusterId The ClusterId of the permission to be checked (not necessarily the user's current cluster)
+	 *		@return The number of authorizations for the specified permission and user, with an 8-level deep union in play.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	long countClusSecurityPermsByUserId(String parmPermName, CFDbKeyHash256 parmUserId, CFDbKeyHash256 parmClusterId) {
+		EntityManager em = gikb11EntityManagerFactory.getNativeEntityManagerFactory().createEntityManager();
+		TypedQuery<Long> query = em.createNamedQuery("giKb11SecUser.countClusSecurityPermsByUserId", Long.class);
+		query.setParameter("parmPermName", parmPermName);
+		query.setParameter("parmUserId", parmUserId);
+		query.setParameter("parmClusterId", parmClusterId);
+		Long val = query.getSingleResult();
+		em.close();
+		if (val != null) {
+			return(val);
+		}
+		else {
+			return(0L);
+		}
+	}
+
+	/**
+	 *	Count tenant-level security access for permission granted to a specific user by LoginId for the specified TenantId.
+	 *
+	 *		@param parmPermName The name of the permission to be checked (all lowercase in the case of generated permission names; custom roles might be mixed-case)
+	 *		@param parmLoginId The LoginId of the user being authorized.
+	 *		@param parmTenantId The TenantId of the permission to be checked (not necessarily the user's current tenant)
+	 *		@return The number of authorizations for the specified permission and user, with an 8-level deep union in play.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	long countTentSecurityPermsByLoginId(String parmPermName, String parmLoginId, CFDbKeyHash256 parmTenantId) {
+		EntityManager em = gikb11EntityManagerFactory.getNativeEntityManagerFactory().createEntityManager();
+		TypedQuery<Long> query = em.createNamedQuery("giKb11SecUser.countTentSecurityPermsByLoginId", Long.class);
+		query.setParameter("parmPermName", parmPermName);
+		query.setParameter("parmLoginId", parmLoginId);
+		query.setParameter("parmTenantId", parmTenantId);
+		Long val = query.getSingleResult();
+		em.close();
+		if (val != null) {
+			return(val);
+		}
+		else {
+			return(0L);
+		}
+	}
+
+	/**
+	 *	Count tenant-level security access for permission granted to a specific user by SecUserId for the specified TenantId.
+	 *
+	 *		@param parmPermName The name of the permission to be checked (all lowercase in the case of generated permission names; custom roles might be mixed-case)
+	 *		@param parmLoginId The LoginId of the user being authorized.
+	 *		@param parmTenantId The TenantId of the permission to be checked (not necessarily the user's current tenant)
+	 *		@return The number of authorizations for the specified permission and user, with an 8-level deep union in play.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	long countTentSecurityPermsByUserId(String parmPermName, CFDbKeyHash256 parmUserId, CFDbKeyHash256 parmTenantId) {
+		EntityManager em = gikb11EntityManagerFactory.getNativeEntityManagerFactory().createEntityManager();
+		TypedQuery<Long> query = em.createNamedQuery("giKb11SecUser.countTentSecurityPermsByUserId", Long.class);
+		query.setParameter("parmPermName", parmPermName);
+		query.setParameter("parmUserId", parmUserId);
+		query.setParameter("parmTenantId", parmTenantId);
+		Long val = query.getSingleResult();
+		em.close();
+		if (val != null) {
+			return(val);
+		}
+		else {
+			return(0L);
+		}
+	}
+
+	/***** Backend security service methods */
+
+	/**
+	 *	Map the userLogin string to a userId DbKey.
+	 *
+	 *	@param userLogin 
+	 *	@return null if the userLogin does not exist, is null, is empty, or is blank. Otherwise the DbKey for the user.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public CFDbKeyHash256 mapUserLoginToUserId(String userLogin) {
+		final String S_ProcName = "mapUserLoginToUserId";
+		if (userLogin == null || userLogin.isEmpty() || userLogin.isBlank()) {
+			return(null);
+		}
+		GiKbJpaSecUser rec = secuserService.findByULoginIdx(userLogin);
+		if (rec == null) {
+			return(null);
+		}
+		else {
+			return(rec.getPKey());
+		}
+	}
+
+	/**
+	 *	Map the userId DbKey to the userLogin string.
+	 *
+	 *	@param userId
+	 *	@return null if the userId does not exist or is null. Otherwise the userLogin for the user.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public String mapUserIdToUserLogin(CFDbKeyHash256 userId) {
+		final String S_ProcName = "mapUserIdToUserLogin";
+		if (userId == null || userId.isNull()) {
+			return(null);
+		}
+		GiKbJpaSecUser rec = secuserService.find(userId);
+		if (rec == null) {
+			return(null);
+		}
+		else {
+			return(rec.getRequiredLoginId());
+		}
+	}
+
+	/**
+	 *	Probe the back-end SecRole*, SecTent* security tables, then the SecClus* security tables, and finally the SecSys* tables
+	 *	in order until a probe authorizes the users access to the permission role or group.  The probed value is then "acquired" by
+	 *	the cache and kept until it expires or is forgotten by the cache.
+	 *
+	 *	@param userId The user id for the SecUser object this query is for.
+	 *	@param clusterId The cluster id of the cluster that contains the tenant being queried.
+	 *	@param tenantId The tenant id being queried.
+	 *	@param permissionName The name of the permission role or group being queried.
+	 *
+	 *	@return true if the user is a member of the tenant role or group, the equivalent cluster admin role or group, or the equivalent system admin role or group, otherwise false.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public boolean probeMemberOfTenantGroup(CFDbKeyHash256 userId, CFDbKeyHash256 clusterId, CFDbKeyHash256 tenantId, String permissionName) {
+		if (userId == null || userId.isNull()) {
+			return(false);
+		}
+		if (permissionName == null || permissionName.isEmpty() || permissionName.isBlank()) {
+			return(false);
+		}
+		if (clusterId == null || clusterId.isNull()) {
+			return(false);
+		}
+		if (tenantId == null || tenantId.isNull()) {
+			return(false);
+		}
+		long granted = countTentSecurityPermsByUserId(permissionName, userId, tenantId);
+		if (granted > 0) {
+			return(true);
+		}
+		granted = countClusSecurityPermsByUserId(permissionName, userId, clusterId);
+		if (granted > 0) {
+			return(true);
+		}
+		granted = countSysSecurityPermsByUserId(permissionName, userId);
+		if (granted > 0) {
+			return(true);
+		}
+		return(false);
+	}
+
+	/**
+	 *	Probe the back-end SecRole*, SecClus* security tables, and finally the SecSys* tables in order until a probe authorizes
+	 *	the users access to the permission role or group.  The probed value is then "acquired" by the cache and kept until it
+	 *	expires or is forgotten by the cache.
+	 *
+	 *	@param userId The user id for the SecUser object this query is for.
+	 *	@param clusterId The cluster id of the cluster that contains the tenant being queried.
+	 *	@param permissionName The name of the permission role or group being queried.
+	 *
+	 *	@return true if the user is a member of the tenant role or group, the equivalent cluster admin role or group, or the equivalent system admin role or group, otherwise false.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public boolean probeMemberOfClusterGroup(CFDbKeyHash256 userId, CFDbKeyHash256 clusterId, String permissionName) {
+		if (userId == null || userId.isNull()) {
+			return(false);
+		}
+		if (permissionName == null || permissionName.isEmpty() || permissionName.isBlank()) {
+			return(false);
+		}
+		if (clusterId == null || clusterId.isNull()) {
+			return(false);
+		}
+		long granted = countClusSecurityPermsByUserId(permissionName, userId, clusterId);
+		if (granted > 0) {
+			return(true);
+		}
+		granted = countSysSecurityPermsByUserId(permissionName, userId);
+		if (granted > 0) {
+			return(true);
+		}
+		return(false);
+	}
+
+	/**
+	 *	Probe the back-end SecRole*, and SecSys* tables until a probe authorizes the users access to the permission role or group.
+	 *	The probed value is then "acquired" by the cache and kept until it expires or is forgotten by the cache.
+	 *
+	 *	@param userId The user id for the SecUser object this query is for.
+	 *	@param permissionName The name of the permission role or group being queried.
+	 *
+	 *	@return true if the user is a member of the tenant role or group, the equivalent cluster admin role or group, or the equivalent system admin role or group, otherwise false.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "gikb11TransactionManager")
+	public boolean probeMemberOfSystemGroup(CFDbKeyHash256 userId, String permissionName) {
+		if (userId == null || userId.isNull()) {
+			return(false);
+		}
+		if (permissionName == null || permissionName.isEmpty() || permissionName.isBlank()) {
+			return(false);
+		}
+		long granted = countSysSecurityPermsByUserId(permissionName, userId);
+		if (granted > 0) {
+			return(true);
+		}
+		return(false);
+	}
+
+}

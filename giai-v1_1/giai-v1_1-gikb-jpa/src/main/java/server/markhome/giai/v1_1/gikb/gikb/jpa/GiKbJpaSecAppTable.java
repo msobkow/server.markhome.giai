@@ -1,0 +1,791 @@
+
+// Description: Java 25 DbIO implementation for SecApp.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikb.jpa;
+
+import java.lang.reflect.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
+
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.*;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+import server.markhome.giai.v1_1.gikb.gikbobj.*;
+import server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaHooksSchema;
+
+/*
+ *	GiKbJpaSecAppTable database implementation for SecApp
+ */
+public class GiKbJpaSecAppTable implements IGiKbSecAppTable
+{
+	protected GiKbJpaSchema schema;
+
+
+	public GiKbJpaSecAppTable(IGiKbSchema schema) {
+		if( schema == null ) {
+			throw new CFNullArgumentException(getClass(), "constructor", 1, "schema" );
+		}
+		if (schema instanceof GiKbJpaSchema) {
+			this.schema = (GiKbJpaSchema)schema;
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "constructor", "schema", schema, "GiKbJpaSchema");
+		}
+	}
+
+	protected boolean canCreateSecApp(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), Authorization.getSecClusterId(), "createsecapp");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canReadSecApp(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), Authorization.getSecClusterId(), "readsecapp");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canUpdateSecApp(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), IGiKbSchema.getSysClusterId(), "updatesecapp");
+		}
+		return( permissionGranted );
+	}
+
+	protected boolean canDeleteSecApp(String S_ProcName, IGiKbAuthorization Authorization) {
+		if (Authorization == null) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization");
+		}
+		boolean permissionGranted = false;
+		CFDbKeyHash256 authUserId = Authorization.getSecUserId();
+		if ((!permissionGranted) && (authUserId == null || authUserId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "Authorization.getSecUserId()");
+		}
+		// Check for "system" user
+		CFDbKeyHash256 systemId = IGiKbSchema.getSystemId();
+		if ((!permissionGranted) && (systemId != null && !systemId.isNull() && systemId.equals(authUserId))) {
+			permissionGranted = true;
+		}
+		else if ((!permissionGranted) && (systemId == null || systemId.isNull())) {
+			throw new CFNullArgumentException(getClass(), S_ProcName, 0, "IGiKbSchema.getSystemId()");
+		}
+		if(!permissionGranted) {
+			permissionGranted = IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), IGiKbSchema.getSysClusterId(), "deletesecapp");
+		}
+		return( permissionGranted );
+	}
+
+	/**
+	 *	Create the instance in the database, and update the specified record
+	 *	with the assigned primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be created.
+	 */
+	@Override
+	public IGiKbSecApp createSecApp( IGiKbAuthorization Authorization,
+		IGiKbSecApp rec )
+	{
+		final String S_ProcName = "createSecApp";
+		boolean permissionGranted = canCreateSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "createsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			throw new CFNullArgumentException(getClass(), "createSecApp", 1, "rec");
+		}
+		else if (rec instanceof GiKbJpaSecApp) {
+			GiKbJpaSecApp jparec = (GiKbJpaSecApp)rec;
+			jparec.setCreatedAt(LocalDateTime.now());
+			jparec.setUpdatedAt(jparec.getCreatedAt());
+			jparec.setCreatedByUserId(Authorization.getSecUserId());
+			jparec.setUpdatedByUserId(Authorization.getSecUserId());
+			GiKbJpaSecApp retval = schema.getJpaHooksSchema().getSecAppService().create(jparec);
+		return(retval);
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "createSecApp", "rec", rec, "GiKbJpaSecApp");
+		}
+	}
+
+	/**
+	 *	Update the instance in the database, and update the specified record
+	 *	with any calculated changes imposed by the associated stored procedure.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be updated
+	 */
+	@Override
+	public IGiKbSecApp updateSecApp( IGiKbAuthorization Authorization,
+		IGiKbSecApp rec )
+	{
+		final String S_ProcName = "updateSecApp";
+		boolean permissionGranted = canUpdateSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updatesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			throw new CFNullArgumentException(getClass(), "updateSecApp", 1, "rec");
+		}
+		else if (rec instanceof GiKbJpaSecApp) {
+			GiKbJpaSecApp jparec = (GiKbJpaSecApp)rec;
+			jparec.setUpdatedAt(LocalDateTime.now());
+			jparec.setUpdatedByUserId(Authorization.getSecUserId());
+			GiKbJpaSecApp retval = schema.getJpaHooksSchema().getSecAppService().update(jparec);
+		return(retval);
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "updateSecApp", "rec", rec, "GiKbJpaSecApp");
+		}
+	}
+
+	/**
+	 *	Delete the instance from the database.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	rec	The instance interface to be deleted.
+	 */
+	@Override
+	public void deleteSecApp( IGiKbAuthorization Authorization,
+		IGiKbSecApp rec )
+	{
+		final String S_ProcName = "deleteSecApp";
+		boolean permissionGranted = canDeleteSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		if (rec == null) {
+			return;
+		}
+		if (rec instanceof GiKbJpaSecApp) {
+			GiKbJpaSecApp jparec = (GiKbJpaSecApp)rec;
+			schema.getJpaHooksSchema().getSecAppService().deleteByIdIdx(jparec.getPKey());
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "deleteSecApp", "rec", rec, "GiKbJpaSecApp");
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "deleteSecApp");
+	}
+
+	/**
+	 *	Delete the SecApp instance identified by the primary key attributes.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecApp key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteSecAppByIdIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "deleteSecAppByIdIdx";
+		boolean permissionGranted = canDeleteSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecAppService().deleteByIdIdx(argClusterId,
+		argSecAppId);
+	}
+
+	/**
+	 *	Delete the SecApp instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The primary key identifying the instance to be deleted.
+	 */
+	@Override
+	public void deleteSecAppByIdIdx( IGiKbAuthorization Authorization,
+		IGiKbSecAppPKey argKey )
+	{
+		final String S_ProcName = "deleteSecAppByIdIdx";
+		boolean permissionGranted = canDeleteSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecAppService().deleteByIdIdx(argKey.getRequiredClusterId(),
+			argKey.getRequiredSecAppId());
+	}
+
+	/**
+	 *	Delete the SecApp instances identified by the key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteSecAppByClusterIdx( IGiKbAuthorization Authorization,
+		long argClusterId )
+	{
+		final String S_ProcName = "deleteSecAppByClusterIdx";
+		boolean permissionGranted = canDeleteSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecAppService().deleteByClusterIdx(argClusterId);
+	}
+
+
+	/**
+	 *	Delete the SecApp instances identified by the key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	@Override
+	public void deleteSecAppByClusterIdx( IGiKbAuthorization Authorization,
+		IGiKbSecAppByClusterIdxKey argKey )
+	{
+		final String S_ProcName = "deleteSecAppByClusterIdx";
+		boolean permissionGranted = canDeleteSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecAppService().deleteByClusterIdx(argKey.getRequiredClusterId());
+	}
+
+	/**
+	 *	Delete the SecApp instances identified by the key UJEEMountIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@param	JEEMountName	The SecApp key attribute of the instance generating the id.
+	 */
+	@Override
+	public void deleteSecAppByUJEEMountIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		String argJEEMountName )
+	{
+		final String S_ProcName = "deleteSecAppByUJEEMountIdx";
+		boolean permissionGranted = canDeleteSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecAppService().deleteByUJEEMountIdx(argClusterId,
+		argJEEMountName);
+	}
+
+
+	/**
+	 *	Delete the SecApp instances identified by the key UJEEMountIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	@Override
+	public void deleteSecAppByUJEEMountIdx( IGiKbAuthorization Authorization,
+		IGiKbSecAppByUJEEMountIdxKey argKey )
+	{
+		final String S_ProcName = "deleteSecAppByUJEEMountIdx";
+		boolean permissionGranted = canDeleteSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "deletesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		schema.getJpaHooksSchema().getSecAppService().deleteByUJEEMountIdx(argKey.getRequiredClusterId(),
+			argKey.getRequiredJEEMountName());
+	}
+
+
+	/**
+	 *	Read the derived SecApp record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecApp instance to be read.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecApp readDerived( IGiKbAuthorization Authorization,
+		IGiKbSecAppPKey PKey )
+	{
+		final String S_ProcName = "readDerived";
+		boolean permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbSecApp retval = schema.getJpaHooksSchema().getSecAppService().find(PKey);
+		return(retval);
+	}
+
+	/**
+	 *	Read the derived SecApp record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecApp readDerived( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "readDerived";
+		boolean permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbSecApp retval = schema.getJpaHooksSchema().getSecAppService().find(argClusterId,
+		argSecAppId);
+		return(retval);
+	}
+
+	/**
+	 *	Lock the derived SecApp record instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecApp instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecApp lockDerived( IGiKbAuthorization Authorization,
+		IGiKbSecAppPKey PKey )
+	{
+		final String S_ProcName = "lockDerived";
+		boolean permissionGranted = canUpdateSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updatesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		IGiKbSecApp retval = schema.getJpaHooksSchema().getSecAppService().lockByIdIdx(PKey);
+		return(retval);
+	}
+
+	/**
+	 *	Read all SecApp instances.
+	 *
+	 *	@param	Authorization	The session authorization information.	
+	 *
+	 *	@return An array of derived record instances, potentially with 0 elements in the set.
+	 */
+	@Override
+	public IGiKbSecApp[] readAllDerived( IGiKbAuthorization Authorization ) {
+		final String S_ProcName = "readAllDerived";
+		boolean permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		List<GiKbJpaSecApp> retlist = schema.getJpaHooksSchema().getSecAppService().findAll();
+		IGiKbSecApp[] retset = new IGiKbSecApp[retlist.size()];
+		int idx = 0;
+		for (GiKbJpaSecApp cur: retlist) {
+			retset[idx++] = cur;
+		}
+		return( retset );
+	}
+
+	/**
+	 *	Read the derived SecApp record instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecApp readDerivedByIdIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "readDerivedByIdIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		IGiKbSecApp retval = schema.getJpaHooksSchema().getSecAppService().find(argClusterId,
+		argSecAppId);
+		if(retval != null && !IGiKbSchema.getSystemId().equals(Authorization.getSecUserId())) {
+				IGiKbCluster cluster = retval.getRequiredContainerCluster();
+			CFDbKeyHash256 effClusterId = cluster.getRequiredId();
+			if (!IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), effClusterId, "readsecapp")) {
+				retval = null;
+			}
+		}
+		return(retval);
+	}
+
+	/**
+	 *	Read an array of the derived SecApp record instances identified by the duplicate key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
+	 */
+	@Override
+	public IGiKbSecApp[] readDerivedByClusterIdx( IGiKbAuthorization Authorization,
+		long argClusterId )
+	{
+		final String S_ProcName = "readDerivedByClusterIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		List<GiKbJpaSecApp> retlist = schema.getJpaHooksSchema().getSecAppService().findByClusterIdx(argClusterId);
+		IGiKbSecApp[] retset = new IGiKbSecApp[retlist.size()];
+		int idx = 0;
+		for (GiKbJpaSecApp cur: retlist) {
+			retset[idx++] = cur;
+		}
+		return( retset );
+	}
+
+	/**
+	 *	Read the derived SecApp record instance identified by the unique key UJEEMountIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@param	JEEMountName	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	@Override
+	public IGiKbSecApp readDerivedByUJEEMountIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		String argJEEMountName )
+	{
+		final String S_ProcName = "readDerivedByUJEEMountIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		IGiKbSecApp retval = schema.getJpaHooksSchema().getSecAppService().findByUJEEMountIdx(argClusterId,
+		argJEEMountName);
+		if(retval != null && !IGiKbSchema.getSystemId().equals(Authorization.getSecUserId())) {
+				IGiKbCluster cluster = retval.getRequiredContainerCluster();
+			CFDbKeyHash256 effClusterId = cluster.getRequiredId();
+			if (!IGiKbSchema.getSecurityService().isMemberOfClusterGroup(Authorization.getSecUserId(), effClusterId, "readsecapp")) {
+				retval = null;
+			}
+		}
+		return(retval);
+	}
+
+	/**
+	 *	Read the specific SecApp record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecApp instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecApp readRec( IGiKbAuthorization Authorization,
+		IGiKbSecAppPKey PKey )
+	{
+		final String S_ProcName = "readRec";
+		boolean permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readRec");
+	}
+
+	/**
+	 *	Read the specific SecApp record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecApp instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecApp readRec( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "readRec";
+		boolean permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readRec-args");
+	}
+
+	/**
+	 *	Lock the specific SecApp record instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the SecApp instance to be locked.
+	 *
+	 *	@return The record instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecApp lockRec( IGiKbAuthorization Authorization,
+		IGiKbSecAppPKey PKey )
+	{
+		final String S_ProcName = "lockRec";
+		boolean permissionGranted = canUpdateSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "updatesecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "lockRec");
+	}
+
+	/**
+	 *	Read all the specific SecApp record instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return All the specific SecApp instances in the database accessible for the Authorization.
+	 */
+	@Override
+	public IGiKbSecApp[] readAllRec( IGiKbAuthorization Authorization ) {
+		final String S_ProcName = "readAllRec";
+		boolean permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+
+		throw new CFNotImplementedYetException(getClass(), "readAllRec");
+	}
+
+
+	/**
+	 *	Read the specific SecApp record instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@param	SecAppId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecApp readRecByIdIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		int argSecAppId )
+	{
+		final String S_ProcName = "readRecByIdIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByIdIdx");
+	}
+
+	/**
+	 *	Read an array of the specific SecApp record instances identified by the duplicate key ClusterIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived record instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecApp[] readRecByClusterIdx( IGiKbAuthorization Authorization,
+		long argClusterId )
+	{
+		final String S_ProcName = "readRecByClusterIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByClusterIdx");
+	}
+
+	/**
+	 *	Read the specific SecApp record instance identified by the unique key UJEEMountIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	ClusterId	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@param	JEEMountName	The SecApp key attribute of the instance generating the id.
+	 *
+	 *	@return The record instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFNotSupportedException thrown by client-side implementations.
+	 */
+	@Override
+	public IGiKbSecApp readRecByUJEEMountIdx( IGiKbAuthorization Authorization,
+		long argClusterId,
+		String argJEEMountName )
+	{
+		final String S_ProcName = "readRecByUJEEMountIdx";
+		boolean permissionGranted = false;
+		if (!permissionGranted) {
+			permissionGranted = canReadSecApp(S_ProcName, Authorization);
+		}
+		if (!permissionGranted) {
+			throw new CFPermissionDeniedException(getClass(), S_ProcName, "readsecapp", IGiKbSchema.SCHEMA_NAME, IGiKbSecAppTable.TABLE_NAME, Authorization.getAuthUuid6().toString());//"Permission '%4$s' denied attempting to access %1$s.%2$s for user id %3$s"
+		}
+		throw new CFNotImplementedYetException(getClass(), "readRecByUJEEMountIdx");
+	}
+}

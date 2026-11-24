@@ -1,0 +1,794 @@
+// Description: Java 25 JPA implementation of a SecGrpInc entity definition object.
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikb.jpa;
+
+import java.io.Serializable;
+import java.math.*;
+import java.time.*;
+import java.util.*;
+import jakarta.persistence.*;
+import jakarta.transaction.Transactional;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.CFXmlUtil;
+import server.markhome.giai.v1_1.gikb.gikb.*;
+
+@Entity
+@Table(
+	name = "SecInc", schema = "GiKb11",
+	indexes = {
+		@Index(name = "SecGrpIncIdIdx", columnList = "ClusId, SecGrpIncId", unique = true),
+		@Index(name = "SecGrpIncClusterIdx", columnList = "ClusId", unique = false),
+		@Index(name = "SecGrpIncGroupIdx", columnList = "ClusId, SecGrpId", unique = false),
+		@Index(name = "SecGrpIncIncludeIdx", columnList = "ClusId, IncGrpId", unique = false),
+		@Index(name = "SecGrpIncUIncludeIdx", columnList = "ClusId, SecGrpId, IncGrpId", unique = true),
+		@Index(name = "SecGrpIncClusterIdxCluster", columnList = "ClusIdCluster", unique = false),
+		@Index(name = "SecGrpIncGroupIdxGroup", columnList = "ClusIdGroup, SecGrpIdGroup", unique = false),
+		@Index(name = "SecGrpIncIncludeIdxSubGroup", columnList = "ClusIdSubGroup, IncGrpIdSubGroup", unique = false)
+	}
+)
+@Transactional(Transactional.TxType.REQUIRED)
+@PersistenceContext(unitName = "GiKbPU")
+public class GiKbJpaSecGrpInc
+	implements Comparable<Object>,
+		IGiKbSecGrpInc,
+		Serializable
+{
+	// Embedded id's are package-accessible so that the Repository can dereference the attributes of the primary key
+	@AttributeOverrides({
+		@AttributeOverride(name="ClusId", column = @Column( name="ClusId", nullable=false ) ),
+		@AttributeOverride(name="SecGrpIncId", column = @Column( name="SecGrpIncId", nullable=false ) )
+	})
+	@EmbeddedId
+	GiKbJpaSecGrpIncPKey pkey = new GiKbJpaSecGrpIncPKey();
+	@ManyToOne(fetch=FetchType.LAZY, optional=false)
+	@JoinColumn( name="ClusIdCluster", referencedColumnName="Id" )
+	protected GiKbJpaCluster requiredOwnerCluster;
+	protected int requiredRevision;
+
+	@ManyToOne(fetch=FetchType.LAZY, optional=false)
+	@JoinColumns({
+		@JoinColumn( name="ClusId", referencedColumnName="ClusterId" ),
+		@JoinColumn( name="SecGrpId", referencedColumnName="SecGroupId" )
+	})
+	protected GiKbJpaSecGroup requiredContainerGroup;
+	@ManyToOne(fetch=FetchType.LAZY, optional=false)
+	@JoinColumns({
+		@JoinColumn( name="ClusId", referencedColumnName="ClusterId" ),
+		@JoinColumn( name="IncGrpId", referencedColumnName="SecGroupId" )
+	})
+	protected GiKbJpaSecGroup requiredParentSubGroup;
+
+	@AttributeOverrides({
+		@AttributeOverride( name="bytes", column = @Column( name="CreatedByUserId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+	})
+	protected CFDbKeyHash256 createdByUserId = CFDbKeyHash256.fromHex(IGiKbPubSecUser.S_INIT_CREATED_BY);
+
+	@AttributeOverrides({
+		@AttributeOverride( name="bytes", column = @Column( name="CreatedBySessionId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+	})
+	protected CFDbKeyHash256 createdBySessionId = CFDbKeyHash256.fromHex(IGiKbPubSecSession.S_SECSESSIONID_INIT_VALUE);
+
+	@Column(name="CreatedAt", nullable=false)
+	protected LocalDateTime createdAt = LocalDateTime.now();
+
+	@AttributeOverrides({
+		@AttributeOverride( name="bytes", column= @Column( name="UpdatedByUserId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+	})
+	protected CFDbKeyHash256 updatedByUserId = CFDbKeyHash256.fromHex(IGiKbPubSecUser.S_INIT_UPDATED_BY);
+
+	@AttributeOverrides({
+		@AttributeOverride( name="bytes", column= @Column( name="UpdatedBySessionId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+	})
+	protected CFDbKeyHash256 updatedBySessionId = CFDbKeyHash256.fromHex(IGiKbPubSecSession.S_SECSESSIONID_INIT_VALUE);
+
+	@Column(name="UpdatedAt", nullable=false)
+	protected LocalDateTime updatedAt = LocalDateTime.now();
+	@Column( name="SecGrpId", nullable=false )
+	protected int requiredSecGroupId;
+	@Column( name="IncGrpId", nullable=false )
+	protected int requiredIncludeGroupId;
+
+	public GiKbJpaSecGrpInc() {
+		pkey = new GiKbJpaSecGrpIncPKey();
+		requiredSecGroupId = IGiKbPubSecGrpInc.SECGROUPID_INIT_VALUE;
+		requiredIncludeGroupId = IGiKbPubSecGrpInc.INCLUDEGROUPID_INIT_VALUE;
+	}
+
+	@Override
+	public int getClassCode() {
+		return( IGiKbSecGrpInc.CLASS_CODE );
+	}
+
+	@Override
+	public IGiKbCluster getRequiredOwnerCluster() {
+		return(requiredOwnerCluster);
+	}
+
+	@Override
+	public void setRequiredOwnerCluster(IGiKbCluster argObj) {
+		if(argObj == null) {
+			throw new CFNullArgumentException(getClass(), "setOwnerCluster", 1, "argObj");
+		}
+		else if (argObj instanceof GiKbJpaCluster) {
+			requiredOwnerCluster = (GiKbJpaCluster)argObj;
+			if (requiredOwnerCluster != null) {
+				getPKey().setRequiredClusterId(requiredOwnerCluster.getRequiredId());
+			}
+			else {
+			}
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "setOwnerCluster", "argObj", argObj, "GiKbJpaCluster");
+		}
+	
+	}
+
+	@Override
+	public void setRequiredOwnerCluster(IGiKbProtCluster argObj) {
+		setRequiredOwnerCluster(argObj.getRequiredId());
+	}
+
+	@Override
+	public void setRequiredOwnerCluster(IGiKbPubCluster argObj) {
+		setRequiredOwnerCluster(argObj.getRequiredId());
+	}
+
+	@Override
+	public void setRequiredOwnerCluster(long argClusterId) {
+		IGiKbSchema targetBackingSchema = IGiKbSchema.getBackingGiKb();
+		if (targetBackingSchema == null) {
+			throw new CFNullArgumentException(getClass(), "setRequiredOwnerCluster", 0, "IGiKbSchema.getBackingGiKb()");
+		}
+		IGiKbClusterTable targetTable = targetBackingSchema.getTableCluster();
+		if (targetTable == null) {
+			throw new CFNullArgumentException(getClass(), "setRequiredOwnerCluster", 0, "IGiKbSchema.getBackingGiKb().getTableCluster()");
+		}
+		IGiKbCluster targetRec = targetTable.readDerivedByIdIdx(IGiKbSchema.getAuthorizationCallback().getEffectiveAuthorization(), argClusterId);
+		setRequiredOwnerCluster(targetRec);
+	}
+
+	@Override
+	public IGiKbSecGroup getRequiredContainerGroup() {
+		return(requiredContainerGroup);
+	}
+
+	@Override
+	public void setRequiredContainerGroup(IGiKbSecGroup argObj) {
+		if(argObj == null) {
+			throw new CFNullArgumentException(getClass(), "setContainerGroup", 1, "argObj");
+		}
+		else if (argObj instanceof GiKbJpaSecGroup) {
+			requiredContainerGroup = (GiKbJpaSecGroup)argObj;
+			if (requiredContainerGroup != null) {
+				getPKey().setRequiredClusterId(requiredContainerGroup.getRequiredClusterId());
+				getPKey().setRequiredSecGroupId(requiredContainerGroup.getRequiredSecGroupId());
+			}
+			else {
+			}
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "setContainerGroup", "argObj", argObj, "GiKbJpaSecGroup");
+		}
+	}
+
+	@Override
+	public void setRequiredContainerGroup(IGiKbProtSecGroup argObj) {
+		setRequiredContainerGroup(argObj.getRequiredClusterId(),
+			argObj.getRequiredSecGroupId());
+	}
+
+	@Override
+	public void setRequiredContainerGroup(IGiKbPubSecGroup argObj) {
+		setRequiredContainerGroup(argObj.getRequiredClusterId(),
+			argObj.getRequiredSecGroupId());
+	}
+
+	@Override
+	public void setRequiredContainerGroup(long argClusterId,
+		int argSecGroupId) {
+		IGiKbSchema targetBackingSchema = IGiKbSchema.getBackingGiKb();
+		if (targetBackingSchema == null) {
+			throw new CFNullArgumentException(getClass(), "setRequiredContainerGroup", 0, "IGiKbSchema.getBackingGiKb()");
+		}
+		IGiKbSecGroupTable targetTable = targetBackingSchema.getTableSecGroup();
+		if (targetTable == null) {
+			throw new CFNullArgumentException(getClass(), "setRequiredContainerGroup", 0, "IGiKbSchema.getBackingGiKb().getTableSecGroup()");
+		}
+		IGiKbSecGroup targetRec = targetTable.readDerived(IGiKbSchema.getAuthorizationCallback().getEffectiveAuthorization(), argClusterId, argSecGroupId);
+		setRequiredContainerGroup(targetRec);
+	}
+
+	@Override
+	public IGiKbSecGroup getRequiredParentSubGroup() {
+		return(requiredParentSubGroup);
+	}
+
+	@Override
+	public void setRequiredParentSubGroup(IGiKbSecGroup argObj) {
+		if(argObj == null) {
+			throw new CFNullArgumentException(getClass(), "setParentSubGroup", 1, "argObj");
+		}
+		else if (argObj instanceof GiKbJpaSecGroup) {
+			requiredParentSubGroup = (GiKbJpaSecGroup)argObj;
+			if (requiredParentSubGroup != null) {
+				getPKey().setRequiredClusterId(requiredParentSubGroup.getRequiredClusterId());
+				getPKey().setRequiredIncludeGroupId(requiredParentSubGroup.getRequiredSecGroupId());
+			}
+			else {
+			}
+		}
+		else {
+			throw new CFUnsupportedClassException(getClass(), "setParentSubGroup", "argObj", argObj, "GiKbJpaSecGroup");
+		}
+	}
+
+	@Override
+	public void setRequiredParentSubGroup(IGiKbProtSecGroup argObj) {
+		setRequiredParentSubGroup(argObj.getRequiredClusterId(),
+			argObj.getRequiredSecGroupId());
+	}
+
+	@Override
+	public void setRequiredParentSubGroup(IGiKbPubSecGroup argObj) {
+		setRequiredParentSubGroup(argObj.getRequiredClusterId(),
+			argObj.getRequiredSecGroupId());
+	}
+
+	@Override
+	public void setRequiredParentSubGroup(long argClusterId,
+		int argIncludeGroupId) {
+		IGiKbSchema targetBackingSchema = IGiKbSchema.getBackingGiKb();
+		if (targetBackingSchema == null) {
+			throw new CFNullArgumentException(getClass(), "setRequiredParentSubGroup", 0, "IGiKbSchema.getBackingGiKb()");
+		}
+		IGiKbSecGroupTable targetTable = targetBackingSchema.getTableSecGroup();
+		if (targetTable == null) {
+			throw new CFNullArgumentException(getClass(), "setRequiredParentSubGroup", 0, "IGiKbSchema.getBackingGiKb().getTableSecGroup()");
+		}
+		IGiKbSecGroup targetRec = targetTable.readDerived(IGiKbSchema.getAuthorizationCallback().getEffectiveAuthorization(), argClusterId, argIncludeGroupId);
+		setRequiredParentSubGroup(targetRec);
+	}
+
+	@Override
+	public CFDbKeyHash256 getCreatedByUserId() {
+		return( createdByUserId );
+	}
+
+	@Override
+	public void setCreatedByUserId( CFDbKeyHash256 value ) {
+		if (value == null || value.isNull()) {
+			throw new CFNullArgumentException(getClass(), "setCreatedByUserId", 1, "value");
+		}
+		createdByUserId = value;
+	}
+
+	@Override
+	public LocalDateTime getCreatedAt() {
+		return( createdAt );
+	}
+
+	@Override
+	public void setCreatedAt( LocalDateTime value ) {
+		if (value == null) {
+			throw new CFNullArgumentException(getClass(), "setCreatedAt", 1, "value");
+		}
+		createdAt = value;
+	}
+
+	@Override
+	public CFDbKeyHash256 getUpdatedByUserId() {
+		return( updatedByUserId );
+	}
+
+	@Override
+	public void setUpdatedByUserId( CFDbKeyHash256 value ) {
+		if (value == null || value.isNull()) {
+			throw new CFNullArgumentException(getClass(), "setUpdatedByUserId", 1, "value");
+		}
+		updatedByUserId = value;
+	}
+
+	@Override
+	public LocalDateTime getUpdatedAt() {
+		return( updatedAt );
+	}
+
+	@Override
+	public void setUpdatedAt( LocalDateTime value ) {
+		if (value == null) {
+			throw new CFNullArgumentException(getClass(), "setUpdatedAt", 1, "value");
+		}
+		updatedAt = value;
+	}
+
+	@Override
+	public IGiKbSecGrpIncPKey getPKey() {
+		return pkey;
+	}
+
+	@Override
+	public void setPKey(IGiKbSecGrpIncPKey pkey ) {
+		if (pkey == null) {
+			throw new CFNullArgumentException(getClass(), "setPKey", 1, "pkey");
+		}
+		else if (!(pkey instanceof GiKbJpaSecGrpIncPKey)) {
+			throw new CFUnsupportedClassException(getClass(), "setPKey", "pkey", pkey, "GiKbJpaSecGrpIncPKey");
+		}
+		this.pkey = (GiKbJpaSecGrpIncPKey)pkey;
+	}
+
+	@Override
+	public long getRequiredClusterId() {
+		return( pkey.getRequiredClusterId() );
+	}
+
+	@Override
+	public void setRequiredClusterId( long requiredClusterId ) {
+		pkey.setRequiredClusterId( requiredClusterId );
+	}
+
+	@Override
+	public long getRequiredSecGrpIncId() {
+		return( pkey.getRequiredSecGrpIncId() );
+	}
+
+	@Override
+	public void setRequiredSecGrpIncId( long requiredSecGrpIncId ) {
+		pkey.setRequiredSecGrpIncId( requiredSecGrpIncId );
+	}
+
+	@Override
+	public int getRequiredRevision() {
+		return( requiredRevision );
+	}
+
+	@Override
+	public void setRequiredRevision( int value ) {
+		requiredRevision = value;
+	}
+
+	@Override
+	public int getRequiredSecGroupId() {
+		return(requiredSecGroupId);
+	}
+
+	@Override
+	public void setRequiredSecGroupId( int value ) {
+		if( value < IGiKbPubSecGrpInc.SECGROUPID_MIN_VALUE ) {
+			throw new CFArgumentUnderflowException( getClass(),
+				"setRequiredSecGroupId",
+				1,
+				"value",
+				value,
+				IGiKbPubSecGrpInc.SECGROUPID_MIN_VALUE );
+		}
+		requiredSecGroupId = value;
+	}
+
+	@Override
+	public int getRequiredIncludeGroupId() {
+		return(requiredIncludeGroupId);
+	}
+
+	@Override
+	public void setRequiredIncludeGroupId( int value ) {
+		if( value < IGiKbPubSecGrpInc.INCLUDEGROUPID_MIN_VALUE ) {
+			throw new CFArgumentUnderflowException( getClass(),
+				"setRequiredIncludeGroupId",
+				1,
+				"value",
+				value,
+				IGiKbPubSecGrpInc.INCLUDEGROUPID_MIN_VALUE );
+		}
+		requiredIncludeGroupId = value;
+	}
+
+	@Override
+	public boolean equals( Object obj ) {
+		if (obj == null) {
+			return( false );
+		}
+		else if (obj instanceof IGiKbSecGrpInc) {
+			IGiKbSecGrpInc rhs = (IGiKbSecGrpInc)obj;
+			if( ! getCreatedByUserId().equals( rhs.getCreatedByUserId() ) ) {
+				return( false );
+			}
+			if( ! getCreatedAt().equals( rhs.getCreatedAt() ) ) {
+				return( false );
+			}
+			if( ! getUpdatedByUserId().equals( rhs.getUpdatedByUserId() ) ) {
+				return( false );
+			}
+			if( ! getUpdatedAt().equals( rhs.getUpdatedAt() ) ) {
+				return( false );
+			}
+			if( getRequiredClusterId() != rhs.getRequiredClusterId() ) {
+				return( false );
+			}
+			if( getRequiredSecGrpIncId() != rhs.getRequiredSecGrpIncId() ) {
+				return( false );
+			}
+			if( getRequiredSecGroupId() != rhs.getRequiredSecGroupId() ) {
+				return( false );
+			}
+			if( getRequiredIncludeGroupId() != rhs.getRequiredIncludeGroupId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if (obj instanceof IGiKbSecGrpIncH) {
+			IGiKbSecGrpIncH rhs = (IGiKbSecGrpIncH)obj;
+			if( ! getCreatedByUserId().equals( rhs.getCreatedByUserId() ) ) {
+				return( false );
+			}
+			if( ! getCreatedAt().equals( rhs.getCreatedAt() ) ) {
+				return( false );
+			}
+			if( ! getUpdatedByUserId().equals( rhs.getUpdatedByUserId() ) ) {
+				return( false );
+			}
+			if( ! getUpdatedAt().equals( rhs.getUpdatedAt() ) ) {
+				return( false );
+			}
+			if( getRequiredClusterId() != rhs.getRequiredClusterId() ) {
+				return( false );
+			}
+			if( getRequiredSecGrpIncId() != rhs.getRequiredSecGrpIncId() ) {
+				return( false );
+			}
+			if( getRequiredSecGroupId() != rhs.getRequiredSecGroupId() ) {
+				return( false );
+			}
+			if( getRequiredIncludeGroupId() != rhs.getRequiredIncludeGroupId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if (obj instanceof IGiKbSecGrpIncHPKey) {
+			IGiKbSecGrpIncHPKey rhs = (IGiKbSecGrpIncHPKey)obj;
+			if( getRequiredClusterId() != rhs.getRequiredClusterId() ) {
+				return( false );
+			}
+			if( getRequiredSecGrpIncId() != rhs.getRequiredSecGrpIncId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByClusterIdxKey) {
+			IGiKbSecGrpIncByClusterIdxKey rhs = (IGiKbSecGrpIncByClusterIdxKey)obj;
+			if( getRequiredClusterId() != rhs.getRequiredClusterId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByGroupIdxKey) {
+			IGiKbSecGrpIncByGroupIdxKey rhs = (IGiKbSecGrpIncByGroupIdxKey)obj;
+			if( getRequiredClusterId() != rhs.getRequiredClusterId() ) {
+				return( false );
+			}
+			if( getRequiredSecGroupId() != rhs.getRequiredSecGroupId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByIncludeIdxKey) {
+			IGiKbSecGrpIncByIncludeIdxKey rhs = (IGiKbSecGrpIncByIncludeIdxKey)obj;
+			if( getRequiredClusterId() != rhs.getRequiredClusterId() ) {
+				return( false );
+			}
+			if( getRequiredIncludeGroupId() != rhs.getRequiredIncludeGroupId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByUIncludeIdxKey) {
+			IGiKbSecGrpIncByUIncludeIdxKey rhs = (IGiKbSecGrpIncByUIncludeIdxKey)obj;
+			if( getRequiredClusterId() != rhs.getRequiredClusterId() ) {
+				return( false );
+			}
+			if( getRequiredSecGroupId() != rhs.getRequiredSecGroupId() ) {
+				return( false );
+			}
+			if( getRequiredIncludeGroupId() != rhs.getRequiredIncludeGroupId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else {
+			return( false );
+		}
+	}
+
+	@Override
+	public int hashCode() {
+		int hashCode = getPKey().hashCode();
+		hashCode = hashCode + getCreatedByUserId().hashCode();
+		hashCode = hashCode + getCreatedAt().hashCode();
+		hashCode = hashCode + getUpdatedByUserId().hashCode();
+		hashCode = hashCode + getUpdatedAt().hashCode();
+		hashCode = hashCode + (int)( getRequiredClusterId() );
+		hashCode = hashCode + (int)( getRequiredSecGrpIncId() );
+		hashCode = hashCode + getRequiredSecGroupId();
+		hashCode = hashCode + getRequiredIncludeGroupId();
+		return( hashCode & 0x7fffffff );
+	}
+
+	@Override
+	public int compareTo( Object obj ) {
+		int cmp;
+		if (obj == null) {
+			return( 1 );
+		}
+		else if (obj instanceof IGiKbSecGrpInc) {
+			IGiKbSecGrpInc rhs = (IGiKbSecGrpInc)obj;
+			if (getPKey() == null) {
+				if (rhs.getPKey() != null) {
+					return( -1 );
+				}
+			}
+			else {
+				if (rhs.getPKey() == null) {
+					return( 1 );
+				}
+				else {
+					cmp = getPKey().compareTo(rhs.getPKey());
+					if (cmp != 0) {
+						return( cmp );
+					}
+				}
+			}
+			cmp = getCreatedByUserId().compareTo( rhs.getCreatedByUserId() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			cmp = getCreatedAt().compareTo( rhs.getCreatedAt() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			cmp = getUpdatedByUserId().compareTo( rhs.getUpdatedByUserId() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			cmp = getUpdatedAt().compareTo( rhs.getUpdatedAt() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			if( getRequiredSecGroupId() < rhs.getRequiredSecGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredSecGroupId() > rhs.getRequiredSecGroupId() ) {
+				return( 1 );
+			}
+			if( getRequiredIncludeGroupId() < rhs.getRequiredIncludeGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredIncludeGroupId() > rhs.getRequiredIncludeGroupId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if (obj instanceof IGiKbSecGrpIncHPKey) {
+			IGiKbSecGrpIncHPKey rhs = (IGiKbSecGrpIncHPKey)obj;
+			if( getRequiredClusterId() < rhs.getRequiredClusterId() ) {
+				return( -1 );
+			}
+			else if( getRequiredClusterId() > rhs.getRequiredClusterId() ) {
+				return( 1 );
+			}
+			if( getRequiredSecGrpIncId() < rhs.getRequiredSecGrpIncId() ) {
+				return( -1 );
+			}
+			else if( getRequiredSecGrpIncId() > rhs.getRequiredSecGrpIncId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if( obj instanceof IGiKbSecGrpIncH ) {
+			IGiKbSecGrpIncH rhs = (IGiKbSecGrpIncH)obj;
+			if( getRequiredClusterId() < rhs.getRequiredClusterId() ) {
+				return( -1 );
+			}
+			else if( getRequiredClusterId() > rhs.getRequiredClusterId() ) {
+				return( 1 );
+			}
+			if( getRequiredSecGrpIncId() < rhs.getRequiredSecGrpIncId() ) {
+				return( -1 );
+			}
+			else if( getRequiredSecGrpIncId() > rhs.getRequiredSecGrpIncId() ) {
+				return( 1 );
+			}
+			cmp = getCreatedByUserId().compareTo( rhs.getCreatedByUserId() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			cmp = getCreatedAt().compareTo( rhs.getCreatedAt() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			cmp = getUpdatedByUserId().compareTo( rhs.getUpdatedByUserId() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			cmp = getUpdatedAt().compareTo( rhs.getUpdatedAt() );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			if( getRequiredSecGroupId() < rhs.getRequiredSecGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredSecGroupId() > rhs.getRequiredSecGroupId() ) {
+				return( 1 );
+			}
+			if( getRequiredIncludeGroupId() < rhs.getRequiredIncludeGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredIncludeGroupId() > rhs.getRequiredIncludeGroupId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByClusterIdxKey) {
+			IGiKbSecGrpIncByClusterIdxKey rhs = (IGiKbSecGrpIncByClusterIdxKey)obj;
+			if( getRequiredClusterId() < rhs.getRequiredClusterId() ) {
+				return( -1 );
+			}
+			else if( getRequiredClusterId() > rhs.getRequiredClusterId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByGroupIdxKey) {
+			IGiKbSecGrpIncByGroupIdxKey rhs = (IGiKbSecGrpIncByGroupIdxKey)obj;
+			if( getRequiredClusterId() < rhs.getRequiredClusterId() ) {
+				return( -1 );
+			}
+			else if( getRequiredClusterId() > rhs.getRequiredClusterId() ) {
+				return( 1 );
+			}
+			if( getRequiredSecGroupId() < rhs.getRequiredSecGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredSecGroupId() > rhs.getRequiredSecGroupId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByIncludeIdxKey) {
+			IGiKbSecGrpIncByIncludeIdxKey rhs = (IGiKbSecGrpIncByIncludeIdxKey)obj;
+			if( getRequiredClusterId() < rhs.getRequiredClusterId() ) {
+				return( -1 );
+			}
+			else if( getRequiredClusterId() > rhs.getRequiredClusterId() ) {
+				return( 1 );
+			}
+			if( getRequiredIncludeGroupId() < rhs.getRequiredIncludeGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredIncludeGroupId() > rhs.getRequiredIncludeGroupId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if (obj instanceof IGiKbSecGrpIncByUIncludeIdxKey) {
+			IGiKbSecGrpIncByUIncludeIdxKey rhs = (IGiKbSecGrpIncByUIncludeIdxKey)obj;
+			if( getRequiredClusterId() < rhs.getRequiredClusterId() ) {
+				return( -1 );
+			}
+			else if( getRequiredClusterId() > rhs.getRequiredClusterId() ) {
+				return( 1 );
+			}
+			if( getRequiredSecGroupId() < rhs.getRequiredSecGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredSecGroupId() > rhs.getRequiredSecGroupId() ) {
+				return( 1 );
+			}
+			if( getRequiredIncludeGroupId() < rhs.getRequiredIncludeGroupId() ) {
+				return( -1 );
+			}
+			else if( getRequiredIncludeGroupId() > rhs.getRequiredIncludeGroupId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else {
+			throw new CFUnsupportedClassException( getClass(),
+				"compareTo",
+				"obj",
+				obj,
+				null );
+		}
+	}
+
+	@Override
+	public void set( IGiKbSecGrpInc src ) {
+		setSecGrpInc( src );
+	}
+
+	@Override
+	public void setSecGrpInc( IGiKbSecGrpInc src ) {
+		setRequiredOwnerCluster(src.getRequiredOwnerCluster());
+		setRequiredClusterId(src.getRequiredClusterId());
+		setRequiredSecGrpIncId(src.getRequiredSecGrpIncId());
+		setRequiredRevision( src.getRequiredRevision() );
+		setCreatedByUserId( src.getCreatedByUserId() );
+		setCreatedAt( src.getCreatedAt() );
+		setUpdatedByUserId( src.getUpdatedByUserId() );
+		setUpdatedAt( src.getUpdatedAt() );
+		setRequiredContainerGroup(src.getRequiredContainerGroup());
+		setRequiredParentSubGroup(src.getRequiredParentSubGroup());
+		setRequiredSecGroupId(src.getRequiredSecGroupId());
+		setRequiredIncludeGroupId(src.getRequiredIncludeGroupId());
+	}
+
+	@Override
+	public void set( IGiKbSecGrpIncH src ) {
+		setSecGrpInc( src );
+	}
+
+	@Override
+	public void setSecGrpInc( IGiKbSecGrpIncH src ) {
+		setRequiredOwnerCluster(src.getRequiredClusterId());
+		setRequiredClusterId(src.getRequiredClusterId());
+		setRequiredSecGrpIncId(src.getRequiredSecGrpIncId());
+		setRequiredContainerGroup(src.getRequiredClusterId(),
+			src.getRequiredSecGroupId());
+		setRequiredParentSubGroup(src.getRequiredClusterId(),
+			src.getRequiredIncludeGroupId());
+		setRequiredSecGroupId(src.getRequiredSecGroupId());
+		setRequiredIncludeGroupId(src.getRequiredIncludeGroupId());
+	}
+
+	@Override
+	public String getXmlAttrFragment() {
+		String ret = pkey.getXmlAttrFragment() 
+			+ " classCode=\"" + getClassCode() + "\""
+			+ " RequiredRevision=\"" + Integer.toString( getRequiredRevision() ) + "\""
+			+ " RequiredClusterId=" + "\"" + Long.toString( getRequiredClusterId() ) + "\""
+			+ " RequiredSecGrpIncId=" + "\"" + Long.toString( getRequiredSecGrpIncId() ) + "\""
+			+ " RequiredSecGroupId=" + "\"" + Integer.toString( getRequiredSecGroupId() ) + "\""
+			+ " RequiredIncludeGroupId=" + "\"" + Integer.toString( getRequiredIncludeGroupId() ) + "\"";
+		return( ret );
+	}
+
+	@Override
+	public String toString() {
+		String ret = "<GiKbJpaSecGrpInc" + getXmlAttrFragment() + "/>";
+		return( ret );
+	}
+}

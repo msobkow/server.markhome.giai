@@ -1,0 +1,1337 @@
+// Description: Java 17 implJustProtementation of a GenRule buffer
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikb.buff;
+
+import java.lang.reflect.*;
+import java.io.*;
+import java.math.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.CFXmlUtil;
+import server.markhome.giai.v1_1.gikb.gikbpub.*;
+import server.markhome.giai.v1_1.gikb.gikbpubobj.*;
+import server.markhome.giai.v1_1.gikb.gikbprot.*;
+import server.markhome.giai.v1_1.gikb.gikbprotobj.*;
+
+public class GiKbProtBuffGenRule
+	extends GiKbProtBuffGenItem
+	implements IGiKbGenRule
+{
+	protected String requiredDefinedNear;
+	protected String requiredBody;
+	protected Long optionalBodyTenantId;
+	protected Long optionalBodyGelCacheId;
+	protected Long optionalBodyGelId;
+
+	public GiKbProtBuffGenRule() {
+		super();
+		requiredDefinedNear = IGiKbPubGenRule.DEFINEDNEAR_INIT_VALUE;
+		requiredBody = IGiKbPubGenRule.BODY_INIT_VALUE;
+		optionalBodyTenantId = null;
+		optionalBodyGelCacheId = null;
+		optionalBodyGelId = null;
+	}
+
+	@Override
+	public int getClassCode() {
+		return( IGiKbProtGenRule.CLASS_CODE );
+	}
+
+	@Override
+	public IGiKbProtGelExecutable getOptionalComponentsBodyGel(Long argBodyTenantId,
+		Long argBodyGelCacheId,
+		Long argBodyGelId) {
+		IGiKbProtSchema targetBackingGiKb = IGiKbProtSchema.getBackingGiKb();
+		if (targetBackingGiKb == null) {
+			throw new CFNullArgumentException(getClass(), "getOptionalComponentsBodyGel", 0, "IGiKbProtSchema.getBackingGiKb()");
+		}
+		IGiKbProtGelExecutableTable targetTable = targetBackingGiKb.getTableGelExecutable();
+		if (targetTable == null) {
+			throw new CFNullArgumentException(getClass(), "getOptionalComponentsBodyGel", 0, "IGiKbProtSchema.getBackingGiKb().getTableGelExecutable()");
+		}
+		return(targetTable.readDerived(IGiKbSchema.getAuthorizationCallback().getEffectiveAuthorization(), getOptionalBodyTenantId(), getOptionalBodyGelCacheId(), getOptionalBodyGelId()));
+	}
+
+	@Override
+	public String getRequiredDefinedNear() {
+		return(requiredDefinedNear);
+	}
+
+	public void setRequiredDefinedNear( String value ) {
+		if( value == null ) {
+			throw new CFNullArgumentException( getClass(),
+				"setRequiredDefinedNear",
+				1,
+				"value" );
+		}
+		else if( value.length() > 2000 ) {
+			throw new CFArgumentOverflowException( getClass(),
+				"setRequiredDefinedNear",
+				1,
+				"value.length()",
+				value.length(),
+				2000 );
+		}
+		requiredDefinedNear = value;
+	}
+
+	@Override
+	public String getRequiredBody() {
+		return(requiredBody);
+	}
+
+	public void setRequiredBody( String value ) {
+		if( value == null ) {
+			throw new CFNullArgumentException( getClass(),
+				"setRequiredBody",
+				1,
+				"value" );
+		}
+		else if( value.length() > 999999 ) {
+			throw new CFArgumentOverflowException( getClass(),
+				"setRequiredBody",
+				1,
+				"value.length()",
+				value.length(),
+				999999 );
+		}
+		requiredBody = value;
+	}
+
+	@Override
+	public Long getOptionalBodyTenantId() {
+		return(optionalBodyTenantId);
+	}
+
+	@Override
+	public void setOptionalBodyTenantId( Long value ) {
+		if( value < IGiKbPubGenRule.BODYTENANTID_MIN_VALUE ) {
+			throw new CFArgumentUnderflowException( getClass(),
+				"setOptionalBodyTenantId",
+				1,
+				"value",
+				value,
+				IGiKbPubGenRule.BODYTENANTID_MIN_VALUE );
+		}
+		optionalBodyTenantId = value;
+	}
+
+	@Override
+	public Long getOptionalBodyGelCacheId() {
+		return(optionalBodyGelCacheId);
+	}
+
+	@Override
+	public void setOptionalBodyGelCacheId( Long value ) {
+		if( value < IGiKbPubGenRule.BODYGELCACHEID_MIN_VALUE ) {
+			throw new CFArgumentUnderflowException( getClass(),
+				"setOptionalBodyGelCacheId",
+				1,
+				"value",
+				value,
+				IGiKbPubGenRule.BODYGELCACHEID_MIN_VALUE );
+		}
+		optionalBodyGelCacheId = value;
+	}
+
+	@Override
+	public Long getOptionalBodyGelId() {
+		return(optionalBodyGelId);
+	}
+
+	@Override
+	public void setOptionalBodyGelId( Long value ) {
+		if( value < IGiKbPubGenRule.BODYGELID_MIN_VALUE ) {
+			throw new CFArgumentUnderflowException( getClass(),
+				"setOptionalBodyGelId",
+				1,
+				"value",
+				value,
+				IGiKbPubGenRule.BODYGELID_MIN_VALUE );
+		}
+		optionalBodyGelId = value;
+	}
+
+	@Override
+	public boolean equals( Object obj ) {
+		if( obj == null ) {
+			return( false );
+		}
+		else if( obj instanceof IGiKbProtGenRule rhs ) {
+			if( getRequiredTenantId() != rhs.getRequiredTenantId() ) {
+				return( false );
+			}
+			if( getRequiredCartridgeId() != rhs.getRequiredCartridgeId() ) {
+				return( false );
+			}
+			if( getRequiredItemId() != rhs.getRequiredItemId() ) {
+				return( false );
+			}
+			if( getRequiredDefinedNear() != null ) {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					if( ! getRequiredDefinedNear().equals( rhs.getRequiredDefinedNear() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					return( false );
+				}
+			}
+			if( getRequiredBody() != null ) {
+				if( rhs.getRequiredBody() != null ) {
+					if( ! getRequiredBody().equals( rhs.getRequiredBody() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredBody() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					if( ! getOptionalBodyTenantId().equals( rhs.getOptionalBodyTenantId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					if( ! getOptionalBodyGelCacheId().equals( rhs.getOptionalBodyGelCacheId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					if( ! getOptionalBodyGelId().equals( rhs.getOptionalBodyGelId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else if( obj instanceof IGiKbProtGenRuleH rhs ) {
+			if( getRequiredTenantId() != rhs.getRequiredTenantId() ) {
+				return( false );
+			}
+			if( getRequiredCartridgeId() != rhs.getRequiredCartridgeId() ) {
+				return( false );
+			}
+			if( getRequiredItemId() != rhs.getRequiredItemId() ) {
+				return( false );
+			}
+			if( getRequiredDefinedNear() != null ) {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					if( ! getRequiredDefinedNear().equals( rhs.getRequiredDefinedNear() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					return( false );
+				}
+			}
+			if( getRequiredBody() != null ) {
+				if( rhs.getRequiredBody() != null ) {
+					if( ! getRequiredBody().equals( rhs.getRequiredBody() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredBody() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					if( ! getOptionalBodyTenantId().equals( rhs.getOptionalBodyTenantId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					if( ! getOptionalBodyGelCacheId().equals( rhs.getOptionalBodyGelCacheId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					if( ! getOptionalBodyGelId().equals( rhs.getOptionalBodyGelId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else if( obj instanceof IGiKbProtGenItemHPKey ) {
+			IGiKbProtGenItemHPKey rhs = (IGiKbProtGenItemHPKey)obj;
+			if( getRequiredTenantId() != rhs.getRequiredTenantId() ) {
+				return( false );
+			}
+			if( getRequiredCartridgeId() != rhs.getRequiredCartridgeId() ) {
+				return( false );
+			}
+			if( getRequiredItemId() != rhs.getRequiredItemId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if( obj instanceof IGiKbProtGenRuleByBodyIdxKey rhs ) {
+			if( getOptionalBodyTenantId() != null ) {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					if( ! getOptionalBodyTenantId().equals( rhs.getOptionalBodyTenantId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					if( ! getOptionalBodyGelCacheId().equals( rhs.getOptionalBodyGelCacheId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					if( ! getOptionalBodyGelId().equals( rhs.getOptionalBodyGelId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else if( obj instanceof IGiKbPubGenRule rhs ) {
+			if( getRequiredTenantId() != rhs.getRequiredTenantId() ) {
+				return( false );
+			}
+			if( getRequiredCartridgeId() != rhs.getRequiredCartridgeId() ) {
+				return( false );
+			}
+			if( getRequiredItemId() != rhs.getRequiredItemId() ) {
+				return( false );
+			}
+			if( getRequiredDefinedNear() != null ) {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					if( ! getRequiredDefinedNear().equals( rhs.getRequiredDefinedNear() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					return( false );
+				}
+			}
+			if( getRequiredBody() != null ) {
+				if( rhs.getRequiredBody() != null ) {
+					if( ! getRequiredBody().equals( rhs.getRequiredBody() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredBody() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					if( ! getOptionalBodyTenantId().equals( rhs.getOptionalBodyTenantId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					if( ! getOptionalBodyGelCacheId().equals( rhs.getOptionalBodyGelCacheId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					if( ! getOptionalBodyGelId().equals( rhs.getOptionalBodyGelId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else if( obj instanceof IGiKbPubGenRuleH rhs ) {
+			if( getRequiredTenantId() != rhs.getRequiredTenantId() ) {
+				return( false );
+			}
+			if( getRequiredCartridgeId() != rhs.getRequiredCartridgeId() ) {
+				return( false );
+			}
+			if( getRequiredItemId() != rhs.getRequiredItemId() ) {
+				return( false );
+			}
+			if( getRequiredDefinedNear() != null ) {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					if( ! getRequiredDefinedNear().equals( rhs.getRequiredDefinedNear() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredDefinedNear() != null ) {
+					return( false );
+				}
+			}
+			if( getRequiredBody() != null ) {
+				if( rhs.getRequiredBody() != null ) {
+					if( ! getRequiredBody().equals( rhs.getRequiredBody() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredBody() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					if( ! getOptionalBodyTenantId().equals( rhs.getOptionalBodyTenantId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					if( ! getOptionalBodyGelCacheId().equals( rhs.getOptionalBodyGelCacheId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					if( ! getOptionalBodyGelId().equals( rhs.getOptionalBodyGelId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else if( obj instanceof IGiKbPubGenItemHPKey rhs ) {
+			if( getRequiredTenantId() != rhs.getRequiredTenantId() ) {
+				return( false );
+			}
+			if( getRequiredCartridgeId() != rhs.getRequiredCartridgeId() ) {
+				return( false );
+			}
+			if( getRequiredItemId() != rhs.getRequiredItemId() ) {
+				return( false );
+			}
+			return( true );
+		}
+		else if( obj instanceof IGiKbProtGenRuleByBodyIdxKey rhs ) {
+			if( getOptionalBodyTenantId() != null ) {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					if( ! getOptionalBodyTenantId().equals( rhs.getOptionalBodyTenantId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					if( ! getOptionalBodyGelCacheId().equals( rhs.getOptionalBodyGelCacheId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( false );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					if( ! getOptionalBodyGelId().equals( rhs.getOptionalBodyGelId() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else {
+			boolean retval = super.equals( obj );
+			return( retval );
+		}
+	}
+
+	@Override
+	public int hashCode() {
+		int hashCode = super.hashCode();
+		if( getRequiredDefinedNear() != null ) {
+			hashCode = hashCode + getRequiredDefinedNear().hashCode();
+		}
+		if( getRequiredBody() != null ) {
+			hashCode = hashCode + getRequiredBody().hashCode();
+		}
+		if( getOptionalBodyTenantId() != null ) {
+			hashCode = hashCode + getOptionalBodyTenantId().hashCode();
+		}
+		if( getOptionalBodyGelCacheId() != null ) {
+			hashCode = hashCode + getOptionalBodyGelCacheId().hashCode();
+		}
+		if( getOptionalBodyGelId() != null ) {
+			hashCode = hashCode + getOptionalBodyGelId().hashCode();
+		}
+		return( hashCode & 0x7fffffff );
+	}
+
+	@Override
+	public int compareTo( Object obj ) {
+		int cmp;
+		if( obj == null ) {
+			return( -1 );
+		}
+		else if( obj instanceof IGiKbProtGenRule rhs ) {
+			cmp = super.compareTo( rhs );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			if (getRequiredDefinedNear() != null) {
+				if (rhs.getRequiredDefinedNear() != null) {
+					cmp = getRequiredDefinedNear().compareTo( rhs.getRequiredDefinedNear() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredDefinedNear() != null) {
+				return( -1 );
+			}
+			if (getRequiredBody() != null) {
+				if (rhs.getRequiredBody() != null) {
+					cmp = getRequiredBody().compareTo( rhs.getRequiredBody() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredBody() != null) {
+				return( -1 );
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				Long lhsBodyTenantId = getOptionalBodyTenantId();
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					Long rhsBodyTenantId = rhs.getOptionalBodyTenantId();
+					cmp = lhsBodyTenantId.compareTo( rhsBodyTenantId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				Long lhsBodyGelCacheId = getOptionalBodyGelCacheId();
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					Long rhsBodyGelCacheId = rhs.getOptionalBodyGelCacheId();
+					cmp = lhsBodyGelCacheId.compareTo( rhsBodyGelCacheId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				Long lhsBodyGelId = getOptionalBodyGelId();
+				if( rhs.getOptionalBodyGelId() != null ) {
+					Long rhsBodyGelId = rhs.getOptionalBodyGelId();
+					cmp = lhsBodyGelId.compareTo( rhsBodyGelId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( -1 );
+				}
+			}
+			return( 0 );
+ 		}
+		else if( obj instanceof IGiKbProtGenItemHPKey rhs ) {
+			if( getRequiredRevision() < rhs.getRequiredRevision() ) {
+				return( -1 );
+			}
+			else if( getRequiredRevision() > rhs.getRequiredRevision() ) {
+				return( 1 );
+			}
+			if( getRequiredTenantId() < rhs.getRequiredTenantId() ) {
+				return( -1 );
+			}
+			else if( getRequiredTenantId() > rhs.getRequiredTenantId() ) {
+				return( 1 );
+			}
+			if( getRequiredCartridgeId() < rhs.getRequiredCartridgeId() ) {
+				return( -1 );
+			}
+			else if( getRequiredCartridgeId() > rhs.getRequiredCartridgeId() ) {
+				return( 1 );
+			}
+			if( getRequiredItemId() < rhs.getRequiredItemId() ) {
+				return( -1 );
+			}
+			else if( getRequiredItemId() > rhs.getRequiredItemId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if( obj instanceof IGiKbProtGenRuleH rhs ) {
+			cmp = super.compareTo( rhs );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			if (getRequiredDefinedNear() != null) {
+				if (rhs.getRequiredDefinedNear() != null) {
+					cmp = getRequiredDefinedNear().compareTo( rhs.getRequiredDefinedNear() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredDefinedNear() != null) {
+				return( -1 );
+			}
+			if (getRequiredBody() != null) {
+				if (rhs.getRequiredBody() != null) {
+					cmp = getRequiredBody().compareTo( rhs.getRequiredBody() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredBody() != null) {
+				return( -1 );
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				Long lhsBodyTenantId = getOptionalBodyTenantId();
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					Long rhsBodyTenantId = rhs.getOptionalBodyTenantId();
+					cmp = lhsBodyTenantId.compareTo( rhsBodyTenantId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				Long lhsBodyGelCacheId = getOptionalBodyGelCacheId();
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					Long rhsBodyGelCacheId = rhs.getOptionalBodyGelCacheId();
+					cmp = lhsBodyGelCacheId.compareTo( rhsBodyGelCacheId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				Long lhsBodyGelId = getOptionalBodyGelId();
+				if( rhs.getOptionalBodyGelId() != null ) {
+					Long rhsBodyGelId = rhs.getOptionalBodyGelId();
+					cmp = lhsBodyGelId.compareTo( rhsBodyGelId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( -1 );
+				}
+			}
+			return( 0 );
+		}
+		else if( obj instanceof IGiKbProtGenRuleByBodyIdxKey rhs ) {
+			if( getOptionalBodyTenantId() != null ) {
+				Long lhsBodyTenantId = getOptionalBodyTenantId();
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					Long rhsBodyTenantId = rhs.getOptionalBodyTenantId();
+					cmp = lhsBodyTenantId.compareTo( rhsBodyTenantId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				Long lhsBodyGelCacheId = getOptionalBodyGelCacheId();
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					Long rhsBodyGelCacheId = rhs.getOptionalBodyGelCacheId();
+					cmp = lhsBodyGelCacheId.compareTo( rhsBodyGelCacheId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				Long lhsBodyGelId = getOptionalBodyGelId();
+				if( rhs.getOptionalBodyGelId() != null ) {
+					Long rhsBodyGelId = rhs.getOptionalBodyGelId();
+					cmp = lhsBodyGelId.compareTo( rhsBodyGelId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( -1 );
+				}
+			}			return( 0 );
+		}
+		else if( obj instanceof IGiKbPubGenRule rhs ) {
+			cmp = super.compareTo( rhs );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			if (getRequiredDefinedNear() != null) {
+				if (rhs.getRequiredDefinedNear() != null) {
+					cmp = getRequiredDefinedNear().compareTo( rhs.getRequiredDefinedNear() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredDefinedNear() != null) {
+				return( -1 );
+			}
+			if (getRequiredBody() != null) {
+				if (rhs.getRequiredBody() != null) {
+					cmp = getRequiredBody().compareTo( rhs.getRequiredBody() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredBody() != null) {
+				return( -1 );
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				Long lhsBodyTenantId = getOptionalBodyTenantId();
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					Long rhsBodyTenantId = rhs.getOptionalBodyTenantId();
+					cmp = lhsBodyTenantId.compareTo( rhsBodyTenantId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				Long lhsBodyGelCacheId = getOptionalBodyGelCacheId();
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					Long rhsBodyGelCacheId = rhs.getOptionalBodyGelCacheId();
+					cmp = lhsBodyGelCacheId.compareTo( rhsBodyGelCacheId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				Long lhsBodyGelId = getOptionalBodyGelId();
+				if( rhs.getOptionalBodyGelId() != null ) {
+					Long rhsBodyGelId = rhs.getOptionalBodyGelId();
+					cmp = lhsBodyGelId.compareTo( rhsBodyGelId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( -1 );
+				}
+			}
+			return( 0 );
+		}
+		else if( obj instanceof IGiKbPubGenItemHPKey rhs ) {
+			if( getRequiredRevision() < rhs.getRequiredRevision() ) {
+				return( -1 );
+			}
+			else if( getRequiredRevision() > rhs.getRequiredRevision() ) {
+				return( 1 );
+			}
+			if( getRequiredTenantId() < rhs.getRequiredTenantId() ) {
+				return( -1 );
+			}
+			else if( getRequiredTenantId() > rhs.getRequiredTenantId() ) {
+				return( 1 );
+			}
+			if( getRequiredCartridgeId() < rhs.getRequiredCartridgeId() ) {
+				return( -1 );
+			}
+			else if( getRequiredCartridgeId() > rhs.getRequiredCartridgeId() ) {
+				return( 1 );
+			}
+			if( getRequiredItemId() < rhs.getRequiredItemId() ) {
+				return( -1 );
+			}
+			else if( getRequiredItemId() > rhs.getRequiredItemId() ) {
+				return( 1 );
+			}
+			return( 0 );
+		}
+		else if( obj instanceof IGiKbPubGenRuleH rhs ) {
+			cmp = super.compareTo( rhs );
+			if( cmp != 0 ) {
+				return( cmp );
+			}
+			if (getRequiredDefinedNear() != null) {
+				if (rhs.getRequiredDefinedNear() != null) {
+					cmp = getRequiredDefinedNear().compareTo( rhs.getRequiredDefinedNear() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredDefinedNear() != null) {
+				return( -1 );
+			}
+			if (getRequiredBody() != null) {
+				if (rhs.getRequiredBody() != null) {
+					cmp = getRequiredBody().compareTo( rhs.getRequiredBody() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredBody() != null) {
+				return( -1 );
+			}
+			if( getOptionalBodyTenantId() != null ) {
+				Long lhsBodyTenantId = getOptionalBodyTenantId();
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					Long rhsBodyTenantId = rhs.getOptionalBodyTenantId();
+					cmp = lhsBodyTenantId.compareTo( rhsBodyTenantId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				Long lhsBodyGelCacheId = getOptionalBodyGelCacheId();
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					Long rhsBodyGelCacheId = rhs.getOptionalBodyGelCacheId();
+					cmp = lhsBodyGelCacheId.compareTo( rhsBodyGelCacheId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				Long lhsBodyGelId = getOptionalBodyGelId();
+				if( rhs.getOptionalBodyGelId() != null ) {
+					Long rhsBodyGelId = rhs.getOptionalBodyGelId();
+					cmp = lhsBodyGelId.compareTo( rhsBodyGelId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( -1 );
+				}
+			}
+			return( 0 );
+		}
+		else if( obj instanceof IGiKbPubGenRuleByBodyIdxKey rhs ) {
+			if( getOptionalBodyTenantId() != null ) {
+				Long lhsBodyTenantId = getOptionalBodyTenantId();
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					Long rhsBodyTenantId = rhs.getOptionalBodyTenantId();
+					cmp = lhsBodyTenantId.compareTo( rhsBodyTenantId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyTenantId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelCacheId() != null ) {
+				Long lhsBodyGelCacheId = getOptionalBodyGelCacheId();
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					Long rhsBodyGelCacheId = rhs.getOptionalBodyGelCacheId();
+					cmp = lhsBodyGelCacheId.compareTo( rhsBodyGelCacheId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelCacheId() != null ) {
+					return( -1 );
+				}
+			}
+			if( getOptionalBodyGelId() != null ) {
+				Long lhsBodyGelId = getOptionalBodyGelId();
+				if( rhs.getOptionalBodyGelId() != null ) {
+					Long rhsBodyGelId = rhs.getOptionalBodyGelId();
+					cmp = lhsBodyGelId.compareTo( rhsBodyGelId );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else {
+				if( rhs.getOptionalBodyGelId() != null ) {
+					return( -1 );
+				}
+			}			return( 0 );
+		}
+		else {
+			cmp = super.compareTo( obj );
+			return( cmp );
+		}
+	}
+
+	@Override
+	public void set( IGiKbProtGenItem src ) {
+		if( src instanceof GiKbProtBuffGenRule ) {
+			setJustProtGenRule( (GiKbProtBuffGenRule)src );
+		}
+		else {
+			throw new CFUnsupportedClassException( getClass(),
+				"compareTo",
+				"src",
+				src,
+				"GiKbProtBuffGenRule" );
+		}
+	}
+
+	@Override
+	public void setGenRule( IGiKbProtGenRule src ) {
+		super.setGenItem( src );
+		setJustProtRequiredDefinedNear(src.getRequiredDefinedNear());
+		setJustProtRequiredBody(src.getRequiredBody());
+		setJustProtOptionalBodyTenantId(src.getOptionalBodyTenantId());
+		setJustProtOptionalBodyGelCacheId(src.getOptionalBodyGelCacheId());
+		setJustProtOptionalBodyGelId(src.getOptionalBodyGelId());
+	}
+
+	@Override
+	public void set( IGiKbProtGenItemH src ) {
+		if( src instanceof IGiKbPubGenRuleH ) {
+			setGenRule( (IGiKbPubGenRuleH)src );
+		}
+		else {
+			throw new CFUnsupportedClassException( getClass(),
+					"set",
+					"src",
+					src,
+					"IGiKbPubGenRuleH" );
+		}
+	}
+
+	@Override
+	public void setGenRule( IGiKbProtGenRuleH src ) {
+		super.setGenItem( src );
+		setJustProtRequiredDefinedNear(src.getRequiredDefinedNear());
+		setJustProtRequiredBody(src.getRequiredBody());
+		setJustProtOptionalBodyTenantId(src.getOptionalBodyTenantId());
+		setJustProtOptionalBodyGelCacheId(src.getOptionalBodyGelCacheId());
+		setJustProtOptionalBodyGelId(src.getOptionalBodyGelId());
+	}
+
+	@Override
+	public void set( IGiKbPubGenItem src ) {
+		if( src instanceof GiKbPubProtBuffGenRule ) {
+			setJustProtGenRule( (GiKbPubProtBuffGenRule)src );
+		}
+		else {
+			throw new CFUnsupportedClassException( getClass(),
+				"compareTo",
+				"src",
+				src,
+				"GiKbPubProtBuffGenRule" );
+		}
+	}
+
+	@Override
+	public void setGenRule( IGiKbPubGenRule src ) {
+		super.setGenItem( src );
+		setJustProtRequiredDefinedNear(src.getRequiredDefinedNear());
+		setJustProtRequiredBody(src.getRequiredBody());
+		setJustProtOptionalBodyTenantId(src.getOptionalBodyTenantId());
+		setJustProtOptionalBodyGelCacheId(src.getOptionalBodyGelCacheId());
+		setJustProtOptionalBodyGelId(src.getOptionalBodyGelId());
+	}
+
+	@Override
+	public void set( IGiKbPubGenItemH src ) {
+		if( src instanceof IGiKbPubGenRuleH ) {
+			setGenRule( (IGiKbPubGenRuleH)src );
+		}
+		else {
+			throw new CFUnsupportedClassException( getClass(),
+					"set",
+					"src",
+					src,
+					"IGiKbPubGenRuleH" );
+		}
+	}
+
+	@Override
+	public void setGenRule( IGiKbPubGenRuleH src ) {
+		super.setGenItem( src );
+		setJustProtRequiredDefinedNear(src.getRequiredDefinedNear());
+		setJustProtRequiredBody(src.getRequiredBody());
+		setJustProtOptionalBodyTenantId(src.getOptionalBodyTenantId());
+		setJustProtOptionalBodyGelCacheId(src.getOptionalBodyGelCacheId());
+		setJustProtOptionalBodyGelId(src.getOptionalBodyGelId());
+	}
+
+	@Override
+	public String getXmlAttrFragment() {
+		String ret = super.getXmlAttrFragment()  + "\"" + Long.toString( getRequiredTenantId() ) + "\"" + "\"" + Long.toString( getRequiredCartridgeId() ) + "\"" + "\"" + Long.toString( getRequiredItemId() ) + "\"" + "\"" + StringEscapeUtils.escapeXml11( getRequiredDefinedNear() ) + "\"" + "\"" + StringEscapeUtils.escapeXml11( getRequiredBody() ) + "\"" + ( ( getOptionalBodyTenantId() == null ) ? "null" : "\"" + getOptionalBodyTenantId().toString() + "\"" ) + ( ( getOptionalBodyGelCacheId() == null ) ? "null" : "\"" + getOptionalBodyGelCacheId().toString() + "\"" ) + ( ( getOptionalBodyGelId() == null ) ? "null" : "\"" + getOptionalBodyGelId().toString() + "\"" );
+		return( ret );
+	}
+
+	@Override
+	public String toString() {
+		String ret = "<GiKbProtBuffGenRule" + getXmlAttrFragment() + "/>";
+		return( ret );
+	}
+}

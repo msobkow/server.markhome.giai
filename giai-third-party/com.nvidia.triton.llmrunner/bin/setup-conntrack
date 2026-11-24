@@ -1,0 +1,20 @@
+#!/bin/bash
+# Allow established communications to continue
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+# Allow SSH default port to be accessed
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 192.168.7.128 --ctorigdstport 22 -j ACCEPT
+# Allow DNS default port to be accessed
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 192.168.7.128 --ctorigdstport 53 -j ACCEPT
+# Allow http default port to be accessed
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 192.168.7.128 --ctorigdstport 80 -j ACCEPT
+# Allow PostgreSQL default port to be accessed
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 192.168.7.128 --ctorigdstport 5432 -j ACCEPT
+# Allow Nexus default port to be accessed
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 192.168.7.128 --ctorigdstport 8081 -j ACCEPT
+# Allow Transmission port to be accessed
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 192.168.7.128 --ctorigdstport 51413 -j ACCEPT
+# Allow PlexTV port to be accessed
+sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst 192.168.7.128 --ctorigdstport 34040 -j ACCEPT
+# Save changes
+sudo iptables-save | sudo tee /etc/iptables/rules.v4 >/dev/null
+sudo ip6tables-save | sudo tee /etc/iptables/rules.v6 >/dev/null

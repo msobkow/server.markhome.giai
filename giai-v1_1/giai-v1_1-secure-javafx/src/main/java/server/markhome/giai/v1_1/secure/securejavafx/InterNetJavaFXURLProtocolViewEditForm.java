@@ -1,0 +1,418 @@
+// Description: Java 25 JavaFX View/Edit Form implementation for URLProtocol.
+
+/*
+ *	server.markhome.giai.InterNet
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation Internet Essentials
+ *	
+ *	This file is part of Guided Intelligence Architecture Implementation.
+ *	
+ *	Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
+ *	file except in compliance with the License.  You may obtain a copy of the License at
+ *	
+ *	http://www.apache.org/licenses/LICENSE-2.0
+ *	
+ *	Guided Intelligence Architecture Implementation InterNet Essentials is distributed in
+ *	the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ *	warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE express or implied unless
+ *	required by Canadian Software Standards or International Law or Treaties.
+ *	
+ */
+
+package server.markhome.giai.v1_1.internet.internetjavafx;
+
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ScrollPane.ScrollBarPolicy;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.Inz;
+import server.markhome.cf.javafx.*;
+import server.markhome.giai.v1_1.secure.secure.*;
+import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.secure.secureobj.*;
+import server.markhome.giai.v1_1.internet.internetobj.*;
+
+/**
+ *	InterNetJavaFXURLProtocolViewEditForm JavaFX View/Edit Form implementation
+ *	for URLProtocol.
+ */
+public class InterNetJavaFXURLProtocolViewEditForm
+extends CFBorderPane
+implements IInterNetJavaFXURLProtocolPaneCommon,
+	ICFForm
+{
+	public static String S_FormName = "View/Edit URL Protocol";
+	protected ICFFormManager cfFormManager = null;
+	protected IInterNetJavaFXSchema javafxSchema = null;
+	protected ICFFormClosedCallback formClosedCallback = null;
+	protected boolean dataChanged = false;
+	protected CFSplitPane javafxViewEditPane = null;
+	protected CFButton buttonEdit = null;
+	protected CFButton buttonSave = null;
+	protected CFButton buttonClose = null;
+	protected CFButton buttonCancel = null;
+	protected ScrollPane scrollMenu = null;
+	protected CFHBox hboxMenu = null;
+
+	public InterNetJavaFXURLProtocolViewEditForm( ICFFormManager formManager, IInterNetJavaFXSchema argSchema, IInterNetURLProtocolObj argFocus, ICFFormClosedCallback closeCallback, boolean cameFromAdd ) {
+		super();
+		final String S_ProcName = "construct-schema-focus";
+		if( formManager == null ) {
+			throw IYCFNullArgumentException.getService().getInstance( getClass(),
+				S_ProcName,
+				1,
+				"formManager" );
+		}
+		cfFormManager = formManager;
+		formClosedCallback = closeCallback;
+		if( argSchema == null ) {
+			throw IYCFNullArgumentException.getService().getInstance( getClass(),
+				S_ProcName,
+				2,
+				"argSchema" );
+		}
+		// argFocus is optional; focus may be set later during execution as
+		// conditions of the runtime change.
+		javafxSchema = argSchema;
+		javaFXFocus = argFocus;
+		if( ( argFocus != null ) && ( ! argFocus.getIsNew() ) ) {
+			argFocus = (IInterNetURLProtocolObj)argFocus.read( true );
+			javaFXFocus = argFocus;
+		}
+		javafxViewEditPane = argSchema.getURLProtocolFactory().newViewEditPane( cfFormManager, argFocus );
+
+		if( cameFromAdd ) {
+			dataChanged = true;
+		}
+
+		scrollMenu = new ScrollPane();
+		scrollMenu.setVbarPolicy( ScrollBarPolicy.NEVER );
+		scrollMenu.setHbarPolicy( ScrollBarPolicy.AS_NEEDED );
+		scrollMenu.setFitToHeight( true );
+		scrollMenu.setContent( getHBoxMenu() );
+
+		setTop( scrollMenu );
+		setCenter( javafxViewEditPane );
+	}
+
+	public ICFFormManager getCFFormManager() {
+		return( cfFormManager );
+	}
+
+	public void setCFFormManager( ICFFormManager value ) {
+		final String S_ProcName = "setCFFormManager";
+		if( value == null ) {
+			throw IYCFNullArgumentException.getService().getInstance( getClass(),
+				S_ProcName,
+				1,
+				"value" );
+		}
+		cfFormManager = value;
+	}
+
+	public void forceCancelAndClose() {
+		IInterNetURLProtocolObj focus = getJavaFXFocusAsURLProtocol();
+		if( focus != null ) {
+			IInterNetURLProtocolEditObj editObj = (IInterNetURLProtocolEditObj)focus.getEdit();
+			if( editObj != null ) {
+				if( editObj.getIsNew() ) {
+					editObj.endEdit();
+					editObj = null;
+					setJavaFXFocus( null );
+					setPaneMode( CFPane.PaneMode.Unknown );
+				}
+				else {
+					editObj.endEdit();
+					editObj = null;
+					setPaneMode( CFPane.PaneMode.View );
+				}
+			}
+		}
+		if( cfFormManager != null ) {
+			if( cfFormManager.getCurrentForm() == this ) {
+				cfFormManager.closeCurrentForm();
+			}
+		}
+		if( formClosedCallback != null ) {
+			formClosedCallback.formClosed( null );
+		}
+	}
+
+	public IInterNetJavaFXSchema getJavaFXSchema() {
+		return( javafxSchema );
+	}
+
+	public void setJavaFXFocus( ICFLibAnyObj value ) {
+		final String S_ProcName = "setJavaFXFocus";
+		if( ( value == null ) || ( value instanceof IInterNetURLProtocolObj ) ) {
+			super.setJavaFXFocus( value );
+		}
+		else {
+			throw IYCFUnsupportedClassException.getService().getInstance( getClass(),
+				S_ProcName,
+				"value",
+				value,
+				"IInterNetURLProtocolObj" );
+		}
+		((IInterNetJavaFXURLProtocolPaneCommon)javafxViewEditPane).setJavaFXFocus( value );
+		IInterNetURLProtocolObj argFocus = (IInterNetURLProtocolObj)value;
+		if( ( argFocus != null ) && ( ! argFocus.getIsNew() ) ) {
+			argFocus = (IInterNetURLProtocolObj)argFocus.read( true );
+			super.setJavaFXFocus( argFocus );
+		}
+	}
+
+	public IInterNetURLProtocolObj getJavaFXFocusAsURLProtocol() {
+		return( (IInterNetURLProtocolObj)getJavaFXFocus() );
+	}
+
+	public void setJavaFXFocusAsURLProtocol( IInterNetURLProtocolObj value ) {
+		setJavaFXFocus( value );
+	}
+
+	public CFHBox getHBoxMenu() {
+		if( hboxMenu == null ) {
+			hboxMenu = new CFHBox( 10 );
+			buttonEdit = new CFButton();
+			buttonEdit.setMinWidth( 200 );
+			buttonEdit.setText( "Edit" );
+			buttonEdit.setOnAction( new EventHandler<ActionEvent>() {
+				@Override public void handle( ActionEvent e ) {
+					final String S_ProcName = "handle";
+					try {
+						if( getJavaFXFocusAsURLProtocol() != null ) {
+							if( null == getJavaFXFocusAsURLProtocol().getEdit() ) {
+								setPaneMode( CFPane.PaneMode.Edit );
+							}
+							else {
+								throw IYCFUsageException.getService().getInstance( getClass(),
+									S_ProcName,
+									Inz.x("cflibjavafx.common.CannotBeginEditAlreadyEditing"),
+									Inz.s("cflibjavafx.common.CannotBeginEditAlreadyEditing") );
+							}
+						}
+					}
+					catch( Throwable t ) {
+						CFConsole.formException( S_FormName, ((CFButton)e.getSource()).getText(), t );
+					}
+					adjustButtons();
+				}
+			});
+			hboxMenu.getChildren().add( buttonEdit );
+
+			buttonSave = new CFButton();
+			buttonSave.setMinWidth( 200 );
+			buttonSave.setText( "Save" );
+			buttonSave.setOnAction( new EventHandler<ActionEvent>() {
+				@Override public void handle( ActionEvent e ) {
+					final String S_ProcName = "handle";
+					try {
+						IInterNetURLProtocolObj focus = getJavaFXFocusAsURLProtocol();
+						if( focus != null ) {
+							IInterNetURLProtocolEditObj editObj = (IInterNetURLProtocolEditObj)( focus.getEdit() );
+							if( editObj == null ) {
+								throw IYCFNullArgumentException.getService().getInstance( getClass(),
+									S_ProcName,
+									0,
+									"editObj" );
+							}
+
+							CFPane.PaneMode oldMode = getPaneMode();
+							try {
+								setPaneMode( CFPane.PaneMode.Update );
+								setPaneMode( CFPane.PaneMode.View );
+							}
+							catch( Throwable t ) {
+								setPaneMode( oldMode );
+								throw t;
+							}
+						}
+						else {
+							throw IYCFNullArgumentException.getService().getInstance( getClass(),
+								S_ProcName,
+								0,
+								"focus" );
+						}
+						dataChanged = true;
+					}
+					catch( Throwable t ) {
+						CFConsole.formException( S_FormName, ((CFButton)e.getSource()).getText(), t );
+					}
+					adjustButtons();
+				}
+			});
+			hboxMenu.getChildren().add( buttonSave );
+
+			buttonClose = new CFButton();
+			buttonClose.setMinWidth( 200 );
+			buttonClose.setText( "Close" );
+			buttonClose.setOnAction( new EventHandler<ActionEvent>() {
+				@Override public void handle( ActionEvent e ) {
+					final String S_ProcName = "handle";
+					try {
+						IInterNetURLProtocolObj focus = getJavaFXFocusAsURLProtocol();
+						if( focus != null ) {
+							IInterNetURLProtocolEditObj editObj = (IInterNetURLProtocolEditObj)( focus.getEdit() );
+							if( editObj == null ) {
+								throw IYCFNullArgumentException.getService().getInstance( getClass(),
+									S_ProcName,
+									0,
+									"editObj" );
+							}
+
+							CFPane.PaneMode oldMode = getPaneMode();
+							try {
+								setPaneMode( CFPane.PaneMode.Update );
+							}
+							catch( Throwable t ) {
+								setPaneMode( oldMode );
+								throw t;
+							}
+							dataChanged = true;
+						}
+						else {
+							throw IYCFNullArgumentException.getService().getInstance( getClass(),
+								S_ProcName,
+								0,
+								"focus" );
+						}
+						cfFormManager.closeCurrentForm();
+						if( formClosedCallback != null ) {
+							focus = getJavaFXFocusAsURLProtocol();
+							formClosedCallback.formClosed( focus );
+						}
+					}
+					catch( Throwable t ) {
+						CFConsole.formException( S_FormName, ((CFButton)e.getSource()).getText(), t );
+					}
+				}
+			});
+			hboxMenu.getChildren().add( buttonClose );
+
+			buttonCancel = new CFButton();
+			buttonCancel.setMinWidth( 200 );
+			buttonCancel.setText( "Cancel" );
+			buttonCancel.setOnAction( new EventHandler<ActionEvent>() {
+				@Override public void handle( ActionEvent e ) {
+					final String S_ProcName = "handle";
+					try {
+						IInterNetURLProtocolObj focus = getJavaFXFocusAsURLProtocol();
+						if( focus != null ) {
+							IInterNetURLProtocolEditObj editObj = (IInterNetURLProtocolEditObj)focus.getEdit();
+							if( editObj != null ) {
+								if( editObj.getIsNew() ) {
+									editObj.endEdit();
+									editObj = null;
+									setJavaFXFocus( null );
+									setPaneMode( CFPane.PaneMode.Unknown );
+								}
+								else {
+									editObj.endEdit();
+									editObj = null;
+									setPaneMode( CFPane.PaneMode.View );
+								}
+							}
+						}
+						cfFormManager.closeCurrentForm();
+						if( formClosedCallback != null ) {
+							if( dataChanged ) {
+								focus = getJavaFXFocusAsURLProtocol();
+							}
+							else {
+								focus = null;
+							}
+							formClosedCallback.formClosed( focus );
+						}
+					}
+					catch( Throwable t ) {
+						CFConsole.formException( S_FormName, ((CFButton)e.getSource()).getText(), t );
+					}
+				}
+			});
+			hboxMenu.getChildren().add( buttonCancel );
+
+		}
+		return( hboxMenu );
+	}
+
+	public void setPaneMode( CFPane.PaneMode value ) {
+		CFPane.PaneMode oldMode = getPaneMode();
+		if( oldMode == value ) {
+			return;
+		}
+		try {
+			super.setPaneMode( value );
+			((IInterNetJavaFXURLProtocolPaneCommon)javafxViewEditPane).setPaneMode( value );
+		}
+		catch( Throwable t ) {
+			super.setPaneMode( oldMode );
+			((IInterNetJavaFXURLProtocolPaneCommon)javafxViewEditPane).setPaneMode( oldMode );
+			throw t;
+		}
+		adjustButtons();
+	}
+
+	public void adjustButtons() {
+		CFPane.PaneMode value = getPaneMode();
+		if( value == CFPane.PaneMode.View ) {
+			if( buttonEdit != null ) {
+				buttonEdit.setDisable( false );
+			}
+			if( buttonSave != null ) {
+				buttonSave.setDisable( true );
+			}
+			if( buttonCancel != null ) {
+				buttonCancel.setDisable( false );
+			}
+			if( buttonClose != null ) {
+				buttonClose.setDisable( true );
+			}
+		}
+		else if( value == CFPane.PaneMode.Edit ) {
+			if( buttonEdit != null ) {
+				buttonEdit.setDisable( true );
+			}
+			if( buttonSave != null ) {
+				buttonSave.setDisable( false );
+			}
+			if( buttonCancel != null ) {
+				buttonCancel.setDisable( false );
+			}
+			if( buttonClose != null ) {
+				buttonClose.setDisable( false );
+			}
+		}
+		else if( value == CFPane.PaneMode.Add ) {
+			if( buttonEdit != null ) {
+				buttonEdit.setDisable( true );
+			}
+			if( buttonSave != null ) {
+				buttonSave.setDisable( false );
+			}
+			if( buttonClose != null ) {
+				buttonClose.setDisable( false );
+			}
+			if( buttonCancel != null ) {
+				buttonCancel.setDisable( false );
+			}
+		}
+		else {
+			if( buttonEdit != null ) {
+				buttonEdit.setDisable( true );
+			}
+			if( buttonSave != null ) {
+				buttonSave.setDisable( true );
+			}
+			if( buttonCancel != null ) {
+				buttonCancel.setDisable( false );
+			}
+			if( buttonClose != null ) {
+				buttonClose.setDisable( true );
+			}
+		}
+	}
+}

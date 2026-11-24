@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="GiKb11PU" transaction-type="RESOURCE_LOCAL">
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaCluster</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaHostNode</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecApp</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecDevice</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecForm</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecGroup</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecGroupForm</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecGrpInc</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecGrpMemb</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecSession</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSecUser</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaSysCluster</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaTenant</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaTSecGroup</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaTSecGrpInc</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaTSecGrpMemb</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaDefClass</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelCache</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelInstruction</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelIterator</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelSpread</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelPop</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelPrefixLine</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelReference</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelCall</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelSequence</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelSwitch</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelSwitchLimb</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGenItem</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGenIterator</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGenReference</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGenRule</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGenTrunc</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaRuleCart</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaRuleType</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaTool</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaToolSet</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelBoilerplate</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelError</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelBuiltin</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelConstrain</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelCounter</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelExecutable</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelExpansion</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGelModifier</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGenBind</class>
+        <class>server.markhome.giai.v1_1.gikb.gikb.jpa.GiKbJpaGenFile</class>
+        <properties>
+            <!-- Example properties, adjust for your DBMS -->
+            <property name="hibernate.transaction.jta.platform" value="org.hibernate.engine.transaction.jta.platform.internal.SpringJtaPlatform"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/gikb11"/>
+            <property name="jakarta.persistence.jdbc.user" value="youruser"/>
+            <property name="jakarta.persistence.jdbc.password" value="yourpassword"/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>

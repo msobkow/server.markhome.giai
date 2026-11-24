@@ -1,0 +1,5 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+$HOME/bin/doshutdownzonos
+$HOME/bin/doshutdownanythingllm
+$HOME/bin/doshutdowndockeremailserver

@@ -1,0 +1,8 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+$HOME/bin/dostartdockeremailserver
+sudo systemctl daemon-reload
+sudo systemctl restart nginx
+sleep 10
+echo "### Nginx Processes ###"
+ps -ef | grep nginx | grep -v grep | grep -v bash | tail -10

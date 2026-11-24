@@ -1,0 +1,7 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+sudo systemctl daemon-reload
+sudo systemctl stop nginx
+sleep 5
+echo "### Nginx Processes ###"
+ps -ef | grep nginx | grep -v grep | grep -v bash | tail -10

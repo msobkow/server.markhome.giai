@@ -1,0 +1,2 @@
+#!/bin/bash
+/usr/bin/ls -AC --classify=auto --group-directories-first $*

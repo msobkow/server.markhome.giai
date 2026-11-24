@@ -1,0 +1,7 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+$HOME/bin/statusdocker
+$HOME/bin/statusnginx
+$HOME/bin/statuspostgresql
+$HOME/bin/statusollama
+$HOME/bin/statusnexus

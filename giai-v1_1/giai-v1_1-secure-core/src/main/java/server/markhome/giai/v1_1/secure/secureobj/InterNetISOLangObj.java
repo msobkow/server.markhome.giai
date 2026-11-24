@@ -1,0 +1,408 @@
+// Description: Java 25 base object instance implementation for ISOLang
+
+/*
+ *	server.markhome.giai.InterNet
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation Internet Essentials
+ *	
+ *	This file is part of Guided Intelligence Architecture Implementation.
+ *	
+ *	Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
+ *	file except in compliance with the License.  You may obtain a copy of the License at
+ *	
+ *	http://www.apache.org/licenses/LICENSE-2.0
+ *	
+ *	Guided Intelligence Architecture Implementation InterNet Essentials is distributed in
+ *	the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ *	warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE express or implied unless
+ *	required by Canadian Software Standards or International Law or Treaties.
+ *	
+ */
+
+package server.markhome.giai.v1_1.secure.secureobj;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.CFXmlUtil;
+import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+
+public class InterNetISOLangObj
+	implements IInterNetISOLangObj
+{
+	protected ISecureSecUserObj createdBy = null;
+	protected ISecureSecUserObj updatedBy = null;
+	protected boolean isNew;
+	protected ISecureISOLangEditObj edit;
+	protected ISecureSchemaObj schema;
+	protected $implCommaIJavaOptAtomType$ pKey;
+	protected ISecureISOLang rec;
+	protected List<ISecureISOCtryLangObj> optionalChildrenCtry;
+
+	public InterNetISOLangObj() {
+		isNew = true;
+	}
+
+	public InterNetISOLangObj( ISecureSchemaObj argSchema ) {
+		schema = argSchema;
+		isNew = true;
+		edit = null;
+	}
+
+	@Override
+	public int getClassCode() {
+		return( ((ISecureSchemaObj)schema).getISOLangTableObj().getClassCode() );
+	}
+
+	@Override
+	public String getGenDefName() {
+		return( "ISOLang" );
+	}
+
+	@Override
+	public ICFAnyObj getObjScope() {
+		return( null );
+	}
+
+	@Override
+	public String getObjName() {
+		String objName;
+		objName = getRequiredISO6392Code();
+		return( objName );
+	}
+
+	@Override
+	public ICFAnyObj getObjQualifier( Class qualifyingClass ) {
+		ICFAnyObj container = this;
+		if( qualifyingClass != null ) {
+			while( container != null ) {
+				if( container instanceof IInterNetClusterObj ) {
+					break;
+				}
+				else if( container instanceof IInterNetTenantObj ) {
+					break;
+				}
+				else if( qualifyingClass.isInstance( container ) ) {
+					break;
+				}
+				container = container.getObjScope();
+			}
+		}
+		else {
+			while( container != null ) {
+				if( container instanceof IInterNetClusterObj ) {
+					break;
+				}
+				else if( container instanceof IInterNetTenantObj ) {
+					break;
+				}
+				container = container.getObjScope();
+			}
+		}
+		return( container );
+	}
+
+	@Override
+	public ICFAnyObj getNamedObject( Class qualifyingClass, String objName ) {
+		ICFAnyObj topContainer = getObjQualifier( qualifyingClass );
+		if( topContainer == null ) {
+			return( null );
+		}
+		ICFAnyObj namedObject = topContainer.getNamedObject( objName );
+		return( namedObject );
+	}
+
+	@Override
+	public ICFAnyObj getNamedObject( String objName ) {
+		String nextName;
+		String remainingName;
+		ICFAnyObj subObj = null;
+		ICFAnyObj retObj;
+		int nextDot = objName.indexOf( '.' );
+		if( nextDot >= 0 ) {
+			nextName = objName.substring( 0, nextDot );
+			remainingName = objName.substring( nextDot + 1 );
+		}
+		else {
+			nextName = objName;
+			remainingName = null;
+		}
+		if( remainingName == null ) {
+			retObj = subObj;
+		}
+		else if( subObj == null ) {
+			retObj = null;
+		}
+		else {
+			retObj = subObj.getNamedObject( remainingName );
+		}
+		return( retObj );
+	}
+
+	@Override
+	public String getObjQualifiedName() {
+		String qualName = getObjName();
+		ICFAnyObj container = getObjScope();
+		String containerName;
+		while( container != null ) {
+			if( container instanceof ISecureClusterObj ) {
+				container = null;
+			}
+			else if( container instanceof ISecureTenantObj ) {
+				container = null;
+			}
+			else {
+				containerName = container.getObjName();
+				qualName = containerName + "." + qualName;
+				container = container.getObjScope();
+			}
+		}
+		return( qualName );
+	}
+
+	@Override
+	public String getObjFullName() {
+		String fullName = getObjName();
+		ICFAnyObj container = getObjScope();
+		String containerName;
+		while( container != null ) {
+			if( container instanceof ISecureClusterObj ) {
+				container = null;
+			}
+			else if( container instanceof ISecureTenantObj ) {
+				container = null;
+			}
+			else {
+				containerName = container.getObjName();
+				fullName = containerName + "." + fullName;
+				container = container.getObjScope();
+			}
+		}
+		return( fullName );
+	}
+
+	@Override
+	public ISecureISOLangObj realise() {
+		ISecureISOLangObj retobj = ((IInterNetSchemaObj)getSchema()).getISOLangTableObj().realiseISOLang(
+			(ISecureISOLangObj)this );
+		return( (ISecureISOLangObj)retobj );
+	}
+
+	@Override
+	public void forget() {
+		((IInterNetSchemaObj)getSchema()).getISOLangTableObj().reallyDeepDisposeISOLang( (ISecureISOLangObj)this );
+	}
+
+	@Override
+	public ISecureISOLangObj read() {
+		ISecureISOLangObj retobj = ((IInterNetSchemaObj)getSchema()).getISOLangTableObj().readISOLangByIdIdx( getPKey(), false );
+		return( (ISecureISOLangObj)retobj );
+	}
+
+	@Override
+	public ISecureISOLangObj read( boolean forceRead ) {
+		ISecureISOLangObj retobj = ((IInterNetSchemaObj)getSchema()).getISOLangTableObj().readISOLangByIdIdx( getPKey(), forceRead );
+		return( (ISecureISOLangObj)retobj );
+	}
+
+	@Override
+	public ISecureISOLangTableObj getISOLangTable() {
+		return( ((IInterNetSchemaObj)getSchema()).getISOLangTableObj() );
+	}
+
+	@Override
+	public ISecureSchemaObj getSchema() {
+		return( schema );
+	}
+
+	@Override
+	public void setSchema( ISecureSchemaObj value ) {
+		schema = value;
+	}
+
+	@Override
+	public ISecureISOLang getRec() {
+		if( rec == null ) {
+			if( isNew ) {
+				rec = getSchema().getSecureBackingStore().getSecureFactory().getFactoryISOLang().newRec();
+			}
+			else {
+				// Read the data rec via the backing store
+				rec = getSchema().getSecureBackingStore().getTableISOLang().readDerivedByIdIdx( ((IInterNetSchemaObj)getSchema()).getAuthorization(),
+						getPKey() );
+				if( rec != null ) {
+					copyRecToPKey();
+				}
+			}
+		}
+		return( rec );
+	}
+
+	@Override
+	public void setRec( ISecureISOLang value ) {
+		if( ! ( ( value == null ) || ! ( value instanceof ISecureISOLang ) ) ) {
+			throw new CFUnsupportedClassException( getClass(),
+				"setRec",
+				"value",
+				value,
+				"SecureISOLangRec" );
+		}
+		rec = value;
+		copyRecToPKey();
+	}
+
+	@Override
+	public ISecureISOLang getISOLangRec() {
+		return( (ISecureISOLang)getRec() );
+	}
+
+	@Override
+	public $implCommaIJavaOptAtomType$ getPKey() {
+		return( pKey );
+	}
+
+	@Override
+	public void setPKey( $implCommaIJavaOptAtomType$ value ) {
+		if( pKey != value ) {
+       		pKey = value;
+			copyPKeyToRec();
+		}
+	}
+
+	@Override
+	public boolean getIsNew() {
+		return( isNew );
+	}
+
+	@Override
+	public void setIsNew( boolean value ) {
+		isNew = value;
+	}
+
+	@Override
+	public ISecureISOLangEditObj beginEdit() {
+		if( edit != null ) {
+			throw new CFEditAlreadyOpenException( getClass(), "beginEdit" );
+		}
+		ISecureISOLangObj lockobj;
+		if( getIsNew() ) {
+			lockobj = (ISecureISOLangObj)this;
+		}
+		else {
+			lockobj = ((IInterNetSchemaObj)getSchema()).getISOLangTableObj().lockISOLang( getPKey() );
+		}
+		edit = ((IInterNetSchemaObj)getSchema()).getISOLangTableObj().newEditInstance( lockobj );
+		return( (ISecureISOLangEditObj)edit );
+	}
+
+	@Override
+	public void endEdit() {
+		edit = null;
+	}
+
+	@Override
+	public ISecureISOLangEditObj getEdit() {
+		return( edit );
+	}
+
+	@Override
+	public ISecureISOLangEditObj getEditAsISOLang() {
+		return( (ISecureISOLangEditObj)edit );
+	}
+
+	@Override
+	public ISecureSecUserObj getCreatedBy() {
+		if( createdBy == null ) {
+			ISecureISOLang rec = getRec();
+			createdBy = ((IInterNetSchemaObj)getSchema()).getSecUserTableObj().readSecUserByIdIdx( rec.getCreatedByUserId() );
+		}
+		return( createdBy );
+	}
+
+	@Override
+	public LocalDateTime getCreatedAt() {
+		return( getRec().getCreatedAt() );
+	}
+
+	@Override
+	public ISecureSecUserObj getUpdatedBy() {
+		if( updatedBy == null ) {
+			ISecureISOLang rec = getRec();
+			updatedBy = ((IInterNetSchemaObj)getSchema()).getSecUserTableObj().readSecUserByIdIdx( rec.getUpdatedByUserId() );
+		}
+		return( updatedBy );
+	}
+
+	@Override
+	public LocalDateTime getUpdatedAt() {
+		return( getRec().getUpdatedAt() );
+	}
+
+	@Override
+	public short getRequiredISOLangId() {
+		return( getPKey() );
+	}
+
+	@Override
+	public List<ISecureISOCtryLangObj> getOptionalChildrenCtry() {
+		List<ISecureISOCtryLangObj> retval;
+		retval = ((IInterNetSchemaObj)getSchema()).getISOCtryLangTableObj().readISOCtryLangByLangIdx( getPKey(),
+			false );
+		return( retval );
+	}
+
+	@Override
+	public List<ISecureISOCtryLangObj> getOptionalChildrenCtry( boolean forceRead ) {
+		List<ISecureISOCtryLangObj> retval;
+		retval = ((IInterNetSchemaObj)getSchema()).getISOCtryLangTableObj().readISOCtryLangByLangIdx( getPKey(),
+			forceRead );
+		return( retval );
+	}
+
+	@Override
+	public String getRequiredISO6392Code() {
+		return( getISOLangRec().getRequiredISO6392Code() );
+	}
+
+	@Override
+	public String getOptionalISO6391Code() {
+		return( getISOLangRec().getOptionalISO6391Code() );
+	}
+
+	@Override
+	public String getRequiredEnglishName() {
+		return( getISOLangRec().getRequiredEnglishName() );
+	}
+
+	@Override
+	public void copyPKeyToRec() {
+		if( rec != null ) {
+			if (getPKey() != rec.getPKey()) {
+				rec.setPKey(getPKey());
+			}
+		}
+		if( edit != null ) {
+			edit.copyPKeyToRec();
+		}
+	}
+
+	@Override
+	public void copyRecToPKey() {
+		if( rec != null ) {
+			if (getPKey() != rec.getPKey()) {
+				setPKey(rec.getPKey());
+			}
+		}
+	}
+}

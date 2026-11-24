@@ -1,0 +1,4 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+echo "### Ollama Processes ###"
+ps -ef | grep ollama | grep -v grep | grep -v bash | tail -10

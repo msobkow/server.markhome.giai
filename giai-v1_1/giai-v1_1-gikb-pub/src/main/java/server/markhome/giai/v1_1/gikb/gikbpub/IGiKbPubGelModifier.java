@@ -1,0 +1,92 @@
+// Description: Java 25 public interface for a GelModifier record implementation
+
+/*
+ *	server.markhome.giai.GiKb
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation 1.1 Fractal GiKb
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Guided Intelligence Architecture Implementation 1.1 Fractal GiKb.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is available under dual commercial
+ *	license from Mark Stephen Sobkow, or under the terms of the GNU General Public License, Version 3
+ *	or later with classpath exception.
+ *	
+ *	Yorkton Code Fractal GiKb is free software: you can redistribute it and/or
+ *	modify it under the terms of the GNU General Public License as published by the Free
+ *	Software Foundation, either version 3 of the License, or (at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation Fractal GiKb is distributed in the hope that it will be useful,
+ *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ *	PARTICULAR PURPOSE express or implied unless required by Canadian Software Standards or
+ *	International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation Fractal GiKb.  If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes,
+ *	or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com
+ */
+
+package server.markhome.giai.v1_1.gikb.gikbpub;
+
+import java.io.Serializable;
+import java.math.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.CFXmlUtil;
+//import server.markhome.giai.v1_1.gikb.gikbpub.*;
+
+/**
+ *	IGiKbPubGelModifier persistence instances have CodeVis Public, meaning that any user interface or referencing schema can access it.
+ */
+public interface IGiKbPubGelModifier
+	extends IGiKbPubGelInstruction
+{
+	public static final long REMAINDERTENANTID_MIN_VALUE = 0L;
+	public static final long REMAINDERGELCACHEID_MIN_VALUE = 0L;
+	public static final long REMAINDERINSTID_MIN_VALUE = 0L;
+	public static final long REMAINDERTENANTID_INIT_VALUE = 0L;
+	public static final long REMAINDERGELCACHEID_INIT_VALUE = 0L;
+	public static final long REMAINDERINSTID_INIT_VALUE = 0L;
+	public final static int CLASS_CODE = 0xa930;
+	public final static String S_CLASS_CODE = "a930";
+
+	public IGiKbPubGelInstruction getOptionalLookupRemainder();
+
+	public void setOptionalLookupRemainder(IGiKbPubGelInstruction argObj);
+	public void setOptionalLookupRemainder(Long argRemainderTenantId,
+		long argRemainderGelCacheId,
+		Long argRemainderInstId);
+
+	public Long getOptionalRemainderTenantId();
+	public void setOptionalRemainderTenantId( Long value );
+	public long getRequiredRemainderGelCacheId();
+	public void setRequiredRemainderGelCacheId( long value );
+	public Long getOptionalRemainderInstId();
+	public void setOptionalRemainderInstId( Long value );
+	public boolean equals( Object obj );
+
+	public int hashCode();
+
+	public int compareTo( Object obj );
+
+	public void set( IGiKbPubGelInstruction src );
+
+	public void setGelModifier( IGiKbPubGelModifier src );
+
+	public void set( IGiKbPubGelInstructionH src );
+
+	public void setGelModifier( IGiKbPubGelModifierH src );
+
+	public String getXmlAttrFragment();
+
+	public String toString();
+}

@@ -1,0 +1,4 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+echo "### Nginx Processes ###"
+ps -ef | grep nginx | grep -v grep | grep -v bash | tail -10

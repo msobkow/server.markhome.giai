@@ -1,0 +1,11 @@
+#!/bin/bash
+. $HOME/bin/backupinit
+echo "#### VMs ####"
+echo "# deb13test #"
+ps -ef | grep deb13test | grep -v grep | tail -10
+echo "### Docker Processes ###"
+docker ps
+echo "### PostgreSQL Processes ###"
+ps -ef | grep postgres | grep -v grep | tail -10
+echo "### Nexus Processes ###"
+ps -ef | grep nexus | grep -v grep | tail -10

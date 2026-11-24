@@ -1,0 +1,2824 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns="http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" targetNamespace="http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd" version="1.1">
+<xs:import namespace="http://ycf.markhome.server/cf/v3_1/xsd/cflibdbutil-3.1.xsd" schemaLocation="http://ycf.markhome.server/cf/v3_1/xsd/cflibdbutil-3.1.xsd"/>
+
+
+<xsd:annotation>
+	<xsd:documentation xml:lang="en">
+		GiKb schema GiKb
+	</xsd:documentation>
+</xsd:annotation>
+
+<!-- ************************************************************************
+ *
+ *	Schema Atomic Types
+ *
+ **************************************************************************-->
+
+<xsd:simpleType name="AuditActionEnumType">
+	<xsd:restriction base="xsd:token">
+		<xsd:minLength value="1"/>
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="collapse"/>
+		<xsd:enumeration value="Create"/>
+		<xsd:enumeration value="Update"/>
+		<xsd:enumeration value="Delete"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ClusterIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="DeviceNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SHA512HexHashType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="256"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionIdGenType">
+	<xsd:restriction base="xsd:string"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserIdGenType">
+	<xsd:restriction base="xsd:string"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TenantIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="HostNodeIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecAppIdGenType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecFormIdGenType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupFormIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupIdGenType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpIncIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpMembIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGroupIdGenType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpIncIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpMembIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="DefClassIdGenType">
+	<xsd:restriction base="xsd:short"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCacheIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemNameTypeType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleCartIdGenType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleTypeIdGenType">
+	<xsd:restriction base="xsd:short"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolIdGenType">
+	<xsd:restriction base="xsd:short"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetIdGenType">
+	<xsd:restriction base="xsd:short"/>
+</xsd:simpleType>
+
+<!-- ************************************************************************
+ *
+ *	Table Column Types
+ *
+ **************************************************************************-->
+
+<xsd:simpleType name="ClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ClusterFullDomNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="192"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ClusterDescriptionType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="128"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ClusterRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="DefClassIdType">
+	<xsd:restriction base="DefClassIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="DefClassNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="32"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="DefClassBaseIdType">
+	<xsd:restriction base="DefClassIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="DefClassRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBoilerplateTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBoilerplateGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBoilerplateGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBoilerplateRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBuiltinTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBuiltinGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBuiltinGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelBuiltinRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCacheTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCacheGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCacheCacheNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="511"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCacheRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallSeqInstTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallSeqInstGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallSeqInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallCallInstTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallCallInstGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallCallInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallPrevInstTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallPrevInstGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallPrevInstGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallNextInstTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallNextInstGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallNextInstGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCallRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainHardConstraintType">
+	<xsd:restriction base="xsd:long"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainConstrainingNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainRemainderTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainRemainderGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainRemainderInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelConstrainRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCounterTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCounterGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCounterGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCounterCounterNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelCounterRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelErrorTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelErrorGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelErrorGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelErrorRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExecutableTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExecutableGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExecutableGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExecutableGenItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExecutableRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExpansionTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExpansionGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExpansionGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExpansionMacroNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelExpansionRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionChainInstTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionChainInstGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionChainInstGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionSourceTextType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="2000000"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelInstructionRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorIteratorNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorExpandBeforeType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorExpandFirstType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorExpandEachType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorExpandLastType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorExpandLoneType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorExpandEmptyType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorExpandAfterType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelIteratorRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelModifierTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelModifierGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelModifierGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelModifierRemainderTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelModifierRemainderGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelModifierRemainderInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelModifierRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopGoalTypeNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopRemainderTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopRemainderGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopRemainderInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPopRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLineTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLineGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLineGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLinePrefixNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLineRemainderTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLineRemainderGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLineRemainderInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelPrefixLineRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceReferenceNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceRemainderTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceRemainderGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceRemainderInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelReferenceRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceFirstInstTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceFirstInstGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceFirstInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceLastInstTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceLastInstGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceLastInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSequenceRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadIteratorNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandBetweenType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandBeforeType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandFirstType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandEachType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandLastType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandLoneType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandEmptyType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadExpandAfterType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSpreadRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchValueExpansionType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchNilExpansionType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchEmptyExpansionType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchDefaultExpansionType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchLimbTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchLimbGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchLimbGelInstIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchLimbLimbNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchLimbLimbExpansionType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GelSwitchLimbRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenBindTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenBindCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenBindItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenBindRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileGenerateOnceType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="8"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSourceBundleType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="1024"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSourceBundleTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSourceBundleGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSourceBundleGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileModuleNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="1024"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileModuleNameTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileModuleNameGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileModuleNameGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileBasePackageNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="1024"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileBasePackageTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileBasePackageGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileBasePackageGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSubPackageNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="1024"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSubPackageTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSubPackageGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileSubPackageGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionClassNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="1024"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionClassNameTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionClassNameGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionClassNameGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionKeyNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="1024"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionKeyNameTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionKeyNameGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionKeyNameGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionFileNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="1024"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionFileNameTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionFileNameGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileExpansionFileNameGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenFileRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemRuleTypeIdType">
+	<xsd:restriction base="RuleTypeIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemNameType">
+	<xsd:restriction base="GenItemNameTypeType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemToolSetIdType">
+	<xsd:restriction base="ToolSetIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemScopeDefIdType">
+	<xsd:restriction base="DefClassIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemGenDefIdType">
+	<xsd:restriction base="DefClassIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemGelExecutableTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemGelExecutableGelCacheIdType">
+	<xsd:restriction base="GelCacheIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemGelExecutableIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemProbeTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemProbeCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemProbeGenItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenItemRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenIteratorTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenIteratorCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenIteratorItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenIteratorRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenReferenceTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenReferenceCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenReferenceItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenReferenceRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleDefinedNearType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="2000"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleBodyType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="999999"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleBodyTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleBodyGelCacheIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleBodyGelIdType">
+	<xsd:restriction base="GelInstructionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenRuleRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenTruncTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenTruncCartridgeIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenTruncItemIdType">
+	<xsd:restriction base="GenItemIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenTruncTruncateAtType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="GenTruncRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="HostNodeClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="HostNodeHostNodeIdType">
+	<xsd:restriction base="HostNodeIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="HostNodeDescriptionType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="255"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="HostNodeHostNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="192"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="HostNodeRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleCartTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleCartIdType">
+	<xsd:restriction base="RuleCartIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleCartNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleCartDescrType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="255"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleCartRevisionStringType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="255"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleCartRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleTypeIdType">
+	<xsd:restriction base="RuleTypeIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleTypeNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="32"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="RuleTypeRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecAppClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecAppSecAppIdType">
+	<xsd:restriction base="SecAppIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecAppJEEMountNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="192"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecAppRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecDeviceSecUserIdType">
+	<xsd:restriction base="SecUserIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecDeviceDevNameType">
+	<xsd:restriction base="DeviceNameType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecDevicePubKeyType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="10000"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecDeviceRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecFormClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecFormSecFormIdType">
+	<xsd:restriction base="SecFormIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecFormSecAppIdType">
+	<xsd:restriction base="SecAppIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecFormJEEServletMapNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="192"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecFormRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupSecGroupIdType">
+	<xsd:restriction base="SecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="64"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupIsVisibleType">
+	<xsd:restriction base="xsd:boolean"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupFormClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupFormSecGroupFormIdType">
+	<xsd:restriction base="SecGroupFormIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupFormSecGroupIdType">
+	<xsd:restriction base="SecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupFormSecAppIdType">
+	<xsd:restriction base="SecAppIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupFormSecFormIdType">
+	<xsd:restriction base="SecFormIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGroupFormRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpIncClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpIncSecGrpIncIdType">
+	<xsd:restriction base="SecGrpIncIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpIncSecGroupIdType">
+	<xsd:restriction base="SecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpIncIncludeGroupIdType">
+	<xsd:restriction base="SecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpIncRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpMembClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpMembSecGrpMembIdType">
+	<xsd:restriction base="SecGrpMembIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpMembSecGroupIdType">
+	<xsd:restriction base="SecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpMembSecUserIdType">
+	<xsd:restriction base="SecUserIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecGrpMembRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionSecSessionIdType">
+	<xsd:restriction base="SecSessionIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionSecUserIdType">
+	<xsd:restriction base="SecUserIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionSecDevNameType">
+	<xsd:restriction base="DeviceNameType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionStartType">
+	<xsd:restriction base="xsd:dateTime"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionFinishType">
+	<xsd:restriction base="xsd:dateTime"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionSecProxyIdType">
+	<xsd:restriction base="SecUserIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecSessionRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserSecUserIdType">
+	<xsd:restriction base="SecUserIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserLoginIdType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="32"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserEMailAddressType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="192"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserEMailConfirmUuidType">
+	<xsd:restriction base="xsd:string"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserDfltDevUserIdType">
+	<xsd:restriction base="SecUserIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserDfltDevNameType">
+	<xsd:restriction base="DeviceNameType">
+		<xsd:maxLength value="127"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserPasswordHashType">
+	<xsd:restriction base="SHA512HexHashType">
+		<xsd:maxLength value="256"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserPasswordResetUuidType">
+	<xsd:restriction base="xsd:string"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SecUserRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SysClusterSingletonIdType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="SysClusterClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="SysClusterRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGroupTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGroupTSecGroupIdType">
+	<xsd:restriction base="TSecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGroupNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="64"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGroupIsVisibleType">
+	<xsd:restriction base="xsd:boolean"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGroupRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpIncTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpIncTSecGrpIncIdType">
+	<xsd:restriction base="TSecGrpIncIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpIncTSecGroupIdType">
+	<xsd:restriction base="TSecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpIncIncludeGroupIdType">
+	<xsd:restriction base="TSecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpIncRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpMembTenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpMembTSecGrpMembIdType">
+	<xsd:restriction base="TSecGrpMembIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpMembTSecGroupIdType">
+	<xsd:restriction base="TSecGroupIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpMembSecUserIdType">
+	<xsd:restriction base="SecUserIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TSecGrpMembRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="TenantClusterIdType">
+	<xsd:restriction base="ClusterIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TenantIdType">
+	<xsd:restriction base="TenantIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TenantTenantNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="192"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="TenantRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolIdType">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="32"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolReplacesIdType">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolIsSupportedType">
+	<xsd:restriction base="xsd:boolean"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetIdType">
+	<xsd:restriction base="ToolSetIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetNameType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="511"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetDescrType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="255"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetRevisionStringType">
+	<xsd:restriction base="xsd:string">
+		<xsd:maxLength value="255"/>
+		<xsd:whiteSpace value="preserve"/>
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetIsSupportedType">
+	<xsd:restriction base="xsd:boolean"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetGenerateType">
+	<xsd:restriction base="xsd:boolean"/>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId0Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId1Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId2Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId3Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId4Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId5Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId6Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetToolId7Type">
+	<xsd:restriction base="ToolIdGenType">
+	</xsd:restriction>
+</xsd:simpleType>
+
+<xsd:simpleType name="ToolSetRevisionType">
+	<xsd:restriction base="xsd:integer"/>
+</xsd:simpleType>
+
+<!-- ************************************************************************
+ *
+ *	Schema Primary Index Types
+ *
+ **************************************************************************-->
+
+<xsd:complexType name="ClusterIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="Id" type="ClusterIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="DefClassIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="Id" type="DefClassIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelBoilerplateIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelBoilerplateTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelBoilerplateGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelBoilerplateGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelBuiltinIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelBuiltinTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelBuiltinGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelBuiltinGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelCacheIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelCacheTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelCacheGelCacheIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelCallIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelCallTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelCallGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelCallGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelConstrainIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelConstrainTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelConstrainGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelConstrainGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelCounterIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelCounterTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelCounterGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelCounterGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelErrorIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelErrorTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelErrorGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelErrorGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelExecutableIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelExecutableTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelExecutableGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelExecutableGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelExpansionIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelExpansionTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelExpansionGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelExpansionGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelInstructionIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelInstructionTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelInstructionGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelInstructionGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelIteratorIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelIteratorTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelIteratorGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelIteratorGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelModifierIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelModifierTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelModifierGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelModifierGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelPopIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelPopTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelPopGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelPopGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelPrefixLineIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelPrefixLineTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelPrefixLineGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelPrefixLineGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelReferenceIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelReferenceTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelReferenceGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelReferenceGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelSequenceIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelSequenceTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelSequenceGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelSequenceGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelSpreadIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelSpreadTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelSpreadGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelSpreadGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelSwitchIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelSwitchTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelSwitchGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelSwitchGelInstIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelSwitchLimbIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GelSwitchLimbTenantIdType" use="required"/>
+	<xsd:attribute name="GelCacheId" type="GelSwitchLimbGelCacheIdType" use="required"/>
+	<xsd:attribute name="GelInstId" type="GelSwitchLimbGelInstIdType" use="required"/>
+	<xsd:attribute name="LimbName" type="GelSwitchLimbLimbNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenBindIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GenBindTenantIdType" use="required"/>
+	<xsd:attribute name="CartridgeId" type="GenBindCartridgeIdType" use="required"/>
+	<xsd:attribute name="ItemId" type="GenBindItemIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenFileIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GenFileTenantIdType" use="required"/>
+	<xsd:attribute name="CartridgeId" type="GenFileCartridgeIdType" use="required"/>
+	<xsd:attribute name="ItemId" type="GenFileItemIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenItemIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GenItemTenantIdType" use="required"/>
+	<xsd:attribute name="CartridgeId" type="GenItemCartridgeIdType" use="required"/>
+	<xsd:attribute name="ItemId" type="GenItemItemIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenIteratorIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GenIteratorTenantIdType" use="required"/>
+	<xsd:attribute name="CartridgeId" type="GenIteratorCartridgeIdType" use="required"/>
+	<xsd:attribute name="ItemId" type="GenIteratorItemIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenReferenceIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GenReferenceTenantIdType" use="required"/>
+	<xsd:attribute name="CartridgeId" type="GenReferenceCartridgeIdType" use="required"/>
+	<xsd:attribute name="ItemId" type="GenReferenceItemIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenRuleIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GenRuleTenantIdType" use="required"/>
+	<xsd:attribute name="CartridgeId" type="GenRuleCartridgeIdType" use="required"/>
+	<xsd:attribute name="ItemId" type="GenRuleItemIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenTruncIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="GenTruncTenantIdType" use="required"/>
+	<xsd:attribute name="CartridgeId" type="GenTruncCartridgeIdType" use="required"/>
+	<xsd:attribute name="ItemId" type="GenTruncItemIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="HostNodeIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="ClusterId" type="HostNodeClusterIdType" use="required"/>
+	<xsd:attribute name="HostNodeId" type="HostNodeHostNodeIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="RuleCartIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="RuleCartTenantIdType" use="required"/>
+	<xsd:attribute name="Id" type="RuleCartIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="RuleTypeIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="Id" type="RuleTypeIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecAppIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="ClusterId" type="SecAppClusterIdType" use="required"/>
+	<xsd:attribute name="SecAppId" type="SecAppSecAppIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecDeviceIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="SecUserId" type="SecDeviceSecUserIdType" use="required"/>
+	<xsd:attribute name="DevName" type="SecDeviceDevNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecFormIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="ClusterId" type="SecFormClusterIdType" use="required"/>
+	<xsd:attribute name="SecFormId" type="SecFormSecFormIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGroupIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="ClusterId" type="SecGroupClusterIdType" use="required"/>
+	<xsd:attribute name="SecGroupId" type="SecGroupSecGroupIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGroupFormIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="ClusterId" type="SecGroupFormClusterIdType" use="required"/>
+	<xsd:attribute name="SecGroupFormId" type="SecGroupFormSecGroupFormIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGrpIncIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="ClusterId" type="SecGrpIncClusterIdType" use="required"/>
+	<xsd:attribute name="SecGrpIncId" type="SecGrpIncSecGrpIncIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGrpMembIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="ClusterId" type="SecGrpMembClusterIdType" use="required"/>
+	<xsd:attribute name="SecGrpMembId" type="SecGrpMembSecGrpMembIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecSessionIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="SecSessionId" type="SecSessionSecSessionIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecUserIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="SecUserId" type="SecUserSecUserIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SysClusterIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="SingletonId" type="SysClusterSingletonIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="TSecGroupIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="TSecGroupTenantIdType" use="required"/>
+	<xsd:attribute name="TSecGroupId" type="TSecGroupTSecGroupIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="TSecGrpIncIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="TSecGrpIncTenantIdType" use="required"/>
+	<xsd:attribute name="TSecGrpIncId" type="TSecGrpIncTSecGrpIncIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="TSecGrpMembIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="TenantId" type="TSecGrpMembTenantIdType" use="required"/>
+	<xsd:attribute name="TSecGrpMembId" type="TSecGrpMembTSecGrpMembIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="TenantIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="Id" type="TenantIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="ToolIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="Id" type="ToolIdType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="ToolSetIdIdxType" mixed="true">
+	<xsd:sequence>
+	</xsd:sequence>
+	<xsd:attribute name="Id" type="ToolSetIdType" use="required"/>
+</xsd:complexType>
+
+<!-- ************************************************************************
+ *
+ *	Schema Table Object Types
+ *
+ **************************************************************************-->
+
+<xsd:complexType name="ClusterObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="HostNode" type="HostNodeObjType" />
+			<xsd:element name="Tenant" type="TenantObjType" />
+			<xsd:element name="SecApp" type="SecAppObjType" />
+			<xsd:element name="SecGroup" type="SecGroupObjType" />
+			<xsd:element name="SysCluster" type="SysClusterObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="FullDomName" type="ClusterFullDomNameType" use="required"/>
+	<xsd:attribute name="Description" type="ClusterDescriptionType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="DefClassObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="DefClassNameType" use="required"/>
+	<xsd:attribute name="BaseDefClass" type="xsd:string" use="optional"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelCacheObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="CacheName" type="GelCacheCacheNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelInstructionObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="SourceText" type="GelInstructionSourceTextType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GelIteratorObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="IteratorName" type="GelIteratorIteratorNameType" use="required"/>
+			<xsd:attribute name="ExpandBefore" type="GelIteratorExpandBeforeType" use="optional"/>
+			<xsd:attribute name="ExpandFirst" type="GelIteratorExpandFirstType" use="optional"/>
+			<xsd:attribute name="ExpandEach" type="GelIteratorExpandEachType" use="required"/>
+			<xsd:attribute name="ExpandLast" type="GelIteratorExpandLastType" use="optional"/>
+			<xsd:attribute name="ExpandLone" type="GelIteratorExpandLoneType" use="optional"/>
+			<xsd:attribute name="ExpandEmpty" type="GelIteratorExpandEmptyType" use="optional"/>
+			<xsd:attribute name="ExpandAfter" type="GelIteratorExpandAfterType" use="optional"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelSpreadObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="IteratorName" type="GelSpreadIteratorNameType" use="required"/>
+			<xsd:attribute name="ExpandBetween" type="GelSpreadExpandBetweenType" use="optional"/>
+			<xsd:attribute name="ExpandBefore" type="GelSpreadExpandBeforeType" use="optional"/>
+			<xsd:attribute name="ExpandFirst" type="GelSpreadExpandFirstType" use="optional"/>
+			<xsd:attribute name="ExpandEach" type="GelSpreadExpandEachType" use="required"/>
+			<xsd:attribute name="ExpandLast" type="GelSpreadExpandLastType" use="optional"/>
+			<xsd:attribute name="ExpandLone" type="GelSpreadExpandLoneType" use="optional"/>
+			<xsd:attribute name="ExpandEmpty" type="GelSpreadExpandEmptyType" use="optional"/>
+			<xsd:attribute name="ExpandAfter" type="GelSpreadExpandAfterType" use="optional"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelPopObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="GoalTypeName" type="GelPopGoalTypeNameType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelPrefixLineObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="PrefixName" type="GelPrefixLinePrefixNameType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelReferenceObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="ReferenceName" type="GelReferenceReferenceNameType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelCallObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelSequenceObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelExecutableObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelSequenceObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="GenItemId" type="GelExecutableGenItemIdType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelSwitchObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="ValueExpansion" type="GelSwitchValueExpansionType" use="required"/>
+			<xsd:attribute name="NilExpansion" type="GelSwitchNilExpansionType" use="optional"/>
+			<xsd:attribute name="EmptyExpansion" type="GelSwitchEmptyExpansionType" use="optional"/>
+			<xsd:attribute name="DefaultExpansion" type="GelSwitchDefaultExpansionType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelBoilerplateObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelErrorObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelBoilerplateObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelBuiltinObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelConstrainObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="HardConstraint" type="GelConstrainHardConstraintType" use="optional"/>
+			<xsd:attribute name="ConstrainingName" type="GelConstrainConstrainingNameType" use="optional"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelCounterObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="CounterName" type="GelCounterCounterNameType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelExpansionObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="MacroName" type="GelExpansionMacroNameType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelModifierObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GelInstructionObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GelSwitchLimbObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="LimbExpansion" type="GelSwitchLimbLimbExpansionType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenItemObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="GenItemNameType" use="required"/>
+	<xsd:attribute name="GelExecutableTenantId" type="GenItemGelExecutableTenantIdType" use="optional"/>
+	<xsd:attribute name="GelExecutableGelCacheId" type="GenItemGelExecutableGelCacheIdType" use="optional"/>
+	<xsd:attribute name="GelExecutableId" type="GenItemGelExecutableIdType" use="optional"/>
+	<xsd:attribute name="RuleType" type="xsd:string" use="required"/>
+	<xsd:attribute name="ToolSet" type="xsd:string" use="required"/>
+	<xsd:attribute name="ScopeDef" type="xsd:string" use="optional"/>
+	<xsd:attribute name="GenDef" type="xsd:string" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="GenIteratorObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GenItemObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GenReferenceObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GenItemObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GenRuleObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GenItemObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="DefinedNear" type="GenRuleDefinedNearType" use="required"/>
+			<xsd:attribute name="Body" type="GenRuleBodyType" use="required"/>
+			<xsd:attribute name="BodyTenantId" type="GenRuleBodyTenantIdType" use="optional"/>
+			<xsd:attribute name="BodyGelCacheId" type="GenRuleBodyGelCacheIdType" use="optional"/>
+			<xsd:attribute name="BodyGelId" type="GenRuleBodyGelIdType" use="optional"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GenTruncObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GenRuleObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="TruncateAt" type="GenTruncTruncateAtType" use="required"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GenFileObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GenRuleObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:attribute name="GenerateOnce" type="GenFileGenerateOnceType" use="optional"/>
+			<xsd:attribute name="SourceBundle" type="GenFileSourceBundleType" use="optional"/>
+			<xsd:attribute name="SourceBundleTenantId" type="GenFileSourceBundleTenantIdType" use="optional"/>
+			<xsd:attribute name="SourceBundleGelCacheId" type="GenFileSourceBundleGelCacheIdType" use="optional"/>
+			<xsd:attribute name="SourceBundleGelId" type="GenFileSourceBundleGelIdType" use="optional"/>
+			<xsd:attribute name="ModuleName" type="GenFileModuleNameType" use="optional"/>
+			<xsd:attribute name="ModuleNameTenantId" type="GenFileModuleNameTenantIdType" use="optional"/>
+			<xsd:attribute name="ModuleNameGelCacheId" type="GenFileModuleNameGelCacheIdType" use="optional"/>
+			<xsd:attribute name="ModuleNameGelId" type="GenFileModuleNameGelIdType" use="optional"/>
+			<xsd:attribute name="BasePackageName" type="GenFileBasePackageNameType" use="optional"/>
+			<xsd:attribute name="BasePackageTenantId" type="GenFileBasePackageTenantIdType" use="optional"/>
+			<xsd:attribute name="BasePackageGelCacheId" type="GenFileBasePackageGelCacheIdType" use="optional"/>
+			<xsd:attribute name="BasePackageGelId" type="GenFileBasePackageGelIdType" use="optional"/>
+			<xsd:attribute name="SubPackageName" type="GenFileSubPackageNameType" use="optional"/>
+			<xsd:attribute name="SubPackageTenantId" type="GenFileSubPackageTenantIdType" use="optional"/>
+			<xsd:attribute name="SubPackageGelCacheId" type="GenFileSubPackageGelCacheIdType" use="optional"/>
+			<xsd:attribute name="SubPackageGelId" type="GenFileSubPackageGelIdType" use="optional"/>
+			<xsd:attribute name="ExpansionClassName" type="GenFileExpansionClassNameType" use="optional"/>
+			<xsd:attribute name="ExpansionClassNameTenantId" type="GenFileExpansionClassNameTenantIdType" use="optional"/>
+			<xsd:attribute name="ExpansionClassNameGelCacheId" type="GenFileExpansionClassNameGelCacheIdType" use="optional"/>
+			<xsd:attribute name="ExpansionClassNameGelId" type="GenFileExpansionClassNameGelIdType" use="optional"/>
+			<xsd:attribute name="ExpansionKeyName" type="GenFileExpansionKeyNameType" use="optional"/>
+			<xsd:attribute name="ExpansionKeyNameTenantId" type="GenFileExpansionKeyNameTenantIdType" use="optional"/>
+			<xsd:attribute name="ExpansionKeyNameGelCacheId" type="GenFileExpansionKeyNameGelCacheIdType" use="optional"/>
+			<xsd:attribute name="ExpansionKeyNameGelId" type="GenFileExpansionKeyNameGelIdType" use="optional"/>
+			<xsd:attribute name="ExpansionFileName" type="GenFileExpansionFileNameType" use="optional"/>
+			<xsd:attribute name="ExpansionFileNameTenantId" type="GenFileExpansionFileNameTenantIdType" use="optional"/>
+			<xsd:attribute name="ExpansionFileNameGelCacheId" type="GenFileExpansionFileNameGelCacheIdType" use="optional"/>
+			<xsd:attribute name="ExpansionFileNameGelId" type="GenFileExpansionFileNameGelIdType" use="optional"/>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="GenBindObjType" mixed="true">
+	<xsd:complexContent>
+		<xsd:extension base="GenItemObjType">
+			<xsd:sequence>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				</xsd:choice>
+			</xsd:sequence>
+		</xsd:extension>
+	</xsd:complexContent>
+</xsd:complexType>
+
+<xsd:complexType name="HostNodeObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Description" type="HostNodeDescriptionType" use="required"/>
+	<xsd:attribute name="HostName" type="HostNodeHostNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="RuleCartObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="GenItem" type="GenItemObjType" />
+			<xsd:element name="GenIterator" type="GenIteratorObjType" />
+			<xsd:element name="GenReference" type="GenReferenceObjType" />
+			<xsd:element name="GenRule" type="GenRuleObjType" />
+			<xsd:element name="GenTrunc" type="GenTruncObjType" />
+			<xsd:element name="GenFile" type="GenFileObjType" />
+			<xsd:element name="GenBind" type="GenBindObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="RuleCartNameType" use="required"/>
+	<xsd:attribute name="Descr" type="RuleCartDescrType" use="optional"/>
+	<xsd:attribute name="RevisionString" type="RuleCartRevisionStringType" use="optional"/>
+</xsd:complexType>
+
+<xsd:complexType name="RuleTypeObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="RuleTypeNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecAppObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="SecForm" type="SecFormObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="JEEMountName" type="SecAppJEEMountNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecDeviceObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="PubKey" type="SecDevicePubKeyType" use="optional"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecFormObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="JEEServletMapName" type="SecFormJEEServletMapNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGroupObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="SecGrpInc" type="SecGrpIncObjType" />
+			<xsd:element name="SecGrpMemb" type="SecGrpMembObjType" />
+			<xsd:element name="SecGroupForm" type="SecGroupFormObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="SecGroupNameType" use="required"/>
+	<xsd:attribute name="IsVisible" type="SecGroupIsVisibleType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGroupFormObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="App" type="xsd:string" use="required"/>
+	<xsd:attribute name="Form" type="xsd:string" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGrpIncObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="SubGroup" type="xsd:string" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecGrpMembObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="User" type="xsd:string" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecSessionObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="SecDevName" type="SecSessionSecDevNameType" use="optional"/>
+	<xsd:attribute name="Start" type="SecSessionStartType" use="required"/>
+	<xsd:attribute name="Finish" type="SecSessionFinishType" use="optional"/>
+	<xsd:attribute name="SecProxy" type="xsd:string" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="SecUserObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="SecDevice" type="SecDeviceObjType" />
+			<xsd:element name="SecSession" type="SecSessionObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="LoginId" type="SecUserLoginIdType" use="required"/>
+	<xsd:attribute name="EMailAddress" type="SecUserEMailAddressType" use="required"/>
+	<xsd:attribute name="EMailConfirmUuid" type="SecUserEMailConfirmUuidType" use="optional"/>
+	<xsd:attribute name="PasswordHash" type="SecUserPasswordHashType" use="required"/>
+	<xsd:attribute name="PasswordResetUuid" type="SecUserPasswordResetUuidType" use="optional"/>
+	<xsd:attribute name="DefDev" type="xsd:string" use="optional"/>
+</xsd:complexType>
+
+<xsd:complexType name="SysClusterObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+</xsd:complexType>
+
+<xsd:complexType name="TSecGroupObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="TSecGrpInc" type="TSecGrpIncObjType" />
+			<xsd:element name="TSecGrpMemb" type="TSecGrpMembObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="TSecGroupNameType" use="required"/>
+	<xsd:attribute name="IsVisible" type="TSecGroupIsVisibleType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="TSecGrpIncObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="SubGroup" type="xsd:string" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="TSecGrpMembObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="User" type="xsd:string" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="TenantObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="TSecGroup" type="TSecGroupObjType" />
+			<xsd:element name="RuleCart" type="RuleCartObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="TenantName" type="TenantTenantNameType" use="required"/>
+</xsd:complexType>
+
+<xsd:complexType name="ToolObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="ToolNameType" use="required"/>
+	<xsd:attribute name="IsSupported" type="ToolIsSupportedType" use="required"/>
+	<xsd:attribute name="Replaces" type="xsd:string" use="optional"/>
+</xsd:complexType>
+
+<xsd:complexType name="ToolSetObjType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+		</xsd:choice>
+	</xsd:sequence>
+	<xsd:attribute name="Name" type="ToolSetNameType" use="required"/>
+	<xsd:attribute name="Descr" type="ToolSetDescrType" use="optional"/>
+	<xsd:attribute name="RevisionString" type="ToolSetRevisionStringType" use="optional"/>
+	<xsd:attribute name="IsSupported" type="ToolSetIsSupportedType" use="required"/>
+	<xsd:attribute name="Generate" type="ToolSetGenerateType" use="required"/>
+	<xsd:attribute name="Tool0" type="xsd:string" use="required"/>
+	<xsd:attribute name="Tool1" type="xsd:string" use="optional"/>
+	<xsd:attribute name="Tool2" type="xsd:string" use="optional"/>
+	<xsd:attribute name="Tool3" type="xsd:string" use="optional"/>
+	<xsd:attribute name="Tool4" type="xsd:string" use="optional"/>
+	<xsd:attribute name="Tool5" type="xsd:string" use="optional"/>
+	<xsd:attribute name="Tool6" type="xsd:string" use="optional"/>
+	<xsd:attribute name="Tool7" type="xsd:string" use="optional"/>
+</xsd:complexType>
+
+<!-- ************************************************************************
+ *
+ *	Schema Root Document
+ *
+ **************************************************************************-->
+
+<xsd:complexType name="GiKbType" mixed="true">
+	<xsd:sequence>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element name="Cluster" type="ClusterObjType" />
+			<xsd:element name="DefClass" type="DefClassObjType" />
+			<xsd:element name="GelCache" type="GelCacheObjType" />
+			<xsd:element name="GelSwitchLimb" type="GelSwitchLimbObjType" />
+			<xsd:element name="RuleType" type="RuleTypeObjType" />
+			<xsd:element name="SecUser" type="SecUserObjType" />
+			<xsd:element name="Tool" type="ToolObjType" />
+			<xsd:element name="ToolSet" type="ToolSetObjType" />
+		</xsd:choice>
+	</xsd:sequence>
+</xsd:complexType>
+
+<xsd:element name="GiKb" type="GiKbType" />
+
+</xsd:schema>

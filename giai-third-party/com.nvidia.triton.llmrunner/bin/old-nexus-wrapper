@@ -1,0 +1,14 @@
+#!/bin/bash
+export CLIARGS=$*
+echo $CLIARGS
+export NEXUS_HOME=/opt/nexus-3.90.1-01
+export PATH=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/bin:$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/lib:$NEXUS_HOME/bin:$HOME/bin:/usr/sbin:$PATH
+export JAVA_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10
+export JDK_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10
+export JAVA="$JDK_HOME/bin/java"
+export JAVAC="$JDK_HOME/bin/javac"
+#export NEXUS_DATASTORE_NEXUS_JDBCURL='jdbc:postgresql://mcf.markhome.server:5432/nexus'
+#export NEXUS_DATASTORE_NEXUS_USERNAME=nexus
+#export NEXUS_DATASTORE_NEXUS_PASSWORD='nexus'
+export PATH=$JDK_HOME/bin:$JDK_HOME/lib:$NEXUS_HOME/bin:$HOME/bin:/usr/sbin:$PATH
+$NEXUS_HOME/bin/nexus $CLIARGS
