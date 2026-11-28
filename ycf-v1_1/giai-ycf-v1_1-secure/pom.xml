@@ -44,13 +44,13 @@
 		<url>https://github.com/msobkow/server.markhome.giai/giai-ycf/v3_1/secure/</url>
 		<project.url>https://msobkow.github.io/giai-ycf/v3_1/secure/</project.url>
 		<project.scm.url>https://github.com/msobkow/server.markhome.giai.git</project.scm.url>
-		<project.build.outputTimestamp>202611240000</project.build.outputTimestamp>
+		<project.build.outputTimestamp>202612010000</project.build.outputTimestamp>
 		<package.mainClass>server.markhome.giai.ycf.v3_1.secure.GiAILibEntry</package.mainClass>
 		<package.testMainClass>server.markhome.giai.ycf.v3_1.secure.testGiAILibEntry</package.testMainClass>
-		<giai.version>1.1.42-alpha20-202611240000</giai.version>
+		<giai.version>1.1.42-alpha20-202612010000</giai.version>
 		<commons.rc.version>alpha17</commons.rc.version>
 		<giai.rc.version>alpha17</giai.rc.version>
-		<ycf.giai.version>1.1.42-alpha20-202611240000</ycf.giai.version>
+		<ycf.giai.version>1.1.42-alpha20-202612010000</ycf.giai.version>
 		<ycf.giai.rc.version>alpha17</ycf.giai.rc.version>
 		<v3_1.ycf.giai.version>3.1.42-alpha20-202611240000</v3_1.ycf.giai.version>
 		<v3_1.ycf.giai.rc.version>alpha17</v3_1.ycf.giai.rc.version>

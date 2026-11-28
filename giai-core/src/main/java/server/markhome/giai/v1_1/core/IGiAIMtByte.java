@@ -1,12 +1,12 @@
 /*
- *	server.markhome.giai - Guided Intelligence Architecture Implementation v1.1 Core Services
+ *	server.markhome.giai - Guided Intelligence Architecture Implementation v1.1 Core Services - giai-core
  *	
  *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
  *	
- *	The core foundation library CFLib is Licensed under the GNU Library General Public License, Version 3.0 or later; all other modules are Licensed under
- *	the GNU General Public License, Version 3.0 or later, or under a Commercial License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com
- *	and negotiating terms to cover your legal requirements for your product and tool development plans, arrange payment using Canadian legal currency transfer
- *	facilities, and receive your customized Commercial License granting permission to extend and enhance the GNU GPL 3.0 or later licensed code base.
+ *	The core foundation library is Licensed under the GNU Library General Public License, Version 3.0 or later with classpath exception, or under a Commercial
+ *	License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product
+ *	and tool development plans, arrange payment using Canadian legal currency transfer facilities, and receive your customized Commercial License granting permission
+ *	to extend and enhance the GNU GPL 3.0 or later licensed code base that comprises giai-core.
  *	
  *	In the event that you purchase a Commercial Development License, your License will be terminated if your organization distributes the application source
  *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate
@@ -33,7 +33,7 @@
  *	but do not actually grant any permissions to your organization as they have not yet been negotiated for, paid for, or delivered to your organization; they are
  *	only examples of what permissions the Commercial Licenses grant.
  *	
- *	You may obtain a copy of the Open Source Licenses supported at:
+ *	You may obtain a copy of the Library General Public License at:
  *	
  *	    http://gnu.org/
  *	
@@ -42,11 +42,14 @@
  *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
  *	and limitations under the Licenses.
  *	
- *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen
- *	Sobkow for a commercial license at mark.sobkow@gmail.com.
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow
+ *	for a commercial license at mark.sobkow@gmail.com.
  *	
  *	SPDX-License-Identifier: LGPL-3.0-or-later
- *	SPDX-License-Identifier: GPL-3.0-or-later
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
  */
 
 package server.markhome.giai.v1_1.core;
@@ -77,12 +80,12 @@ public interface IGiAIMtBoolean extends JSObject {
 	 *	@return The service singleton.
 	 */
 	@JSExport
-	public static IGiAIMtBoolean getService() {
-		IGiAIMtBoolean ref = ((IGiAIMtBoolean)(singleton.get()));
+	public static IGiAIMtByte getService() {
+		IGiAIMtByte ref = ((IGiAIMtByte)(singleton.get()));
 		if (ref == null) {
-			ref = new GiAIMtBoolean();
+			ref = new GiAIMtByte();
 			singleton.set(null, ref);
-			ref = ((IGiAIMtBoolean)(singleton.get()));
+			ref = ((IGiAIMtByte)(singleton.get()));
 		}
 		return(ref);
 	}
@@ -90,7 +93,7 @@ public interface IGiAIMtBoolean extends JSObject {
 	/**
 	 *	The LibEntry object for a package always defines the OIDs for the package.
 	 */
-	public static final long GiAIMTBOOLEAN_OID = IGiAIAnyObj.MtBooleanOid;
+	public static final long GiAIMTBYTE_OID = IGiAIAnyObj.MtByteOid;
 
 	/**
 	 *	Get the Oid value that implementations return to identify their class.  Note that you cannot count on an interface always returning the same Oid; only concrete implementations will return the same Oid values. Oids are unique in the runtime; one per instantiable class and a minimum of one per interface.
@@ -99,7 +102,7 @@ public interface IGiAIMtBoolean extends JSObject {
 	 */
 	@JSExport
 	public static long getOid() {
-		return(GiAIMTBOOLEAN_OID);
+		return(GiAIMTBYTE_OID);
 	}
 
 	/**
@@ -108,17 +111,17 @@ public interface IGiAIMtBoolean extends JSObject {
 	 *	@return An instance that provides the service method implementations.
 	 */
 	@JSExport
-	public IGiAIMtBoolean getInstance();
+	public IGiAIMtByte getInstance();
 
 	/**
 	 *	Get an instance that provides the service method implementations specifying the initial Boolean value.
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtBoolean instance that provides the service method implementations.
+	 *	@return The IGiAIMtByte instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtBoolean getInstance(boolean initValue);
+	 public IGiAIMtByte getInstance(byte initValue);
 
 	/**
 	 *	Get the value this instance currently references.
@@ -126,7 +129,7 @@ public interface IGiAIMtBoolean extends JSObject {
 	 *	@return The currently referenced value.
 	 */
 	@JSProperty
-	public boolean get();
+	public byte get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -137,5 +140,5 @@ public interface IGiAIMtBoolean extends JSObject {
 	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
 	 */
 	@JSProperty
-	public boolean[] set(boolean expected, boolean value);
+	public byte set(byte expected, byte value);
 }

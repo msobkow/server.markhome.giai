@@ -1,16 +1,11 @@
-server.markhome.giai/giai-core Guided Intelligence Architecture Implementation GiAI v1.1 Core Services and Implementation
+server.markhome.giai - Guided Intelligence Architecture Implementation v1.1 Core Services - giai-core
 
 Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
 
-These files are part of the Guided Intelligence Architecture Implementation Project GiAI v1.1.42 tool used to produce the data storage repositories
-that GiAI uses to track and manage world-state information.  The tool produces Java JDK 25 compatible source code with attention to the restrictions
-imposed by TeaVM to also produce support for JavaScript based clients.  In the future, there are plans to also produce source code for Rust, but only
-the base directory for the Rust code exists so far. Before Rust can be produced, giai-core needs to be migrated and cross-compiled under Rust.
-
-The core foundation library CFLib is Licensed under the GNU Library General Public License, Version 3.0 or later; all other modules are Licensed under
-the GNU General Public License, Version 3.0 or later, or under a Commercial License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com
-and negotiating terms to cover your legal requirements for your product and tool development plans, arrange payment using Canadian legal currency transfer
-facilities, and receive your customized Commercial License granting permission to extend and enhance the GNU GPL 3.0 or later licensed code base.
+The core foundation library is Licensed under the GNU Library General Public License, Version 3.0 or later with classpath exception, or under a Commercial
+License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product
+and tool development plans, arrange payment using Canadian legal currency transfer facilities, and receive your customized Commercial License granting permission
+to extend and enhance the GNU GPL 3.0 or later licensed code base that comprises giai-core.
 
 In the event that you purchase a Commercial Development License, your License will be terminated if your organization distributes the application source
 code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate
@@ -37,7 +32,7 @@ this module of application code or configuration and driver data.
 but do not actually grant any permissions to your organization as they have not yet been negotiated for, paid for, or delivered to your organization; they are
 only examples of what permissions the Commercial Licenses grant.
 
-You may obtain a copy of the Open Source Licenses supported at:
+You may obtain a copy of the Library General Public License at:
 
     http://gnu.org/
 
@@ -46,8 +41,11 @@ either express or implied, unless required by International Law and Treaty Agree
 Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
 and limitations under the Licenses.
 
-If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen
-Sobkow for a commercial license at mark.sobkow@gmail.com.
+If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow
+for a commercial license at mark.sobkow@gmail.com.
 
 SPDX-License-Identifier: LGPL-3.0-or-later
-SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
