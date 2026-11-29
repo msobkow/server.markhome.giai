@@ -105,9 +105,9 @@ public interface IGiAILibEntry extends IGiAIAnyObj {
 	 *
 	 *	Implementations should define a public static final constant string prefixed by the uppercase library name matching the following signature:
 	 *
-	 *	<i>public static final String GiAI_LIB_PARENT_VERSION = "3.1.42-20260918";</i>
+	 *	<i>public static final String GiAI_LIB_PARENT_VERSION = "1.1.42-alpha20-202611290000";</i>
 	 */
-	public static final String GiAI_LIB_PARENT_VERSION = "3.1.42-20260918";
+	public static final String GiAI_LIB_PARENT_VERSION = "1.1.42-alpha20-20261129000";
 
 	/**
 	 *	The public resource name for this library.

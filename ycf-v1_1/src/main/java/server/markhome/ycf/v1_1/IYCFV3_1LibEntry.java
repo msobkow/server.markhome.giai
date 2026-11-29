@@ -53,18 +53,18 @@ public final interface IYCFV3_1LibEntry extends JSObject {
 	 *
 	 *	Implementations should define a public static final constant string prefixed by the uppercase library name matching the following signature:
 	 *
-	 *	<tt>public static final String YCF_LIB_PARENT_VERSION = "3.1.42-20260930";</tt>
+	 *	<tt>public static final String YCF_LIB_PARENT_VERSION = "1.1.42-alpha20-202611290000";</tt>
 	 */
-	public static final String YCF_LIB_PARENT_VERSION = "3.1.42-20260930";
+	public static final String YCF_LIB_PARENT_VERSION = "1.1.42-alpha20-202611290000";
 
 	/**
 	 *	The public resource name for this library.
 	 *
 	 *	Implementations should define a public static final constant string prefixed by the uppercase library name matching the following signature:
 	 *
-	 *	<tt>public static final String YCF_LIB_NAME = IYCF_LIB_PARENT_NAME + ".v3_1";</tt>
+	 *	<tt>public static final String YCF_LIB_NAME = IYCF_LIB_PARENT_NAME + ".v1_1";</tt>
 	 */
-	public static final String YCF_LIB_NAME = IYCF_LIB_PARENT_NAME + ".v3_1";
+	public static final String YCF_LIB_NAME = IYCF_LIB_PARENT_NAME + ".v1_1";
 
 	/**
 	 *	The public version string for this library.

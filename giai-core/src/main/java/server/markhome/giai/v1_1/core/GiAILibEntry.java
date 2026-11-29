@@ -79,9 +79,9 @@ public final class GiAILibEntry implements IGiAILibEntry {
 	 *
 	 *	Implementations should define a public static final constant string prefixed by the uppercase library name matching the following signature:
 	 *
-	 *	<tt>public static final String GiAI_LIB_PARENT_VERSION = "3.1.42-20260918";</tt>
+	 *	<tt>public static final String GiAI_LIB_PARENT_VERSION = "1.1.42-alpha20-202611290000";</tt>
 	 */
-	public static final String GiAI_LIB_PARENT_VERSION = "3.1.42-20260918";
+	public static final String GiAI_LIB_PARENT_VERSION = "1.1.42-alpha20-202611290000";
 
 	/**
 	 *	The public resource name for this library.
