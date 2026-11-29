@@ -1,28 +1,37 @@
 // Description: Java 25 Protected Table Object interface for SecureProt.
 
 /*
- *	server.markhome.giai.Secure
+ *	server.markhome.giai.BusModel
  *
  *	Copyright (c) 2016-2027 Mark Stephen Sobkow
  *	
- *	Guided Intelligence Architecture Implementation 1.1 Secure - Security Services
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow mark.sobkow@gmail.com
+ *	Copyright 2016-2027 Mark Stephen Sobkow
  *	
- *	These files are part of Guided Intelligence Architecture Implementation Security Services.
+ *	This file is part of the Yorkton Code Fractal Business Model.
  *	
- *	Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- *	file except in compliance with the License.  You may obtain a copy of the License at
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
+ *	is available under dual commercial license from Mark Stephen Sobkow, or under the terms
+ *	of the GNU General Public License, Version 3 or later with classpath exception.
  *	
- *	http://www.apache.org/licenses/LICENSE-2.0
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	free software: you can redistribute it and/or modify it under the terms of the GNU General
+ *	Public License as published by the Free Software Foundation, either version 3 of the License, or
+ *	(at your option) any later version.
  *	
- *	Yorkton Code Fractal Security Services is distributed in the hope that it will be useful,
- *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
- *	or FITNESS FOR A PARTICULAR PURPOSE express or implied unless required by
- *	Canadian Software Standards or International Law or Treaties.
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+ *	the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE express or
+ *	implied unless required by Canadian Software Standards or International Law and Treaties.
  *	
- *	See the License for the specific language governing permissions and limitations under
- *	the License.
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model.
+ *	If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes, or integrate
+ *	it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mark.sobkow@gmail.com
  *	
  */
 
@@ -38,7 +47,11 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.secureprot.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.internet.internetpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface ISecureProtSecClusRoleTableObj

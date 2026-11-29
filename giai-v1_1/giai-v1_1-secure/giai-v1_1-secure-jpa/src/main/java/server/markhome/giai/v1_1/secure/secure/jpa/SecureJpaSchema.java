@@ -1,28 +1,37 @@
 // Description: Java 25 JPA implementation of a Secure schema.
 
 /*
- *	server.markhome.giai.Secure
+ *	server.markhome.giai.BusModel
  *
  *	Copyright (c) 2016-2027 Mark Stephen Sobkow
  *	
- *	Guided Intelligence Architecture Implementation 1.1 Secure - Security Services
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow mark.sobkow@gmail.com
+ *	Copyright 2016-2027 Mark Stephen Sobkow
  *	
- *	These files are part of Guided Intelligence Architecture Implementation Security Services.
+ *	This file is part of the Yorkton Code Fractal Business Model.
  *	
- *	Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- *	file except in compliance with the License.  You may obtain a copy of the License at
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
+ *	is available under dual commercial license from Mark Stephen Sobkow, or under the terms
+ *	of the GNU General Public License, Version 3 or later with classpath exception.
  *	
- *	http://www.apache.org/licenses/LICENSE-2.0
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	free software: you can redistribute it and/or modify it under the terms of the GNU General
+ *	Public License as published by the Free Software Foundation, either version 3 of the License, or
+ *	(at your option) any later version.
  *	
- *	Yorkton Code Fractal Security Services is distributed in the hope that it will be useful,
- *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
- *	or FITNESS FOR A PARTICULAR PURPOSE express or implied unless required by
- *	Canadian Software Standards or International Law or Treaties.
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+ *	the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE express or
+ *	implied unless required by Canadian Software Standards or International Law and Treaties.
  *	
- *	See the License for the specific language governing permissions and limitations under
- *	the License.
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model.
+ *	If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes, or integrate
+ *	it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mark.sobkow@gmail.com
  *	
  */
 
@@ -49,11 +58,25 @@ import server.markhome.cf.Inz;
 import server.markhome.cf.CFXmlUtil;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.internet.internetpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.secure.secure.*;
+import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.secure.secure.*;
+import server.markhome.giai.v1_1.secure.secure.jpa.*;
+import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.internet.internetpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.SecureJpaHooksSchema;
 
+import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffSchema;
+import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffFactoryService;
+import server.markhome.giai.v1_1.internet.internet.buff.InterNetBuffSchema;
+import server.markhome.giai.v1_1.internet.internet.buff.InterNetBuffFactoryService;
 import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffSchema;
 import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffFactoryService;
 
@@ -652,15 +675,111 @@ public class SecureJpaSchema
 		return( SecureJpaSchema.getJpaHooksSchema().getSchemaService() );
 	}
 
-	public SecureJpaSchema() {
+	public BusModelJpaSchema() {
 
+		tableAtom = null;
+		tableBlobCol = null;
+		tableBlobDef = null;
+		tableBlobType = null;
+		tableBoolCol = null;
+		tableBoolDef = null;
+		tableBoolType = null;
+		tableChain = null;
+		tableClearDep = null;
+		tableClearSubDep1 = null;
+		tableClearSubDep2 = null;
+		tableClearSubDep3 = null;
+		tableClearTopDep = null;
 		tableCluster = null;
+		tableDateCol = null;
+		tableDateDef = null;
+		tableDateType = null;
+		tableDbKeyHash128Col = null;
+		tableDbKeyHash128Def = null;
+		tableDbKeyHash128Gen = null;
+		tableDbKeyHash128Type = null;
+		tableDbKeyHash160Col = null;
+		tableDbKeyHash160Def = null;
+		tableDbKeyHash160Gen = null;
+		tableDbKeyHash160Type = null;
+		tableDbKeyHash224Col = null;
+		tableDbKeyHash224Def = null;
+		tableDbKeyHash224Gen = null;
+		tableDbKeyHash224Type = null;
+		tableDbKeyHash256Col = null;
+		tableDbKeyHash256Def = null;
+		tableDbKeyHash256Gen = null;
+		tableDbKeyHash256Type = null;
+		tableDbKeyHash384Col = null;
+		tableDbKeyHash384Def = null;
+		tableDbKeyHash384Gen = null;
+		tableDbKeyHash384Type = null;
+		tableDbKeyHash512Col = null;
+		tableDbKeyHash512Def = null;
+		tableDbKeyHash512Gen = null;
+		tableDbKeyHash512Type = null;
+		tableDelDep = null;
+		tableDelSubDep1 = null;
+		tableDelSubDep2 = null;
+		tableDelSubDep3 = null;
+		tableDelTopDep = null;
+		tableDoubleCol = null;
+		tableDoubleDef = null;
+		tableDoubleType = null;
+		tableEnumDef = null;
+		tableEnumTag = null;
+		tableEnumType = null;
+		tableFloatCol = null;
+		tableFloatDef = null;
+		tableFloatType = null;
 		tableISOCcy = null;
 		tableISOCtry = null;
 		tableISOCtryCcy = null;
 		tableISOCtryLang = null;
 		tableISOLang = null;
 		tableISOTZone = null;
+		tableId16Gen = null;
+		tableId32Gen = null;
+		tableId64Gen = null;
+		tableIndex = null;
+		tableIndexCol = null;
+		tableIndexTweak = null;
+		tableInt16Col = null;
+		tableInt16Def = null;
+		tableInt16Type = null;
+		tableInt32Col = null;
+		tableInt32Def = null;
+		tableInt32Type = null;
+		tableInt64Col = null;
+		tableInt64Def = null;
+		tableInt64Type = null;
+		tableLicense = null;
+		tableMajorVersion = null;
+		tableMimeType = null;
+		tableMinorVersion = null;
+		tableNmTokenCol = null;
+		tableNmTokenDef = null;
+		tableNmTokenType = null;
+		tableNmTokensCol = null;
+		tableNmTokensDef = null;
+		tableNmTokensType = null;
+		tableNumberCol = null;
+		tableNumberDef = null;
+		tableNumberType = null;
+		tableParam = null;
+		tablePopDep = null;
+		tablePopSubDep1 = null;
+		tablePopSubDep2 = null;
+		tablePopSubDep3 = null;
+		tablePopTopDep = null;
+		tableRelation = null;
+		tableRelationCol = null;
+		tableRoleDef = null;
+		tableSchemaDef = null;
+		tableSchemaRef = null;
+		tableSchemaRole = null;
+		tableSchemaTweak = null;
+		tableScope = null;
 		tableSecClusGrp = null;
 		tableSecClusGrpMemb = null;
 		tableSecClusRole = null;
@@ -681,13 +800,68 @@ public class SecureJpaSchema
 		tableSecUserPWHistory = null;
 		tableSecUserPWReset = null;
 		tableSecUserPassword = null;
+		tableServerListFunc = null;
+		tableServerMethod = null;
+		tableServerObjFunc = null;
+		tableServerProc = null;
+		tableStringCol = null;
+		tableStringDef = null;
+		tableStringType = null;
+		tableSubProject = null;
 		tableSysCluster = null;
+		tableTZDateCol = null;
+		tableTZDateDef = null;
+		tableTZDateType = null;
+		tableTZTimeCol = null;
+		tableTZTimeDef = null;
+		tableTZTimeType = null;
+		tableTZTimestampCol = null;
+		tableTZTimestampDef = null;
+		tableTZTimestampType = null;
+		tableTable = null;
+		tableTableCol = null;
 		tableTableInfo = null;
+		tableTableTweak = null;
 		tableTenant = null;
+		tableTextCol = null;
+		tableTextDef = null;
+		tableTextType = null;
+		tableTimeCol = null;
+		tableTimeDef = null;
+		tableTimeType = null;
+		tableTimestampCol = null;
+		tableTimestampDef = null;
+		tableTimestampType = null;
+		tableTld = null;
+		tableTokenCol = null;
+		tableTokenDef = null;
+		tableTokenType = null;
+		tableTopDomain = null;
+		tableTopProject = null;
+		tableTweak = null;
+		tableUInt16Col = null;
+		tableUInt16Def = null;
+		tableUInt16Type = null;
+		tableUInt32Col = null;
+		tableUInt32Def = null;
+		tableUInt32Type = null;
+		tableUInt64Col = null;
+		tableUInt64Def = null;
+		tableUInt64Type = null;
+		tableURLProtocol = null;
+		tableUuid6Col = null;
+		tableUuid6Def = null;
+		tableUuid6Gen = null;
+		tableUuid6Type = null;
+		tableUuidCol = null;
+		tableUuidDef = null;
+		tableUuidGen = null;
+		tableUuidType = null;
+		tableValue = null;
 	}
 
 	@Override
-	public ISecureSchema newSchema() {
+	public IBusModelSchema newSchema() {
 		throw new CFMustOverrideException( getClass(), "newSchema" );
 	}
 

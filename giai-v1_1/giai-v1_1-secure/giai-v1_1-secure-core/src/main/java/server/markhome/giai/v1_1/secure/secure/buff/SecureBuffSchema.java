@@ -1,28 +1,37 @@
 // Description: Java 25 buffer implementation of a Secure schema.
 
 /*
- *	server.markhome.giai.Secure
+ *	server.markhome.giai.BusModel
  *
  *	Copyright (c) 2016-2027 Mark Stephen Sobkow
  *	
- *	Guided Intelligence Architecture Implementation 1.1 Secure - Security Services
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow mark.sobkow@gmail.com
+ *	Copyright 2016-2027 Mark Stephen Sobkow
  *	
- *	These files are part of Guided Intelligence Architecture Implementation Security Services.
+ *	This file is part of the Yorkton Code Fractal Business Model.
  *	
- *	Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- *	file except in compliance with the License.  You may obtain a copy of the License at
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
+ *	is available under dual commercial license from Mark Stephen Sobkow, or under the terms
+ *	of the GNU General Public License, Version 3 or later with classpath exception.
  *	
- *	http://www.apache.org/licenses/LICENSE-2.0
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	free software: you can redistribute it and/or modify it under the terms of the GNU General
+ *	Public License as published by the Free Software Foundation, either version 3 of the License, or
+ *	(at your option) any later version.
  *	
- *	Yorkton Code Fractal Security Services is distributed in the hope that it will be useful,
- *	but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
- *	or FITNESS FOR A PARTICULAR PURPOSE express or implied unless required by
- *	Canadian Software Standards or International Law or Treaties.
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+ *	the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE express or
+ *	implied unless required by Canadian Software Standards or International Law and Treaties.
  *	
- *	See the License for the specific language governing permissions and limitations under
- *	the License.
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model.
+ *	If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes, or integrate
+ *	it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mark.sobkow@gmail.com
  *	
  */
 
@@ -40,6 +49,10 @@ import server.markhome.cf.dbutil.*;
 import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.internet.internetpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.secure.secureprot.*;
 import server.markhome.giai.v1_1.secure.secureprotobj.*;
@@ -549,41 +562,153 @@ public class SecureBuffSchema
 		return((SecureBuffFactoryService)(SecureBuffSchema.getBuffHooksSchema().getFactoryService()));
 	}
 
-	public SecureBuffSchema() {
+	public BusModelBuffSchema() {
 
-	tableCluster = null; // new SecureBuffClusterTable();
-	tableISOCcy = null; // new SecureBuffISOCcyTable();
-	tableISOCtry = null; // new SecureBuffISOCtryTable();
-	tableISOCtryCcy = null; // new SecureBuffISOCtryCcyTable();
-	tableISOCtryLang = null; // new SecureBuffISOCtryLangTable();
-	tableISOLang = null; // new SecureBuffISOLangTable();
-	tableISOTZone = null; // new SecureBuffISOTZoneTable();
-	tableSecClusGrp = null; // new SecureBuffSecClusGrpTable();
-	tableSecClusGrpMemb = null; // new SecureBuffSecClusGrpMembTable();
-	tableSecClusRole = null; // new SecureBuffSecClusRoleTable();
-	tableSecClusRoleMemb = null; // new SecureBuffSecClusRoleMembTable();
-	tableSecSession = null; // new SecureBuffSecSessionTable();
-	tableSecSysGrp = null; // new SecureBuffSecSysGrpTable();
-	tableSecSysGrpInc = null; // new SecureBuffSecSysGrpIncTable();
-	tableSecSysGrpMemb = null; // new SecureBuffSecSysGrpMembTable();
-	tableSecSysRole = null; // new SecureBuffSecSysRoleTable();
-	tableSecSysRoleEnables = null; // new SecureBuffSecSysRoleEnablesTable();
-	tableSecSysRoleMemb = null; // new SecureBuffSecSysRoleMembTable();
-	tableSecTentGrp = null; // new SecureBuffSecTentGrpTable();
-	tableSecTentGrpMemb = null; // new SecureBuffSecTentGrpMembTable();
-	tableSecTentRole = null; // new SecureBuffSecTentRoleTable();
-	tableSecTentRoleMemb = null; // new SecureBuffSecTentRoleMembTable();
-	tableSecUser = null; // new SecureBuffSecUserTable();
-	tableSecUserEMConf = null; // new SecureBuffSecUserEMConfTable();
-	tableSecUserPWHistory = null; // new SecureBuffSecUserPWHistoryTable();
-	tableSecUserPWReset = null; // new SecureBuffSecUserPWResetTable();
-	tableSecUserPassword = null; // new SecureBuffSecUserPasswordTable();
-	tableSysCluster = null; // new SecureBuffSysClusterTable();
-	tableTableInfo = null; // new SecureBuffTableInfoTable();
-	tableTenant = null; // new SecureBuffTenantTable();
+	tableAtom = null; // new BusModelBuffAtomTable();
+	tableBlobCol = null; // new BusModelBuffBlobColTable();
+	tableBlobDef = null; // new BusModelBuffBlobDefTable();
+	tableBlobType = null; // new BusModelBuffBlobTypeTable();
+	tableBoolCol = null; // new BusModelBuffBoolColTable();
+	tableBoolDef = null; // new BusModelBuffBoolDefTable();
+	tableBoolType = null; // new BusModelBuffBoolTypeTable();
+	tableChain = null; // new BusModelBuffChainTable();
+	tableClearDep = null; // new BusModelBuffClearDepTable();
+	tableClearSubDep1 = null; // new BusModelBuffClearSubDep1Table();
+	tableClearSubDep2 = null; // new BusModelBuffClearSubDep2Table();
+	tableClearSubDep3 = null; // new BusModelBuffClearSubDep3Table();
+	tableClearTopDep = null; // new BusModelBuffClearTopDepTable();
+	tableDateCol = null; // new BusModelBuffDateColTable();
+	tableDateDef = null; // new BusModelBuffDateDefTable();
+	tableDateType = null; // new BusModelBuffDateTypeTable();
+	tableDbKeyHash128Col = null; // new BusModelBuffDbKeyHash128ColTable();
+	tableDbKeyHash128Def = null; // new BusModelBuffDbKeyHash128DefTable();
+	tableDbKeyHash128Gen = null; // new BusModelBuffDbKeyHash128GenTable();
+	tableDbKeyHash128Type = null; // new BusModelBuffDbKeyHash128TypeTable();
+	tableDbKeyHash160Col = null; // new BusModelBuffDbKeyHash160ColTable();
+	tableDbKeyHash160Def = null; // new BusModelBuffDbKeyHash160DefTable();
+	tableDbKeyHash160Gen = null; // new BusModelBuffDbKeyHash160GenTable();
+	tableDbKeyHash160Type = null; // new BusModelBuffDbKeyHash160TypeTable();
+	tableDbKeyHash224Col = null; // new BusModelBuffDbKeyHash224ColTable();
+	tableDbKeyHash224Def = null; // new BusModelBuffDbKeyHash224DefTable();
+	tableDbKeyHash224Gen = null; // new BusModelBuffDbKeyHash224GenTable();
+	tableDbKeyHash224Type = null; // new BusModelBuffDbKeyHash224TypeTable();
+	tableDbKeyHash256Col = null; // new BusModelBuffDbKeyHash256ColTable();
+	tableDbKeyHash256Def = null; // new BusModelBuffDbKeyHash256DefTable();
+	tableDbKeyHash256Gen = null; // new BusModelBuffDbKeyHash256GenTable();
+	tableDbKeyHash256Type = null; // new BusModelBuffDbKeyHash256TypeTable();
+	tableDbKeyHash384Col = null; // new BusModelBuffDbKeyHash384ColTable();
+	tableDbKeyHash384Def = null; // new BusModelBuffDbKeyHash384DefTable();
+	tableDbKeyHash384Gen = null; // new BusModelBuffDbKeyHash384GenTable();
+	tableDbKeyHash384Type = null; // new BusModelBuffDbKeyHash384TypeTable();
+	tableDbKeyHash512Col = null; // new BusModelBuffDbKeyHash512ColTable();
+	tableDbKeyHash512Def = null; // new BusModelBuffDbKeyHash512DefTable();
+	tableDbKeyHash512Gen = null; // new BusModelBuffDbKeyHash512GenTable();
+	tableDbKeyHash512Type = null; // new BusModelBuffDbKeyHash512TypeTable();
+	tableDelDep = null; // new BusModelBuffDelDepTable();
+	tableDelSubDep1 = null; // new BusModelBuffDelSubDep1Table();
+	tableDelSubDep2 = null; // new BusModelBuffDelSubDep2Table();
+	tableDelSubDep3 = null; // new BusModelBuffDelSubDep3Table();
+	tableDelTopDep = null; // new BusModelBuffDelTopDepTable();
+	tableDoubleCol = null; // new BusModelBuffDoubleColTable();
+	tableDoubleDef = null; // new BusModelBuffDoubleDefTable();
+	tableDoubleType = null; // new BusModelBuffDoubleTypeTable();
+	tableEnumDef = null; // new BusModelBuffEnumDefTable();
+	tableEnumTag = null; // new BusModelBuffEnumTagTable();
+	tableEnumType = null; // new BusModelBuffEnumTypeTable();
+	tableFloatCol = null; // new BusModelBuffFloatColTable();
+	tableFloatDef = null; // new BusModelBuffFloatDefTable();
+	tableFloatType = null; // new BusModelBuffFloatTypeTable();
+	tableId16Gen = null; // new BusModelBuffId16GenTable();
+	tableId32Gen = null; // new BusModelBuffId32GenTable();
+	tableId64Gen = null; // new BusModelBuffId64GenTable();
+	tableIndex = null; // new BusModelBuffIndexTable();
+	tableIndexCol = null; // new BusModelBuffIndexColTable();
+	tableIndexTweak = null; // new BusModelBuffIndexTweakTable();
+	tableInt16Col = null; // new BusModelBuffInt16ColTable();
+	tableInt16Def = null; // new BusModelBuffInt16DefTable();
+	tableInt16Type = null; // new BusModelBuffInt16TypeTable();
+	tableInt32Col = null; // new BusModelBuffInt32ColTable();
+	tableInt32Def = null; // new BusModelBuffInt32DefTable();
+	tableInt32Type = null; // new BusModelBuffInt32TypeTable();
+	tableInt64Col = null; // new BusModelBuffInt64ColTable();
+	tableInt64Def = null; // new BusModelBuffInt64DefTable();
+	tableInt64Type = null; // new BusModelBuffInt64TypeTable();
+	tableNmTokenCol = null; // new BusModelBuffNmTokenColTable();
+	tableNmTokenDef = null; // new BusModelBuffNmTokenDefTable();
+	tableNmTokenType = null; // new BusModelBuffNmTokenTypeTable();
+	tableNmTokensCol = null; // new BusModelBuffNmTokensColTable();
+	tableNmTokensDef = null; // new BusModelBuffNmTokensDefTable();
+	tableNmTokensType = null; // new BusModelBuffNmTokensTypeTable();
+	tableNumberCol = null; // new BusModelBuffNumberColTable();
+	tableNumberDef = null; // new BusModelBuffNumberDefTable();
+	tableNumberType = null; // new BusModelBuffNumberTypeTable();
+	tableParam = null; // new BusModelBuffParamTable();
+	tablePopDep = null; // new BusModelBuffPopDepTable();
+	tablePopSubDep1 = null; // new BusModelBuffPopSubDep1Table();
+	tablePopSubDep2 = null; // new BusModelBuffPopSubDep2Table();
+	tablePopSubDep3 = null; // new BusModelBuffPopSubDep3Table();
+	tablePopTopDep = null; // new BusModelBuffPopTopDepTable();
+	tableRelation = null; // new BusModelBuffRelationTable();
+	tableRelationCol = null; // new BusModelBuffRelationColTable();
+	tableRoleDef = null; // new BusModelBuffRoleDefTable();
+	tableSchemaDef = null; // new BusModelBuffSchemaDefTable();
+	tableSchemaRef = null; // new BusModelBuffSchemaRefTable();
+	tableSchemaRole = null; // new BusModelBuffSchemaRoleTable();
+	tableSchemaTweak = null; // new BusModelBuffSchemaTweakTable();
+	tableScope = null; // new BusModelBuffScopeTable();
+	tableServerListFunc = null; // new BusModelBuffServerListFuncTable();
+	tableServerMethod = null; // new BusModelBuffServerMethodTable();
+	tableServerObjFunc = null; // new BusModelBuffServerObjFuncTable();
+	tableServerProc = null; // new BusModelBuffServerProcTable();
+	tableStringCol = null; // new BusModelBuffStringColTable();
+	tableStringDef = null; // new BusModelBuffStringDefTable();
+	tableStringType = null; // new BusModelBuffStringTypeTable();
+	tableTZDateCol = null; // new BusModelBuffTZDateColTable();
+	tableTZDateDef = null; // new BusModelBuffTZDateDefTable();
+	tableTZDateType = null; // new BusModelBuffTZDateTypeTable();
+	tableTZTimeCol = null; // new BusModelBuffTZTimeColTable();
+	tableTZTimeDef = null; // new BusModelBuffTZTimeDefTable();
+	tableTZTimeType = null; // new BusModelBuffTZTimeTypeTable();
+	tableTZTimestampCol = null; // new BusModelBuffTZTimestampColTable();
+	tableTZTimestampDef = null; // new BusModelBuffTZTimestampDefTable();
+	tableTZTimestampType = null; // new BusModelBuffTZTimestampTypeTable();
+	tableTable = null; // new BusModelBuffTableTable();
+	tableTableCol = null; // new BusModelBuffTableColTable();
+	tableTableTweak = null; // new BusModelBuffTableTweakTable();
+	tableTextCol = null; // new BusModelBuffTextColTable();
+	tableTextDef = null; // new BusModelBuffTextDefTable();
+	tableTextType = null; // new BusModelBuffTextTypeTable();
+	tableTimeCol = null; // new BusModelBuffTimeColTable();
+	tableTimeDef = null; // new BusModelBuffTimeDefTable();
+	tableTimeType = null; // new BusModelBuffTimeTypeTable();
+	tableTimestampCol = null; // new BusModelBuffTimestampColTable();
+	tableTimestampDef = null; // new BusModelBuffTimestampDefTable();
+	tableTimestampType = null; // new BusModelBuffTimestampTypeTable();
+	tableTokenCol = null; // new BusModelBuffTokenColTable();
+	tableTokenDef = null; // new BusModelBuffTokenDefTable();
+	tableTokenType = null; // new BusModelBuffTokenTypeTable();
+	tableTweak = null; // new BusModelBuffTweakTable();
+	tableUInt16Col = null; // new BusModelBuffUInt16ColTable();
+	tableUInt16Def = null; // new BusModelBuffUInt16DefTable();
+	tableUInt16Type = null; // new BusModelBuffUInt16TypeTable();
+	tableUInt32Col = null; // new BusModelBuffUInt32ColTable();
+	tableUInt32Def = null; // new BusModelBuffUInt32DefTable();
+	tableUInt32Type = null; // new BusModelBuffUInt32TypeTable();
+	tableUInt64Col = null; // new BusModelBuffUInt64ColTable();
+	tableUInt64Def = null; // new BusModelBuffUInt64DefTable();
+	tableUInt64Type = null; // new BusModelBuffUInt64TypeTable();
+	tableUuid6Col = null; // new BusModelBuffUuid6ColTable();
+	tableUuid6Def = null; // new BusModelBuffUuid6DefTable();
+	tableUuid6Gen = null; // new BusModelBuffUuid6GenTable();
+	tableUuid6Type = null; // new BusModelBuffUuid6TypeTable();
+	tableUuidCol = null; // new BusModelBuffUuidColTable();
+	tableUuidDef = null; // new BusModelBuffUuidDefTable();
+	tableUuidGen = null; // new BusModelBuffUuidGenTable();
+	tableUuidType = null; // new BusModelBuffUuidTypeTable();
+	tableValue = null; // new BusModelBuffValueTable();
 	}
 
-	public ISecureSchema newSchema() {
+	public IBusModelSchema newSchema() {
 		throw new CFMustOverrideException( getClass(), "newSchema" );
 	}
 

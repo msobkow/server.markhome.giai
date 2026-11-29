@@ -9,7 +9,7 @@
 	<groupId>server.markhome.giai.ycf</groupId>
 	<artifactId>giai-ycf-v2_13</artifactId>
 	<name>giai-ycf-v2_13</name>
-	<version>2.13.42-alpha20-202611240000</version>
+	<version>2.13.42-alpha20-202612010000</version>
 	<description>GiAI v1.1 - Yorkton Code Fractal (YCF) v2.13</description>
 	<packaging>pom</packaging>
 
@@ -35,7 +35,7 @@
 		<giai.rc.version>alpha17</giai.rc.version>
 		<ycf.giai.version>1.1.42-alpha20-202612010000</ycf.giai.version>
 		<ycf.giai.rc.version>alpha17</ycf.giai.rc.version>
-		<v2_13.ycf.giai.version>2.13.42-alpha20-202611240000</v2_13.ycf.giai.version>
+		<v2.13.42-alpha20-202612010000</v2_13.ycf.giai.version>
 		<v2_13.ycf.giai.rc.version>alpha17</v2_13.ycf.giai.rc.version>
 		<project.build.outputTimestamp>202612010000</project.build.outputTimestamp>
 		<package.mainClass>server.markhome.giai.ycf.v2_13.YCF213LibEntry</package.mainClass>

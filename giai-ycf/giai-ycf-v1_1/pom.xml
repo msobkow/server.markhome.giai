@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd" root="true">
 	<modelVersion>4.1.0</modelVersion>
 	<artifactId>server.markhome.giai</artifactId>
-	<version>3.1.42-alpha20-202611240000</version>
+	<version>1.1.42-alpha20-202612010000</version>
 	<groupId>server.markhome</groupId>
 	<name>server.markhome.giai</name>
 	<description>Yorkton Code Fractal</description>
@@ -52,7 +52,7 @@
 		<commons.rc.version>alpha17</commons.rc.version>
 		<ycf.giai.version>1.1.42-alpha20-202612010000</ycf.giai.version>
 		<ycf.giai.rc.version>alpha17</ycf.giai.rc.version>
-		<v3_1.ycf.giai.version>3.1.42-alpha20-202611240000</v3_1.ycf.giai.version>
+		<v3_1.ycf.giai.version>1.1.42-alpha20-202612010000</v3_1.ycf.giai.version>
 		<v3_1.ycf.giai.rc.version>alpha17</v3_1.ycf.giai.rc.version>
 		<rat.skip>true</rat.skip>
 		<changes.announcementDirectory>.</changes.announcementDirectory>

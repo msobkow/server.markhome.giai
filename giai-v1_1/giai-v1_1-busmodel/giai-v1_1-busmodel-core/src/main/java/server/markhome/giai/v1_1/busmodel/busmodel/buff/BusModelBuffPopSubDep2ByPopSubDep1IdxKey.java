@@ -1,0 +1,206 @@
+// Description: Java 25 implementation of a PopSubDep2 by PopSubDep1Idx index key buffer
+
+/*
+ *	server.markhome.giai.BusModel
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
+ *	
+ *	Copyright 2016-2027 Mark Stephen Sobkow
+ *	
+ *	This file is part of the Yorkton Code Fractal Business Model.
+ *	
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model
+ *	is available under dual commercial license from Mark Stephen Sobkow, or under the terms
+ *	of the GNU General Public License, Version 3 or later with classpath exception.
+ *	
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	free software: you can redistribute it and/or modify it under the terms of the GNU General
+ *	Public License as published by the Free Software Foundation, either version 3 of the License, or
+ *	(at your option) any later version.
+ *	
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model is
+ *	distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+ *	the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE express or
+ *	implied unless required by Canadian Software Standards or International Law and Treaties.
+ *	
+ *	You should have received a copy of the GNU General Public License along with
+ *	Guided Intelligence Architecture Implementation BusModel - Business Application Model.
+ *	If not, see https://www.gnu.org/licenses/.
+ *	
+ *	If you wish to modify and use this code without publishing your changes, or integrate
+ *	it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mark.sobkow@gmail.com
+ *	
+ */
+
+package server.markhome.giai.v1_1.busmodel.busmodel.buff;
+
+import java.lang.reflect.*;
+import java.io.*;
+import java.math.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.time.*;
+import java.util.*;
+import org.apache.commons.codec.binaryCFCore64;
+import org.apache.commons.text.StringEscapeUtils;
+import server.markhome.cf.*;
+import server.markhome.cf.dbutil.*;
+import server.markhome.cf.CFXmlUtil;
+import server.markhome.giai.v1_1.secure.securepub.*;
+import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
+import server.markhome.giai.v1_1.secure.securepubobj.*;
+import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
+import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
+import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
+import server.markhome.giai.v1_1.busmodel.busmodel.*;
+import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
+
+public class BusModelBuffPopSubDep2ByPopSubDep1IdxKey
+	implements IBusModelPopSubDep2ByPopSubDep1IdxKey, Comparable<Object>, Serializable
+{
+	protected ICFKeyHash256 requiredPopSubDep1Id;
+	public BusModelBuffPopSubDep2ByPopSubDep1IdxKey() {
+		requiredPopSubDep1Id = CFDbKeyHash256.fromHex( IBusModelPubPopSubDep2.POPSUBDEP1ID_INIT_VALUE.toString() );
+	}
+
+	@Override
+	public ICFKeyHash256 getRequiredPopSubDep1Id() {
+		return(requiredPopSubDep1Id);
+	}
+
+	public void setRequiredPopSubDep1Id( ICFKeyHash256 value ) {
+		if( value == null || value.isNull() ) {
+			throw new CFNullArgumentException( getClass(),
+				"setRequiredPopSubDep1Id",
+				1,
+				"value" );
+		}
+		requiredPopSubDep1Id = value;
+	}
+
+	@Override
+	public boolean equals( Object obj ) {
+		if( obj == null ) {
+			return( false );
+		}
+		else if( obj instanceof IBusModelPopSubDep2ByPopSubDep1IdxKey ) {
+			IBusModelPopSubDep2ByPopSubDep1IdxKey rhs = (IBusModelPopSubDep2ByPopSubDep1IdxKey)obj;
+			if( getRequiredPopSubDep1Id() != null ) {
+				if( rhs.getRequiredPopSubDep1Id() != null ) {
+					if( ! getRequiredPopSubDep1Id().equals( rhs.getRequiredPopSubDep1Id() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredPopSubDep1Id() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else if( obj instanceof IBusModelPopSubDep2) {
+			IBusModelPopSubDep2 rhs = (IBusModelPopSubDep2)obj;
+			if( getRequiredPopSubDep1Id() != null ) {
+				if( rhs.getRequiredPopSubDep1Id() != null ) {
+					if( ! getRequiredPopSubDep1Id().equals( rhs.getRequiredPopSubDep1Id() ) ) {
+						return( false );
+					}
+				}
+				else {
+					return( false );
+				}
+			}
+			else {
+				if( rhs.getRequiredPopSubDep1Id() != null ) {
+					return( false );
+				}
+			}
+			return( true );
+		}
+		else {
+			return( false );
+		}
+	}
+
+	@Override
+	public int hashCode() {
+		int hashCode = 0;
+		hashCode = hashCode + getRequiredPopSubDep1Id().hashCode();
+		return( hashCode & 0x7fffffff );
+	}
+
+	@Override
+	public int compareTo( Object obj ) {
+		int cmp;
+		if( obj == null ) {
+			return( 1 );
+		}
+		else if( obj instanceof IBusModelPopSubDep2ByPopSubDep1IdxKey ) {
+			IBusModelPopSubDep2ByPopSubDep1IdxKey rhs = (IBusModelPopSubDep2ByPopSubDep1IdxKey)obj;
+			if (getRequiredPopSubDep1Id() != null) {
+				if (rhs.getRequiredPopSubDep1Id() != null) {
+					cmp = getRequiredPopSubDep1Id().compareTo( rhs.getRequiredPopSubDep1Id() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredPopSubDep1Id() != null) {
+				return( -1 );
+			}
+			return( 0 );
+		}
+		else if( obj instanceof IBusModelPopSubDep2 ) {
+			IBusModelPopSubDep2 rhs = (IBusModelPopSubDep2)obj;
+			if (getRequiredPopSubDep1Id() != null) {
+				if (rhs.getRequiredPopSubDep1Id() != null) {
+					cmp = getRequiredPopSubDep1Id().compareTo( rhs.getRequiredPopSubDep1Id() );
+					if( cmp != 0 ) {
+						return( cmp );
+					}
+				}
+				else {
+					return( 1 );
+				}
+			}
+			else if (rhs.getRequiredPopSubDep1Id() != null) {
+				return( -1 );
+			}
+			return( 0 );
+		}
+		else {
+			throw new CFUnsupportedClassException( getClass(),
+				"compareTo",
+				"obj",
+				obj,
+				null );
+		}
+	}
+
+	@Override
+	public String getXmlAttrFragment() {
+		String ret = ""
+			+ " RequiredPopSubDep1Id=" + "\"" + getRequiredPopSubDep1Id().toString() + "\"";
+		return( ret );
+	}
+
+	@Override
+	public String toString() {
+		String ret = "<BusModelBuffPopSubDep2ByPopSubDep1IdxKey" + getXmlAttrFragment() + "/>";
+		return( ret );
+	}
+}

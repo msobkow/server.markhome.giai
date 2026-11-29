@@ -8,10 +8,10 @@
   </parent>
 
   <groupId>server.markhome.giai.v1_1</groupId>
-  <artifactId>server.markhome.giai.v1_1.busmodel.busmodelramtest</artifactId>
-  <version>1.1.42-alpha20-202612010000</version>
-  <name>server.markhome.giai.v1_1.busmodel.busmodelramtest</name>
-  <description>giai 1.1.42-2.13.42-alpha20-202611152200 BusModel BusModel - RAM Test program to make sure buffer memory storage instantiates</description>
+  <artifactId>server.markhome.giai.v1_1.internet.internetramtest</artifactId>
+  <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
+  <name>server.markhome.giai.v1_1.internet.internetramtest</name>
+  <description>giai 1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000 InterNet InterNet - RAM Test program to make sure buffer memory storage instantiates</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -34,12 +34,12 @@
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf</artifactId>
-      <version>3.1.42-2.13.42-alpha20-202611152200</version>
+      <version>3.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf.dbutil</artifactId>
-      <version>3.1.42-2.13.42-alpha20-202611152200</version>
+      <version>3.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>ch.qos.logback</groupId>
@@ -90,57 +90,37 @@
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetpub</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
-    </dependency>
-    <dependency>
-        <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.busmodel.busmodelpub</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secureprot</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetprot</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
-    </dependency>
-    <dependency>
-        <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.busmodel.busmodelprot</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secure</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
-    </dependency>
-    <dependency>
-        <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.internet.internet</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secureram</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetram</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
-    </dependency>
-    <dependency>
-        <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.busmodel.busmodelram</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
   </dependencies>
 
@@ -205,7 +185,7 @@
 						<configuration>
 							<classifier>spring-boot</classifier>
 							<mainClass>
-                            	server.markhome.giai.v1_1.busmodel.busmodelramtest.BusModelRamTest
+                            	server.markhome.giai.v1_1.internet.internetramtest.InterNetRamTest
 							</mainClass>
 						</configuration>
 					</execution>

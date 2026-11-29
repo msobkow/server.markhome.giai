@@ -8,10 +8,10 @@
   </parent>
 
   <groupId>server.markhome.giai.v1_1</groupId>
-  <artifactId>server.markhome.giai.v1_1.busmodel.busmodelappsetup</artifactId>
-  <version>1.1.42-alpha20-202612010000</version>
-  <name>server.markhome.giai.v1_1.busmodel.busmodelappsetup</name>
-  <description>giai 1.1.42-2.13.42-alpha20-202611152200 BusModel busmodelappsetup - JavaFX program to perform initial application configuration and setup</description>
+  <artifactId>server.markhome.giai.v1_1.internet.internetappsetup</artifactId>
+  <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
+  <name>server.markhome.giai.v1_1.internet.internetappsetup</name>
+  <description>giai 1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000 InterNet internetappsetup - JavaFX program to perform initial application configuration and setup</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -37,17 +37,17 @@
 	<dependency>
 	  <groupId>server.markhome.cf.v3_1</groupId>
 	  <artifactId>server.markhome.cf</artifactId>
-	  <version>3.1.42-2.13.42-alpha20-202611152200</version>
+	  <version>3.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
 	</dependency>
 	<dependency>
 	  <groupId>server.markhome.cf.v3_1</groupId>
 	  <artifactId>server.markhome.cf.dbutil</artifactId>
-	  <version>3.1.42-2.13.42-alpha20-202611152200</version>
+	  <version>3.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
 	</dependency>
 	<dependency>
 	  <groupId>server.markhome.cf.v3_1</groupId>
 	  <artifactId>server.markhome.cf.javafx</artifactId>
-	  <version>3.1.42-2.13.42-alpha20-202611152200</version>
+	  <version>3.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
 	</dependency>
 	<dependency>
 		<groupId>ch.qos.logback</groupId>
@@ -111,42 +111,27 @@
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetpub</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
-    </dependency>
-    <dependency>
-        <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.busmodel.busmodelpub</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secureprot</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetprot</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
-    </dependency>
-    <dependency>
-        <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.busmodel.busmodelprot</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secure</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
-    </dependency>
-    <dependency>
-        <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.internet.internet</artifactId>
-        <version>1.1.42-alpha20-202612010000</version>
+        <version>1.1.42-alpha20-202612010000-1.1.42-alpha20-202611280000</version>
     </dependency>
   </dependencies>
 	<distributionManagement>
@@ -203,7 +188,7 @@
 				<artifactId>javafx-maven-plugin</artifactId>
 				<version>0.0.8</version>
 				<configuration>
-					<mainClass>server.markhome.giai.v1_1.busmodel.busmodelappsetup.fx.BusModelAppSetupFxApplication</mainClass>
+					<mainClass>server.markhome.giai.v1_1.internet.internetappsetup.fx.InterNetAppSetupFxApplication</mainClass>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -217,7 +202,7 @@
 						</goals>
 						<configuration>
 							<classifier>spring-boot</classifier>
-							<mainClass>server.markhome.giai.v1_1.busmodel.busmodelappsetup.BusModelAppSetup</mainClass>
+							<mainClass>server.markhome.giai.v1_1.internet.internetappsetup.InterNetAppSetup</mainClass>
 						</configuration>
 					</execution>
 				</executions>
