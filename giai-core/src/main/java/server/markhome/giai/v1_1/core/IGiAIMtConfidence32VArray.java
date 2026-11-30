@@ -63,10 +63,10 @@ import java.util.*;
 /**
  *	The IGiAIMtConfidence32VArray interface specifies the get() and set(expeted, value) methods for a Confidence32 data value.
  *
- *	@since 2016
+ *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtConfidence32VArray extends JSObject {
+public interface IGiAIMtConfidence32VArray extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -84,8 +84,7 @@ public interface IGiAIMtConfidence32VArray extends JSObject {
 		IGiAIMtConfidence32VArray ref = ((IGiAIMtConfidence32VArray)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIMtConfidence32VArray();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtConfidence32VArray)(singleton.get()));
+			ref = (IGiAIMtConfidence32VArray)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -118,10 +117,10 @@ public interface IGiAIMtConfidence32VArray extends JSObject {
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtConfidence32VArray instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtConfidence32VArray getInstance(List<int> initValue);
+	 public IGiAIMtConfidence32VArray getInstance(ArrayList<int> initValue);
 
 	/**
 	 *	Get the value this instance currently references.
@@ -129,7 +128,7 @@ public interface IGiAIMtConfidence32VArray extends JSObject {
 	 *	@return The currently referenced value.
 	 */
 	@JSProperty
-	public List<int> get();
+	public ArrayList<int> get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -140,5 +139,5 @@ public interface IGiAIMtConfidence32VArray extends JSObject {
 	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
 	 */
 	@JSProperty
-	public List<int> set(List<int> expected, List<int> value);
+	public ArrayList<int> set(ArrayList<int> expected, ArrayList<int> value);
 }

@@ -63,10 +63,10 @@ import java.util.*;
 /**
  *	The IGiAIMtBooleanVArray interface specifies the get() and set(expeted, value) methods for a Boolean data value.
  *
- *	@since 2016
+ *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtBooleanVArray extends JSObject {
+public interface IGiAIMtBooleanVArray extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -84,8 +84,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 		IGiAIMtBooleanVArray ref = ((IGiAIMtBooleanVArray)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIMtBooleanVArray();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtBooleanVArray)(singleton.get()));
+			ref = (IGiAIMtBooleanVArray)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -118,10 +117,10 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtBooleanVArray instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtBooleanVArray getInstance(List<boolean> initValue);
+	 public IGiAIMtBooleanVArray getInstance(ArrayList<boolean> initValue);
 
 	/**
 	 *	Get the value this instance currently references.
@@ -129,7 +128,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The currently referenced value.
 	 */
 	@JSProperty
-	public List<boolean> get();
+	public ArrayList<boolean> get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -140,5 +139,5 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
 	 */
 	@JSProperty
-	public List<boolean> set(List<boolean> expected, List<boolean> value);
+	public ArrayList<boolean> set(ArrayList<boolean> expected, ArrayList<boolean> value);
 }

@@ -63,10 +63,10 @@ import java.util.*;
 /**
  *	The IGiAIMtConfidence16VArray interface specifies the get() and set(expeted, value) methods for a Confidence16 data value.
  *
- *	@since 2016
+ *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtConfidence16VArray extends JSObject {
+public interface IGiAIMtConfidence16VArray extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -84,8 +84,7 @@ public interface IGiAIMtConfidence16VArray extends JSObject {
 		IGiAIMtConfidence16VArray ref = ((IGiAIMtConfidence16VArray)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIMtConfidence16VArray();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtConfidence16VArray)(singleton.get()));
+			ref = (IGiAIMtConfidence16VArray)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -118,10 +117,10 @@ public interface IGiAIMtConfidence16VArray extends JSObject {
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtConfidence16VArray instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtConfidence16VArray getInstance(List<short> initValue);
+	 public IGiAIMtConfidence16VArray getInstance(ArrayList<short> initValue);
 
 	/**
 	 *	Get the value this instance currently references.
@@ -129,7 +128,7 @@ public interface IGiAIMtConfidence16VArray extends JSObject {
 	 *	@return The currently referenced value.
 	 */
 	@JSProperty
-	public List<short> get();
+	public ArrayList<short> get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -140,5 +139,5 @@ public interface IGiAIMtConfidence16VArray extends JSObject {
 	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
 	 */
 	@JSProperty
-	public List<short> set(List<short> expected, List<short> value);
+	public ArrayList<short> set(ArrayList<boolean> expected, ArrayList<boolean> value);
 }

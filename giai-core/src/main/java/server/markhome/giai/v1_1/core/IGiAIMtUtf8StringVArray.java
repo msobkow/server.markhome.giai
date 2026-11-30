@@ -1,7 +1,7 @@
 /*
  *	server.markhome.giai - Guided Intelligence Architecture Implementation v1.1 Core Services - giai-core
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+ *	Copyright (c) 208-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
  *	
  *	The core foundation library is Licensed under the GNU Library General Public License, Version 3.0 or later with classpath exception, or under a Commercial
  *	License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product
@@ -61,12 +61,12 @@ import org.teavm.jso.JSProperty;
 import java.util.*;
 
 /**
- *	The IGiAIMtBooleanVArray interface specifies the get() and set(expeted, value) methods for a Boolean data value.
+ *	The IGiAIMtUtf8StringVArray interface specifies the get() and set(expeted, value) methods for a Utf8String data value.
  *
- *	@since 2016
+ *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtBooleanVArray extends JSObject {
+public interface IGiAIMtUtf8StringVArray extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -80,12 +80,11 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The service singleton.
 	 */
 	@JSExport
-	public static IGiAIMtBooleanVArray getService() {
-		IGiAIMtBooleanVArray ref = ((IGiAIMtBooleanVArray)(singleton.get()));
+	public static IGiAIMtUtf8StringVArray getService() {
+		IGiAIMtUtf8StringVArray ref = ((IGiAIMtUtf8StringVArray)(singleton.get()));
 		if (ref == null) {
-			ref = new GiAIMtBooleanVArray();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtBooleanVArray)(singleton.get()));
+			ref = new GiAIMtUtf8StringVArray();
+			ref = (IGiAIMtUtf8StringVArray)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -93,7 +92,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	/**
 	 *	The LibEntry object for a package always defines the OIDs for the package.
 	 */
-	public static final long GiAIMTBOOLEANVARRAY_OID = IGiAIAnyObj.MtBooleanVArrayOid;
+	public static final long GiAIMTUTF8STRINGVARRAY_OID = IGiAIAnyObj.MtUtf8StringVArrayOid;
 
 	/**
 	 *	Get the Oid value that implementations return to identify their class.  Note that you cannot count on an interface always returning the same Oid; only concrete implementations will return the same Oid values. Oids are unique in the runtime; one per instantiable class and a minimum of one per interface.
@@ -102,7 +101,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 */
 	@JSExport
 	public static long getOid() {
-		return(GiAIMTBOOLEANVARRAY_OID);
+		return(GiAIMTUTF8STRINGVARRAY_OID);
 	}
 
 	/**
@@ -111,17 +110,17 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return An instance that provides the service method implementations.
 	 */
 	@JSExport
-	public IGiAIMtBooleanVArray getInstance();
+	public IGiAIMtUtf8StringVArray getInstance();
 
 	/**
-	 *	Get an instance that provides the service method implementations specifying the initial BooleanVArray value.
+	 *	Get an instance that provides the service method implementations specifying the initial Utf8StringVArray value.
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtBooleanVArray instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtBooleanVArray getInstance(List<boolean> initValue);
+	 public IGiAIMtUtf8StringVArray getInstance(ArrayList<String> initValue);
 
 	/**
 	 *	Get the value this instance currently references.
@@ -129,7 +128,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The currently referenced value.
 	 */
 	@JSProperty
-	public List<boolean> get();
+	public ArrayList<String> get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -140,5 +139,5 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
 	 */
 	@JSProperty
-	public List<boolean>[] set(List<boolean> expected, List<boolean> value);
+	public ArrayList<String> set(ArrayList<String> expected, ArrayList<String> value);
 }

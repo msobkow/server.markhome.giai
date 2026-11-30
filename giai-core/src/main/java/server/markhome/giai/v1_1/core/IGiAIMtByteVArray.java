@@ -63,10 +63,10 @@ import java.util.*;
 /**
  *	The IGiAIMtByteVArray interface specifies the get() and set(expeted, value) methods for a Byte data value.
  *
- *	@since 2016
+ *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtByteVArray extends JSObject {
+public interface IGiAIMtByteVArray extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -84,8 +84,7 @@ public interface IGiAIMtByteVArray extends JSObject {
 		IGiAIMtByteVArray ref = ((IGiAIMtByteVArray)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIMtByteVArray();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtByteVArray)(singleton.get()));
+			ref = (IGiAIMtByteVArray)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -118,10 +117,10 @@ public interface IGiAIMtByteVArray extends JSObject {
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtByteVArray instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtByteVArray getInstance(List<byte> initValue);
+	 public IGiAIMtByteVArray getInstance(ArrayList<byte> initValue);
 
 	/**
 	 *	Get the value this instance currently references.
@@ -129,7 +128,7 @@ public interface IGiAIMtByteVArray extends JSObject {
 	 *	@return The currently referenced value.
 	 */
 	@JSProperty
-	public List<byte> get();
+	public ArrayList<byte> get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -140,5 +139,5 @@ public interface IGiAIMtByteVArray extends JSObject {
 	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
 	 */
 	@JSProperty
-	public List<byte> set(List<byte> expected, List<byte> value);
+	public ArrayList<byte> set(ArrayList<byte> expected, ArrayList<byte> value);
 }

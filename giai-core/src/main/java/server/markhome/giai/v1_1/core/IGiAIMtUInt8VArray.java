@@ -61,12 +61,12 @@ import org.teavm.jso.JSProperty;
 import java.util.*;
 
 /**
- *	The IGiAIMtBooleanVArray interface specifies the get() and set(expeted, value) methods for a Boolean data value.
+ *	The IGiAIMtUInt8VArray interface specifies the get() and set(expeted, value) methods for a UInt8 data value.
  *
- *	@since 2016
+ *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtBooleanVArray extends JSObject {
+public interface IGiAIMtUInt8VArray extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -80,12 +80,11 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The service singleton.
 	 */
 	@JSExport
-	public static IGiAIMtBooleanVArray getService() {
-		IGiAIMtBooleanVArray ref = ((IGiAIMtBooleanVArray)(singleton.get()));
+	public static IGiAIMtUInt8VArray getService() {
+		IGiAIMtUInt8VArray ref = ((IGiAIMtUInt8VArray)(singleton.get()));
 		if (ref == null) {
-			ref = new GiAIMtBooleanVArray();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtBooleanVArray)(singleton.get()));
+			ref = new GiAIMtUInt8VArray();
+			ref = (IGiAIMtUInt8VArray)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -93,7 +92,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	/**
 	 *	The LibEntry object for a package always defines the OIDs for the package.
 	 */
-	public static final long GiAIMTBOOLEANVARRAY_OID = IGiAIAnyObj.MtBooleanVArrayOid;
+	public static final long GiAIMTUINT8VARRAY_OID = IGiAIAnyObj.MtUInt8VArrayOid;
 
 	/**
 	 *	Get the Oid value that implementations return to identify their class.  Note that you cannot count on an interface always returning the same Oid; only concrete implementations will return the same Oid values. Oids are unique in the runtime; one per instantiable class and a minimum of one per interface.
@@ -102,7 +101,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 */
 	@JSExport
 	public static long getOid() {
-		return(GiAIMTBOOLEANVARRAY_OID);
+		return(GiAIMTUINT8VARRAY_OID);
 	}
 
 	/**
@@ -111,17 +110,17 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return An instance that provides the service method implementations.
 	 */
 	@JSExport
-	public IGiAIMtBooleanVArray getInstance();
+	public IGiAIMtUInt8VArray getInstance();
 
 	/**
-	 *	Get an instance that provides the service method implementations specifying the initial BooleanVArray value.
+	 *	Get an instance that provides the service method implementations specifying the initial UInt8VArray value.
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtBooleanVArray instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtBooleanVArray getInstance(List<boolean> initValue);
+	 public IGiAIMtUInt8VArray getInstance(ArrayList<byte> initValue);
 
 	/**
 	 *	Get the value this instance currently references.
@@ -129,7 +128,7 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The currently referenced value.
 	 */
 	@JSProperty
-	public List<boolean> get();
+	public ArrayList<byte> get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -140,5 +139,5 @@ public interface IGiAIMtBooleanVArray extends JSObject {
 	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
 	 */
 	@JSProperty
-	public List<boolean>[] set(List<boolean> expected, List<boolean> value);
+	public ArrayList<byte> set(ArrayList<byte> expected, ArrayList<byte> value);
 }
