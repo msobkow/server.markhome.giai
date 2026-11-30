@@ -185,7 +185,7 @@ public final class GiAILibEntry implements IGiAILibEntry {
 	 *	@return Return an instance if dynamically allocated, otherwise null. Because this is a singleton, null will always be returned.
 	 */
 	@JSExport
-	public GiAILibEntry getInstance() { return(getGiAILibEntryInstance getInstance()); }
+	public GiAILibEntry getInstance() { return(getGiAILibEntryInstance()); }
 
 	/**
 	 *	Get the singleton instance, if any. Invokes getGiAILibEntrySingleton() under the hood.
@@ -193,7 +193,7 @@ public final class GiAILibEntry implements IGiAILibEntry {
 	 *	@return Return the library singleton, if any. Always returns the same value after the first invocation unless reset(true) is invoked.
 	 */
 	@JSExport
-	public GiAILibEntry getSingleton() { return(getGiAILibEntrySingleton getInstance()); }
+	public GiAILibEntry getSingleton() { return(getGiAILibEntrySingleton()); }
 
 	/**
 	 *	Reset the singleton and any other data caches after an application reload or other package or executable reloading event.

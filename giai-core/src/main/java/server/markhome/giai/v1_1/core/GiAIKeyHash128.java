@@ -262,7 +262,7 @@ public class GiAIKeyHash128 extends GiAIKeyHashBase<GiAIKeyHash128> implements I
   /**
    * Get a new hash object with the key set to all 0s
    */
-  static public GiAIKeyHash128 nullGet getInstance() {
+  static public GiAIKeyHash128 nullGet() {
     GiAIKeyHash128 k = new GiAIKeyHash128(new byte[HASH_LENGTH]);
     return k;
   }
@@ -366,11 +366,11 @@ public class GiAIKeyHash128 extends GiAIKeyHashBase<GiAIKeyHash128> implements I
   }
 
   @Override
-  public GiAIKeyHash128 deepClone getInstance() {
+  public GiAIKeyHash128 deepClone() {
     return new GiAIKeyHash128(this);
   }
 
-  static public GiAIKeyHash128 fromHexQuick getInstance(String string) {
+  static public GiAIKeyHash128 fromHexQuick(String string) {
     if (string == null) {
       return null;
     }

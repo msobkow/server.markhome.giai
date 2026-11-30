@@ -80,7 +80,7 @@ public interface IGiAIArgumentException extends IGiAIRuntimeException {
 	 *	@return The service singleton.
 	 */
 	@JSExport
-	public static const IGiAIArgumentException getService() {
+	public static IGiAIArgumentException getService() {
 		IGiAIArgumentException ref = ((IGiAIArgumentException)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIArgumentException();
@@ -116,7 +116,7 @@ public interface IGiAIArgumentException extends IGiAIRuntimeException {
 	 *	Construct an argument exception with the provided English and NLS-translated message bodies.
 	 *
 	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
+	 *	@param methName Method name which is throwing the exception
 	 *	@param enMsg Text message body
 	 *	@param xMsg Translated text message body
 	 *
@@ -129,7 +129,7 @@ public interface IGiAIArgumentException extends IGiAIRuntimeException {
 	 *	Construct an argument exception with the provided English and NLS-translated message bodies.
 	 *
 	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
+	 *	@param methName Method name which is throwing the exception.
 	 *	@param enMsg Text message body
 	 *	@param xMsg Translated text message body
 	 *	@param cause Root cause thrown by code
@@ -143,7 +143,7 @@ public interface IGiAIArgumentException extends IGiAIRuntimeException {
 	 *	Construct an argument exception with the provided English and NLS-translated message bodies.
 	 *
 	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
+	 *	@param methName Method name which is throwing the exception
 	 *	@param argNo Argument number or index
 	 *	@param argName Name of the argument with/causing the exception to be thrown
 	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
@@ -159,7 +159,7 @@ public interface IGiAIArgumentException extends IGiAIRuntimeException {
 	 *	Construct an argument exception with the provided English and NLS-translated message bodies.
 	 *
 	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
+	 *	@param methName Method name which is throwing the exception
 	 *	@param argNo Argument number or index
 	 *	@param argName Name of the argument with/causing the exception to be thrown
 	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
@@ -176,7 +176,7 @@ public interface IGiAIArgumentException extends IGiAIRuntimeException {
 	 *	Construct an argument exception with the default formatted message for the situation.
 	 *
 	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
+	 *	@param methName Method name which is throwing the exception
 	 *	@param argNo Argument number or index
 	 *	@param argName Name of the argument with/causing the exception to be thrown
 	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
@@ -190,7 +190,7 @@ public interface IGiAIArgumentException extends IGiAIRuntimeException {
 	 *	Construct an argument exception with the default formatted message for the situation.
 	 *
 	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
+	 *	@param methName Method name which is throwing the exception
 	 *	@param argNo Argument number or index
 	 *	@param argName Name of the argument with/causing the exception to be thrown
 	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue

@@ -77,7 +77,7 @@ public class GiAIInvalidArgumentException extends GiAIArgumentException implemen
 	 *	@return IGiAIInvalidArgumentException The singleton for the exception implementation.
 	 */
 	@JSExport
-	public static const IGiAIInvalidArgumentException getService() {
+	public static IGiAIInvalidArgumentException getService() {
 		IGiAIInvalidArgumentException retval = (IGiAIInvalidArgumentException)singleton.get();
 		if (retval == null) {
 			retval = new GiAIInvalidArgumentException();

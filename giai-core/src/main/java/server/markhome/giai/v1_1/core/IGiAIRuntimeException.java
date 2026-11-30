@@ -93,12 +93,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	static final IGiAIMtReference mtReferenceRuntimeExceptionSingleton = IGiAIMtReference.getMtReferenceService().getMtReferenceInstance(null);
 
 	/**
-	 *	Get the const IGiAIRuntimeException service singleton which implements the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get the IGiAIRuntimeException service singleton which implements the constructors for this class.
 	 *
-	 *	@return const IGiAIRuntimeException The const IGiAIRuntimeException service singleton instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return IGiAIRuntimeException The IGiAIRuntimeException service singleton instance implementing the constructors for this class.
 	 */
 	@JSExport
-	public static const IGiAIRuntimeException getRuntimeExceptionService() {
+	public static IGiAIRuntimeException getService() {
 		IGiAIRuntimeException ref = ((IGiAIRuntimeException)(mtReferenceRuntimeExceptionSingleton.get()));
 		if (ref == null) {
 			ref = new GiAIRuntimeException();
@@ -108,29 +108,29 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	}
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation of a IGiAIRuntimeException implementing the service methods for this class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance();
+	public IGiAIRuntimeException getInstance();
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param enMsg Text message body
 	 *	@param xMsg Translated text message body
 	 *	@param cause Root cause thrown by code
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(String enMsg, String xMsg, Throwable cause);
+	public IGiAIRuntimeException getInstance(String enMsg, String xMsg, Throwable cause);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param throwingClass The class throwing the exception
 	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
@@ -138,12 +138,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param xMsg Translated text message body
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(Class<?> throwingClass, String methName, String enMsg, String xMsg);
+	public IGiAIRuntimeException getInstance(Class<?> throwingClass, String methName, String enMsg, String xMsg);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param throwingClass The class throwing the exception
 	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
@@ -152,12 +152,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param cause Root cause thrown by code
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(Class<?> throwingClass, String methName, String enMsg, String xMsg, Throwable cause);
+	public IGiAIRuntimeException getInstance(Class<?> throwingClass, String methName, String enMsg, String xMsg, Throwable cause);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param throwingClass The class throwing the exception
 	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
@@ -168,12 +168,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param xMsg Translated text message body
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, String enMsg, String xMsg);
+	public IGiAIRuntimeException getInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, String enMsg, String xMsg);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param throwingClass The class throwing the exception
 	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
@@ -185,12 +185,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param cause Root cause thrown by code
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, String enMsg, String xMsg, Throwable cause);
+	public IGiAIRuntimeException getInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, String enMsg, String xMsg, Throwable cause);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param throwingClass The class throwing the exception
 	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
@@ -199,12 +199,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj);
+	public IGiAIRuntimeException getInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param throwingClass The class throwing the exception
 	 *	@param methName Method name which is throwing the exception; include a "-variant" distinguishing sub-tag if the method has overloaded implementations and signatures.
@@ -214,12 +214,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param cause Root cause thrown by code
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, Throwable cause);
+	public IGiAIRuntimeException getInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, Throwable cause);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param enFieldName Field name having the issue
 	 *	@param xFieldName Translated field name having the issue
@@ -227,28 +227,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param xMsg Translated text message body
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(String enFieldName, String xFieldName, String enMsg, String xMsg);
+	public IGiAIRuntimeException getInstance(String enFieldName, String xFieldName, String enMsg, String xMsg);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
-	 *
-	 *	@param enFieldName Field name having the issue
-	 *	@param xFieldName Translated field name having the issue
-	 *	@param argNo Argument number or index
-	 *	@param argName Name of the argument with/causing the exception to be thrown
-	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
-	 *	@param enMsg Text message body
-	 *	@param xMsg Translated text message body
-	 */
-	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj, String enMsg, String xMsg);
-
-	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
-	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param enFieldName Field name having the issue
 	 *	@param xFieldName Translated field name having the issue
@@ -257,15 +241,31 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
 	 *	@param enMsg Text message body
 	 *	@param xMsg Translated text message body
+	 */
+	@JSExport
+	public IGiAIRuntimeException getInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj, String enMsg, String xMsg);
+
+	/**
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
+	 *
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
+	 *
+	 *	@param enFieldName Field name having the issue
+	 *	@param xFieldName Translated field name having the issue
+	 *	@param argNo Argument number or index
+	 *	@param argName Name of the argument with/causing the exception to be thrown
+	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
+	 *	@param enMsg Text message body
+	 *	@param xMsg Translated text message body
 	 *	@param cause Root cause thrown by code
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj, String enMsg, String xMsg, Throwable cause);
+	public IGiAIRuntimeException getInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj, String enMsg, String xMsg, Throwable cause);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param enFieldName Field name having the issue
 	 *	@param xFieldName Translated field name having the issue
@@ -274,12 +274,12 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param argObj The object (typically a PKey, Key, or Buff instance) causing the issue
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj);
+	public IGiAIRuntimeException getInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj);
 
 	/**
-	 *	Get a new implementation of a IGiAIRuntimeException implementing the constructors and service and instance method signatures of the see-referenced classes, interfaces, and resources defined by this inteface file, inherited by it, or implemented by any implementations of it.
+	 *	Get a new implementation an instance implementing the exception attribute accessors for this exception class.
 	 *
-	 *	@return IGiAIRuntimeException A new IGiAIRuntimeException service instance implementing the constructors, service method signatures, and instance method signatures specified by, inherited by, or implemented by this interface file.
+	 *	@return a new instance implementing the exception attribute accessors for this exception class.
 	 *
 	 *	@param enFieldName Field name having the issue
 	 *	@param xFieldName Translated field name having the issue
@@ -289,7 +289,7 @@ public interface IGiAIRuntimeException extends IGiAIAnyObj {
 	 *	@param cause Root cause thrown by code
 	 */
 	@JSExport
-	public IGiAIRuntimeException getRuntimeExceptionInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj, Throwable cause);
+	public IGiAIRuntimeException getInstance(String enFieldName, String xFieldName, int argNo, String argName, Object argObj, Throwable cause);
 
 	/**
 	 *	Get the source of the exception (either the field name and possible argument number and name, or the class and method with possible argument number and name) if provided. If none was provided, the location information from the inherited exception of the implementation is returned.

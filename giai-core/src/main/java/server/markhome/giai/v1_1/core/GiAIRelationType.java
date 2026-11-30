@@ -60,8 +60,8 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.mgiai.v3_1.giailib.Inz;
-import server.markhome.mgiai.v3_1.giailib.IGiAIXmlUtil;
+import server.markhome.giai.v3_1.giailib.Inz;
+import server.markhome.giai.v3_1.giailib.IGiAIXmlUtil;
 
 /**
  * The IGiAIRelationType defines the common relationship types found in a generic business ERD model.
@@ -89,24 +89,16 @@ import server.markhome.mgiai.v3_1.giailib.IGiAIXmlUtil;
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
 @SuppressWarnings("unused")
-public enum GiAIRelationType implements JSOBject {
+public enum GiAIRelationType implements IGiAIRelationType {
 
-	/**
-	 *	GiAIRelationType getSingleton()
-	 *		Get the singleton instance that provides the getInstance() and service method implementations.
-	 *
-	 *	@return The singleton instance that provides the getInstance() and service method implementations.
-	 */
-	@JSExport
-	public GiAIRelationType getSingleton getInstance();
-
-    Container("N", "Container", "giailib.GiAIRelationType.Container"),
-    Component("P", "Component", "giailib.GiAIRelationType.Component"),
+    Container("C", "Container", "giailib.GiAIRelationType.Container"),
+    Component("O", "Component", "giailib.GiAIRelationType.Component"),
     Parent("P", "Parent", "giailib.GiAIRelationType.Parent"),
     Child("C", "Child", "giailib.GiAIRelationType.Child"),
     Master("M", "Master", "giailib.GiAIRelationType.Master"),
     Detail("D", "Detail", "giailib.GiAIRelationType.Detail"),
     Lookup("L", "Lookup", "giailib.GiAIRelationType.Lookup"),
+    Lookup("S", "Superclass", "giailib.GiAIRelationType.Superclass"),
     Unknown("U", "Unknown", "giailib.GiAIRelationType.Unknown");
 
     private final String key;
