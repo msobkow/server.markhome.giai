@@ -1,0 +1,1127 @@
+/*
+ *	server.markhome.giai.v1_1.ycf - Guided Intelligence Architecture Implementation Yorkton Code Fractal 1.1.42
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+ *
+ *	These files are part of the Guided Intelligence Architecture Implementation Project GiAI Yorkton Code Fractal 1.1.42 tool used to produce
+ *	the data storage repositories that GiAI uses to track and manage world-state information.  The tool produces Java JDK 25 compatible source code
+ *	with attention to the restrictions imposed by TeaVM to also produce support for JavaScript based clients.  This code base is a direct copy and refactor
+ *	pass of the Alpha 20 202611290000 code that was released for Yorkton Code Fractal 2.13.42-alpha20-202611290000; only the names of the packages, directories,
+ *	licensing, and virtually everything else has changed, but the essence of how the Fractal operates and provides its functionality is unchanged.  Once this version
+ *	successfully runs the knowledge base and models for the GiAI 1.1 systems, Alpha 21 will be released based on this variant of the code, and the code under
+ *	The github repository git://github.com/msobkow/server.markhome.giai.giaiycf will be decommissioned and no longer included in the line and source counts for
+ *	the project.
+ *
+ *	The old 2.13 foundation library CFLib and its sub-packages becomes the foundation of the giai-v1_1-ycf-core Service interfaces and implementations; they are
+ *	Licensed under the GNU Librery General Public License, Version 3.0 or later, or under a Commercial License purchased from Mark Stephen Sobkow by contacting
+ *	him at mark.sobkow@gmai.com negotiating terms to cover your legal requirements for your product and tool development plans, arrange payment using Canadian
+ *	legal currency transfer facilities, and receive your customized Commercial License granting permission to extend and enhance the GNU Library GPL 3.0 or
+ *	later and GNU GPL 3.0 or later licensed code base.
+ *
+ *	Most other GiAI code is licensed under the GNU General Public License, Version 3.0 or later, or under a Commercial License purchesed from Mark Sobkow
+ *	as described above, with the sole exception of the GiAISecure and GiAIInterNet Schema Definitions and their fractal and hand-written implementations,
+ *	which are Licensed under the Apache 2.0 License, as they are used to form the foundations for code used to secure end development applications and systems
+ *	according to national and local security considerations, and to access the InterNet according to any security restrictions required by the duly elected
+ *	government of the nation in question and the implementation of the security considerations.
+ *
+ *	In the event that you purchase a Commercial Development License, your License will be terminated if your organization distributes the application
+ *	source code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or
+ *	if you violate International or Canadian Legal Restrictions on Software Development and Deployment.
+ *
+ *	In the event that you purchase a Commercial Distribution License, your License will be terminated if your oganization is rebranded, merged, or restructured.
+ *
+ *	In the event that you purchase a Transferrable Commercial License, your License is only terminated if your organization develops or produces illegal software
+ *	tools and technologies according to International Treaty Law, or Laws of the Country of Canada, in accordance with the legal restrictions on Canadian
+ *	Application Source Code Development, Deployment, and Distribution.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	Samples of the Commercial License permission grants are available at the following URL.  You should also have received samples of the commercial licenses with
+ *	this module of application code or configuration and driver data.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *		file:sample-giai-v1_1-ethical-development-license.txt
+ *		file:sample-giai-v1_1-ethical-deployment-license.txt
+ *		file:sample-giai-v1_1-ethical-distribution-license.txt
+ *		file:sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	but do not actually grant any permissions to your organization as they have not yet been negotiated for, paid for, or delivered to your organization; they are
+ *	only examples of what permissions the Commercial Licenses grant.
+ *
+ *	You may obtain a copy of the Open Source Licenses supported at:
+ *
+    http://gnu.org/
+    http://apache.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen
+ *	Sobkow for a commercial license at mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: Apache-2.0-or-later
+ *	SPDX-License-Identifier: LGPL-3.0-or-later
+ *	SPDX-License-Identifier: GPL-3.0-or-later
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.msscf;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Vector;
+
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfcore.CFGenKbObj.*;
+import org.msscf.msscf.v2_13.cfcore.MssCF.MssCFRuleSetParser.RootHandler;
+
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.Logger;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.SAXException;
+import org.xml.sax.SAXParseException;
+
+/**
+ *	A RuleCartridgeParser is a JAXP 1.3 Validating XML parser
+ *	for documents conforming to the MSS Generator Knowledge Base
+ *	Rule Cartridge schema.
+ *
+ *	@see	http://generator.msobkow.com/xsd/genkb-1.0.6-cartridge.
+ */
+public class MssCFRuleCartridgeParser extends MssCFSaxParser implements ContentHandler {
+
+	/**
+	 *	The namespace URI of the supported schema
+	 */
+	public final static String	SCHEMA_XMLNS = "https://msobkow.github.io/msscf/2.0.13/xsd/cfgenkb-2.13-cartridge";
+
+	/**
+	 *	The source for loading the supported schema
+	 */
+	public final static String	SCHEMA_URI = "https://msobkow.github.io/msscf/2.0.13/xsd/cfgenkb-2.13-cartridge.xsd";
+	public final static String	SCHEMA_HTTPS_URI = "https://msobkow.github.io/msscf/2.0.13/xsd/cfgenkb-2.13-cartridge.xsd";
+	public final static String	SCHEMA_ROOT_URI = "/xsd/cfgenkb-2.13-cartridge.xsd";
+
+	/**
+	 *	The directories containing XML Rule Cartridges
+	 */
+	protected static ArrayList cartridgePath = new ArrayList();
+
+	/**
+	 *	The RuleCartridge names that were loaded.
+	 */
+	private static Map ruleCartridgeNames = new HashMap();
+
+	/**
+	 *	The ToolSet names in the order they were defined by the cartridges
+	 *	loaded by a JVM.
+	 */
+	private static Vector toolSetNames = new Vector();
+
+	/**
+	 *	The ToolSetParser is reused.
+	 */
+	private MssCFToolSetParser toolSetParser = null;
+
+	/**
+	 *	The parent parser performing a UseCartridge
+	 */
+	private MssCFRuleCartridgeParser parentParser = null;
+
+//	Constructors
+
+	public MssCFRuleCartridgeParser( MssCFEngine engine, ICFLibMessageLog log ) {
+		super( engine, log );
+		// Deprecated by Log4J 2 debugLogger.setLevel( Level.INFO );
+		setRootElementHandler( new RootHandler( this ) );
+		parentParser = null;
+		initParser();
+		parentParser = null;
+		toolSetParser = new MssCFToolSetParser( getEngine(), getLog() );
+	}
+
+	/**
+	 *	Construct a sub-parser for handling UseCartridge directives.
+	 *
+	 *	@param	parser	The invoking RuleCartridge parser.
+	 */
+	public MssCFRuleCartridgeParser( MssCFRuleCartridgeParser parser ) {
+		super( parser.getEngine(), parser.getLog() );
+		// Deprecated by Log4J 2 debugLogger.setLevel( Level.INFO );
+		setRootElementHandler( new RootHandler( this ) );
+		parentParser = parser;
+		initParser();
+
+		toolSetParser = new MssCFToolSetParser( getEngine(), getLog() );
+	}
+
+//	JVM Config: CartridgePath
+
+	/**
+	 *	Add an XML rule cartridge directory the cartridge path.
+	 */
+	@SuppressWarnings("unchecked")
+	public static void addCartridgePath( String dirname ) {
+		assert ( ( dirname != null ) && ( dirname.length() > 0 ) ) : "dirname (arg 1) is null or empty";
+		Iterator iter = cartridgePath.iterator();
+		while( iter.hasNext() ) {
+			String match = (String)iter.next();
+			if( dirname.equals( match ) ) {
+				return;
+			}
+		}
+		cartridgePath.add( new String( dirname ) );
+	}
+
+	/**
+	 *	Get an iteration of the cartridge path directories.
+	 *
+	 *	@return Iteration of Strings.
+	 */
+	public static Iterator getCartridgePathIterator() {
+		Iterator iter = cartridgePath.iterator();
+		return( iter );
+	}
+
+//	Runtime: Load a RuleCartridge
+
+	/**
+	 *	Load a RuleCartridge.
+	 *
+	 *	@param	cartridgeName	The name of the cartridge to be loaded
+	 */
+	public void loadRuleCartridge( String cartridgeName ) {
+
+//		Get the cartridge path to be searched
+
+		String ruleCartridgeFileName = null;
+		String ruleCartridgeRootDir = null;
+		InputStream ruleCartridgeManifestXml = null;
+
+		Iterator iterPath = getCartridgePathIterator();
+		while( ( ruleCartridgeManifestXml == null ) && iterPath.hasNext() ) {
+
+			String cartridgeDir = (String)iterPath.next();
+			int cartridgeDirLen = cartridgeDir.length();
+			assert cartridgeDirLen > 0 : "CartridgeDir entry is empty";
+			char cartridgeDirTail = cartridgeDir.charAt( cartridgeDirLen - 1 );
+			if( ( cartridgeDirTail == '/' ) || ( cartridgeDirTail ==  '\\' ) ) {
+				ruleCartridgeRootDir = new String( cartridgeDir + cartridgeName + File.separator );
+			}
+			else {
+				ruleCartridgeRootDir = new String( cartridgeDir + File.separator + cartridgeName + File.separator );
+			}
+
+			ruleCartridgeFileName = ruleCartridgeRootDir + "rulecartridge.xml";
+			if( ruleCartridgeRootDir.startsWith( "jar:" ) ) {
+				try {
+					URL url = new URL( ruleCartridgeFileName );
+					if( url != null ) {
+						ruleCartridgeManifestXml = url.openStream();
+						if( ruleCartridgeManifestXml == null ) {
+							ruleCartridgeFileName = null;
+							ruleCartridgeRootDir = null;
+						}
+					}
+				}
+				catch( MalformedURLException e ) {
+					ruleCartridgeManifestXml = null;
+					ruleCartridgeFileName = null;
+					ruleCartridgeRootDir = null;
+				}
+				catch( IOException e ) {
+					ruleCartridgeManifestXml = null;
+					ruleCartridgeFileName = null;
+					ruleCartridgeRootDir = null;
+				}
+
+			}
+			else {
+				try {
+					ruleCartridgeManifestXml = new FileInputStream( ruleCartridgeFileName );
+				}
+				catch( FileNotFoundException e ) {
+					ruleCartridgeManifestXml = null;
+					ruleCartridgeFileName = null;
+					ruleCartridgeRootDir = null;
+				}
+			}
+		}
+
+//		If we didn't find it yet, try a resource search
+
+		if( ruleCartridgeManifestXml == null ) {
+			String resName = "/cartridge-1.11/" + cartridgeName + "/rulecartridge.xml";
+			URL url = cfEngine.getClass().getResource( resName );
+			if( url != null ) {
+				String urlString = url.toString();
+				int lastSlash = urlString.lastIndexOf( '/' );
+				ruleCartridgeRootDir = urlString.substring( 0, lastSlash );
+				ruleCartridgeManifestXml = cfEngine.getClass().getResourceAsStream( urlString );
+			}
+			else {
+				resName = "cartridge-1.11/" + cartridgeName + "/rulecartridge.xml";
+				url = cfEngine.getClass().getResource( resName );
+				if( url != null ) {
+					String urlString = url.toString();
+					int lastSlash = urlString.lastIndexOf( '/' );
+					ruleCartridgeRootDir = urlString.substring( 0, lastSlash );
+					ruleCartridgeManifestXml = cfEngine.getClass().getResourceAsStream( urlString );
+				}
+			}
+		}
+
+//		Did we find the cartridge?
+
+		if( ruleCartridgeManifestXml == null ) {
+			throw new RuntimeException( new FileNotFoundException( "Could not locate Rule Cartridge \"" + cartridgeName + "\"" ) ); 
+		}
+
+//		Parse the cartridge
+
+		try {
+			parse( ruleCartridgeManifestXml, ruleCartridgeRootDir );
+		}
+		finally {
+			try {
+				ruleCartridgeManifestXml.close();
+			}
+			catch( Exception e ) {
+				throw new RuntimeException( getLocationInfo() + "Could not close Rule Cartridge \"" + cartridgeName + "\"", e ); 
+			}
+		}
+	}
+
+//	Accessors: ToolSetNames
+
+	/**
+	 *	Get the list of ToolSet names for the cartridge.
+	 *
+	 *	@return	String array of ToolSet names
+	 */
+	public static String[] getToolSetNames() {
+		int numElts = toolSetNames.size();
+		if( numElts <= 0 ) {
+			return null;
+		}
+
+		String retval[] = new String[ numElts ];
+		for( int idx = 0; idx < numElts; idx ++ ) {
+			retval[idx] = new String( (String)toolSetNames.get( idx ) );
+		}
+
+		return( retval );
+	}
+
+	/**
+	 *	Reset the list of ToolSet names.
+	 */
+	public static void resetToolSetNames() {
+		toolSetNames.clear();
+	}
+
+	/**
+	 *	Add a ToolSet name.
+	 *
+	 *	@param	name	The name of the ToolSet to add to the list.
+	 */
+	@SuppressWarnings("unchecked")
+	public static String addToolSetName( String name ) {
+		assert name != null;
+		String ret;
+		Iterator iter = toolSetNames.iterator();
+		while( iter.hasNext() ) {
+			ret = (String)iter.next();
+			if( name.equals( ret ) ) {
+				return( ret );
+			}
+		}
+		ret = new String( name );
+		toolSetNames.add( ret );
+		return( ret );
+	}
+
+//	Accessors: RuleCartridgeNames
+
+	/**
+	 *	Get the list of RuleCartridge names for the cartridge.
+	 *
+	 *	@return	String array of RuleCartridge names
+	 */
+	public static String[] getRuleCartridgeNames() {
+		int numElts = ruleCartridgeNames.size();
+		if( numElts <= 0 ) {
+			return null;
+		}
+
+		String retval[] = new String[ numElts ];
+		for( int idx = 0; idx < numElts; idx ++ ) {
+			retval[idx] = new String( (String)ruleCartridgeNames.get( idx ) );
+		}
+
+		return( retval );
+	}
+
+	/**
+	 *	Reset the list of RuleCartridge names.
+	 */
+	public static void resetRuleCartridgeNames() {
+		ruleCartridgeNames.clear();
+	}
+
+	/**
+	 *	Add a RuleCartridge name.
+	 *
+	 *	@param	name	The name of the RuleCartridge to add to the list.
+	 */
+	@SuppressWarnings("unchecked")
+	public static String addRuleCartridgeName( String name ) {
+		assert name != null;
+		String ret;
+		Iterator iter = ruleCartridgeNames.keySet().iterator();
+		while( iter.hasNext() ) {
+			ret = (String)iter.next();
+			if( name.equals( ret ) ) {
+				return( ret );
+			}
+		}
+		ret = new String( name );
+		ruleCartridgeNames.put( ret, ret );
+		return( ret );
+	}
+
+	/**
+	 *	Was the specified RuleCartridge name loaded?
+	 *
+	 *	@param	name	The name of the RuleCartridge to check for
+	 *
+	 *	@return	True if the specified name was previously loaded.
+	 */
+	public static boolean isRuleCartridgeNameLoaded( String name ) {
+		if( ruleCartridgeNames.containsKey( name ) ) {
+			return( true );
+		}
+		else {
+			return( false );
+		}
+	}
+
+//	ContentHandler Interface
+
+	/**
+	 *	Receive notification of the beginning of a document.
+	 *	<p>
+	 *	@see org.xml.sax.ContentHandler
+	 *
+	 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+	 *			wrapping another exception
+	 */
+	public void startDocument()
+	throws SAXException
+	{
+		super.startDocument();
+
+		String documentRootDir = getDocumentRootDir();
+		if( documentRootDir != null ) {
+			getLog().message( "Loading Rule Cartridge from document directory \""
+				+ documentRootDir
+				+ "\"\n" );
+		}
+		else {
+			getLog().message( "ERROR: Rule Cartridge document directory could not be determined\n" );
+		}
+	}
+
+
+	class RootHandler extends CFLibXmlCoreElementHandler {
+
+		/**
+		 *	Construct an XML Core Element Handler owned by the
+		 *	specified parser.
+		 *	<p>
+		 *	The logger associated with the parser is used for
+		 *	processing messages.
+		 *
+		 *	@param	coreParser	The parser which owns this instance.
+		 */
+		public RootHandler( MssCFRuleCartridgeParser coreParser ) {
+			super( coreParser );
+			addElementHandler( "RuleCartridge", new RuleCartridgeHandler( coreParser ) );
+		}
+
+		/**
+		 *	Receive notification of the beginning of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *	@param	attrs	the attributes attached to the element.  If
+		 *					there are no attributes, it shall be an empty
+		 *					Attributes object.  The value of this object after
+		 *					startElement returns is undefined.
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void startElement(
+			String		uri,
+			String		localName,
+			String		qName,
+			Attributes	attrs )
+		throws SAXException
+		{
+		}
+
+
+		/**
+		 *	Receive notification of the end of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void endElement(
+			String	uri,
+			String	localName,
+			String	qName)
+		throws SAXException
+		{
+		}
+	}
+
+
+
+	class RuleCartridgeHandler extends CFLibXmlCoreElementHandler {
+
+		/**
+		 *	Construct an XML Core Element Handler owned by the
+		 *	specified parser.
+		 *	<p>
+		 *	The logger associated with the parser is used for
+		 *	processing messages.
+		 *
+		 *	@param	coreParser	The parser which owns this instance.
+		 */
+		public RuleCartridgeHandler( MssCFRuleCartridgeParser coreParser ) {
+			super( coreParser );
+			addElementHandler( "UseCartridge", new UseCartridgeHandler( coreParser ) );
+			addElementHandler( "Tool", new ToolHandler( coreParser ) );
+			addElementHandler( "ToolSet", new ToolSetHandler( coreParser ) );
+		}
+
+		/**
+		 *	Receive notification of the beginning of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *	@param	attrs	the attributes attached to the element.  If
+		 *					there are no attributes, it shall be an empty
+		 *					Attributes object.  The value of this object after
+		 *					startElement returns is undefined.
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void startElement(
+			String		uri,
+			String		localName,
+			String		qName,
+			Attributes	attrs )
+		throws SAXException
+		{
+			String	attrName = null;
+			String	attrRevision = null;
+			String	attrDescr = null;
+
+			String	attrLocalName;
+			int		numAttrs;
+			int		idxAttr;
+
+			assert qName.equals( "RuleCartridge" );
+
+			numAttrs = attrs.getLength();
+			for( idxAttr = 0; idxAttr < numAttrs; idxAttr++ ) {
+				attrLocalName = attrs.getLocalName( idxAttr );
+				if( attrLocalName.equals( "Name" ) ) {
+					assert attrName == null : "Duplicate attribute \"Name\" detected";
+					attrName = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "Revision" ) ) {
+					assert attrRevision == null : "Duplicate attribute \"Revision\" detected";
+					attrRevision = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "Descr" ) ) {
+					assert attrDescr == null : "Duplicate attribute \"Descr\" detected";
+					attrDescr = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "schemaLocation" ) ) {
+					// ignored
+				}
+				else {
+					assert false : "Unrecognized attribute \"" + attrLocalName + "\"";
+				}
+			}
+
+			assert ( attrName != null ) && ( attrName.length() > 0 ) : "Missing attribute \"Name\"";
+			assert ( attrRevision != null ) && ( attrRevision.length() > 0 ) : "Missing attribute \"Revision\"";
+			assert ( attrDescr != null ) && ( attrDescr.length() > 0 ) : "Missing attribute \"Descr\"";
+
+			getLog().message( "Loading RuleCartridge Name=\"" + attrName
+				+ "\", Revision = \"" + attrRevision
+				+ "\", Descr=\"" + attrDescr + "\"\n" ); 
+
+			/*
+			 *	MSS WORKING -- Add code to instantiate and populate mapped object.
+			 */
+
+			addRuleCartridgeName( attrName );
+		}
+
+
+		/**
+		 *	Receive notification of the end of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void endElement(
+			String	uri,
+			String	localName,
+			String	qName)
+		throws SAXException
+		{
+		}
+	}
+
+	class UseCartridgeHandler extends CFLibXmlCoreElementHandler {
+
+		/**
+		 *	Construct an XML Core Element Handler owned by the
+		 *	specified parser.
+		 *	<p>
+		 *	The logger associated with the parser is used for
+		 *	processing messages.
+		 *
+		 *	@param	coreParser	The parser which owns this instance.
+		 */
+		public UseCartridgeHandler( MssCFRuleCartridgeParser coreParser ) {
+			super( coreParser );
+		}
+
+		/**
+		 *	Receive notification of the beginning of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *	@param	attrs	the attributes attached to the element.  If
+		 *					there are no attributes, it shall be an empty
+		 *					Attributes object.  The value of this object after
+		 *					startElement returns is undefined.
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void startElement(
+			String		uri,
+			String		localName,
+			String		qName,
+			Attributes	attrs )
+		throws SAXException
+		{
+			String	attrName = null;
+
+			String	attrLocalName;
+			int		numAttrs;
+			int		idxAttr;
+
+			assert qName.equals( "UseCartridge" );
+
+			numAttrs = attrs.getLength();
+			for( idxAttr = 0; idxAttr < numAttrs; idxAttr++ ) {
+				attrLocalName = attrs.getLocalName( idxAttr );
+				if( attrLocalName.equals( "Name" ) ) {
+					assert attrName == null : "Duplicate attribute \"Name\" detected";
+					attrName = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "schemaLocation" ) ) {
+					// ignored
+				}
+				else {
+					assert false : "Unrecognized attribute \"" + attrLocalName + "\"";
+				}
+			}
+
+			assert ( attrName != null ) && ( attrName.length() > 0 ) : "Missing attribute \"Name\"";
+
+			if( ! MssCFRuleCartridgeParser.isRuleCartridgeNameLoaded( attrName ) ) {
+				MssCFRuleCartridgeParser subParser = new MssCFRuleCartridgeParser( getEngine(), getLog() );
+				subParser.loadRuleCartridge( attrName );
+			}
+		}
+
+
+		/**
+		 *	Receive notification of the end of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void endElement(
+			String	uri,
+			String	localName,
+			String	qName)
+		throws SAXException
+		{
+		}
+	}
+
+	class ToolHandler extends CFLibXmlCoreElementHandler {
+
+		/**
+		 *	Construct an XML Core Element Handler owned by the
+		 *	specified parser.
+		 *	<p>
+		 *	The logger associated with the parser is used for
+		 *	processing messages.
+		 *
+		 *	@param	coreParser	The parser which owns this instance.
+		 */
+		public ToolHandler( MssCFRuleCartridgeParser coreParser ) {
+			super( coreParser );
+		}
+
+		/**
+		 *	Receive notification of the beginning of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *	@param	attrs	the attributes attached to the element.  If
+		 *					there are no attributes, it shall be an empty
+		 *					Attributes object.  The value of this object after
+		 *					startElement returns is undefined.
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void startElement(
+			String		uri,
+			String		localName,
+			String		qName,
+			Attributes	attrs )
+		throws SAXException
+		{
+			String	attrName = null;
+			String	attrReplaces = null;
+
+			String	attrLocalName;
+			int		numAttrs;
+			int		idxAttr;
+
+			assert qName.equals( "Tool" );
+
+			numAttrs = attrs.getLength();
+			for( idxAttr = 0; idxAttr < numAttrs; idxAttr++ ) {
+				attrLocalName = attrs.getLocalName( idxAttr );
+				if( attrLocalName.equals( "Name" ) ) {
+					assert attrName == null : "Duplicate attribute \"Name\" detected";
+					attrName = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "Replaces" ) ) {
+					assert attrReplaces == null : "Duplicate attribute \"Replaces\" detected";
+					attrReplaces = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "schemaLocation" ) ) {
+					// ignored
+				}
+				else {
+					assert false : "Unrecognized attribute \"" + attrLocalName + "\"";
+				}
+			}
+
+			assert ( attrName != null ) && ( attrName.length() > 0 ) : "Missing attribute \"Name\"";
+
+			StringBuffer buff;
+
+			ICFGenKbToolObj tool = getEngine().getToolTableObj().readToolByNameIdx( attrName );
+			if( tool != null ) {
+//				tool.setToolIsSupportedValue( true );
+				buff = new StringBuffer( "\tEnabled Tool \"" );
+			}
+			else {
+				tool = getEngine().defineTool( attrName );
+				buff = new StringBuffer( "\tDefined Tool \"" );
+			}
+
+			buff.append( attrName );
+			buff.append( '\"' );
+			if( ( attrReplaces != null ) && ( attrReplaces.length() > 0 ) ) {
+				buff.append( " replaces \"" );
+				buff.append( attrReplaces );
+				buff.append( "\"\n" );
+			}
+			else {
+				buff.append( '\n' );
+			}
+
+			getLog().message( buff.toString() ); 
+		}
+
+
+		/**
+		 *	Receive notification of the end of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void endElement(
+			String	uri,
+			String	localName,
+			String	qName)
+		throws SAXException
+		{
+		}
+	}
+
+	class ToolSetHandler extends CFLibXmlCoreElementHandler {
+
+		/**
+		 *	Construct an XML Core Element Handler owned by the
+		 *	specified parser.
+		 *	<p>
+		 *	The logger associated with the parser is used for
+		 *	processing messages.
+		 *
+		 *	@param	coreParser	The parser which owns this instance.
+		 */
+		public ToolSetHandler( MssCFRuleCartridgeParser coreParser ) {
+			super( coreParser );
+		}
+
+		/**
+		 *	Receive notification of the beginning of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *	@param	attrs	the attributes attached to the element.  If
+		 *					there are no attributes, it shall be an empty
+		 *					Attributes object.  The value of this object after
+		 *					startElement returns is undefined.
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void startElement(
+			String		uri,
+			String		localName,
+			String		qName,
+			Attributes	attrs )
+		throws SAXException
+		{
+			String	attrName = null;
+
+			String	attrLocalName;
+			int		numAttrs;
+			int		idxAttr;
+
+			assert qName.equals( "ToolSet" );
+
+			numAttrs = attrs.getLength();
+			for( idxAttr = 0; idxAttr < numAttrs; idxAttr++ ) {
+				attrLocalName = attrs.getLocalName( idxAttr );
+				if( attrLocalName.equals( "Name" ) ) {
+					assert attrName == null : "Duplicate attribute \"Name\" detected";
+					attrName = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "schemaLocation" ) ) {
+					// ignored
+				}
+				else {
+					assert false : "Unrecognized attribute \"" + attrLocalName + "\"";
+				}
+			}
+
+			assert ( attrName != null ) && ( attrName.length() > 0 ) : "Missing attribute \"Name\"";
+
+			String toolSetDocRoot = new String( getDocumentRootDir() + attrName + "/" );
+			String toolSetManifestName = new String( toolSetDocRoot + "toolset.xml" );
+			InputStream toolSetManifestXml = null;
+
+			if( toolSetDocRoot.startsWith( "jar:" ) ) {
+				try {
+					URL url = new URL( toolSetManifestName );
+					if( url != null ) {
+						toolSetManifestXml = url.openStream();
+						if( toolSetManifestXml == null ) {
+							toolSetManifestName = null;
+							toolSetDocRoot = null;
+						}
+					}
+				}
+				catch( MalformedURLException e ) {
+					toolSetManifestXml = null;
+					toolSetManifestName = null;
+					toolSetDocRoot = null;
+				}
+				catch( IOException e ) {
+					toolSetManifestXml = null;
+					toolSetManifestName = null;
+					toolSetDocRoot = null;
+				}
+			}
+			else {
+				try {
+					toolSetManifestXml = new FileInputStream( toolSetManifestName );
+				}
+				catch( FileNotFoundException e ) {
+					toolSetManifestXml = null;
+					getLog().message( "ERROR: \tCould not find ToolSet manifest \"" + toolSetManifestName + "\"\n" );
+					CFLib.beep();
+					return;
+				}
+			}
+
+			try {
+				addToolSetName( getInternalToolSetName( attrName ) );
+				toolSetParser.setLog( getLog() );
+				toolSetParser.parse( toolSetManifestXml, toolSetDocRoot );
+			}
+			catch( Exception e ) {
+				getLog().message( "ERROR: " + getLocationInfo() + "\tCould not load ToolSet \"" + attrName + "\"\n" );
+				CFLib.beep();
+			}
+			finally {
+				if( toolSetManifestXml != null ) {
+					try {
+						toolSetManifestXml.close();
+					}
+					catch( Exception e ) {
+					}
+
+					toolSetManifestXml = null;
+				}
+			}
+		}
+
+
+		/**
+		 *	Receive notification of the end of an element.
+		 *	<p>
+		 *	@see org.xml.sax.ContentHandler
+		 *
+		 *	@param	uri	the Namespace URI, or the empty string if the
+		 *				element has no Namespace URI or if Namespace
+		 *				processing is not being performed
+		 *	@param	localName	the local name (without prefix), or the
+		 *						empty string if Namespace processing
+		 *						is not being performed
+		 *	@param	qName	the qualified name (with prefix), or the
+		 *					empty string if qualified names are not available
+		 *
+		 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
+		 *			wrapping another exception
+		 */
+		public void endElement(
+			String	uri,
+			String	localName,
+			String	qName)
+		throws SAXException
+		{
+		}
+	}
+
+	protected void parse( String uri ) {
+		assert ( uri != null ) && ( uri.length() > 0 ) : "uri (parm 1) is null or empty";
+		assert saxParser != null : "Parser must be initialized first";
+
+        try {
+    		saxParser.reset();
+    		saxParser.parse( uri, this );
+        }
+        catch (SAXParseException e) {
+            // ignore
+        }
+        catch (SAXException e) {
+        	Exception nested;
+    		nested = e.getException();
+    		if( nested == null ) {
+    			nested = e;
+    		}
+    		if( getLog() != null ) {
+    			getLog().message( "CFLibXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getSimpleName() + " " + nested.getMessage() + "\n" );
+    		}
+    		else {
+    			System.err.append( "ERROR: CFLibXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getSimpleName() + " " + nested.getMessage() + "\n" );
+    		}
+    		CFLib.beep();
+        }
+		catch( FileNotFoundException e ) {
+			if( getLog() != null ) {
+				getLog().message( "CFLibXmlCoreSaxParser.parse() Could not find file \"" + uri + "\"\n" );
+			}
+			else {
+				System.err.append( "ERROR: CFLibXmlCoreSaxParser.parse() Could not find file \"" + uri + "\"\n" );
+			}
+    		CFLib.beep();
+		}
+		catch (Exception e) {
+			if( getLog() != null ) {
+				getLog().message( "CFLibXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getSimpleName() + " " + e.getMessage() + "\n" );
+			}
+			else {
+				System.err.append( "ERROR: CFLibXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getSimpleName() + " " + e.getMessage() + "\n" );
+			}
+    		CFLib.beep();
+		}
+	}
+
+	protected void parse( InputStream inputStream ) {
+		assert inputStream != null : "inputStream (arg 1) is null";
+		assert saxParser != null : "Parser must be initialized first";
+
+        try {
+    		saxParser.reset();
+    		saxParser.parse( inputStream, this );
+        }
+        catch (SAXParseException e) {
+        	Exception nested;
+    		nested = e.getException();
+    		if( nested == null ) {
+    			nested = e;
+    		}
+    		if( getLog() != null ) {
+    			getLog().message( "CFLibXmlCoreSaxParser.parse() Ignored SAXParseException exception " + nested.getClass().getSimpleName() + " " + nested.getMessage() + "\n" );
+    		}
+    		else {
+    			System.err.append( "ERROR: CFLibXmlCoreSaxParser.parse() Ignored SAXParseException exception " + nested.getClass().getSimpleName() + " " + nested.getMessage() + "\n" );
+    		}
+    		CFLib.beep();
+        }
+        catch (SAXException e) {
+        	Exception nested;
+    		nested = e.getException();
+    		if( nested == null ) {
+    			nested = e;
+    		}
+    		if( getLog() != null ) {
+    			getLog().message( "CFLibXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getSimpleName() + " " + nested.getMessage() + "\n" );
+    		}
+    		else {
+    			System.err.append( "ERROR: CFLibXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getSimpleName() + " " + nested.getMessage() + "\n" );
+    		}
+    		CFLib.beep();
+        }
+		catch (Exception e) {
+			if( getLog() != null ) {
+				getLog().message( "CFLibXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getSimpleName() + " " + e.getMessage() + "\n" );
+			}
+			else {
+				System.err.append( "ERROR: CFLibXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getSimpleName() + " " + e.getMessage() + "\n" );
+			}
+    		CFLib.beep();
+		}
+	}
+
+}msscf;
