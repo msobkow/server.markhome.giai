@@ -66,7 +66,7 @@ import java.util.*;
  *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtConfidence8Array extends JSObject {
+public interface IGiAIMtConfidence8Array extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -84,8 +84,7 @@ public interface IGiAIMtConfidence8Array extends JSObject {
 		IGiAIMtConfidence8Array ref = ((IGiAIMtConfidence8Array)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIMtConfidence8Array();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtConfidence8Array)(singleton.get()));
+			ref = (IGiAIMtConfidence8Array)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -118,7 +117,7 @@ public interface IGiAIMtConfidence8Array extends JSObject {
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtConfidence8Array instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
 	 public IGiAIMtConfidence8Array getInstance(byte[] initValue);
@@ -126,7 +125,7 @@ public interface IGiAIMtConfidence8Array extends JSObject {
 	/**
 	 *	Get the value this instance currently references.
 	 *
-	 *	@return The currently referenced value.
+	 *	@return The current value of this instance.
 	 */
 	@JSProperty
 	public byte[] get();
@@ -137,7 +136,7 @@ public interface IGiAIMtConfidence8Array extends JSObject {
 	 *	@param expected The value expected to be referenced if the value is to be changed.
 	 *	@param value The value to be referenced in the future if the current value matches expected.
 	 *
-	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
+	 *	@return The value this instance has after attempting to change the value; if the current value was not the one expected, the current value of the multi-threaded object is returned.  Otherwise the new current value is returned.
 	 */
 	@JSProperty
 	public byte[] set(byte[] expected, byte[] value);

@@ -61,12 +61,12 @@ import org.teavm.jso.JSProperty;
 import java.util.*;
 
 /**
- *	The IGiAIMtBoolean interface specifies the get() and set(expeted, value) methods for a Boolean data value.
+ *	The IGiAIMtResourceBundle interface specifies the get() and set(expeted, value) methods for a ResourceBundle data value.
  *
  *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtBoolean extends JSObject {
+public interface IGiAIMtResourceBundle extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -80,12 +80,11 @@ public interface IGiAIMtBoolean extends JSObject {
 	 *	@return The service singleton.
 	 */
 	@JSExport
-	public static IGiAIMtBoolean getService() {
-		IGiAIMtBoolean ref = ((IGiAIMtBoolean)(singleton.get()));
+	public static IGiAIMtResourceBundle getService() {
+		IGiAIMtResourceBundle ref = ((IGiAIMtResourceBundle)(singleton.get()));
 		if (ref == null) {
-			ref = new GiAIMtBoolean();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtBoolean)(singleton.get()));
+			ref = new GiAIMtResourceBundle();
+			ref = (IGiAIMtResourceBundle)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -93,7 +92,7 @@ public interface IGiAIMtBoolean extends JSObject {
 	/**
 	 *	The LibEntry object for a package always defines the OIDs for the package.
 	 */
-	public static final long GiAIMTBOOLEAN_OID = IGiAIAnyObj.MtBooleanOid;
+	public static final long GiAIMTRESOURCEBUNDLE_OID = IGiAIAnyObj.MtResourceBundleOid;
 
 	/**
 	 *	Get the Oid value that implementations return to identify their class.  Note that you cannot count on an interface always returning the same Oid; only concrete implementations will return the same Oid values. Oids are unique in the runtime; one per instantiable class and a minimum of one per interface.
@@ -102,7 +101,7 @@ public interface IGiAIMtBoolean extends JSObject {
 	 */
 	@JSExport
 	public static long getOid() {
-		return(GiAIMTBOOLEAN_OID);
+		return(GiAIMTRESOURCEBUNDLE_OID);
 	}
 
 	/**
@@ -111,25 +110,25 @@ public interface IGiAIMtBoolean extends JSObject {
 	 *	@return An instance that provides the service method implementations.
 	 */
 	@JSExport
-	public IGiAIMtBoolean getInstance();
+	public IGiAIMtResourceBundle getInstance();
 
 	/**
-	 *	Get an instance that provides the service method implementations specifying the initial Boolean value.
+	 *	Get an instance that provides the service method implementations specifying the initial ResourceBundle value.
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtBoolean instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtBoolean getInstance(boolean initValue);
+	 public IGiAIMtResourceBundle getInstance(IGiAIResourceBundle initValue);
 
 	/**
 	 *	Get the value this instance currently references.
 	 *
-	 *	@return The currently referenced value.
+	 *	@return The current value of this instance.
 	 */
 	@JSProperty
-	public boolean get();
+	public IGiAIResourceBundle get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -137,8 +136,8 @@ public interface IGiAIMtBoolean extends JSObject {
 	 *	@param expected The value expected to be referenced if the value is to be changed.
 	 *	@param value The value to be referenced in the future if the current value matches expected.
 	 *
-	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
+	 *	@return The value this instance has after attempting to change the value; if the current value was not the one expected, the current value of the multi-threaded object is returned.  Otherwise the new current value is returned.
 	 */
 	@JSProperty
-	public boolean[] set(boolean expected, boolean value);
+	public IGiAIResourceBundle set(IGiAIResourceBundle expected, IGiAIResourceBundle value);
 }

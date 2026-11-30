@@ -1,7 +1,7 @@
 /*
  *	server.markhome.giai - Guided Intelligence Architecture Implementation v1.1 Core Services - giai-core
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+ *	Copyright (c) 2032-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
  *	
  *	The core foundation library is Licensed under the GNU Library General Public License, Version 3.0 or later with classpath exception, or under a Commercial
  *	License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product
@@ -61,12 +61,12 @@ import org.teavm.jso.JSProperty;
 import java.util.*;
 
 /**
- *	The IGiAIMtBooleanArray interface specifies the get() and set(expeted, value) methods for a Boolean data value.
+ *	The IGiAIMtUtf32StringArray interface specifies the get() and set(expeted, value) methods for a Utf32String data value.
  *
  *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMtBooleanArray extends JSObject {
+public interface IGiAIMtUtf32StringArray extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
@@ -80,12 +80,11 @@ public interface IGiAIMtBooleanArray extends JSObject {
 	 *	@return The service singleton.
 	 */
 	@JSExport
-	public static IGiAIMtBooleanArray getService() {
-		IGiAIMtBooleanArray ref = ((IGiAIMtBooleanArray)(singleton.get()));
+	public static IGiAIMtUtf32StringArray getService() {
+		IGiAIMtUtf32StringArray ref = ((IGiAIMtUtf32StringArray)(singleton.get()));
 		if (ref == null) {
-			ref = new GiAIMtBooleanArray();
-			singleton.set(null, ref);
-			ref = ((IGiAIMtBooleanArray)(singleton.get()));
+			ref = new GiAIMtUtf32StringArray();
+			ref = (IGiAIMtUtf32StringArray)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -93,7 +92,7 @@ public interface IGiAIMtBooleanArray extends JSObject {
 	/**
 	 *	The LibEntry object for a package always defines the OIDs for the package.
 	 */
-	public static final long GiAIMTBOOLEANARRAY_OID = IGiAIAnyObj.MtBooleanArrayOid;
+	public static final long GiAIMTUTF32STRINGARRAY_OID = IGiAIAnyObj.MtUtf32StringArrayOid;
 
 	/**
 	 *	Get the Oid value that implementations return to identify their class.  Note that you cannot count on an interface always returning the same Oid; only concrete implementations will return the same Oid values. Oids are unique in the runtime; one per instantiable class and a minimum of one per interface.
@@ -102,7 +101,7 @@ public interface IGiAIMtBooleanArray extends JSObject {
 	 */
 	@JSExport
 	public static long getOid() {
-		return(GiAIMTBOOLEANARRAY_OID);
+		return(GiAIMTUTF32STRINGARRAY_OID);
 	}
 
 	/**
@@ -111,25 +110,25 @@ public interface IGiAIMtBooleanArray extends JSObject {
 	 *	@return An instance that provides the service method implementations.
 	 */
 	@JSExport
-	public IGiAIMtBooleanArray getInstance();
+	public IGiAIMtUtf32StringArray getInstance();
 
 	/**
-	 *	Get an instance that provides the service method implementations specifying the initial BooleanArray value.
+	 *	Get an instance that provides the service method implementations specifying the initial Utf32StringArray value.
 	 *
 	 *	@param initValue The value to use to initialize the value of the newly created instance.
 	 *
-	 *	@return The IGiAIMtBooleanArray instance that provides the service method implementations.
+	 *	@return An instance that provides the service method implementations.
 	 */
 	 @JSExport
-	 public IGiAIMtBooleanArray getInstance(boolean[] initValue);
+	 public IGiAIMtUtf32StringArray getInstance(String[] initValue);
 
 	/**
 	 *	Get the value this instance currently references.
 	 *
-	 *	@return The currently referenced value.
+	 *	@return The current value of this instance.
 	 */
 	@JSProperty
-	public boolean[] get();
+	public String[] get();
 
 	/**
 	 *	Set the <i>value</i> this instance is to reference if the current value matches <i>expected</i>.
@@ -137,8 +136,8 @@ public interface IGiAIMtBooleanArray extends JSObject {
 	 *	@param expected The value expected to be referenced if the value is to be changed.
 	 *	@param value The value to be referenced in the future if the current value matches expected.
 	 *
-	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
+	 *	@return The value this instance has after attempting to change the value; if the current value was not the one expected, the current value of the multi-threaded object is returned.  Otherwise the new current value is returned.
 	 */
 	@JSProperty
-	public boolean[] set(boolean[] expected, boolean[] value);
+	public String[] set(String[] expected, String[] value);
 }

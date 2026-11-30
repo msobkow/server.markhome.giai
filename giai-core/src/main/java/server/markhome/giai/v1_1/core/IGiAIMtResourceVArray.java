@@ -136,7 +136,7 @@ public interface IGiAIMtResourceVArray extends IGiAIAnyObj {
 	 *	@param expected The value expected to be referenced if the value is to be changed.
 	 *	@param value The value to be referenced in the future if the current value matches expected.
 	 *
-	 *	@return The value this instance references after attempting to change the value; it may be either the value passed in or a completely different reference, but it will only be <i>expected</i> iff <i>value</i> and <i>expected</i> are identical.
+	 *	@return The value this instance has after attempting to change the value; if the current value was not the one expected, the current value of the multi-threaded object is returned.  Otherwise the new current value is returned.
 	 */
 	@JSProperty
 	public ArrayList<IGiAIResource> set(ArrayList<IGiAIResource> expected, ArrayList<IGiAIResource> value);
