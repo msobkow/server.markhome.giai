@@ -100,8 +100,7 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 		IGiAIXmlCoreParser ref = ((IGiAIXmlCoreParser)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIXmlCoreParser();
-			singleton.set(null, ref);
-			ref = ((IGiAIXmlCoreParser)(singleton.get()));
+			ref = (IGiAIXmlCoreParser)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
@@ -130,92 +129,13 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 */
 	public final static boolean	DEFAULT_SECURE_PROCESSING = false;
 
-//	Instance Attributes
-
-	/**
-	 *	Is XInclude processing enabled?
-	 */
-	private boolean	xIncludeAware = DEFAULT_XINCLUDE;
-
-	/**
-	 *	Is secure processing enabled?
-	 */
-	private boolean secureProcessingEnabled = DEFAULT_SECURE_PROCESSING;
-
-	private IGiAIMessageLog log = null;
-
-	/**
-	 *	The current document locator of the parse.
-	 */
-	private Locator documentLocator = null;
-
-	/**
-	 *	The root element handler for processing schema documents.
-	 */
-	private IGiAIXmlCoreElementHandler rootElementHandler = null;
-
-	/**
-	 *	The processing of startDocument, endDocument,
-	 *	startElement, and stopElement events maintains
-	 *	the processing context stack of the parser.
-	 */
-	private volatile LinkedList<IGiAIXmlCoreContext> contextStack = new LinkedList<IGiAIXmlCoreContext>();
-
-	/**
-	 *	The Context factory to use.
-	 *	<p>
-	 *	If no context factory is ever specified, the default "this"
-	 *	factory is used.
-	 */
-	private IGiAIXmlCoreContextFactory xmlCoreContextFactory = null;
-
-	// private static XMLGrammarPoolImpl grammarPool = new XMLGrammarPoolImpl();
-	
-	// public static XMLGrammarPool getGrammarPool() {
-	// 	return(grammarPool);
-	// }
-
-	// public static Grammar addToGrammarPool(String name, InputStream input) {
-	// 	assert grammarPool != null;
-		
-	// 	XMLGrammarPreparser preparser = new XMLGrammarPreparser();
-	// 	preparser.setGrammarPool(grammarPool);
-	// 	preparser.registerPreparser(XMLGrammarDescription.XML_SCHEMA, null);
-	// 	Grammar grammar;
-    //     XMLInputSource inputSource = new XMLInputSource("parseGrammar", name, name, input, "UTF-8");
-    //     try {
-    //     	grammar = preparser.preparseGrammar(XMLGrammarDescription.XML_SCHEMA, inputSource);
-    //     }
-    //     catch(IOException e) {
-    //     	grammar = null;
-    //     }
-    //     try {
-    //     	input.close();
-    //     }
-    //     catch(IOException e) {
-    //     }
-    //     if(grammar != null) {
-    //     	Grammar existingGrammar = grammarPool.retrieveGrammar(grammar.getGrammarDescription());
-    //     	if(existingGrammar != null) {
-    //     		grammar = existingGrammar;
-    //     	}
-    //     	else {
-    //     		grammarPool.putGrammar(grammar);
-    //     	}
-    //     }
-		
-	// 	return(grammar);
-	// }
-
 //	Constructors
 
 	/**
 	 *	Construct a default parser.
 	 */
-	public IGiAIXmlCoreParser() {
-		this.
-		log = null;
-	}
+	@JSExport
+	public IGiAIXmlCoreParser getInstance();
 
 	/**
 	 *	Construct a default XmlCoreParser logging to the
@@ -223,18 +143,16 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@param	jlog - Log4J log
 	 */
-	public IGiAIXmlCoreParser(IGiAIMessageLog jlog) {
-		assert jlog != null
-			: "jlog (arg 1) is null";
-		log = jlog;
-	}
+	@JSExport
+	public IGiAIXmlCoreParser getInstance(IGiAIMessageLog jlog);
 
 //	Accessors: API
 
 	/**
 	 *	Get the API implemented.
 	 */
-	public abstract String getAPI();
+	@JSExport
+	public String getAPI();
 
 //	Accessors: XIncludeAware
 
@@ -243,18 +161,16 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	True if XInclude processing is enabled. 
 	 */
-	public boolean isXIncludeAware() {
-		return(xIncludeAware);
-	}
+	@JSExport
+	public boolean isXIncludeAware();
 	
 	/**
 	 *	Specify whether to enable or disable XInclude processing.
 	 *
 	 *	@param	flag - True to enable, false to disable
 	 */
-	public void setXIncludeAware(boolean flag) {
-		xIncludeAware = flag;
-	}
+	@JSExport
+	public void setXIncludeAware(boolean flag);
 
 //	Accessors: SecureProcessingEnabled
 
@@ -263,18 +179,16 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	True if secure processing is enabled. 
 	 */
-	public boolean isSecureProcessingEnabled() {
-		return(secureProcessingEnabled);
-	}
+	@JSExport
+	public boolean isSecureProcessingEnabled();
 	
 	/**
 	 *	Specify whether to enable or disable secure processing.
 	 *
 	 *	@param	flag - True to enable, false to disable
 	 */
-	public void setSecureProcessingEnabled(boolean flag) {
-		secureProcessingEnabled = flag;
-	}
+	@JSExport
+	public void setSecureProcessingEnabled(boolean flag);
 
 //	Accessors: log
 
@@ -283,20 +197,16 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	The Log4J log 
 	 */
-	public IGiAIMessageLog getLog() {
-		return(log);
-	}
+	@JSExport
+	public IGiAIMessageLog getLog();
 	
 	/**
 	 *	Set the Log4J log to receive this parser's messages.
 	 *
 	 *	@param	jlog - The log to use
 	 */
-	public void setLog(IGiAIMessageLog jlog) {
-		assert jlog != null
-			: "jlog (arg 1) is null";
-		log = jlog;
-	}
+	@JSExport
+	public void setLog(IGiAIMessageLog jlog);
 
 //	Accessors: RootElementHandler
 	
@@ -305,19 +215,15 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	The root element handler
 	 */
-	public IGiAIXmlCoreElementHandler getRootElementHandler() {
-		return(rootElementHandler);
-	}
+	@JSExport
+	public IGiAIXmlCoreElementHandler getRootElementHandler();
 	
 	/**
 	 *	Set the element handler for processing the document root.
 	 *
 	 *	@param	handler	The root element handler to use.
 	 */
-	protected void setRootElementHandler(IGiAIXmlCoreElementHandler handler) {
-		assert handler != null : "handler (arg 1) is null";
-		rootElementHandler = handler;
-	}
+	// protected void setRootElementHandler(IGiAIXmlCoreElementHandler handler);
 
 //	Accessors: DocLocator
 
@@ -329,51 +235,11 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	The current document locator if any.
 	 */
-	public Locator getDocumentLocator() {
-		return(documentLocator);
-	}
+	@JSExport
+	public Locator getDocumentLocator();
 
-	public String getLocationInfo() {
-		Locator locator = getDocumentLocator();
-		StringBuffer buff = new StringBuffer();
-		if(locator != null) {
-	
-			String shortName = null;
-			String docName = locator.getSystemId();
-			if(docName != null) {
-				int lastSlash = docName.lastIndexOf('/');
-				if((lastSlash >= 0) && (lastSlash != docName.length())) {
-					shortName = new String(docName.substring(lastSlash + 1));
-				}
-			}
-			
-			if(shortName == null) {
-				docName = locator.getPublicId();
-				if(docName != null) {
-					int lastSlash = docName.lastIndexOf('/');
-					if((lastSlash >= 0) && (lastSlash != docName.length())) {
-						shortName = new String(docName.substring(lastSlash + 1));
-					}
-				}
-			}
-			
-			if(shortName != null) {
-				buff.append(shortName);
-			}
-			
-			int line = locator.getLineNumber();
-			if(line >= 0) {
-				buff.append("[" + line);
-				int col = locator.getColumnNumber();
-				if(col >= 0) {
-					buff.append("," + col);
-				}
-				buff.append("]");
-			}
-			buff.append(" ");
-		}
-		return(buff.toString());
-	}
+	@JSExport
+	public String getLocationInfo();
 
 //	Accessors: CurContext
 
@@ -383,14 +249,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	The top element handler on the stack.
 	 */
-	public IGiAIXmlCoreContext getCurContext() {
-		if(contextStack.isEmpty()) {
-			return(null);
-		}
-		
-		IGiAIXmlCoreContext curContext = (IGiAIXmlCoreContext)(contextStack.getLast());
-		return(curContext);
-	}
+	@JSExport
+	public IGiAIXmlCoreContext getCurContext();
 
 //	Accessors: XmlCoreContextFactory
 	
@@ -399,19 +259,16 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	The context factory to use.
 	 */
-	public IGiAIXmlCoreContextFactory getXmlCoreContextFactory() {
-		return(xmlCoreContextFactory);
-	}
+	@JSExport
+	public IGiAIXmlCoreContextFactory getXmlCoreContextFactory();
 
 	/**
 	 *	Set the context factory to use.
 	 *
 	 *	@param	factory	The context factory to use.	
 	 */
-	public void setXmlCoreContextFactory(IGiAIXmlCoreContextFactory factory) {
-		assert factory != null : "factory (arg 1) is null";
-		xmlCoreContextFactory = factory;
-	}
+	@JSExport
+	public void setXmlCoreContextFactory(IGiAIXmlCoreContextFactory factory);
 
 //	XmlCoreContextFactory Interface
 
@@ -422,21 +279,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *	@param	qName	The QName of the element about to be processed.
 	 *	@param	handler	The XmlCoreElementHandler which will be used for processing.
 	 */
-	public IGiAIXmlCoreContext newXmlCoreContext(
-		IGiAIXmlCoreContext src,
-		String qName,
-		IGiAIXmlCoreElementHandler handler)
-	{
-		IGiAIXmlCoreContext retval;
-		if((xmlCoreContextFactory != null) && (xmlCoreContextFactory != this)) {
-			retval = xmlCoreContextFactory.newXmlCoreContext(src, qName, handler);
-		}
-		else {
-			retval = new IGiAIXmlCoreContext(src, qName, handler);
-		}
-		
-		return(retval);
-	}
+	@JSExport
+	public IGiAIXmlCoreContext getInstance( IGiAIXmlCoreContext src, String qName, IGiAIXmlCoreElementHandler handler);
 
 	/**
 	 *	Construct a "root" XML Core Context instance.
@@ -445,67 +289,28 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *	@param	jlog	Log4J log to use, if null, use parser's log.
 	 *	@param	handler	The XmlCoreElementHandler which will be processing the doc root.
 	 */
-	public IGiAIXmlCoreContext newXmlCoreContext(
-		IGiAIXmlCoreParser coreParser,
-		IGiAIMessageLog jlog,
-		IGiAIXmlCoreElementHandler elementHandler)
-	{
-		IGiAIXmlCoreContext retval;
-		if((xmlCoreContextFactory != null) && (xmlCoreContextFactory != this)) {
-			retval = xmlCoreContextFactory.newXmlCoreContext(coreParser, jlog, elementHandler);
-		}
-		else {
-			retval = new IGiAIXmlCoreContext(coreParser, jlog, elementHandler);
-		}
-		return(retval);
-	}
+	@JSExport
+	public IGiAIXmlCoreContext getInstance( IGiAIXmlCoreParser coreParser, IGiAIMessageLog jlog, IGiAIXmlCoreElementHandler elementHandler);
 
 //	ErrorHandler Interface
 
 	/**
 	 *	Handle a warning.
 	 */
-	public void warning(SAXParseException ex)
-		throws SAXException
-	{
-		String fmt = formatMessage(ex);
-		if(log != null) {
-			log.message("WARN:  " + fmt);
-		}
-		else {
-			System.err.append("WARN:  " + fmt + "\n");
-		}
-	}
+	@JSExport
+	public void warning(SAXParseException ex);
 
 	/**
 	 *	Handle an error.
 	 */
-	public void error(SAXParseException ex)
-		throws SAXException
-	{
-		String fmt = formatMessage(ex);
-		if(log != null) {
-			log.message("ERROR: " + fmt);
-		}
-		else {
-			System.err.append("ERROR: " + fmt + "\n");
-		}
-	}
+	@JSExport
+	public void error(SAXParseException ex);
 
 	/**
 	 *	Handle a fatal error.
 	 */
-	public void fatalError(SAXParseException ex)
-		throws SAXException
-	{
-		String fmt = formatMessage(ex);
-		if(log != null) {
-			log.message("FATAL: " + fmt);
-		}
-		else {
-			System.err.append("FATAL: " + fmt + "\n");
-		}
-	}
+	@JSExport
+	public void fatalError(SAXParseException ex);
 
 	/**
 	 *	Format the error stack for the specified exception.
@@ -514,28 +319,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
 	 *
 	 *	@return	The formatted error stack.
 	 */
-	protected String formatMessage(SAXParseException ex) {
-		StringBuffer buff = new StringBuffer();
-
-		String systemId = ex.getSystemId();
-        if (systemId != null) {
-            int index = systemId.lastIndexOf('/');
-            if (index != -1) {
-                systemId = systemId.substring(index + 1);
-            }
-            buff.append(systemId);
-        }
-
-        buff.append('[');
-        buff.append(ex.getLineNumber());
-        buff.append(',');
-        buff.append(ex.getColumnNumber());
-        buff.append("]: ");
-        buff.append(ex.getMessage());
-        buff.append('\n');
-
-        return(buff.toString());
-    }
+	@JSExport
+	public String formatMessage(SAXParseException ex);
 
 //	ContentHandler Interface
 
@@ -547,11 +332,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
      *	@param	locator an object that can return the location of
      *			any SAX document event
      */
-    public void setDocumentLocator(Locator locator) {
-    	super.setDocumentLocator(locator);
-    	assert locator != null : "locator (arg 1) is null";
-    	documentLocator = locator;
-    }
+	@JSExport
+    public void setDocumentLocator(Locator locator);
 
     /**
      *	If there is a document locator, use it's information to
@@ -560,32 +342,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
      *
      *	@return	Formatted string or empty string if there is no locator set.
      */
-	public String getFormattedNearLocation() {
-		String retval;
-		Locator loc = getDocumentLocator();
-		if(loc != null) {
-			String sysid = loc.getSystemId();
-			if(sysid == null) {
-				sysid = "";
-			}
-			int lineno = loc.getLineNumber();
-			int colno = loc.getColumnNumber();
-			retval = "near "
-				+ sysid
-				+ ((lineno > 0)
-					? "[" + Integer.toString(lineno)
-							+ ((colno > 0)
-									? "." + Integer.toString(colno)
-									: "")
-							+ "]"
-					: "")
-				+ " ";
-		}
-		else {
-			retval = "";
-		}
-		return(retval);
-	}
+	@JSExport
+	public String getFormattedNearLocation();
 
 
     /**
@@ -612,44 +370,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
      *	@throws	org.xml.sax.SAXException any SAX exception, possibly
      *			wrapping another exception
      */
-    public final void startElement(
-    	String		uri,
-    	String		localName,
-		String		qName,
-		Attributes	attrs)
-	throws SAXException
-	{
-    	IGiAIXmlCoreContext curContext;
-    	if(contextStack.isEmpty()) {
-    		IGiAIXmlCoreElementHandler rootHandler = getRootElementHandler();
-    		assert rootHandler != null;
-    		IGiAIXmlCoreContext rootContext = new IGiAIXmlCoreContext(this, getLog(), rootHandler);
-    		contextStack.addLast(rootContext);
-    	}
-
-		IGiAIXmlCoreContext prev = (IGiAIXmlCoreContext)contextStack.getLast();
-		if(prev == null) {
-			throw new RuntimeException("ContextStack.top is a null value");
-		}
-
-		IGiAIXmlCoreElementHandler prevHandler = prev.getElementHandler();
-		if(prevHandler == null) {
-			throw new RuntimeException("ContextStack.top.ElementHandler is null");
-		}
-
-		IGiAIXmlCoreElementHandler curHandler = prevHandler.getElementHandler(qName);
-		if(curHandler == null) {
-			throw new RuntimeException("ContextStack.top.ElementHandler<"
-				+ prevHandler.getClass().getSimpleName() + ">.getElementHandler(\""
-				+ qName + "\") has no such mapping");
-		}
-
-    	curContext = new IGiAIXmlCoreContext(prev, qName, curHandler);
-
-    	contextStack.addLast(curContext);
-
-    	curHandler.startElement(uri, localName, qName, attrs);
-	}
+	@JSExport
+    public void startElement(String uri, String localName, String qName, Attributes attrs) throws SAXException;
 
 
     /**
@@ -669,24 +391,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
      *	@throws	org.xml.sax.SAXException any SAX exception, possibly
      *			wrapping another exception
      */
-    public final void endElement(
-    	String	uri,
-    	String	localName,
-    	String	qName)
-	throws SAXException
-	{
-    	assert ! contextStack.isEmpty() : "ContextStack underflow";
-
-    	IGiAIXmlCoreContext curContext = (IGiAIXmlCoreContext)contextStack.getLast();
-    	IGiAIXmlCoreElementHandler curHandler = curContext.getElementHandler();
-
-    	try {
-    		curHandler.endElement(uri, localName, qName);
-    	}
-    	finally {
-    		contextStack.removeLast();
-    	}
-	}
+	@JSExport
+    public void endElement( String uri, String localName, String qName) throws SAXException;
 
     
     /**
@@ -704,17 +410,8 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
      *	@throws	org.xml.sax.SAXException any SAX exception, possibly
      *			wrapping another exception
      */
-    public final void characters(char ch[], int start, int length)
-	throws SAXException
-	{
-    	if((ch == null) || (length <= 0)) {
-    		return;
-    	}
-
-    	getCurContext().appendElementText(ch, start, length);
-	}
-
-//	Protected Methods
+	@JSExport
+    public void characters(char ch[], int start, int length) throws SAXException;
 
     /**
      *	Append the document locator information to the specified StringBuffer.
@@ -723,75 +420,6 @@ public interface IGiAIXmlCoreParser extends IGiAIXmlCoreContextFactory {
      *
      *	@return	The specified buffer to enable functional chaining.
      */
-    public StringBuffer appendLocatorInformation(StringBuffer buff) {
-
-    	assert buff != null: "buff (arg 1) is null";
-    	
-    	Locator locator = getDocumentLocator();
-    	if(locator != null) {
-
-    		String shortName = null;
-    		String docName = locator.getSystemId();
-    		if(docName != null) {
-    			int lastSlash = docName.lastIndexOf('/');
-    			if((lastSlash >= 0) && (lastSlash != docName.length())) {
-    				shortName = new String(docName.substring(lastSlash + 1));
-    			}
-    		}
-    		
-    		if(shortName == null) {
-    			docName = locator.getPublicId();
-    			if(docName != null) {
-	    			int lastSlash = docName.lastIndexOf('/');
-	    			if((lastSlash >= 0) && (lastSlash != docName.length())) {
-	    				shortName = new String(docName.substring(lastSlash + 1));
-	    			}
-    			}
-    		}
-    		
-    		if(shortName != null) {
-				buff.append(shortName);
-    		}
-    		
-    		int line = locator.getLineNumber();
-    		if(line >= 0) {
-    			buff.append("[" + line);
-//    			int col = locator.getColumnNumber();
-//    			if(col >= 0) {
-//    				buff.append("," + col);
-//    			}
-    			buff.append("]");
-    		}
-    	}
-    	
-    	return(buff);
-	}
-
-	/**
-	 *	Initialize the parser schema.
-	 *	<p>
-	 *	Load the XSDs for documents accepted by the parser.
-	 */
-	protected void initParser() {
-
-		assert log != null : "log must be set before initializaton";
-		assert rootElementHandler != null : "RootElementHandler must be set before initialization";
-
-    }
-
-//
-//	/**
-//	 *	Parse the specified URI
-//	 *
-//	 *	@param	uri - The URI for the document to parse.
-//	 */
-//	public abstract void parse(String uri);
-//
-//	/**
-//	 *	Parse the specified Stream
-//	 *
-//	 *	@param	input - The InputStream for the document to parse.
-//	 */
-//	public abstract void parse(InputStream inputStream);
-
+	@JSExport
+    public StringBuffer appendLocatorInformation(StringBuffer buff);
 }

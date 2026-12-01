@@ -607,17 +607,17 @@ implements GiAIXmlCoreContextFactory
 
 		GiAIXmlCoreContext prev = (GiAIXmlCoreContext)contextStack.getLast();
 		if(prev == null) {
-			throw new RuntimeException("ContextStack.top is a null value");
+			throw IRuntimeException.getService().getInstance("ContextStack.top is a null value");
 		}
 
 		GiAIXmlCoreElementHandler prevHandler = prev.getElementHandler();
 		if(prevHandler == null) {
-			throw new RuntimeException("ContextStack.top.ElementHandler is null");
+			throw IRuntimeException.getService().getInstance("ContextStack.top.ElementHandler is null");
 		}
 
 		GiAIXmlCoreElementHandler curHandler = prevHandler.getElementHandler(qName);
 		if(curHandler == null) {
-			throw new RuntimeException("ContextStack.top.ElementHandler<"
+			throw IRuntimeException.getService().getInstance("ContextStack.top.ElementHandler<"
 				+ prevHandler.getClass().getSimpleName() + ">.getElementHandler(\""
 				+ qName + "\") has no such mapping");
 		}

@@ -255,7 +255,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
         int v1 = ch1 > 0xff ? -1 : ns[ch1];
         int v2 = ch2 > 0xff ? -1 : ns[ch2];
         if (v1 < 0 || v2 < 0) {
-            throw new IllegalArgumentException("Uuid6 string does not follow valid format");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Uuid6 string does not follow valid format");
         }
         return (byte)(v1 << 4 | v2);
     }
@@ -335,7 +335,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
                 }
             }
             else {
-                throw new IllegalArgumentException("Uuid6 string does not follow valid format");
+                throw IGiAIIllegalArgumentException.getService().newInstance("Uuid6 string does not follow valid format");
             }
         }
         return fromString1(name);
@@ -344,7 +344,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
     private static GiAIUuid6 fromString1(String name) {
         int len = name.length();
         if (len > STRING_LENGTH) {
-            throw new IllegalArgumentException("Uuid6 string too large");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Uuid6 string too large");
         }
 
         int dash1 = name.indexOf('-');
@@ -356,7 +356,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
         int dash7 = name.indexOf('-', dash6 + 1);
 
         if (dash1 < 0 || dash2 < 0 || dash3 < 0 || dash4 < 0 | dash5 < 0 | dash6 < 0 | dash7 >= 0) {
-            throw new IllegalArgumentException("Invalid Uuid6 string: " + name);
+            throw IGiAIIllegalArgumentException.getService().newInstance("Invalid Uuid6 string: " + name);
         }
 
         MessageDigest md;
@@ -368,7 +368,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
                 md = MessageDigest.getInstance("SHA-256");
             }
             catch (NoSuchAlgorithmException nope) {
-                throw new InternalError("SHA-224 and SHA-256 not supported", nope);
+                throw IInternalError.getService().getInstance("SHA-224 and SHA-256 not supported", nope);
             }
         }
 
@@ -408,7 +408,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
                 md = MessageDigest.getInstance("SHA-256");
             }
             catch (NoSuchAlgorithmException nope) {
-                throw new InternalError("SHA-224 and SHA-256 not supported", nope);
+                throw IInternalError.getService().getInstance("SHA-224 and SHA-256 not supported", nope);
             }
         }
         byte[] shaBytes = md.digest(name);
@@ -482,7 +482,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
      */
     public long timestamp() {
         if (version() != 1) {
-            throw new UnsupportedOperationException("Not a time-based Uuid6");
+            throw IUnsupportedOperationException.getService().getInstance("Not a time-based Uuid6");
         }
 
         return ((long)(bytes[STAMP_START]) << (5*8)
@@ -511,7 +511,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
      */
     public int clockRandom() {
         if (version() != 1) {
-            throw new UnsupportedOperationException("Not a time-based Uuid6");
+            throw IUnsupportedOperationException.getService().getInstance("Not a time-based Uuid6");
         }
 
         return (((int)bytes[RANDOM_START] << (3*8)) & 0xff000000)
@@ -525,7 +525,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
      */
     public int node0() {
         if (version() != 1) {
-            throw new UnsupportedOperationException("Not a time-based Uuid6");
+            throw IUnsupportedOperationException.getService().getInstance("Not a time-based Uuid6");
         }
 
         return (int)(bytes[NODE0_START]) << (3*8)
@@ -536,7 +536,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
 
     public int node1() {
         if (version() != 1) {
-            throw new UnsupportedOperationException("Not a time-based Uuid6");
+            throw IUnsupportedOperationException.getService().getInstance("Not a time-based Uuid6");
         }
 
         return (int)(bytes[NODE1_START]) << (3*8)
@@ -547,7 +547,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
     
     public int node2() {
         if (version() != 1) {
-            throw new UnsupportedOperationException("Not a time-based Uuid6");
+            throw IUnsupportedOperationException.getService().getInstance("Not a time-based Uuid6");
         }
 
         return (int)(bytes[NODE2_START]) << (3*8)
@@ -558,7 +558,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
     
     public int node3() {
         if (version() != 1) {
-            throw new UnsupportedOperationException("Not a time-based Uuid6");
+            throw IUnsupportedOperationException.getService().getInstance("Not a time-based Uuid6");
         }
 
         return (int)(bytes[NODE3_START]) << (3*8)

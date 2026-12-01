@@ -75,14 +75,14 @@ public class GiAIBigDecimalUtil {
 		final String S_ProcName = "getNumberFormat";
 
 		if((enFieldName == null) || (enFieldName.length() <= 0)) {
-			throw new GiAINullArgumentException(GiAIBigDecimalUtil.class,
+			throw IGiAINullArgumentException.getService().getInstance(GiAIBigDecimalUtil.class,
 				S_ProcName,
 				1,
 				"enFieldName");
 		}
 
 		if(argDigits < 1) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -91,7 +91,7 @@ public class GiAIBigDecimalUtil {
 				1);
 		}
 		else if(argDigits > MAX_DIGITS) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -101,7 +101,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -110,7 +110,7 @@ public class GiAIBigDecimalUtil {
 				0);
 		}
 		else if(argPrecis > MAX_PRECISION) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -120,7 +120,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis >= argDigits) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -151,14 +151,14 @@ public class GiAIBigDecimalUtil {
 		final String S_ProcName = "getNumberFormat";
 
 		if((clazz == null)) {
-			throw new GiAINullArgumentException(GiAIBigDecimalUtil.class,
+			throw IGiAINullArgumentException.getService().getInstance(GiAIBigDecimalUtil.class,
 				S_ProcName,
 				1,
 				"clazz");
 		}
 
 		if(argDigits < 1) {
-			throw new GiAIArgumentUnderflowException(clazz,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(clazz,
 				S_ProcName,
 				3,
 				"argDigits",
@@ -166,7 +166,7 @@ public class GiAIBigDecimalUtil {
 				1);
 		}
 		else if(argDigits > MAX_DIGITS) {
-			throw new GiAIArgumentOverflowException(clazz,
+			throw IGiAIArgumentOverflowException.getService().getInstance(clazz,
 				S_ProcName,
 				3,
 				"argDigits",
@@ -175,7 +175,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis < 0) {
-			throw new GiAIArgumentUnderflowException(clazz,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(clazz,
 				S_ProcName,
 				4,
 				"argPrecis",
@@ -183,7 +183,7 @@ public class GiAIBigDecimalUtil {
 				0);
 		}
 		else if(argPrecis > MAX_PRECISION) {
-			throw new GiAIArgumentOverflowException(clazz,
+			throw IGiAIArgumentOverflowException.getService().getInstance(clazz,
 				S_ProcName,
 				4,
 				"argPrecis",
@@ -192,7 +192,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis >= argDigits) {
-			throw new GiAIArgumentOverflowException(clazz,
+			throw IGiAIArgumentOverflowException.getService().getInstance(clazz,
 				S_ProcName,
 				4,
 				"argPrecis",
@@ -222,14 +222,14 @@ public class GiAIBigDecimalUtil {
 		final String S_ProcName = "getAbsoluteMinValue";
 
 		if((enFieldName == null) || (enFieldName.length() <= 0)) {
-			throw new GiAINullArgumentException(GiAIBigDecimalUtil.class,
+			throw IGiAINullArgumentException.getService().getInstance(GiAIBigDecimalUtil.class,
 				S_ProcName,
 				1,
 				"enFieldName");
 		}
 
 		if(argDigits < 1) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -238,7 +238,7 @@ public class GiAIBigDecimalUtil {
 				1);
 		}
 		else if(argDigits > MAX_DIGITS) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -248,7 +248,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -257,7 +257,7 @@ public class GiAIBigDecimalUtil {
 				0);
 		}
 		else if(argPrecis > MAX_PRECISION) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -267,7 +267,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis >= argDigits) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -295,14 +295,14 @@ public class GiAIBigDecimalUtil {
 		final String S_ProcName = "getAbsoluteMaxValue";
 
 		if((enFieldName == null) || (enFieldName.length() <= 0)) {
-			throw new GiAINullArgumentException(GiAIBigDecimalUtil.class,
+			throw IGiAINullArgumentException.getService().getInstance(GiAIBigDecimalUtil.class,
 				S_ProcName,
 				1,
 				"enFieldName");
 		}
 
 		if(argDigits < 1) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -311,7 +311,7 @@ public class GiAIBigDecimalUtil {
 				1);
 		}
 		else if(argDigits > MAX_DIGITS) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -321,7 +321,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -330,7 +330,7 @@ public class GiAIBigDecimalUtil {
 				0);
 		}
 		else if(argPrecis > MAX_PRECISION) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -340,7 +340,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis >= argDigits) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -368,14 +368,14 @@ public class GiAIBigDecimalUtil {
 		final String S_ProcName = "coerce";
 
 		if((enFieldName == null) || (enFieldName.length() <= 0)) {
-			throw new GiAINullArgumentException(GiAIBigDecimalUtil.class,
+			throw IGiAINullArgumentException.getService().getInstance(GiAIBigDecimalUtil.class,
 				S_ProcName,
 				1,
 				"enFieldName");
 		}
 
 		if(value == null) {
-			throw new GiAINullArgumentException(enFieldName,
+			throw IGiAINullArgumentException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,
@@ -383,7 +383,7 @@ public class GiAIBigDecimalUtil {
 		}
 		
 		if(argDigits < 1) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -392,7 +392,7 @@ public class GiAIBigDecimalUtil {
 				1);
 		}
 		else if(argDigits > MAX_DIGITS) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -402,7 +402,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -411,7 +411,7 @@ public class GiAIBigDecimalUtil {
 				0);
 		}
 		else if(argPrecis > MAX_PRECISION) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -421,7 +421,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis >= argDigits) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -432,7 +432,7 @@ public class GiAIBigDecimalUtil {
 
 		BigDecimal minValue = getAbsoluteMinValue(enFieldName, xFieldName, argDigits, argPrecis);
 		if(value.compareTo(minValue) < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,
@@ -443,7 +443,7 @@ public class GiAIBigDecimalUtil {
 		
 		BigDecimal maxValue = getAbsoluteMaxValue(enFieldName, xFieldName, argDigits, argPrecis);
 		if(value.compareTo(maxValue) > 0) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,
@@ -463,7 +463,7 @@ public class GiAIBigDecimalUtil {
 		final String S_ProcName = "parse";
 
 		if((enFieldName == null) || (enFieldName.length() <= 0)) {
-			throw new GiAINullArgumentException(GiAIBigDecimalUtil.class,
+			throw IGiAINullArgumentException.getService().getInstance(GiAIBigDecimalUtil.class,
 				S_ProcName,
 				1,
 				"enFieldName");
@@ -474,7 +474,7 @@ public class GiAIBigDecimalUtil {
 		}
 		
 		if(argDigits < 1) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -483,7 +483,7 @@ public class GiAIBigDecimalUtil {
 				1);
 		}
 		else if(argDigits > MAX_DIGITS) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -493,7 +493,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -502,7 +502,7 @@ public class GiAIBigDecimalUtil {
 				0);
 		}
 		else if(argPrecis > MAX_PRECISION) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -512,7 +512,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis >= argDigits) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -526,7 +526,7 @@ public class GiAIBigDecimalUtil {
 		BigDecimal maxValue = getAbsoluteMaxValue(enFieldName, xFieldName, argDigits, argPrecis);
 
 		if(rawValue.compareTo(minValue) < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,
@@ -536,7 +536,7 @@ public class GiAIBigDecimalUtil {
 		}
 		
 		if(rawValue.compareTo(maxValue) > 0) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,
@@ -556,14 +556,14 @@ public class GiAIBigDecimalUtil {
 		final String S_ProcName = "format";
 
 		if((enFieldName == null) || (enFieldName.length() <= 0)) {
-			throw new GiAINullArgumentException(GiAIBigDecimalUtil.class,
+			throw IGiAINullArgumentException.getService().getInstance(GiAIBigDecimalUtil.class,
 				S_ProcName,
 				1,
 				"enFieldName");
 		}
 
 		if(value == null) {
-			throw new GiAINullArgumentException(enFieldName,
+			throw IGiAINullArgumentException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,
@@ -571,7 +571,7 @@ public class GiAIBigDecimalUtil {
 		}
 		
 		if(argDigits < 1) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -580,7 +580,7 @@ public class GiAIBigDecimalUtil {
 				1);
 		}
 		else if(argDigits > MAX_DIGITS) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				3,
@@ -590,7 +590,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -599,7 +599,7 @@ public class GiAIBigDecimalUtil {
 				0);
 		}
 		else if(argPrecis > MAX_PRECISION) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -609,7 +609,7 @@ public class GiAIBigDecimalUtil {
 		}
 
 		if(argPrecis >= argDigits) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				4,
@@ -620,7 +620,7 @@ public class GiAIBigDecimalUtil {
 
 		BigDecimal minValue = getAbsoluteMinValue(enFieldName, xFieldName, argDigits, argPrecis);
 		if(value.compareTo(minValue) < 0) {
-			throw new GiAIArgumentUnderflowException(enFieldName,
+			throw IGiAIArgumentUnderflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,
@@ -631,7 +631,7 @@ public class GiAIBigDecimalUtil {
 		
 		BigDecimal maxValue = getAbsoluteMaxValue(enFieldName, xFieldName, argDigits, argPrecis);
 		if(value.compareTo(maxValue) > 0) {
-			throw new GiAIArgumentOverflowException(enFieldName,
+			throw IGiAIArgumentOverflowException.getService().getInstance(enFieldName,
 				xFieldName,
 				S_ProcName,
 				5,

@@ -242,7 +242,7 @@ public interface IInz extends IGiAIAnyObj {
 	@JSExport
     public static void loadLangEntries(boolean forceReload) {
         if (pathEntries == null || pathEntries.isEmpty()) {
-            throw new IllegalStateException("Path entries are not set");
+            throw IGiAIIllegalStateException.getService().newInstance("Path entries are not set");
         }
         if (forceReload) {
             entries.clear(); // Clear existing entries if force reload is requested
@@ -254,14 +254,14 @@ public interface IInz extends IGiAIAnyObj {
             for (int idx = 1; idx < pathEntries.size(); idx++) {
                 InzPathEntry pathEntry = pathEntries.get(idx);
                 if (pathEntry == null || pathEntry.getPath() == null || pathEntry.getPath().isEmpty()) {
-                    throw new IllegalStateException("Path entry is not set for index: " + idx);
+                    throw IGiAIIllegalStateException.getService().newInstance("Path entry is not set for index: " + idx);
                 }
                 InzEntry entry = new InzEntry(pathEntry);
                 try {
                     entry.loadLangs();
                     entries.add(entry);
                 } catch (Exception e) {
-                    throw new RuntimeException("Failed to load language entries from path: " + pathEntry.getPath(), e);
+                    throw IRuntimeException.getService().getInstance("Failed to load language entries from path: " + pathEntry.getPath(), e);
                 }
             }
         }
@@ -290,7 +290,7 @@ public interface IInz extends IGiAIAnyObj {
 			systemLangCode = langCode.toLowerCase();
 		}
 		else {
-			throw new MCFInvalidArgumentException(IInz.class, "setSystemLangCode", 1, "langCode", "Language code \"" + langCode + "\" must be a two or five character ISO language code", "Language code \"" + langCode + "\" must be a two or five character ISO language code");
+			throw IMCFInvalidArgumentException.getService().getInstance(IInz.class, "setSystemLangCode", 1, "langCode", "Language code \"" + langCode + "\" must be a two or five character ISO language code", "Language code \"" + langCode + "\" must be a two or five character ISO language code");
 		}
 	}
 
@@ -306,7 +306,7 @@ public interface IInz extends IGiAIAnyObj {
 	@JSExport
     public static String x(String key) {
         if (key == null || key.isEmpty()) {
-            throw new IllegalArgumentException("Key cannot be null or empty.");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Key cannot be null or empty.");
         }
         return x(key, getEffectiveLangCode());
     }
@@ -325,13 +325,13 @@ public interface IInz extends IGiAIAnyObj {
 	@JSExport
     public static String x(String key, String langCode) {
         if (key == null || key.isEmpty()) {
-            throw new IllegalArgumentException("Key cannot be null or empty.");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Key cannot be null or empty.");
         }
         if (langCode == null || langCode.isEmpty()) {
-            throw new IllegalArgumentException("Language code cannot be null or empty.");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Language code cannot be null or empty.");
         }
         if (langCode.length() != 2 && !(langCode.length() == 5 && langCode.charAt(2) == '-')) {
-            throw new IllegalArgumentException("Language code must be a 2-character or 5-character language code");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Language code must be a 2-character or 5-character language code");
         }
         String lowerLangCode = langCode.toLowerCase();
         while (lowerLangCode != null) {
@@ -369,7 +369,7 @@ public interface IInz extends IGiAIAnyObj {
 	@JSExport
     public static String s(String key) {
         if (key == null || key.isEmpty()) {
-            throw new IllegalArgumentException("Key cannot be null or empty.");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Key cannot be null or empty.");
         }
         for (int i = entries.size() - 1; i >= 0; i--) {
             InzEntry entry = entries.get(i);

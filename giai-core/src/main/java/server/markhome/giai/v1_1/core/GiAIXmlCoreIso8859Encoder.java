@@ -88,7 +88,7 @@ public class GiAIXmlCoreIso8859Encoder {
 	 */
 	public static String xmlEscape(int ic) {
 		if((ic < 0) || (ic > 65536)) {
-			throw new AssertionError("Character code " + Integer.toString(ic) + " not in range 0..65536");
+			throw IAssertionError.getService().getInstance("Character code " + Integer.toString(ic) + " not in range 0..65536");
 		}
 
 		String retval = new String("&#" + Integer.toString(ic) + ";");
@@ -354,7 +354,7 @@ public class GiAIXmlCoreIso8859Encoder {
 	public static void init() {
 
 		if(ToXml != null) {
-			// throw new AssertionError("OmxIso8859Xml already initialized!");
+			// throw IAssertionError.getService().getInstance("OmxIso8859Xml already initialized!");
 			return;
 		}
 
@@ -541,11 +541,11 @@ public class GiAIXmlCoreIso8859Encoder {
 
 		for(idx = 0; idx <= 0xFF; idx ++) {
 			if(ToXml[idx].map == null) {
-				throw new AssertionError("ToXml map entry " + Integer.toString(idx) + " corrupt!");
+				throw IAssertionError.getService().getInstance("ToXml map entry " + Integer.toString(idx) + " corrupt!");
 			}
 			ToXml[idx].len = (byte)ToXml[idx].map.length();
 			if(ToXml[idx].len <= 0) {
-				throw new AssertionError("ToXml map entry " + Integer.toString(idx) + " is empty!");
+				throw IAssertionError.getService().getInstance("ToXml map entry " + Integer.toString(idx) + " is empty!");
 			}
 		}
 	}

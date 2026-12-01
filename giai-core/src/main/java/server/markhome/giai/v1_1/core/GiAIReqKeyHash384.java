@@ -75,7 +75,7 @@ public class GiAIReqKeyHash384 extends GiAIKeyHash384 implements IGiAIRequired, 
 	@Override
 	public boolean isNull() {
 		if (super.isNull()) {
-			throw new GiAIInvalidStateException(getClass(), "isNull", 0, "super.isNull()", "superclass value is not allowed to be null", null);
+			throw IGiAIInvalidStateException.getService().getInstance(getClass(), "isNull", 0, "super.isNull()", "superclass value is not allowed to be null", null);
 		}
 		return(false);
 	}
@@ -87,6 +87,6 @@ public class GiAIReqKeyHash384 extends GiAIKeyHash384 implements IGiAIRequired, 
 	 */
 	@Override
 	public void setNull() {
-		throw new GiAINullArgumentException(getClass(), "setNull", 0, "required-attribute");
+		throw IGiAINullArgumentException.getService().getInstance(getClass(), "setNull", 0, "required-attribute");
 	}
 }

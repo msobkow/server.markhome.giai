@@ -168,7 +168,7 @@ public interface IInzLang extends IGiAIAnyObj {
 	@JSProperty
     public final default void setLangCode(String langCode) {
         if (langCode == null || langCode.isEmpty() || langCode.isBlank()) {
-            throw new IllegalArgumentException("langCode is required");
+            throw IGiAIIllegalArgumentException.getService().newInstance("langCode is required");
         }
         if (langCode.length() == 2) {
             this.langCode = langCode.toLowerCase();
@@ -177,14 +177,14 @@ public interface IInzLang extends IGiAIAnyObj {
         }
         else if (langCode.length() == 5) {
             if(langCode.charAt(2) != '-') {
-                throw new IllegalArgumentException("5-character langCode must be separated by a hyphen in between the pair of 2-letter codes");
+                throw IGiAIIllegalArgumentException.getService().newInstance("5-character langCode must be separated by a hyphen in between the pair of 2-letter codes");
             }
             this.langCode = langCode.toLowerCase();
             this.iso639 = langCode.substring(0, 1);
             this.iso3166 = langCode.substring(3, 4);
         }
         else {
-            throw new IllegalArgumentException("langCode must be either 2 or 5 characters");
+            throw IGiAIIllegalArgumentException.getService().newInstance("langCode must be either 2 or 5 characters");
         }
     }
 
@@ -214,7 +214,7 @@ public interface IInzLang extends IGiAIAnyObj {
 	@JSProperty
     public final default void setEnglishName(String englishName) {
         if (englishName == null || englishName.isEmpty() || englishName.isBlank()) {
-            throw new IllegalArgumentException("englishName is required");
+            throw IGiAIIllegalArgumentException.getService().newInstance("englishName is required");
         }
         this.englishName = englishName;
     }
@@ -246,7 +246,7 @@ public interface IInzLang extends IGiAIAnyObj {
 	@JSProperty
     public final default void setNlsName(String nlsName) {
         if (nlsName == null || nlsName.isEmpty() || nlsName.isBlank()) {
-            throw new IllegalArgumentException("nlsName is required");
+            throw IGiAIIllegalArgumentException.getService().newInstance("nlsName is required");
         }
         this.nlsName = nlsName;
     }
@@ -287,7 +287,7 @@ public interface IInzLang extends IGiAIAnyObj {
 	@Export
     public default String x(String key) {
         if (translations == null) {
-            throw new IllegalStateException("Translations not loaded for language: " + langCode);
+            throw IGiAIIllegalStateException.getService().newInstance("Translations not loaded for language: " + langCode);
         }
         String value = translations.getProperty(key);
         return value;
@@ -310,10 +310,10 @@ public interface IInzLang extends IGiAIAnyObj {
             translations = new Properties();
         }
         if (key == null || key.isEmpty() || key.isBlank()) {
-            throw new IllegalArgumentException("Translation key cannot be null or empty");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Translation key cannot be null or empty");
         }
         if (value == null) {
-            throw new IllegalArgumentException("Translation value cannot be null");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Translation value cannot be null");
         }
         translations.setProperty(key, value);
     }
@@ -409,23 +409,23 @@ public interface IInzLang extends IGiAIAnyObj {
 	@JSExport
     public default void loadFromProperties(Properties properties) {
         if (properties == null) {
-            throw new IllegalArgumentException("Properties cannot be null");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Properties cannot be null");
         }
         String langCode = properties.getProperty(LANG_CODE_PROP);
         if (langCode == null || langCode.isEmpty() || langCode.isBlank()) {
-            throw new IllegalArgumentException("Language code (_IInzLangCode) is required");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Language code (_IInzLangCode) is required");
         }
         setLangCode(langCode);
         
         String englishName = properties.getProperty(ENGLISH_NAME_PROP);
         if (englishName == null || englishName.isEmpty() || englishName.isBlank()) {
-            throw new IllegalArgumentException("English name (_IInzEnglishName) is required");
+            throw IGiAIIllegalArgumentException.getService().newInstance("English name (_IInzEnglishName) is required");
         }
         setEnglishName(englishName);
         
         String nlsName = properties.getProperty(NLS_NAME_PROP);
         if (nlsName == null || nlsName.isEmpty() || nlsName.isBlank()) {
-            throw new IllegalArgumentException("NLS name (_IInzNlsName) is required");
+            throw IGiAIIllegalArgumentException.getService().newInstance("NLS name (_IInzNlsName) is required");
         }
         setNlsName(nlsName);
         

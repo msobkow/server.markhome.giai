@@ -135,7 +135,7 @@ public abstract class GiAIKeyHashBase<T extends GiAIKeyHashBase<T>> implements C
 		if (string == null) {
 			// allowed
 		} else if (string.length() > getHashLength() * 2) {
-			throw new IllegalArgumentException("string length is " + string.length() + ".  Must be <= " + getHashLength() * 2 + ".  string is '" + string + "'.");
+			throw IGiAIIllegalArgumentException.getService().newInstance("string length is " + string.length() + ".  Must be <= " + getHashLength() * 2 + ".  string is '" + string + "'.");
 		}
 		byte[] b = new byte[getHashLength()];
 		if (string == null) {
@@ -296,7 +296,7 @@ public abstract class GiAIKeyHashBase<T extends GiAIKeyHashBase<T>> implements C
 		if (anId == null) {
 			// allowed
 		} else if (anId.length > getHashLength()) {
-			throw new IllegalArgumentException("anId length must be <= " + getHashLength() + ".");
+			throw IGiAIIllegalArgumentException.getService().newInstance("anId length must be <= " + getHashLength() + ".");
 		}
 		setBytes(new byte[getHashLength()]);
 		if (anId != null) {

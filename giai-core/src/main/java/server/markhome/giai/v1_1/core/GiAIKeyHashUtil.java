@@ -102,7 +102,7 @@ public class GiAIKeyHashUtil {
 	
 	public static void setDbServerTimeZone(TimeZone tz) {
 		if(tz == null) {
-			throw new IllegalArgumentException("TimeZone tz is null");
+			throw IGiAIIllegalArgumentException.getService().newInstance("TimeZone tz is null");
 		}
 		dbServerTimeZone = tz;
 		dbServerTZOffsetMillis = tz.getRawOffset();

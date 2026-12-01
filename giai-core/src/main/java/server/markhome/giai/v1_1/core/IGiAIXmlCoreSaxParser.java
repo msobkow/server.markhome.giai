@@ -116,9 +116,8 @@ public interface IGiAIXmlCoreSaxParser extends IGiAIXmlCoreParser {
 	/**
 	 *	Construct a default parser.
 	 */
-	public IGiAIXmlCoreSaxParser() {
-		super();
-	}
+	@JSExport
+	public IGiAIXmlCoreSaxParser getInstance();
 
 	/**
 	 *	Construct a default XmlCoreParser logging to the
@@ -126,129 +125,17 @@ public interface IGiAIXmlCoreSaxParser extends IGiAIXmlCoreParser {
 	 *
 	 *	@param	jLogger - Log4J Logger
 	 */
-	public IGiAIXmlCoreSaxParser(IGiAIMessageLog jLogger) {
-		super(jLogger);
-	}
+	@JSExport
+	public IGiAIXmlCoreSaxParser getInstance(IGiAIMessageLog jLogger);
 
 //	Accessors: API
 
 	/**
 	 *	Get the API implemented.
 	 */
-	public String getAPI() {
-		return(API_SAX);
-	}
+	@JSExport
+	public String getAPI();
 	
-	/**
-	 *	Initialize the parser.
-	 *	<p>
-	 *	Initialization pre-loads the XSD for documents accepted
-	 *	by the parser.
-	 */
-	protected void initParser() {
-		super.initParser();
-		// final String S_ProcName = "initParser";
-
-        try {
-        	assert saxParser == null : "saxParser already exists";
-
-        	SAXParserFactory spf = SAXParserFactory.getInstance();
-			spf.setNamespaceAware(true);
-			spf.setXIncludeAware(false);
-			//spf.setSchema(schema);
-			// spf.setValidating(true);
-			spf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, false);
-    		// spf.setFeature("http://xml.org/sax/features/validation", true);
-    		// spf.setFeature("http://apache.org/xml/features/validation/schema", true);
-    		// spf.setFeature("http://apache.org/xml/features/validation/schema/normalized-value", true);
-			
-			// Create a SAXParser
-			SAXParser sp = spf.newSAXParser();
-	    	sp.setProperty("http://java.sun.com/xml/jaxp/properties/schemaLanguage",
-	    		"http://www.w3.org/2001/XMLSchema");
-	    	// sp.setProperty("http://apache.org/xml/properties/internal/grammar-pool", getGrammarPool());
-			
-	    	XMLReader reader = sp.getXMLReader();
-    		// reader.setFeature("http://xml.org/sax/features/validation", true);
-    		// reader.setFeature("http://apache.org/xml/features/validation/schema", true);
-    		// reader.setFeature("http://apache.org/xml/features/validation/schema/normalized-value", true);
-	    	// reader.setProperty("http://apache.org/xml/properties/internal/grammar-pool", getGrammarPool());
-
-	    	saxParser = sp;
-        }
-        catch (SAXParseException e) {
-            // ignore
-        }
-        catch (SAXException e) {
-        	Exception nested;
-    		nested = e.getException();
-    		if(nested == null) {
-    			nested = e;
-    		}
-    		if(getLog() != null) {
-    			getLog().message("IGiAIXmlCoreSaxParser.initParser() Ignored exception " + getFormattedNearLocation() + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-    		else {
-    			System.err.append("IGiAIXmlCoreSaxParser.initParser() Ignored exception " + getFormattedNearLocation() + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-        }
-        catch (Exception e) {
-        	if(getLog() != null) {
-        		getLog().message("IGiAIXmlCoreSaxParser.initParser() Ignored exception " + getFormattedNearLocation() + e.getClass().getName() + " " + e.getMessage() + "\n");
-        	}
-        	else {
-	    		System.err.append("IGiAIXmlCoreSaxParser.initParser() Ignored exception " + getFormattedNearLocation() + e.getClass().getName() + " " + e.getMessage() + "\n");
-	    	}
-        }
-    }
-
-	/**
-	 *	Parse the specified URI
-	 *
-	 *	@param	uri - The URI for the document to parse.
-	 */
-	protected void parse(String uri) {
-		assert (uri != null) && (uri.length() > 0) : "uri (parm 1) is null or empty";
-		assert saxParser != null : "Parser must be initialized first";
-
-        try {
-    		saxParser.reset();
-    		saxParser.parse(uri, this);
-        }
-        catch (SAXParseException e) {
-            // ignore
-        }
-        catch (SAXException e) {
-        	Exception nested;
-    		nested = e.getException();
-    		if(nested == null) {
-    			nested = e;
-    		}
-    		if(getLog() != null) {
-    			getLog().message("IGiAIXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-    		else {
-    			System.err.append("ERROR: IGiAIXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-        }
-		catch(FileNotFoundException e) {
-			if(getLog() != null) {
-				getLog().message("IGiAIXmlCoreSaxParser.parse() Could not find file \"" + uri + "\"\n");
-			}
-			else {
-				System.err.append("ERROR: IGiAIXmlCoreSaxParser.parse() Could not find file \"" + uri + "\"\n");
-			}
-		}
-		catch (Exception e) {
-			if(getLog() != null) {
-				getLog().message("IGiAIXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getName() + " " + e.getMessage() + "\n");
-			}
-			else {
-				System.err.append("ERROR: IGiAIXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getName() + " " + e.getMessage() + "\n");
-			}
-		}
-	}
-
 	/**
 	 *	Parse the specified string contents.
 	 *	<p>
@@ -259,65 +146,6 @@ public interface IGiAIXmlCoreSaxParser extends IGiAIXmlCoreParser {
 	 *
 	 *	@param	str The string contents to be parsed.
 	 */
-	public void parseStringContents(String str) {
-		final String S_ProcName = "parseStringContents";
-		if(str == null) {
-			throw new IGiAINullArgumentException(getClass(),
-				S_ProcName,
-				1,
-				"str");
-		}
-		byte bytes[] = str.getBytes();
-		InputStream instream = new ByteArrayInputStream(bytes);
-		parse(instream);
-	}
-	
-	/**
-	 *	Parse the specified Stream
-	 *
-	 *	@param	input - The InputStream for the document to parse.
-	 */
-	protected void parse(InputStream inputStream) {
-		assert inputStream != null : "inputStream (arg 1) is null";
-		assert saxParser != null : "Parser must be initialized first";
-
-        try {
-    		saxParser.reset();
-    		saxParser.parse(inputStream, this);
-        }
-        catch (SAXParseException e) {
-        	Exception nested;
-    		nested = e.getException();
-    		if(nested == null) {
-    			nested = e;
-    		}
-    		if(getLog() != null) {
-    			getLog().message("IGiAIXmlCoreSaxParser.parse() Ignored SAXParseException exception " + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-    		else {
-    			System.err.append("ERROR: IGiAIXmlCoreSaxParser.parse() Ignored SAXParseException exception " + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-        }
-        catch (SAXException e) {
-        	Exception nested;
-    		nested = e.getException();
-    		if(nested == null) {
-    			nested = e;
-    		}
-    		if(getLog() != null) {
-    			getLog().message("IGiAIXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-    		else {
-    			System.err.append("ERROR: IGiAIXmlCoreSaxParser.parse() Ignored exception " + getFormattedNearLocation() + nested.getClass().getName() + " " + nested.getMessage() + "\n");
-    		}
-        }
-		catch (Exception e) {
-			if(getLog() != null) {
-				getLog().message("IGiAIXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getName() + " " + e.getMessage() + "\n");
-			}
-			else {
-				System.err.append("ERROR: IGiAIXmlCoreSaxParser.parser() Ignored exception " + getFormattedNearLocation() + e.getClass().getName() + " " + e.getMessage() + "\n");
-			}
-		}
-	}
+	@JSExport
+	public void parseStringContents(String str);
 }

@@ -109,6 +109,6 @@ public interface IGiAIRequired extends IGiAIAnyObj {
 	 *	Make this value null.
 	 */
 	public default void setNull() {
-		throw new IGiAINullArgumentException(getClass(), "setNull", 0, "value");
+		throw IGiAINullArgumentException.newInstance(getClass(), "setNull", 0, "value");
 	};
 }

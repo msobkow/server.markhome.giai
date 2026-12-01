@@ -232,7 +232,7 @@ public final class GiAIHostAddr {
      */
     public static void copyAddrHeaderTo(byte[] dstBuff, int dstOffset) {
         if (dstBuff == null || dstBuff.length < IPV6_LENGTH + dstOffset) {
-            throw new IllegalArgumentException("Destination buffer is null or too small");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Destination buffer is null or too small");
         }
         byte[] addrHeader = getAddrHeader(false);
         System.arraycopy(addrHeader, 0, dstBuff, dstOffset, IPV6_LENGTH);

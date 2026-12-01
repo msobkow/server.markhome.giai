@@ -69,7 +69,7 @@ public class GiAIFireOnInstanceOf {
     public void setInstanceOf(Class<?> value) {
     	final String S_ProcName = "setInstanceOf";
         if(value == null) {
-            throw new GiAINullArgumentException(getClass(),
+            throw IGiAINullArgumentException.getService().getInstance(getClass(),
                 S_ProcName,
                 1,
                 "value");
@@ -98,7 +98,7 @@ public class GiAIFireOnInstanceOf {
         if(obj == null) {
             return;
         }
-        throw new GiAINotImplementedYetException(getClass(),
+        throw IGiAINotImplementedYetException.getService().getInstance(getClass(),
         	S_ProcName);
     }
 

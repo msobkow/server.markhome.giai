@@ -237,7 +237,7 @@ public abstract class GiAIXmlCoreSaxParser extends GiAIXmlCoreParser {
 	public void parseStringContents(String str) {
 		final String S_ProcName = "parseStringContents";
 		if(str == null) {
-			throw new GiAINullArgumentException(getClass(),
+			throw IGiAINullArgumentException.getService().getInstance(getClass(),
 				S_ProcName,
 				1,
 				"str");

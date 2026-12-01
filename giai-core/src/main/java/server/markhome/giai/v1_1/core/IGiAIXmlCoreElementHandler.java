@@ -60,7 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.IGiAIMessageLog;
 import org.xml.sax.Attributes;
 import org.xml.sax.SAXException;
 
@@ -92,21 +91,10 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 		IGiAIXmlCoreElementHandler ref = ((IGiAIXmlCoreElementHandler)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIXmlCoreElementHandler();
-			singleton.set(null, ref);
-			ref = ((IGiAIXmlCoreElementHandler)(singleton.get()));
+			ref = (IGiAIXmlCoreElementHandler)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
-
-	/**
-	 *	The XML Core Parser which owns this Element Handler.
-	 */
-	private IGiAIXmlCoreParser parser = null;
-
-	/**
-	 *	The Map by QName for resolving sub-element handlers.
-	 */
-	private Map<String,IGiAIXmlCoreElementHandler> elementHandler = new HashMap<String,IGiAIXmlCoreElementHandler>();
 
 //	Constructors
 
@@ -119,11 +107,8 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 	 *
 	 *	@param	coreParser	The parser which owns this instance.
 	 */
-	public IGiAIXmlCoreElementHandler(IGiAIXmlCoreParser coreParser) {
-		assert coreParser != null : "coreParser (arg 1) is null";
-		// Deprecated by Log4J 2 debugLogger.setLevel(Level.INFO);
-		setParser(coreParser);
-	}
+	@JSExport
+	public IGiAIXmlCoreElementHandler newInstance(IGiAIXmlCoreParser coreParser);
 
 //	Accessors: Logger
 	
@@ -132,16 +117,8 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 	 *
 	 *	@return	Logger
 	 */
-	public IGiAIMessageLog getLog() {
-		IGiAIXmlCoreContext context = (parser != null) ? parser.getCurContext() : null;
-		IGiAIMessageLog retval = (context != null) ? context.getLog() : null;
-		if(retval == null) {
-			if(parser != null) {
-				retval = parser.getLog();
-			}
-		}
-		return(retval);
-	}
+	@JSExport
+	public IGiAIMessageLog getLog();
 
 //	Accessors: Parser
 
@@ -150,19 +127,15 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 	 *
 	 *	@return	The XML Core Parser which owns this element handler.
 	 */
-	public IGiAIXmlCoreParser getParser() {
-		return(parser);
-	}
+	@JSExport
+	public IGiAIXmlCoreParser getParser();
 
 	/**
 	 *	Set the XML Core Parser which owns this element handler.
 	 *
 	 *	@param	coreParser	The parser which owns this instance.
 	 */
-	protected void setParser(IGiAIXmlCoreParser coreParser) {
-		assert coreParser != null : "coreParser (arg 1) is null";
-		parser = coreParser;
-	}
+	// protected void setParser(IGiAIXmlCoreParser coreParser);
 
 //	Accessors: ElementHandler
 
@@ -173,12 +146,8 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 	 *	@param	qName	The QName to map to the handler
 	 *	@param	handler	The XmlCoreElementHandler to process the element events.
 	 */
-	public void addElementHandler(String qName, IGiAIXmlCoreElementHandler handler) {
-		assert qName != null && qName.length() > 0 : "qName (arg 1) is null or empty";
-		assert handler != null : "handler (arg 2) is null";
-		assert ! elementHandler.containsKey(qName) : "Duplicate qName=\"" + qName + "\" in elementHandler map";
-		elementHandler.put(new String(qName), handler);
-	}
+	@JSExport
+	public void addElementHandler(String qName, IGiAIXmlCoreElementHandler handler);
 
 	/**
 	 *	Locate the named element handler.
@@ -186,10 +155,8 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 	 *	@param	qName	The QName used to locate the handler.
 	 *	@return	The XmlCoreElementHandler mapped to the specified name or null.
 	 */
-	public IGiAIXmlCoreElementHandler getElementHandler(String qName) {
-		IGiAIXmlCoreElementHandler retval = (IGiAIXmlCoreElementHandler)elementHandler.get(qName);
-		return(retval);
-	}
+	@JSExport
+	public IGiAIXmlCoreElementHandler getElementHandler(String qName);
 
 //	Element Event Handlers
 
@@ -214,12 +181,8 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 	 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
 	 *			wrapping another exception
 	 */
-	public abstract void startElement(
-		String		uri,
-		String		localName,
-		String		qName,
-		Attributes	attrs)
-	throws SAXException;
+	@JSExport
+	public void startElement(String uri, String localName, String qName, Attributes attrs) throws SAXException;
 
 
 	/**
@@ -239,10 +202,6 @@ public interface IGiAIXmlCoreElementHandler extends IGiAIAnyObj {
 	 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
 	 *			wrapping another exception
 	 */
-	public abstract void endElement(
-		String	uri,
-		String	localName,
-		String	qName)
-	throws SAXException;
-
+	@JSExport
+	public void endElement(String uri, String localName, String qName) throws SAXException;
 }

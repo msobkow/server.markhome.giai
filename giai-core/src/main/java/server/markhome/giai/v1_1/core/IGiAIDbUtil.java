@@ -197,7 +197,7 @@ public interface IGiAIDbUtil extends IGiAIAnyObj {
 	@JSExport
 	public static TimeZone GiAIDbUtil_setDbServerTimeZone(TimeZone expected, TimeZone tz) {
 		if(tz == null) {
-			throw new IllegalArgumentException("TimeZone tz is null");
+			throw IGiAIIllegalArgumentException.getService().newInstance("TimeZone tz is null");
 		}
 		dbServerTimeZone.set(expected, tz);
 		dbServerTZOffsetMillis.set(dbServerTZOffsetMillis.get(), tz.getRawOffset());

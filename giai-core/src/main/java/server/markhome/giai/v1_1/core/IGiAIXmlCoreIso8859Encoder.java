@@ -93,17 +93,6 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 		return(ref);
 	}
 
-	protected char		ch;
-	protected byte		len;
-	protected String	map;
-
-	protected static	IGiAIXmlCoreIso8859Encoder[]	ToXml = null;
-
-	IGiAIXmlCoreIso8859Encoder() {
-		ch = '\000';
-		len = 0;
-		map = null;
-	}
 
 	/**
 	 *	Encode a character code as an HTML/XML escape sequence.
@@ -111,9 +100,10 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 	 *	@param		ic	The integer character code to encode.
 	 *	@returns	The "&amp;#9999;" escape sequence for the character code.
 	 */
+	@JSExport
 	public static String xmlEscape(int ic) {
 		if((ic < 0) || (ic > 65536)) {
-			throw new AssertionError("Character code " + Integer.toString(ic) + " not in range 0..65536");
+			throw IAssertionError.getService().getInstance("Character code " + Integer.toString(ic) + " not in range 0..65536");
 		}
 
 		String retval = new String("&#" + Integer.toString(ic) + ";");
@@ -126,6 +116,7 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 	 *	@param		c	The character to encode.
 	 *	@returns	The "&amp;#9999;" escape sequence for the character code.
 	 */
+	@JSExport
 	public static String xmlEscape(char c) {
 		int ic = (int)c;
 		String retval = xmlEscape(ic);
@@ -141,6 +132,7 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 	 *	@param		ic	The integer character code to encode.
 	 *	@returns	The most readable XML encoding of the character available.
 	 */
+	@JSExport
 	public static String xmlString(int ic) {
 		if(ToXml == null) {
 			init();
@@ -168,6 +160,7 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 	 *	@param		c	The character to encode.
 	 *	@returns	The most readable XML encoding of the character available.
 	 */
+	@JSExport
 	public static String xmlString(char c) {
 		int ic = (int)c;
 		String retval = xmlString(ic);
@@ -188,6 +181,7 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 	 *	@param	str		The string to be encoded.
 	 *	@returns	The XML/HTML encoded version of the string.
 	 */
+	@JSExport
 	public static String xmlBodyString(String str) {
 		
 		if(str == null) {
@@ -236,6 +230,7 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 	 *	@param	str		The string to be encoded.
 	 *	@returns	The XML/HTML encoded version of the string.
 	 */
+	@JSExport
 	public static String xmlAttrString(String str) {
 		
 		if(str == null) {
@@ -283,6 +278,7 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 	 *	@param	str		The string to be encoded.
 	 *	@returns	The XML/HTML encoded version of the string.
 	 */
+	@JSExport
 	public static String xmlEscapeString(String str) {
 		
 		if(str == null) {
@@ -372,14 +368,16 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 		return(retval.toString());
 	}
 
+	@JSExport
 	public static void release() {
 		ToXml = null;
 	}
 
+	@JSExport
 	public static void init() {
 
 		if(ToXml != null) {
-			// throw new AssertionError("OmxIso8859Xml already initialized!");
+			// throw IAssertionError.getService().getInstance("OmxIso8859Xml already initialized!");
 			return;
 		}
 
@@ -566,11 +564,11 @@ public interface IGiAIXmlCoreIso8859Encoder extends IGiAIAnyObj {
 
 		for(idx = 0; idx <= 0xFF; idx ++) {
 			if(ToXml[idx].map == null) {
-				throw new AssertionError("ToXml map entry " + Integer.toString(idx) + " corrupt!");
+				throw IAssertionError.getService().getInstance("ToXml map entry " + Integer.toString(idx) + " corrupt!");
 			}
 			ToXml[idx].len = (byte)ToXml[idx].map.length();
 			if(ToXml[idx].len <= 0) {
-				throw new AssertionError("ToXml map entry " + Integer.toString(idx) + " is empty!");
+				throw IAssertionError.getService().getInstance("ToXml map entry " + Integer.toString(idx) + " is empty!");
 			}
 		}
 	}

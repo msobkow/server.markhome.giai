@@ -90,7 +90,7 @@ public class InzEntry implements IInzEntry {
      */
     public InzEntry(InzPathEntry pathEntry) {
         if (pathEntry == null) {
-            throw new IllegalArgumentException("Path entry cannot be null.");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Path entry cannot be null.");
         }
         this.pathEntry = pathEntry;
         loadLangs();
@@ -127,7 +127,7 @@ public class InzEntry implements IInzEntry {
         String propnames;
         InputStream input = pathEntry.getInputStream("propnames.txt");
         if (input == null) {
-            throw new IllegalArgumentException("Resource or file not found: " + pathEntry.getPath() + "/propnames.txt");
+            throw IGiAIIllegalArgumentException.getService().newInstance("Resource or file not found: " + pathEntry.getPath() + "/propnames.txt");
         }
         try {
             propnames = new String(input.readAllBytes());
@@ -136,7 +136,7 @@ public class InzEntry implements IInzEntry {
             propnames = propnames.replace("  ", " "); // Replace multiple spaces with a single space
         }
         catch (IOException e) {
-            throw new RuntimeException("Failed to read propnames.txt for path entry " + pathEntry.getPath(), e);
+            throw IRuntimeException.getService().getInstance("Failed to read propnames.txt for path entry " + pathEntry.getPath(), e);
         }
         finally {
             try {
@@ -152,11 +152,11 @@ public class InzEntry implements IInzEntry {
             try {
                 input = pathEntry.getInputStream(propname);
                 if (input == null) {
-                    throw new IllegalArgumentException("Resource or file not found: " + propname + " for path entry " + pathEntry.getPath());
+                    throw IGiAIIllegalArgumentException.getService().newInstance("Resource or file not found: " + propname + " for path entry " + pathEntry.getPath());
                 }
                 properties.load(input);
             } catch (IOException e) {
-                throw new RuntimeException("Failed to load language resource or file: " + propname + " for path entry " + pathEntry.getPath(), e);
+                throw IRuntimeException.getService().getInstance("Failed to load language resource or file: " + propname + " for path entry " + pathEntry.getPath(), e);
             }
             finally {
                 if (input != null) {
@@ -175,17 +175,17 @@ public class InzEntry implements IInzEntry {
 
             loadedLangCodeString = properties.getProperty(InzLang.LANG_CODE_PROP);
             if (loadedLangCodeString == null || loadedLangCodeString.isEmpty()) {
-                throw new IllegalArgumentException("Language file " + propname + " must contain " +
+                throw IGiAIIllegalArgumentException.getService().newInstance("Language file " + propname + " must contain " +
                         InzLang.LANG_CODE_PROP + " property for path entry " + pathEntry.getPath());
             }
             if (!loadedLangCodeString.toLowerCase().equals(langCode.toLowerCase())) {
-                throw new IllegalArgumentException("Language file " + propname + " has mismatched language code: " +
+                throw IGiAIIllegalArgumentException.getService().newInstance("Language file " + propname + " has mismatched language code: " +
                         loadedLangCodeString.toLowerCase() + ", expected: " + langCode.toLowerCase() + " for path entry " + pathEntry.getPath());
             }
             englishName = properties.getProperty(InzLang.ENGLISH_NAME_PROP);
             nlsName = properties.getProperty(InzLang.NLS_NAME_PROP);
             if (englishName == null || nlsName == null || englishName.isEmpty() || nlsName.isEmpty()) {
-                throw new IllegalArgumentException("Language file " + propname + " must contain " +
+                throw IGiAIIllegalArgumentException.getService().newInstance("Language file " + propname + " must contain " +
                         InzLang.ENGLISH_NAME_PROP + " and " + InzLang.NLS_NAME_PROP + " properties for path entry " + pathEntry.getPath());
             }
 

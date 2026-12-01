@@ -153,7 +153,7 @@ public class GiAIKeyHash256 extends GiAIKeyHashBase<GiAIKeyHash256> implements I
       // allowed
     }
     else if (string.length() > HASH_LENGTH * 2) {
-      throw new IllegalArgumentException("string length is " + string.length() + ".  Must be <= " + HASH_LENGTH * 2 + ".  string is '" + string + "'.");
+      throw IGiAIIllegalArgumentException.getService().newInstance("string length is " + string.length() + ".  Must be <= " + HASH_LENGTH * 2 + ".  string is '" + string + "'.");
     }
     byte[] b = new byte[HASH_LENGTH];
     if (string == null) {
@@ -271,10 +271,10 @@ public class GiAIKeyHash256 extends GiAIKeyHashBase<GiAIKeyHash256> implements I
   @Override
   public void setBytes(byte[] newBytes) {
     if (newBytes == null) {
-      throw new NullPointerException("newBytes must not be null.");
+      throw IGiAINullArgumentException.getService().getInstance("newBytes must not be null.");
     }
     if (newBytes.length != HASH_LENGTH) {
-      throw new IllegalArgumentException("newBytes must be of length " + HASH_LENGTH + ".");
+      throw IGiAIIllegalArgumentException.getService().newInstance("newBytes must be of length " + HASH_LENGTH + ".");
     }
     bytes = newBytes.clone();
   }

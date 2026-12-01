@@ -117,19 +117,19 @@ public final class InzPathEntry implements IInzPathEntry {
             return null;
         }
         if (path == null || path.isEmpty()) {
-            throw new IllegalStateException("Path is not set for this InzPathEntry.");
+            throw IGiAIIllegalStateException.getService().newInstance("Path is not set for this InzPathEntry.");
         }
 
         if (path.startsWith("resource:")) {
             if (clazz != null) {
                 InputStream input = clazz.getResourceAsStream(path.substring(9) + "/" + resourceName);
                 if (input == null) {
-                    throw new IllegalStateException("Resource not found: " + path);
+                    throw IGiAIIllegalStateException.getService().newInstance("Resource not found: " + path);
                 }
                 return input;
             }
             else {
-                throw new IllegalStateException("Class is not set for this resource-based InzPathEntry.");
+                throw IGiAIIllegalStateException.getService().newInstance("Class is not set for this resource-based InzPathEntry.");
             }
         }
         else {
@@ -139,15 +139,15 @@ public final class InzPathEntry implements IInzPathEntry {
                 return null;
             }
             if (!f.isFile()) {
-                throw new IllegalStateException("Path does not point to a file: " + fullName);
+                throw IGiAIIllegalStateException.getService().newInstance("Path does not point to a file: " + fullName);
             }
             if (!f.canRead()) {
-                throw new IllegalStateException("Cannot read file: " + fullName);
+                throw IGiAIIllegalStateException.getService().newInstance("Cannot read file: " + fullName);
             }
             try {
                 return new java.io.FileInputStream(f);
             } catch (java.io.FileNotFoundException e) {
-                throw new IllegalStateException("File not found: " + fullName, e);
+                throw IGiAIIllegalStateException.getService().newInstance("File not found: " + fullName, e);
             }
         }
     }
