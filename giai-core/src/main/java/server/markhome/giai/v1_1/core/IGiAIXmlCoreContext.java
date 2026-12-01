@@ -129,7 +129,7 @@ public interface IGiAIXmlCoreContext extends IGiAIAnyObj {
 	 *	@return	The previous context or null if this is
 	 *			the bottom of the stack.
 	 */
-	@JSExpot
+	@JSExport
 	public IGiAIXmlCoreContext getPrevContext();
 
 	/**
