@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIStaleCacheDetectedException is thrown when a cache or the objects in the cache have become stale and need to be refreshed from persistent storage before proceeding.
  */
-public class GiAIStaleCacheDetectedException extends IllegalStateException {
+public class GiAIStaleCacheDetectedException extends GiAIInvalidStateException implements IGiAIStaleCacheDetectedException {
 
 	protected String localMessage = null;
 	protected String enMsgCause = null;

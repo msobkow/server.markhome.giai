@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIDependentsDetectedException is thrown when an object cannot be deleted because it has dependent objects which are not flagged for cascading deletes.
  */
-public class GiAIDependentsDetectedException extends GiAIRuntimeException {
+public class GiAIDependentsDetectedException extends GiAIInvalidStateException implements IGiAIDependentsDetectedException {
 
 	protected String enRelnType = null;
 	protected String xRelnType = null;

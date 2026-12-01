@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * If a base class only implements a method to allow it to be instantiated but it is only valid when a subclass specializes it, GiAIMustOverrideException is thrown by that base implementation.
  */
-public class GiAIMustOverrideException extends IllegalStateException {
+public class GiAIMustOverrideException extends GiAIInvalidStateException implements IGiAIMustOverrideException {
 
 	protected String localMessage = null;
 

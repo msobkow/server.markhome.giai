@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIDataNotFoundException is thrown when data cannot be found that should exist
  */
-public class GiAIDataNotFoundException extends IllegalStateException {
+public class GiAIDataNotFoundException extends GiAIInvalidStateException implements IGiAIDataNotFoundException {
 
 	protected String localMessage = null;
 	protected Object indexKey = null;

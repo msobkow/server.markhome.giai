@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAINotSupportedException is thrown when a method is not supported by a particular class.  This is distinct from MustOverride and NotImplementedYet in that the method will never be valid for this class.
  */
-public class GiAINotSupportedException extends UnsupportedOperationException {
+public class GiAINotSupportedException extends GiAIInvalidStateException implements IGiAINotSupportedException {
 
 	protected String localMessage = null;
 

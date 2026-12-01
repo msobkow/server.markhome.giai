@@ -67,7 +67,7 @@ import java.math.*;
 /**
  * GiAIArgumentUnderflowException is thrown when an argument is under the minimum value allowed.
  */
-public class GiAIArgumentUnderflowException extends GiAIArgumentException {
+public class GiAIArgumentUnderflowException extends GiAIArgumentException implements IGiAIArgumentUnderflowException {
 
 	public GiAIArgumentUnderflowException getInstance(
 		String enMsg,

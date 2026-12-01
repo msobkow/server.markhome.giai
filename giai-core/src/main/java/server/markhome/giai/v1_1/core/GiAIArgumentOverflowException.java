@@ -65,7 +65,7 @@ import java.math.*;
 /**
  * GiAIArgumentOverflowException indicates that an argument exceeds the permitted value range.
  */
-public class GiAIArgumentOverflowException extends GiAIArgumentException {
+public class GiAIArgumentOverflowException extends GiAIArgumentException implements IGiAIArgumentOverflowException {
 
 	public GiAIArgumentOverflowException getInstance(
 		String enMsg,

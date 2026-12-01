@@ -152,7 +152,7 @@ public class GiAIKeyHash512 extends GiAIKeyHashBase<GiAIKeyHash512> implements I
       // allowed
     }
     else if (string.length() > HASH_LENGTH * 2) {
-      throw IGiAIIllegalArgumentException.getService().newInstance("string length is " + string.length() + ".  Must be <= " + HASH_LENGTH * 2 + ".  string is '" + string + "'.");
+      throw IGiAIInvalidArgumentException.getService().newInstance("string length is " + string.length() + ".  Must be <= " + HASH_LENGTH * 2 + ".  string is '" + string + "'.");
     }
     byte[] b = new byte[HASH_LENGTH];
     if (string == null) {
@@ -251,7 +251,7 @@ public class GiAIKeyHash512 extends GiAIKeyHashBase<GiAIKeyHash512> implements I
       throw IGiAINullArgumentException.getService().getInstance("newBytes must not be null.");
     }
     if (newBytes.length != HASH_LENGTH) {
-      throw IGiAIIllegalArgumentException.getService().newInstance("newBytes must be of length " + HASH_LENGTH + ".");
+      throw IGiAIInvalidArgumentException.getService().newInstance("newBytes must be of length " + HASH_LENGTH + ".");
     }
     bytes = newBytes.clone();
   }

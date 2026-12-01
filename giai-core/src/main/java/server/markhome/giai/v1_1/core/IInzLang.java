@@ -141,7 +141,7 @@ public interface IInzLang extends IGiAIAnyObj {
      * @see #getIso639()
      * @see #getIso3166()
      * 
-     * @throws IllegalArgumentException if langCode is null, empty, or blank, or if it is not 2 or 5 characters long,
+     * @throws InvalidArgumentException if langCode is null, empty, or blank, or if it is not 2 or 5 characters long,
      *         or if a 5-character langCode does not have a hyphen separating the codes.
      * @return the language code as a String, always in lowercase.
      */
@@ -161,14 +161,14 @@ public interface IInzLang extends IGiAIAnyObj {
      * @see #getIso639()
      * @see #getIso3166()
      *
-     * @throws IllegalArgumentException if langCode is null, empty, or blank, or if it is not 2 or 5 characters long,
+     * @throws InvalidArgumentException if langCode is null, empty, or blank, or if it is not 2 or 5 characters long,
      *         or if a 5-character langCode does not have a hyphen separating the codes.
      * @param langCode
      */
 	@JSProperty
     public final default void setLangCode(String langCode) {
         if (langCode == null || langCode.isEmpty() || langCode.isBlank()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("langCode is required");
+            throw IGiAIInvalidArgumentException.getService().newInstance("langCode is required");
         }
         if (langCode.length() == 2) {
             this.langCode = langCode.toLowerCase();
@@ -177,14 +177,14 @@ public interface IInzLang extends IGiAIAnyObj {
         }
         else if (langCode.length() == 5) {
             if(langCode.charAt(2) != '-') {
-                throw IGiAIIllegalArgumentException.getService().newInstance("5-character langCode must be separated by a hyphen in between the pair of 2-letter codes");
+                throw IGiAIInvalidArgumentException.getService().newInstance("5-character langCode must be separated by a hyphen in between the pair of 2-letter codes");
             }
             this.langCode = langCode.toLowerCase();
             this.iso639 = langCode.substring(0, 1);
             this.iso3166 = langCode.substring(3, 4);
         }
         else {
-            throw IGiAIIllegalArgumentException.getService().newInstance("langCode must be either 2 or 5 characters");
+            throw IGiAIInvalidArgumentException.getService().newInstance("langCode must be either 2 or 5 characters");
         }
     }
 
@@ -195,7 +195,7 @@ public interface IInzLang extends IGiAIAnyObj {
      * @see #setEnglishName(String)
      * @return the English name of the language as a String.
      * 
-     * @throws IllegalArgumentException if englishName is null, empty, or blank.
+     * @throws InvalidArgumentException if englishName is null, empty, or blank.
      */
 	@JSProperty
     public final default String getEnglishName() {
@@ -208,13 +208,13 @@ public interface IInzLang extends IGiAIAnyObj {
      *
      * @see #getEnglishName()
      *
-     * @throws IllegalArgumentException if englishName is null, empty, or blank.
+     * @throws InvalidArgumentException if englishName is null, empty, or blank.
      * @param englishName the English name of the language as a String.
      */
 	@JSProperty
     public final default void setEnglishName(String englishName) {
         if (englishName == null || englishName.isEmpty() || englishName.isBlank()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("englishName is required");
+            throw IGiAIInvalidArgumentException.getService().newInstance("englishName is required");
         }
         this.englishName = englishName;
     }
@@ -226,7 +226,7 @@ public interface IInzLang extends IGiAIAnyObj {
      * @see #setNlsName(String)
      * @return the NLS name of the language as a String.
      * 
-     * @throws IllegalArgumentException if nlsName is null, empty, or blank.
+     * @throws InvalidArgumentException if nlsName is null, empty, or blank.
      */
 	@JSProperty
     public final default String getNlsName() {
@@ -240,13 +240,13 @@ public interface IInzLang extends IGiAIAnyObj {
      *
      * @see #getNlsName()
      *
-     * @throws IllegalArgumentException if nlsName is null, empty, or blank.
+     * @throws InvalidArgumentException if nlsName is null, empty, or blank.
      * @param nlsName the NLS name of the language as a String.
      */
 	@JSProperty
     public final default void setNlsName(String nlsName) {
         if (nlsName == null || nlsName.isEmpty() || nlsName.isBlank()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("nlsName is required");
+            throw IGiAIInvalidArgumentException.getService().newInstance("nlsName is required");
         }
         this.nlsName = nlsName;
     }
@@ -282,12 +282,12 @@ public interface IInzLang extends IGiAIAnyObj {
      * @param key the key for which to retrieve the translation.
      * @return the translation value as a String, or null if the key is not found in either language's translations.
      * 
-     * @throws IllegalStateException if translations have not been loaded for this language.
+     * @throws InvalidStateException if translations have not been loaded for this language.
      */
 	@Export
     public default String x(String key) {
         if (translations == null) {
-            throw IGiAIIllegalStateException.getService().newInstance("Translations not loaded for language: " + langCode);
+            throw IGiAIInvalidStateException.getService().newInstance("Translations not loaded for language: " + langCode);
         }
         String value = translations.getProperty(key);
         return value;
@@ -296,13 +296,13 @@ public interface IInzLang extends IGiAIAnyObj {
     /**
      * Adds a translation for a given key to the translations of this IInzLang instance.
      * If the translations Properties object is null, it initializes it.
-     * If the key is null, empty, or blank, it throws an IllegalArgumentException.
-     * If the value is null, it throws an IllegalArgumentException.
+     * If the key is null, empty, or blank, it throws an InvalidArgumentException.
+     * If the value is null, it throws an InvalidArgumentException.
      *
      * @param key the key for the translation.
      * @param value the translation value to be added.
      * 
-     * @throws IllegalArgumentException if key is null, empty, or blank, or if value is null.
+     * @throws InvalidArgumentException if key is null, empty, or blank, or if value is null.
      */
 	@JSExport
     public default void addTranslation(String key, String value) {
@@ -310,10 +310,10 @@ public interface IInzLang extends IGiAIAnyObj {
             translations = new Properties();
         }
         if (key == null || key.isEmpty() || key.isBlank()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Translation key cannot be null or empty");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Translation key cannot be null or empty");
         }
         if (value == null) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Translation value cannot be null");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Translation value cannot be null");
         }
         translations.setProperty(key, value);
     }
@@ -403,29 +403,29 @@ public interface IInzLang extends IGiAIAnyObj {
      * @see #setEnglishName(String)
      * @see #setNlsName(String)
      * @see #setFallbackLangCode(String)
-     * @throws IllegalArgumentException if the required properties are not present in the Properties object.
+     * @throws InvalidArgumentException if the required properties are not present in the Properties object.
      * @param properties the Properties object containing the language attributes.
      */
 	@JSExport
     public default void loadFromProperties(Properties properties) {
         if (properties == null) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Properties cannot be null");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Properties cannot be null");
         }
         String langCode = properties.getProperty(LANG_CODE_PROP);
         if (langCode == null || langCode.isEmpty() || langCode.isBlank()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Language code (_IInzLangCode) is required");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Language code (_IInzLangCode) is required");
         }
         setLangCode(langCode);
         
         String englishName = properties.getProperty(ENGLISH_NAME_PROP);
         if (englishName == null || englishName.isEmpty() || englishName.isBlank()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("English name (_IInzEnglishName) is required");
+            throw IGiAIInvalidArgumentException.getService().newInstance("English name (_IInzEnglishName) is required");
         }
         setEnglishName(englishName);
         
         String nlsName = properties.getProperty(NLS_NAME_PROP);
         if (nlsName == null || nlsName.isEmpty() || nlsName.isBlank()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("NLS name (_IInzNlsName) is required");
+            throw IGiAIInvalidArgumentException.getService().newInstance("NLS name (_IInzNlsName) is required");
         }
         setNlsName(nlsName);
         

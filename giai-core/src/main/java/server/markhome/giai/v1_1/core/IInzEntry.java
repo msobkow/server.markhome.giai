@@ -307,13 +307,13 @@ public interface IInzEntry extends IGiAIAnyObj {
      * by linking them to their respective IInzLang instances.
      * 
      * If a properties file does not contain the required properties or has mismatched language codes,
-     * an IllegalArgumentException is thrown.
+     * an InvalidArgumentException is thrown.
      * 
      * In the case of resource entries, it expects to find a "propnames.txt" file that lists the names of the properties files.
      * 
      * @throws IOException if there is an error reading the directory or files.
      * @throws RuntimeException if there is an error loading the language files.
-     * @throws IllegalArgumentException if a properties file is invalid or missing required properties.
+     * @throws InvalidArgumentException if a properties file is invalid or missing required properties.
      * @see IInzLang#LANG_CODE_PROP
      * @see IInzLang#ENGLISH_NAME_PROP
      * @see IInzLang#NLS_NAME_PROP
@@ -337,13 +337,13 @@ public interface IInzEntry extends IGiAIAnyObj {
      * by linking them to their respective IInzLang instances.
      * 
      * If a properties file does not contain the required properties or has mismatched language codes,
-     * an IllegalArgumentException is thrown.
+     * an InvalidArgumentException is thrown.
      * 
      * In the case of resource entries, it expects to find a "propnames.txt" file that lists the names of the properties files.
      * 
      * @throws IOException if there is an error reading the directory or files.
      * @throws RuntimeException if there is an error loading the language files.
-     * @throws IllegalArgumentException if a properties file is invalid or missing required properties.
+     * @throws InvalidArgumentException if a properties file is invalid or missing required properties.
      * @see IInzLang#LANG_CODE_PROP
      * @see IInzLang#ENGLISH_NAME_PROP
      * @see IInzLang#NLS_NAME_PROP

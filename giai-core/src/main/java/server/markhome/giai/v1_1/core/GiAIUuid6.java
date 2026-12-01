@@ -255,7 +255,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
         int v1 = ch1 > 0xff ? -1 : ns[ch1];
         int v2 = ch2 > 0xff ? -1 : ns[ch2];
         if (v1 < 0 || v2 < 0) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Uuid6 string does not follow valid format");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Uuid6 string does not follow valid format");
         }
         return (byte)(v1 << 4 | v2);
     }
@@ -273,7 +273,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
      *
      * @return  A {@code Uuid6} with the specified value
      *
-     * @throws  IllegalArgumentException
+     * @throws  InvalidArgumentException
      *          If name does not conform to the string representation as
      *          described in {@link #toString}
      *
@@ -335,7 +335,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
                 }
             }
             else {
-                throw IGiAIIllegalArgumentException.getService().newInstance("Uuid6 string does not follow valid format");
+                throw IGiAIInvalidArgumentException.getService().newInstance("Uuid6 string does not follow valid format");
             }
         }
         return fromString1(name);
@@ -344,7 +344,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
     private static GiAIUuid6 fromString1(String name) {
         int len = name.length();
         if (len > STRING_LENGTH) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Uuid6 string too large");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Uuid6 string too large");
         }
 
         int dash1 = name.indexOf('-');
@@ -356,7 +356,7 @@ public class GiAIUuid6 implements java.io.Serializable, Comparable<GiAIUuid6>, I
         int dash7 = name.indexOf('-', dash6 + 1);
 
         if (dash1 < 0 || dash2 < 0 || dash3 < 0 || dash4 < 0 | dash5 < 0 | dash6 < 0 | dash7 >= 0) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Invalid Uuid6 string: " + name);
+            throw IGiAIInvalidArgumentException.getService().newInstance("Invalid Uuid6 string: " + name);
         }
 
         MessageDigest md;

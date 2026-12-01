@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIUnsupportedClassException is thrown when an argument is not a supported class instance or derivative.
  */
-public class GiAIUnsupportedClassException extends IllegalStateException {
+public class GiAIUnsupportedClassException extends GiAIInvalidStateException implements IGiAIUnsupportedClassException {
 
 	protected String localMessage = null;
 

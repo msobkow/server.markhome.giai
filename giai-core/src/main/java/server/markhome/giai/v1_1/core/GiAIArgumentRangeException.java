@@ -67,7 +67,7 @@ import java.math.*;
 /**
  * GiAIArgumentRangeException indicates that a value did not fall with the range minValue to maxValue, inclusive.
  */
-public class GiAIArgumentRangeException extends GiAIArgumentException {
+public class GiAIArgumentRangeException extends GiAIArgumentException implements IGiAIArgumentRangeException {
 	
 	public GiAIArgumentRangeException getInstance(
 		String enMsg,

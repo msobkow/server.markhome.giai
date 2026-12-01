@@ -207,13 +207,13 @@ public interface IInz extends IGiAIAnyObj {
     /**
      * Load the language entries and their language translations from the path specified.
      * This method will clear existing entries if forceReload is true.
-     * It will throw an IllegalStateException if the language path is not set or is empty.
-     * It will throw an IllegalArgumentException if the path does not exist or is not a directory.
+     * It will throw an InvalidStateException if the language path is not set or is empty.
+     * It will throw an InvalidArgumentException if the path does not exist or is not a directory.
      * If any error occurs while loading the entries, it will throw a RuntimeException.
      *
      * @param forceReload If true, existing entries will be cleared before loading new ones.
-     * @throws IllegalStateException if the language path is not set or is empty.
-     * @throws IllegalArgumentException if the path does not exist or is not a directory.
+     * @throws InvalidStateException if the language path is not set or is empty.
+     * @throws InvalidArgumentException if the path does not exist or is not a directory.
      * @throws RuntimeException if an error occurs while loading the entries.
      * @see IInzEntry#loadLangs()
      * @see IInzLang
@@ -227,7 +227,7 @@ public interface IInz extends IGiAIAnyObj {
      * The method supports reloading of entries by clearing existing ones if `forceReload` is true.
      * It iterates through each path in the semicolon-separated list, checking if the path exists and is a directory,
      * and then attempts to load language files from that directory.
-     * If any path does not exist or is not a directory, it throws an IllegalArgumentException.
+     * If any path does not exist or is not a directory, it throws an InvalidArgumentException.
      * If an error occurs while loading the language files, it throws a RuntimeException with the error details.
      * The method ensures that all loaded entries are added to the `entries` list for later use in translations.
      * 
@@ -242,7 +242,7 @@ public interface IInz extends IGiAIAnyObj {
 	@JSExport
     public static void loadLangEntries(boolean forceReload) {
         if (pathEntries == null || pathEntries.isEmpty()) {
-            throw IGiAIIllegalStateException.getService().newInstance("Path entries are not set");
+            throw IGiAIInvalidStateException.getService().newInstance("Path entries are not set");
         }
         if (forceReload) {
             entries.clear(); // Clear existing entries if force reload is requested
@@ -254,7 +254,7 @@ public interface IInz extends IGiAIAnyObj {
             for (int idx = 1; idx < pathEntries.size(); idx++) {
                 InzPathEntry pathEntry = pathEntries.get(idx);
                 if (pathEntry == null || pathEntry.getPath() == null || pathEntry.getPath().isEmpty()) {
-                    throw IGiAIIllegalStateException.getService().newInstance("Path entry is not set for index: " + idx);
+                    throw IGiAIInvalidStateException.getService().newInstance("Path entry is not set for index: " + idx);
                 }
                 InzEntry entry = new InzEntry(pathEntry);
                 try {
@@ -299,14 +299,14 @@ public interface IInz extends IGiAIAnyObj {
      * until a non-null translation is found.  If no translation is found, it returns "!key!".
      * @param key The translation key to look up.
      * @return The translated String if found, or "!key!" if not found.
-     * @throws IllegalArgumentException if the key is null or empty.
+     * @throws InvalidArgumentException if the key is null or empty.
      * @see IInzEntry#x(String, String)
      * @see IInzLang#x(String)
      */
 	@JSExport
     public static String x(String key) {
         if (key == null || key.isEmpty()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Key cannot be null or empty.");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Key cannot be null or empty.");
         }
         return x(key, getEffectiveLangCode());
     }
@@ -318,20 +318,20 @@ public interface IInz extends IGiAIAnyObj {
      * @param key The translation key to look up.
      * @param langCode The language code to use for the translation.
      * @return The translated String if found, or "!key!" if not found.
-     * @throws IllegalArgumentException if the key or language code is null or empty.
+     * @throws InvalidArgumentException if the key or language code is null or empty.
      * @see IInzEntry#x(String, String)
      * @see IInzLang#x(String)
 	 */
 	@JSExport
     public static String x(String key, String langCode) {
         if (key == null || key.isEmpty()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Key cannot be null or empty.");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Key cannot be null or empty.");
         }
         if (langCode == null || langCode.isEmpty()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Language code cannot be null or empty.");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Language code cannot be null or empty.");
         }
         if (langCode.length() != 2 && !(langCode.length() == 5 && langCode.charAt(2) == '-')) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Language code must be a 2-character or 5-character language code");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Language code must be a 2-character or 5-character language code");
         }
         String lowerLangCode = langCode.toLowerCase();
         while (lowerLangCode != null) {
@@ -362,14 +362,14 @@ public interface IInz extends IGiAIAnyObj {
      * Get a system English translation for a given key using resource path entries only.
      * @param key The translation key to look up.
      * @return The translated String if found, or "!key!" if not found.
-     * @throws IllegalArgumentException if the key is null or empty.
+     * @throws InvalidArgumentException if the key is null or empty.
      * @see IInzEntry#x(String, String)
      * @see IInzLang#x(String)
 	 */
 	@JSExport
     public static String s(String key) {
         if (key == null || key.isEmpty()) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Key cannot be null or empty.");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Key cannot be null or empty.");
         }
         for (int i = entries.size() - 1; i >= 0; i--) {
             InzEntry entry = entries.get(i);

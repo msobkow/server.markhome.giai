@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * The base exception for many others in the GiAI exception hierarchy, GiAIRuntimeException specializes RuntimException with localization hooks and support
  */
-public class GiAIRuntimeException extends RuntimeException {
+public class GiAIRuntimeException extends RuntimeException implements IGiAIRuntimeException {
 
 	protected String localMessage = null;
 

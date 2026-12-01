@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIPrimaryKeyNotNewException is thrown when keys collide in the database, either because an existing concatenated key collides, or because by some huge fluke of fate the GiAI dbutil data types generate collisions.  With the larger bit sizes, that should be so rare that it is not considered worth preventing or recovering from in code.
  */
-public class GiAIPrimaryKeyNotNewException extends IllegalStateException {
+public class GiAIPrimaryKeyNotNewException extends GiAIInvalidStateException implements IGiAIPrimaryKeyNotNewException {
 
 	protected String localMessage = null;
 	protected Object indexKey = null;

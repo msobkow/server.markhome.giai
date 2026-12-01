@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIEmptyArgumentException is thrown when an argument is null or empty.
  */
-public class GiAIEmptyArgumentException extends GiAIArgumentException {
+public class GiAIEmptyArgumentException extends GiAIArgumentException implements IGiAIEmptyArgumentException {
 
 	// Inherited constructor patterns
 

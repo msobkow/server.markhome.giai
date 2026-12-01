@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIDbException is thrown when a JPA database persistent store exception is thrown and caught/mapped.
  */
-public class GiAIDbException extends GiAIRuntimeException {
+public class GiAIDbException extends GiAIRuntimeException implements IGiAIDbException {
 
 	protected Object indexKey = null;
 

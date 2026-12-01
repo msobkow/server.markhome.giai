@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAINullArgumentException is thrown when a required argument is null.
  */
-public class GiAINullArgumentException extends GiAIArgumentException {
+public class GiAINullArgumentException extends GiAIArgumentException implements IGiAINullArgumentException {
 
 	// Inherited constructor patterns
 

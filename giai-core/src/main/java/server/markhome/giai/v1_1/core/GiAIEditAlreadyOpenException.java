@@ -63,7 +63,7 @@ import server.markhome.giai.Inz;
 /**
  * You can not open an edit if an object is already open for edit.
  */
-public class GiAIEditAlreadyOpenException extends IllegalStateException {
+public class GiAIEditAlreadyOpenException extends GiAIInvalidStateException implements IGiAIEditAlreadyOpenException {
 
 	protected String localMessage = null;
 

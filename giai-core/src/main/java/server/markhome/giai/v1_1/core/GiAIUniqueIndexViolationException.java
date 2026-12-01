@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIUniqueIndexViolationException is thrown when there is a violation of a unique index other than the primary key index for an underlying table.
  */
-public class GiAIUniqueIndexViolationException extends IllegalStateException {
+public class GiAIUniqueIndexViolationException extends GiAIInvalidStateException implements IGiAIUniqueIndexViolationException {
 
 	protected String localMessage = null;
 	protected Object indexKey = null;

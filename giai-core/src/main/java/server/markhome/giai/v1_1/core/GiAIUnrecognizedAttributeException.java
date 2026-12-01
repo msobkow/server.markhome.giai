@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIUnrecognizedAttributeException is primarily thrown by the manufacted XML parsers.
  */
-public class GiAIUnrecognizedAttributeException extends NoSuchElementException {
+public class GiAIUnrecognizedAttributeException extends GiAIInvalidStateException implements IGiAIUnrecognizedAttributeException {
 
 	protected String localMessage = null;
 	protected String locInfo = null;

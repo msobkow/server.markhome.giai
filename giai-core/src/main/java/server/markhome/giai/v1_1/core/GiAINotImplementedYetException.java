@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAINotImplementedYetException is thrown when a method is not implemented yet, but is expected to be fleshed out in the future.
  */
-public class GiAINotImplementedYetException extends IllegalStateException {
+public class GiAINotImplementedYetException extends GiAIInvalidStateException implements IGiAINotImplementedYetException {
 
 	protected String localMessage = null;
 

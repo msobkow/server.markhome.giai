@@ -167,7 +167,7 @@ public interface IGiAIUuid6 extends IGiAIAnyObj {
      *
      * @return  A {@code Uuid6} with the specified value
      *
-     * @throws  IllegalArgumentException
+     * @throws  InvalidArgumentException
      *          If name does not conform to the string representation as
      *          described in {@link #toString}
      *

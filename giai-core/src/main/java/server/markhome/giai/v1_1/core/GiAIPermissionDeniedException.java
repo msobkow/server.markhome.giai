@@ -63,7 +63,7 @@ import java.util.*;
 /**
  * GiAIPermissionDeniedException is thrown when data cannot be found that should exist
  */
-public class GiAIPermissionDeniedException extends SecurityException {
+public class GiAIPermissionDeniedException extends GiAIRuntimeException implements IGiAIPermissionDeniedException {
 
 	protected String localMessage = null;
 	protected Object indexKey = null;

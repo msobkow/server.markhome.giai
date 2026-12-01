@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * You can not open an edit if an object is already open for edit.
  */
-public class GiAICannotDeleteNewInstanceException extends IllegalStateException {
+public class GiAICannotDeleteNewInstanceException extends GiAIRuntimeException implements IGiAICannotDeleteNewInstanceException {
 
 	protected String localMessage = null;
 

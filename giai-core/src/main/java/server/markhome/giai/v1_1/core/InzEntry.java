@@ -90,7 +90,7 @@ public class InzEntry implements IInzEntry {
      */
     public InzEntry(InzPathEntry pathEntry) {
         if (pathEntry == null) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Path entry cannot be null.");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Path entry cannot be null.");
         }
         this.pathEntry = pathEntry;
         loadLangs();
@@ -106,13 +106,13 @@ public class InzEntry implements IInzEntry {
      * by linking them to their respective InzLang instances.
      * 
      * If a properties file does not contain the required properties or has mismatched language codes,
-     * an IllegalArgumentException is thrown.
+     * an InvalidArgumentException is thrown.
      * 
      * In the case of resource entries, it expects to find a "propnames.txt" file that lists the names of the properties files.
      * 
      * @throws IOException if there is an error reading the directory or files.
      * @throws RuntimeException if there is an error loading the language files.
-     * @throws IllegalArgumentException if a properties file is invalid or missing required properties.
+     * @throws InvalidArgumentException if a properties file is invalid or missing required properties.
      * @see InzLang#LANG_CODE_PROP
      * @see InzLang#ENGLISH_NAME_PROP
      * @see InzLang#NLS_NAME_PROP
@@ -127,7 +127,7 @@ public class InzEntry implements IInzEntry {
         String propnames;
         InputStream input = pathEntry.getInputStream("propnames.txt");
         if (input == null) {
-            throw IGiAIIllegalArgumentException.getService().newInstance("Resource or file not found: " + pathEntry.getPath() + "/propnames.txt");
+            throw IGiAIInvalidArgumentException.getService().newInstance("Resource or file not found: " + pathEntry.getPath() + "/propnames.txt");
         }
         try {
             propnames = new String(input.readAllBytes());
@@ -152,7 +152,7 @@ public class InzEntry implements IInzEntry {
             try {
                 input = pathEntry.getInputStream(propname);
                 if (input == null) {
-                    throw IGiAIIllegalArgumentException.getService().newInstance("Resource or file not found: " + propname + " for path entry " + pathEntry.getPath());
+                    throw IGiAIInvalidArgumentException.getService().newInstance("Resource or file not found: " + propname + " for path entry " + pathEntry.getPath());
                 }
                 properties.load(input);
             } catch (IOException e) {
@@ -175,17 +175,17 @@ public class InzEntry implements IInzEntry {
 
             loadedLangCodeString = properties.getProperty(InzLang.LANG_CODE_PROP);
             if (loadedLangCodeString == null || loadedLangCodeString.isEmpty()) {
-                throw IGiAIIllegalArgumentException.getService().newInstance("Language file " + propname + " must contain " +
+                throw IGiAIInvalidArgumentException.getService().newInstance("Language file " + propname + " must contain " +
                         InzLang.LANG_CODE_PROP + " property for path entry " + pathEntry.getPath());
             }
             if (!loadedLangCodeString.toLowerCase().equals(langCode.toLowerCase())) {
-                throw IGiAIIllegalArgumentException.getService().newInstance("Language file " + propname + " has mismatched language code: " +
+                throw IGiAIInvalidArgumentException.getService().newInstance("Language file " + propname + " has mismatched language code: " +
                         loadedLangCodeString.toLowerCase() + ", expected: " + langCode.toLowerCase() + " for path entry " + pathEntry.getPath());
             }
             englishName = properties.getProperty(InzLang.ENGLISH_NAME_PROP);
             nlsName = properties.getProperty(InzLang.NLS_NAME_PROP);
             if (englishName == null || nlsName == null || englishName.isEmpty() || nlsName.isEmpty()) {
-                throw IGiAIIllegalArgumentException.getService().newInstance("Language file " + propname + " must contain " +
+                throw IGiAIInvalidArgumentException.getService().newInstance("Language file " + propname + " must contain " +
                         InzLang.ENGLISH_NAME_PROP + " and " + InzLang.NLS_NAME_PROP + " properties for path entry " + pathEntry.getPath());
             }
 

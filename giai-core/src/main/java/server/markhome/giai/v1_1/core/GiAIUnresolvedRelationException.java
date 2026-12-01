@@ -65,7 +65,7 @@ import server.markhome.giai.Inz;
 /**
  * GiAIUnresolvedRelationException is thrown when there is no target object for a foreign key found.
  */
-public class GiAIUnresolvedRelationException extends IllegalStateException {
+public class GiAIUnresolvedRelationException extends GiAIInvalidStateException implements IGiAIUnresolvedRelationException {
 
 	protected String localMessage = null;
 
