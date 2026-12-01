@@ -1,3 +1,4 @@
 ## Used by the copy script.
 rdf-tests-tmp/
 rdf-tests-src/
+/target/

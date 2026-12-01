@@ -11,3 +11,4 @@ sparql-grammar.html
 sparql-grammar.bnf
 # Grammar as a complete web page
 sparql-html.html
+/target/

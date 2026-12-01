@@ -3,9 +3,8 @@
 *.zip
 lib
 tomcatlib
-xsd
-target
 .classpath
 .factorypath
 .project
 .settings
+/target/

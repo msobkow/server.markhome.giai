@@ -8,4 +8,4 @@ installer
 .project
 .settings
 bin
-target
+/target/

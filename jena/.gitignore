@@ -1,5 +1,5 @@
 # Maven and build files
-target/
+/target/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup

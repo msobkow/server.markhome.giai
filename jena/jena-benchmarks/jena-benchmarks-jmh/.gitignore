@@ -1,2 +1,3 @@
 ## JMH files
 Test*.json
+/target/
