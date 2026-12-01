@@ -66,26 +66,124 @@ import server.markhome.giai.IGiAIMessageLog;
  *	An XML Core Context Factory instantiates new instances
  *	derived from XmlCoreContext. 
  */
-public interface GiAIXmlCoreContextFactory {
+public class GiAIXmlCoreContextFactory implements IGiAIXmlCoreContextFactory {
+
+	/**
+	 *	The Parser which owns this factory.
+	 */
+	protected final IGiAIMtReference refParser;
+
+	/**
+	 *	The Message Log which should receive output from the parse process. If no log is set, the messages are sent to stderr.
+	 */
+	protected final IGiAIMtReference refLog;
+
+	/**
+	 *	Construct a default instance with no referenced log or parser associated with it.
+	 */
+	@JSExport
+	public GiAIXmlCoreContextFactory() {
+		refParser = IGiAIMtReference.getService().getInstance(null);
+		refLog = IGiAIMtReference.getService().getInstance(null);
+	}
+
+	/**
+	 *	Construct an instance using the specified message log and XML parser instances.
+	 *	If the log is null, the log associated with the parser is used instead of the null argument value.
+	 *
+	 *	@param log The message log to write information about the parsing process to.
+	 *	@param parser The Xml parser that is going to own this factory.
+	 */
+	@JSExport
+	public GiAIXmlCoreContextFactory(IGiAMessageLog log, IGiAIXmlParser parser) {
+		refParser = IGiAIMtReference.getService().getInstance(parser);
+		if(log == null) {
+			refLog = IGiAIMtReference.getService().getInstance(parser.getLog());
+		}
+		else {
+			refLog = IGiAIMtReference.getService().getInstance(log);
+		}
+	}
+
+	/**
+	 *	Construct an instance using the specified XML parser instance, and wire the parsers log to this instance.
+	 *
+	 *	@param parser The Xml parser that is going to own this factory.
+	 */
+	@JSExport
+	public GiAIXmlCoreContextFactory(IGiAIXmlParser parser) {
+		refParser = IGiAIMtReference.getService().getInstance(parser);
+		refLog = IGiAIMtReference.getService().getInstance(parser.getLog());
+	}
 
 	/**
 	 *	Get the application processing logger.
 	 *
 	 *	@return	The application processing Log4J Logger.
 	 */
-	public IGiAIMessageLog getLog();
+	@JSExport
+	public IGiAIMessageLog getLog() {
+		IGiAIMessageLog log = (IGiAIMessageLog)refLog.get();
+		if (log == null) {
+			log = new GiAIMessageLog();
+			log = (IGiAIMessageLog)refLog.set(null, log);
+		}
+		return(log);
+	}
+
+	/**
+	 *	Set the application processing logger.
+	 *
+	 *	@param expected the value the current log is expected to reference
+	 *	@param log the log to associate with this factory for wiring to all contexts it creates.
+	 *
+	 *	@return	The application processing Log4J Logger.
+	 */
+	@JSExport
+	public IGiAIMessageLog setLog(IGiAIMessageLog expected, IGiAIMessageLog log) {
+		IGiAIMessageLog log = (IGiAIMessageLog)refLog.set(expected, log);
+		return(log);
+	}
+
+	/**
+	 *	Get the parser that constructed this context instance.
+	 *
+	 *	@return	The parser that owns this instance.
+	 */
+	@JSExport
+	public IGiAIXmlParser getParser() {
+		IGiAIXmlParser parser = (IGiAIXmlParser)refParser.get();
+		return(parser);
+	}
+
+	/**
+	 *	Set the parser that owns this context instance. Note that this is a package-protected method.
+	 *
+	 *	@param parser The parser instance which will own this factory after invocation.
+	 *
+	 *	@return The parser which now owns the factory. May be a different instance if the current value was not expected.
+	 */
+	@JSExport
+	public IGiAIXmlParser setParser(IGiAIXmlParser expected, IGiAIXmlParser parser) {
+		IGiAIXmlParser retval = (IGiAIXmlParser)refParser.set(expected, parser);
+		if (retval != null && refLog.get() == null) {
+			refLog.set(null, retval.getLog());
+		}
+		return(retval);
+	}
 
 	/**
 	 *	Copy an XML Core Context.
 	 *
-	 *	@param	src	The context to copy.
+	 *	@param	src	The context to copy.  The parser which owns the source context also gets copied; change the attribute later if need be.
 	 *	@param	qName	The QName of the element about to be processed.
 	 *	@param	handler	The XmlCoreElementHandler which will be used for processing.
 	 */
-	public GiAIXmlCoreContext newXmlCoreContext getInstance(
-		GiAIXmlCoreContext src,
-		String qName,
-		GiAIXmlCoreElementHandler handler);
+	@JSExport
+	public IGiAIXmlCoreContext getCoreContextInstance(IGiAIXmlCoreContext src, String qName, IGiAIXmlCoreElementHandler handler) {
+		IGiAIXmlCoreContext context = IGiAIXmlCoreContext.getService().getInstance(src, qName, handler);
+		return(context);
+	}
 
 	/**
 	 *	Construct a "root" XML Core Context instance.
@@ -94,9 +192,9 @@ public interface GiAIXmlCoreContextFactory {
 	 *	@param	log	IGiAIMessageLog to use, if null, use parser's logger.
 	 *	@param	handler	The XmlCoreElementHandler which will be processing the doc root.
 	 */
-	public GiAIXmlCoreContext newXmlCoreContext getInstance(
-		GiAIXmlCoreParser coreParser,
-		IGiAIMessageLog jLogger,
-		GiAIXmlCoreElementHandler elementHandler);
-
+	@JSExport
+	public IGiAIXmlCoreContext getCoreContextInstance(IGiAIXmlCoreParser coreParser, IGiAIMessageLog jLogger, IGiAIXmlCoreElementHandler elementHandler) {
+		IGiAIXmlCoreContext root = IGiAIXmlCoreContext.getService().getInstance(coreParser, jLogger, elementHandler);
+		return(root);
+	}
 }

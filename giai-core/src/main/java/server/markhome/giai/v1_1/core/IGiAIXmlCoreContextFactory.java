@@ -87,11 +87,18 @@ public interface IGiAIXmlCoreContextFactory extends IGiAIAnyObj {
 		IGiAIXmlCoreContextFactory ref = ((IGiAIXmlCoreContextFactory)(singleton.get()));
 		if (ref == null) {
 			ref = new GiAIXmlCoreContextFactory();
-			singleton.set(null, ref);
-			ref = ((IGiAIXmlCoreContextFactory)(singleton.get()));
+			ref = (IGiAIXmlCoreContextFactory)(singleton.set(null, ref));
 		}
 		return(ref);
 	}
+
+	/**
+	 *	Get the application processing logger.
+	 *
+	 *	@return	The application processing Log4J Logger.
+	 */
+	@JSExport
+	public IGiAIMessageLog getLog();
 
 	/**
 	 *	Copy an XML Core Context.
@@ -100,17 +107,8 @@ public interface IGiAIXmlCoreContextFactory extends IGiAIAnyObj {
 	 *	@param	qName	The QName of the element about to be processed.
 	 *	@param	handler	The XmlCoreElementHandler which will be used for processing.
 	 */
-	public IGiAIXmlCoreContext GiAIXmlCoreContextFactory_getInstance(
-		IGiAIXmlCoreContext src,
-		String qName,
-		IGiAIXmlCoreElementHandler handler);
-
-	/**
-	 *	Get the application processing logger.
-	 *
-	 *	@return	The application processing Log4J Logger.
-	 */
-	public IGiAIMessageLog getLog();
+	@JSExport
+	public IGiAIXmlCoreContext getInstance(IGiAIXmlCoreContext src, String qName, IGiAIXmlCoreElementHandler handler);
 
 	/**
 	 *	Construct a "root" XML Core Context instance.
@@ -119,9 +117,6 @@ public interface IGiAIXmlCoreContextFactory extends IGiAIAnyObj {
 	 *	@param	log	IGiAIMessageLog to use, if null, use parser's logger.
 	 *	@param	handler	The XmlCoreElementHandler which will be processing the doc root.
 	 */
-	public IGiAIXmlCoreContext newXmlCoreContext(
-		IGiAIXmlCoreParser coreParser,
-		IGiAIMessageLog jLogger,
-		IGiAIXmlCoreElementHandler elementHandler);
-
+	@JSExport
+	public IGiAIXmlCoreContext getInstance(IGiAIXmlCoreParser coreParser, IGiAIMessageLog jLogger, IGiAIXmlCoreElementHandler elementHandler);
 }

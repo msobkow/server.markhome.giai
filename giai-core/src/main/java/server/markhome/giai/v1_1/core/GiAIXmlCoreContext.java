@@ -122,11 +122,7 @@ public class GiAIXmlCoreContext {
 	 *	@param	qName	The QName of the element about to be processed.
 	 *	@param	handler	The XmlCoreElementHandler which will be used for processing.
 	 */
-	public GiAIXmlCoreContext getInstance(
-		GiAIXmlCoreContext src,
-		String qName,
-		GiAIXmlCoreElementHandler handler)
-	{
+	public GiAIXmlCoreContext(IGiAIXmlCoreContext src, String qName, IGiAIXmlCoreElementHandler handler) {
 		assert src != null : "src (arg 1) is null";
 
 		prevContext = src;
@@ -145,11 +141,7 @@ public class GiAIXmlCoreContext {
 	 *	@param	jlog	Log4J log to use, if null, use parser's log.
 	 *	@param	handler	The XmlCoreElementHandler which will be processing the doc root.
 	 */
-	public GiAIXmlCoreContext getInstance(
-		GiAIXmlCoreParser coreParser,
-		IGiAIMessageLog jlog,
-		GiAIXmlCoreElementHandler elementHandler)
-	{
+	public GiAIXmlCoreContext(IGiAIXmlCoreParser coreParser, IGiAIMessageLog jlog, IGiAIXmlCoreElementHandler elementHandler) {
 		assert coreParser != null : "coreParser (arg 1) is null";
 		assert elementHandler != null : "elementHandler (arg 3) is null";
 		
@@ -175,7 +167,7 @@ public class GiAIXmlCoreContext {
 	 *	@return	The previous context or null if this is
 	 *			the bottom of the stack.
 	 */
-	public GiAIXmlCoreContext getPrevContext getInstance() {
+	public GiAIXmlCoreContext getPrevContext() {
 		return(prevContext);
 	}
 
@@ -224,7 +216,7 @@ public class GiAIXmlCoreContext {
 	 *
 	 *	@return	The XML Core Parser which owns this element handler.
 	 */
-	public GiAIXmlCoreParser getParser getInstance() {
+	public GiAIXmlCoreParser getParser() {
 		return(parser);
 	}
 
@@ -289,7 +281,7 @@ public class GiAIXmlCoreContext {
 	 *
 	 *	@return	The element handler selected for processing the current element.
 	 */
-	public GiAIXmlCoreElementHandler getElementHandler getInstance() {
+	public GiAIXmlCoreElementHandler getElementHandler() {
 		return(elementHandler);
 	}
 
