@@ -71,72 +71,150 @@ import org.xml.sax.SAXException;
  *	Each element parse context has a map by QName, resolving to
  *	XmlCoreElementParser instances.
  */
-public abstract class GiAIXmlCoreElementHandler {
+@JSExport
+public class GiAIXmlCoreElementHandler extends GiAIAnyObj implements IGiAIXmlCoreElementHandler {
 
 	/**
 	 *	The XML Core Parser which owns this Element Handler.
 	 */
-	private GiAIXmlCoreParser parser = null;
+	protected final IGiAIMtReference refParser;
 
 	/**
 	 *	The Map by QName for resolving sub-element handlers.
 	 */
-	private Map<String,GiAIXmlCoreElementHandler> elementHandler = new HashMap<String,GiAIXmlCoreElementHandler>();
+	protected final IGiAIMtHashMap refElementHandlerMap;
+
+	/**
+	 *	The log associated with this element handler.  If null, messages get written to stderr.
+	 */
+	protected final IGiAIMtReference refLog;
+
+	/**
+	 *	Get the parser which owns this element handler.
+	 *
+	 *	@return The XML Parser instance which owns this handler and uses it to process XML documents.
+	 */
+	@JSExport
+	public IGiAIXmlCoreParser getParser() {
+		if (refParser == null) {
+			refParser = IGiAIMtReference.getService().getInstance(null);
+			return (null);
+		}
+		IGiAIXmlCoreParser parser = (IGiAIXmlCoreParser)refParser.get();
+		return(parser);
+	}
+
+	/**
+	 *	Set the parser which owns this element handler. Note that this is a package-protected thread-safe method.
+	 *
+	 *	@param expected The current parser reference expected.
+	 *	@param parser The parser to use to replace the current value if the current value is expected.
+	 *
+	 *	@return The new current value of the referenced parser if the current value changed, otherwise the existing value of the reference.
+	 */
+	@JSExport
+	IGiAIXmlCoreParser setParser(IGiAIXmlCoreParser expected, IGiAIXmlCoreParser parser) {
+		if (refParser == null) {
+			refParser = IGiAIMtReference.getService().getInstance(null);
+		}
+		IGiAIXmlCoreParser retval = (IGiAIXmlCoreParser)refParser.set(expected, parser);
+		return(retval);
+	}
+
+	/**
+	 *	Get the Map by QName for resolving sub-element handlers. Note that this is a package-protected thread-safe method.
+	 *
+	 *	@return The current HashMap of named core element handlers referenced.
+	 */
+	@JSExport
+	IGiAIMtHashMap getElementHandlerMap() {
+		if (refElementHandlerMap == null) {
+			refElementHandlerMap = IGiAIMtReference.getService().getInstance(null);
+		}
+		IGiAIMtHashMap map = (IGiAIMtHashMap)refElementHandlerMap.get();
+		if (map == null) {
+			map = IGiAIMtHashMap.getService().getInstance();
+			map = (IGiAIMtHashMap)refElementHandlerMap.set(null, map);
+		}
+		return(map);
+	}
 
 //	Constructors
 
 	/**
-	 *	Construct an XML Core Element Handler owned by the
-	 *	specified parser.
+	 *	Construct an XML Core Element Handler owned by the specified parser.
 	 *	<p>
-	 *	The logger associated with the parser is used for
-	 *	processing messages.
+	 *	The logger associated with the parser is used for processing messages.
 	 *
-	 *	@param	coreParser	The parser which owns this instance.
+	 *	@param coreParser The parser which owns this instance.
 	 */
-	public GiAIXmlCoreElementHandler getInstance(GiAIXmlCoreParser coreParser) {
-		assert coreParser != null : "coreParser (arg 1) is null";
-		// Deprecated by Log4J 2 debugLogger.setLevel(Level.INFO);
-		setParser(coreParser);
+	@JSExport
+	public GiAIXmlCoreElementHandler(IGiAIXmlCoreParser coreParser) {
+		refParser = IGiAIMtReference.getService().getInstance(coreParser);
+		refElementHandler = IGiAIMtReference.getService().getInstance(null);
+		getElementHandlerMap();
+	}
+
+	/**
+	 *	Obtain a new instance of an XML Core Element Handler owned by the specified parser.
+	 *	<p>
+	 *	The logger associated with the parser is used for processing messages.
+	 *
+	 *	@param coreParser The parser which owns this instance.
+	 */
+	@JSExport
+	public GiAIXmlCoreElementHandler getInstance(IGiAIXmlCoreParser coreParser) {
+		return(new GiAIXmlCoreElementHandler(coreParser));
 	}
 
 //	Accessors: Logger
-	
+
 	/**
 	 *	Get the Log4J Logger for processing messages.
 	 *
 	 *	@return	Logger
 	 */
+	@JSExport
 	public IGiAIMessageLog getLog() {
-		GiAIXmlCoreContext context = (parser != null) ? parser.getCurContext() : null;
-		IGiAIMessageLog retval = (context != null) ? context.getLog() : null;
-		if(retval == null) {
-			if(parser != null) {
-				retval = parser.getLog();
+		IGiAIXmlCoreParser parser = (IGiAIXmlCoreParser)refParser.get();
+		IGiAIMessageLog log;
+		if (parser != null) {
+			IGiAIXmlCoreContext context = parser.getCurContext();
+			if (context != null) {
+				log = context.getLog();
+			}
+			else {
+				log = parser.getLog();
+			}
+		}
+		else {
+			log = (IGiAIMessagLog)refLog.get();
+		}
+		return(log);
+	}
+
+	/**
+	 *	Set the Log4J Logger used for processing messages, propagating the attempted change to the member element handlers.
+	 *
+	 *	@param expected the current logger expected to be referenced.
+	 *	@param log the new logger to reference if current is expected.
+	 *
+	 *	@return	the current logger after the attempted change, potentially log, otherwise the previously set unexpected reference.
+	 */
+	@JSExport
+	public IGiAIMessageLog setLog(IGiAIMessageLog expected, IGiAIMessageLog log) {
+		IGiAIMessageLog retval = (IGiAIMessageLog)refLog.set(expected, log);
+		IGiAIMtHashMap map = getElementHandlerMap();
+		if (map != null && !map.isEmpty()) {
+			for (IGiAIAnyObj o: map.values()) {
+				if (o != null) {
+					if (o instanceof IGiAICoreElementHandler handler) {
+						handler.setLog(handler.getLog(), log);
+					}
+				}
 			}
 		}
 		return(retval);
-	}
-
-//	Accessors: Parser
-
-	/**
-	 *	Get the XML Core Parser which owns this element handler.
-	 *
-	 *	@return	The XML Core Parser which owns this element handler.
-	 */
-	public GiAIXmlCoreParser getParser getInstance() {
-		return(parser);
-	}
-
-	/**
-	 *	Set the XML Core Parser which owns this element handler.
-	 *
-	 *	@param	coreParser	The parser which owns this instance.
-	 */
-	protected void setParser(GiAIXmlCoreParser coreParser) {
-		assert coreParser != null : "coreParser (arg 1) is null";
-		parser = coreParser;
 	}
 
 //	Accessors: ElementHandler
@@ -148,11 +226,38 @@ public abstract class GiAIXmlCoreElementHandler {
 	 *	@param	qName	The QName to map to the handler
 	 *	@param	handler	The XmlCoreElementHandler to process the element events.
 	 */
-	public void addElementHandler(String qName, GiAIXmlCoreElementHandler handler) {
-		assert qName != null && qName.length() > 0 : "qName (arg 1) is null or empty";
-		assert handler != null : "handler (arg 2) is null";
-		assert ! elementHandler.containsKey(qName) : "Duplicate qName=\"" + qName + "\" in elementHandler map";
-		elementHandler.put(new String(qName), handler);
+	@JSExport
+	public IGiAIXmlCoreElementHandler addElementHandler(String qName, IGiAIXmlCoreElementHandler handler) {
+		IGiAIMtHashMap map = getElementHandlerMap();
+		IGiAIXmlCoreElementHandler cur;
+		if (map != null) {
+			assert qName != null && qName.length() > 0 : "qName (arg 1) is null or empty";
+			assert handler != null : "handler (arg 2) is null";
+			assert ! map.containsKey(qName) : "Duplicate qName=\"" + qName + "\" in elementHandler map";
+			map.put(new String(qName), handler);
+			cur = (IGiAIXmlCoreElementHandler)map.get(qName);
+			if (cur != null && cur.getLog() == null) {
+				IGiAIMessageLog log = getLog();
+				if (log != null) {
+					cur.setLog(null, log);
+				}
+			}
+		}
+		else {
+			map = IGiAIMtHashMap.getService().getInstance();
+			map = (IGiAIMtHashMap)refElementHandlerMap.set(null, map);
+			assert qName != null && qName.length() > 0 : "qName (arg 1) is null or empty";
+			assert handler != null : "handler (arg 2) is null";
+			map.put(new String(qName), handler);
+			cur = (IGiAIXmlCoreElementHandler)map.get(qName);
+			if (cur != null && cur.getLog() == null) {
+				IGiAIMessageLog log = getLog();
+				if (log != null) {
+					cur.setLog(null, log);
+				}
+			}
+		}
+		return (cur);
 	}
 
 	/**
@@ -161,9 +266,41 @@ public abstract class GiAIXmlCoreElementHandler {
 	 *	@param	qName	The QName used to locate the handler.
 	 *	@return	The XmlCoreElementHandler mapped to the specified name or null.
 	 */
-	public GiAIXmlCoreElementHandler getElementHandler getInstance(String qName) {
-		GiAIXmlCoreElementHandler retval = (GiAIXmlCoreElementHandler)elementHandler.get(qName);
-		return(retval);
+	@JSExport
+	public IGiAIXmlCoreElementHandler getElementHandler(String qName) {
+		IGiAIMtHashMap map = getElementHandlerMap();
+		if (map != null) {
+			IGiAIXmlCoreElementHandler retval = (IGiAIXmlCoreElementHandler)map.get(qName);
+			return (retval);
+		}
+		else {
+			map = IGiAIMtHashMap.getService().getInstance();
+			refElementHandlerMap.set(null, map);
+		}
+		return(null);
+	}
+
+	/**
+	 *	Remove the named element handler.
+	 *
+	 *	@param qName The element handler QName key to be removed.
+	 *
+	 *	@return The old element handler, if any.
+	 */
+	@JSExport
+	public IGiAIXmlCoreElementHandler removeElementHandler(String qName) {
+		IGiAIMtHashMap map = getElementHandlerMap();
+		if (map != null) {
+			IGiAIXmlCoreElementHandler retval = (IGiAIXmlCoreElementHandler)map.get(qName);
+			// Always remove the qName because if the map is being used as an element handler cache, not just an element handler manager, it might have names with null data references.
+			map.remove(qName);
+			return (retval);
+		}
+		else {
+			map = IGiAIMtHashMap.getService().getInstance();
+			refElementHandlerMap.set(null, map);
+		}
+		return(null);
 	}
 
 //	Element Event Handlers
@@ -189,13 +326,23 @@ public abstract class GiAIXmlCoreElementHandler {
 	 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
 	 *			wrapping another exception
 	 */
-	public abstract void startElement(
-		String		uri,
-		String		localName,
-		String		qName,
-		Attributes	attrs)
-	throws SAXException;
-
+	@JSExport
+	public void startElement( String uri, String localName, String qName, Attributes attrs) throws SAXException {
+		IGiAIMtHashMap map = getElementHandlerMap();
+		if (map != null) {
+			IGiAIXmlCoreElementHandler handler = (IGiAIXmlCoreElementHandler)map.get(qName);
+			if (handler != null) {
+				// MSS TODO WORKING - Do something with the handler, like push it to a stack of parsing contexts so it can evaluate the parse of the sub-object.
+				System.err.println("PROGRESS: Found an element handler for qName=\"" + ((qName != null) ? qName : "null") + "\", need to push it to a context stack so it can parse the input stream.");
+			}
+			else {
+				throw IGiAIDataNotFoundException.getService().getInstance(getClass(), "startElement", 3, "qName", qName);
+			}
+		}
+		else {
+			throw IGiAINullArgumentException.getService().getInstance(getClass(), "startElement", 0, "map");
+		}
+	}
 
 	/**
 	 *	Receive notification of the end of an element.
@@ -214,10 +361,19 @@ public abstract class GiAIXmlCoreElementHandler {
 	 *	@throws	org.xml.sax.SAXException any SAX exception, possibly
 	 *			wrapping another exception
 	 */
-	public abstract void endElement(
-		String	uri,
-		String	localName,
-		String	qName)
-	throws SAXException;
-
+	public void endElement( String uri, String localName, String qName) throws SAXException {
+		IGiAIMtHashMap map = getElementHandlerMap();
+		if (map != null) {
+			IGiAIXmlCoreElementHandler handler = (IGiAIXmlCoreElementHandler)map.get(qName);
+			// Need to pop the top element from the context stack, verifying that it is for the expected element before popping it.
+			// Other code will just pop the stack when it encounters an end-of-data condition, but the element context stack only pops
+			// a matching qName, doing nothing if none such is at the top of the stack.
+			if (handler != null) {
+				handler.endElement(uri, localName, qName);
+			}
+		}
+		else {
+			throw IGiAINullArgumentException.getService().getInstance(getClass(), "endElement", 0, "map");
+		}
+	}
 }
