@@ -58,7 +58,6 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
-import server.markhome.giai.Inz;
 
 /**
  * GiAIEmptyArgumentException is thrown when an argument is null or empty.

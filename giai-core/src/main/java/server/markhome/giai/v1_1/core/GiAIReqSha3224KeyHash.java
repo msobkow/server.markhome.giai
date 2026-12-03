@@ -61,11 +61,11 @@ import org.teavm.jso.JSProperty;
 import java.util.*;
 
 /**
- * GiAIReqKeyHash224 extends GiAIKeyHash224 with the appropriate behavior for the isNull() and setNull() method signatures.
+ * GiAIReqSha224KeyHash extends GiAISha224KeyHash with the appropriate behavior for the isNull() and setNull() method signatures.
  *
  * @author msobkow
  */
-public class GiAIReqKeyHash224 extends GiAIKeyHash224 implements IGiAIRequired, IGiAIReqKeyHash224 {
+public class GiAIReqSha224KeyHash extends GiAISha224KeyHash implements IGiAIRequired, IGiAIReqSha224KeyHash {
 
 	/**
 	 *	Is this value null?

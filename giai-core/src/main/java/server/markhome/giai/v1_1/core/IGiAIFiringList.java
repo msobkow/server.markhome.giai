@@ -60,7 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.IGiAIFireOnInstanceOf;
 
 /**
  *	Get a list of instance classes that should be fired upon when detected.  The list is evaluated in the order that entries were added, so be careful to add sub-class entries before their superclass entry.

@@ -60,7 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.Inz;
 
 /**
  * IGiAINotImplementedYetException is thrown when a method is not implemented yet, but is expected to be fleshed out in the future.

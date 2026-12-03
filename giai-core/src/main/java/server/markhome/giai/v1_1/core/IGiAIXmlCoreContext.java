@@ -61,7 +61,6 @@ import org.teavm.jso.JSProperty;
 import java.util.HashMap;
 import java.util.Map;
 
-import server.markhome.giai.IGiAIMessageLog;
 
 /**
  *	An XML Core Context is a processing stack entry pushed

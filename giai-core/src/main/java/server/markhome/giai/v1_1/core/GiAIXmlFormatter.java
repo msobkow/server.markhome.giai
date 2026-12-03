@@ -67,8 +67,6 @@ import java.time.format.DateTimeFormatter;
 
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.text.StringEscapeUtils;
-import server.markhome.giai.v3_1.giailib.GiAIArgumentUnderflowException;
-import server.markhome.giai.v3_1.giailib.GiAINullArgumentException;
 
 /**
  * GiAIXmlFormatter provides a wide variety of XML field parsers and formatters, which are also used for JSON data streaming. The XML String methods need to be redone to use a proper XML mapping library/package.

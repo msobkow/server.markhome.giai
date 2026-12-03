@@ -58,12 +58,14 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
+import java.util.*;
+
 /**
- * GiAIOptKeyHash160 extends GiAIKeyHash160 with the appropriate behavior for the isNull() and setNull() method signatures.
+ * GiAIOptSha384KeyHash extends GiAISha384KeyHash with the appropriate behavior for the isNull() and setNull() method signatures.
  *
  * @author msobkow
  */
-public class GiAIOptKeyHash160 extends GiAIKeyHash160 implements IGiAIOptional, IGiAIOptKeyHash160 {
+public class GiAIOptSha384KeyHash extends GiAISha384KeyHash implements IGiAIOptional, IGiAIOptSha384KeyHash {
 
 	/**
 	 *	Make this value null.

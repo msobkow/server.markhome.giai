@@ -831,22 +831,6 @@ public interface IGiAIArgumentOverflowException extends IGiAIArgumentException {
 	 *	@param argName Argument name
 	 *	@param argObj The object (typically a PKey, Key, Buff, or Obj instance) causing the exception
 	 *	@param maxValue Maximum limit enforced by the exception
-	 *
-	 *	@return IGiAIArgumentOverflowException A new instance with the specified messages and source.
-	 */
-	@JSExport
-	public IGiAIArgumentOverflowException getInstance(String enFieldName, String xFieldName, String methName, int argNo, String argName, BigDecimal argObj, BigDecimal maxValue);
-
-	/**
-	 *	Get an exception instance with the default message for the situation.
-	 *
-	 *	@param enFieldName English field name
-	 *	@param xFieldName Translated field name
-	 *	@param methName Method name
-	 *	@param argNo Argument number
-	 *	@param argName Argument name
-	 *	@param argObj The object (typically a PKey, Key, Buff, or Obj instance) causing the exception
-	 *	@param maxValue Maximum limit enforced by the exception
 	 *	@param cause Throwable which caused the exception
 	 *
 	 *	@return IGiAIArgumentOverflowException A new instance with the specified messages and source.

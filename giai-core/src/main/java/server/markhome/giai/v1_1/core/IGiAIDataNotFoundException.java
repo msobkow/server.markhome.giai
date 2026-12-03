@@ -58,7 +58,6 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
-import server.markhome.giai.Inz;
 
 /**
  * IGiAIDataNotFoundException is thrown when data cannot be found that should exist

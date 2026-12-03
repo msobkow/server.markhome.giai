@@ -61,7 +61,6 @@ import org.teavm.jso.JSProperty;
 import java.math.*;
 import java.time.*;
 import java.util.*;
-import server.markhome.giai.Inz;
 
 /**
  * IGiAIArgumentRangeException indicates that an argument is outside the permitted value range.
@@ -979,23 +978,6 @@ public interface IGiAIArgumentRangeException extends IGiAIArgumentException {
 	public IGiAIArgumentRangeException getInstance(String enFieldName, String xFieldName, String methName, int argNo, String argName, Object argObj, String enMsg, String xMsg);
 
 	/**
-	 *	Get an exception instance with the specified English and translated messages.
-	 *
-	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name
-	 *	@param argNo Argument number
-	 *	@param argName Argument name
-	 *	@param argObj The object (typically a PKey, Key, Buff, or Obj instance) causing the exception
-	 *	@param enMsg English message text
-	 *	@param xMsg Translated message text
-	 *	@param cause Throwable which caused the exception
-	 *
-	 *	@return IGiAIArgumentRangeException A new instance with the specified messages and source.
-	 */
-	@JSExport
-	public IGiAIArgumentRangeException getInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, String enMsg, String xMsg, Throwable cause);
-
-	/**
 	 *	Get the source of the exception (either the field name and possible argument number and name, or the class and method with possible argument number and name.)
 	 *
 	 *	@return The source of the exception.
@@ -1058,84 +1040,4 @@ public interface IGiAIArgumentRangeException extends IGiAIArgumentException {
 	 */
 	@JSExport
 	public Object getMinValue();
-
-	/**
-	 *	Get the argument maximum Object value provided at construction, if any.
-	 *
-	 *	@return The argument maximum value object.
-	 */
-	@JSExport
-	public Object getMaxValue();
-
-	/**
-	 *	Get the source of the exception (either the field name and possible argument number and name, or the class and method with possible argument number and name.)
-	 *
-	 *	@return The source of the exception.
-	 */
-	@JSExport
-	public String getSource();
-
-	/**
-	 *	Get the English version of the exception message.
-	 *
-	 *	@return The English exception message body.
-	 */
-	@JSExport
-	public String getEnMessage();
-
-	/**
-	 *	Get the localized/translated version of the exception message.
-	 *
-	 *	@return The localized/translated exception message body.
-	 */
-	@JSExport
-	public String getXMessage();
-
-	/**
-	 *	Get the argument index provided at construction, if any.
-	 *
-	 *	@return The argument index provided at construction.
-	 */
-	@JSExport
-	public int getArgNo();
-
-	/**
-	 *	Get the argument name provided at construction, if any.
-	 *
-	 *	@return The argument name provided at construction.
-	 */
-	@JSExport
-	public String getArgName();
-
-	/**
-	 *	Get the argument Object value provided at construction, if any.
-	 *
-	 *	@return The argument object.
-	 */
-	@JSExport
-	public Object getArgValue();
-
-	/**
-	 *	Get the argument maximum Object value provided at construction, if any.
-	 *
-	 *	@return The argument maximum value object.
-	 */
-	@JSExport
-	public Object getMaxValue();
-
-	/**
-	 *	Get the argument minimum Object value provided at construction, if any.
-	 *
-	 *	@return The argument minimum value object.
-	 */
-	@JSExport
-	public Object getMinValue();
-
-	/**
-	 *	Get the argument maximum Object value provided at construction, if any.
-	 *
-	 *	@return The argument maximum value object.
-	 */
-	@JSExport
-	public Object getMaxValue();
 }

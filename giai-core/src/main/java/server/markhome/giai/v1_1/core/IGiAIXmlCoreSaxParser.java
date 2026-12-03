@@ -66,12 +66,10 @@ import javax.xml.XMLConstants;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
-import server.markhome.giai.IGiAIMessageLog;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 import org.xml.sax.XMLReader;
 
-import server.markhome.giai.IGiAINullArgumentException;
 
 /**
  *	An XmlCoreSaxParser is an abstract JAXP DefaultHandler

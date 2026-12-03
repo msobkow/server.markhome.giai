@@ -1,6 +1,4 @@
-/package server/
-1,.d
-0r header.txt
+1,$g/import server.markhome.giai/d
 w
 q
 

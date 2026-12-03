@@ -61,7 +61,6 @@ import org.teavm.jso.JSProperty;
 import java.math.*;
 import java.time.*;
 import java.util.*;
-import server.markhome.giai.Inz;
 
 /**
  * IGiAIArgumentUnderflowException indicates that an argument is outside the permitted value range.
@@ -490,21 +489,6 @@ public interface IGiAIArgumentUnderflowException extends IGiAIArgumentException 
 	 */
 	@JSExport
 	public IGiAIArgumentUnderflowException getInstance(Class<?> throwingClass, String methName, int argNo, String argName, BigDecimal argObj, BigDecimal minValue, Throwable cause);
-
-	/**
-	 *	Get an exception instance with the default message for the situation.
-	 *
-	 *	@param throwingClass The class throwing the exception
-	 *	@param methName Method name
-	 *	@param argNo Argument number
-	 *	@param argName Argument name
-	 *	@param argObj The object (typically a PKey, Key, Buff, or Obj instance) causing the exception
-	 *	@param minValue Minimum limit enforced by the exception
-	 *
-	 *	@return IGiAIArgumentUnderflowException A new instance with the specified messages and source.
-	 */
-	@JSExport
-	public IGiAIArgumentUnderflowException getInstance(Class<?> throwingClass, String methName, int argNo, String argName, Object argObj, Object minValue);
 
 	/**
 	 *	Get an exception instance with the default message for the situation.

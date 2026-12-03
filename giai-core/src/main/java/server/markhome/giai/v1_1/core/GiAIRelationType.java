@@ -60,8 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.v3_1.giailib.Inz;
-import server.markhome.giai.v3_1.giailib.IGiAIXmlUtil;
 
 /**
  * The IGiAIRelationType defines the common relationship types found in a generic business ERD model.

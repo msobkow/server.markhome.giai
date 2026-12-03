@@ -58,7 +58,6 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
-import server.markhome.giai.Inz;
 
 /**
  * IGiAICollisionDetectedException is thrown when there is already an existing entry with the specified key that conflicts with new data or other data changes.

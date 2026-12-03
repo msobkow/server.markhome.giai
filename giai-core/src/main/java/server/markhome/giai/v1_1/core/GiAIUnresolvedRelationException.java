@@ -60,7 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.Inz;
 
 /**
  * GiAIUnresolvedRelationException is thrown when there is no target object for a foreign key found.

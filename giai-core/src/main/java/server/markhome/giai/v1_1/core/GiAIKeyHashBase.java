@@ -69,41 +69,68 @@ import java.util.Comparator;
  *
  * This foundation class provides essential support for n-digit hashes, usually based on the sizes of commmon hash algorithms like SHA-256, SHA-512, etc. It
  * includes methods for byte manipulation, comparison, and static initialization of hash buffers. It is designed to be extended by specific hash
- * implementations, such as GiAIKeyHash256 or GiAIKeyHash512. It also provides a consistent way to handle the underlying byte arrays, ensuring that all
+ * implementations, such as GiAISha256KeyHash or GiAISha512KeyHash. It also provides a consistent way to handle the underlying byte arrays, ensuring that all
  * derived classes can be compared and manipulated uniformly. One issue is that the base class may provide the "gateway" for synchronization of the hash buffer
  * attributes, so the static class data defined here is used as the thread synchronization coordinator, rather than attributes of the specialization classes. To
  * be fair, whether is even an issue really depends on what the JDK and JVM fine-print processing rules say about such specific cases.
  *
  * @author msobkow
  */
-public abstract class GiAIKeyHashBase {
+public class GiAIKeyHashBase implements IGiAIKeyHashBase {
 
-	static final String hexDigits = "0123456789abcdef";
-	static final int UUID6_INDEX = 0;
-	static final int UUID6_LENGTH = GiAIUuid6.TOTAL_BYTES;
-	static final int COUNTER_INDEX = 28;
-	static final int COUNTER_LENGTH = 8;
-	static final int CLUSTERCODE_INDEX = 36;
-	static final int CLUSTERCODE_LENGTH = 8;
-	static final int PID_INDEX = 44;
-	static final int PID_LENGTH = 8;
-	static final int THREAD_INDEX = 52;
-	static final int THREAD_LENGTH = 8;
-	static final int HEADER_BYTES = 60;
-	static final int RANDBYTES_INDEX = HEADER_BYTES;
-	static final int RANDBYTES_LENGTH = 8;
-	static final int TOTAL_BYTES = HEADER_BYTES + RANDBYTES_LENGTH;
-	static final int CONCURRENT_DIGESTS = Runtime.getRuntime().availableProcessors() * 2;
+	@JSProperty
 	static ByteBuffer[] hashBuffer = null;
+
+	@JSProperty
 	static volatile int rotator = 0;
+
+	@JSProperty
 	static volatile long counter = 1;
 
-	public abstract byte[] getBytes();
+	@JSExport
+	@Override
+	public byte[] getBytes() {
+		throw IGiAIMustOverrideException(getClass(), "getBytes");
+	}
 
-	public abstract void setBytes(byte[] bytes);
+	@JSExport
+	@Override
+	public void setBytes(byte[] bytes) {
+		throw IGiAIMustOverrideException(getClass(), "setBytes");
+	}
 
-	public abstract void setBytes(byte[] newBytes, int offset, int length);
+	@JSExport
+	@Override
+	public void setBytes(byte[] newBytes, int offset, int length) {
+		throw IGiAIMustOverrideException(getClass(), "setBytes-offlen");
+	}
 
+	@JSExport
+	@Override
+	public IGiAIAnyObj deepClone() {
+		throw IGiAIMustOverrideException(getClass(), "deepClone");
+	}
+
+	@JSExport
+	@Override
+	public int getHashLength() {
+		throw IGiAIMustOverrideException(getClass(), "getHashLength");
+	}
+
+	@JSExport
+	@Override
+	public String getHashAlgo() {
+		throw IGiAIMustOverrideException(getClass(), "getHashAlgo");
+	}
+
+	@JSExport
+	@Override
+	protected MessageDigest[] getM() {
+		throw IGiAIMustOverrideException(getClass(), "getM");
+	}
+
+	@JSExport
+	@Override
 	public void initStatics() {
 		if (hashBuffer != null) {
 			return;
@@ -131,6 +158,8 @@ public abstract class GiAIKeyHashBase {
 		}
 	}
 
+	@JSExport
+	@Override
 	public byte[] bytesFromHex(String string) {
 		if (string == null) {
 			// allowed
@@ -149,6 +178,7 @@ public abstract class GiAIKeyHashBase {
 		return b;
 	}
 
+	@JSExport
 	@Override
 	public int hashCode() {
 		int result = 0;
@@ -160,9 +190,10 @@ public abstract class GiAIKeyHashBase {
 		return result;
 	}
 
+	@JSExport
 	@Override
 	@SuppressWarnings("unchecked")
-	public boolean equals(Object aTest) {
+	public boolean equals(IGiAIAnyObj aTest) {
 		if (aTest == null) {
 			return false;
 		}
@@ -172,14 +203,18 @@ public abstract class GiAIKeyHashBase {
 		if (aTest.getClass() != getClass()) {
 			return false;
 		}
-		T test = (T) aTest;
+		IGiAIAnyObj test = aTest;
 		return Arrays.equals(this.getBytes(), test.getBytes());
 	}
 
+	@JSExport
+	@Override
 	public int reduceToInt() {
 		return hashCode();
 	}
 
+	@JSExport
+	@Override
 	public boolean isNull() {
 		byte[] b = getBytes();
 		if (b != null) {
@@ -192,6 +227,8 @@ public abstract class GiAIKeyHashBase {
 		return true;
 	}
 
+	@JSExport
+	@Override
 	public void toString(StringBuilder sb) {
 		// Construct and return the representive hex string
 		byte[] b = getBytes();
@@ -208,6 +245,7 @@ public abstract class GiAIKeyHashBase {
 		}
 	}
 
+	@JSExport
 	@Override
 	public String toString() {
 		byte[] b = getBytes();
@@ -222,8 +260,9 @@ public abstract class GiAIKeyHashBase {
 		return sb.toString();
 	}
 
+	@JSExport
 	@Override
-	public int compare(T h1, T h2) {
+	public int compare(IGiAIAnyObj h1, IGiAIAnyObj h2) {
 		if (h1 == null) {
 			if (h2 == null) {
 				return 0;
@@ -267,31 +306,30 @@ public abstract class GiAIKeyHashBase {
 		return 0;
 	}
 
+	@JSExport
 	@Override
 	@SuppressWarnings("unchecked")
-	public int compareTo(T o) {
-		int result = compare((T) this, o);
+	public int compareTo(IGiAIAnyObj o) {
+		int result = compare((IGiAIAnyObj) this, o);
 		return result;
 	}
 
-	public abstract T deepClone();
-
-	public abstract int getHashLength();
-
-	public abstract String getHashAlgo();
-
-	protected abstract MessageDigest[] getM();
-
+	@JSExport
+	@Override
 	public GiAIKeyHashBase getInstance() {
 	}
 
 	/**
 	 * This is the hex code of the underlying ID. THIS IS NOT A HASHING FUNCTION.
 	 */
+	@JSExport
+	@Override
 	public GiAIKeyHashBase getInstance(String hexId) {
 		setBytes(bytesFromHex(hexId));
 	}
 
+	@JSExport
+	@Override
 	public GiAIKeyHashBase getInstance(byte[] anId) {
 		if (anId == null) {
 			// allowed
@@ -304,7 +342,9 @@ public abstract class GiAIKeyHashBase {
 		}
 	}
 
-	public GiAIKeyHashBase getInstance(T otherKey) {
+	@JSExport
+	@Override
+	public GiAIKeyHashBase getInstance(IGiAIAnyObj otherKey) {
 		if (otherKey == null) {
 			setBytes(new byte[getHashLength()]);
 			return;
@@ -314,6 +354,8 @@ public abstract class GiAIKeyHashBase {
 		setBytes(_newId);
 	}
 
+	@JSExport
+	@Override
 	public GiAIKeyHashBase getInstance(int notUsed) {
 		initStatics();
 		int thid = (int) (Math.abs(rotator++) % CONCURRENT_DIGESTS);

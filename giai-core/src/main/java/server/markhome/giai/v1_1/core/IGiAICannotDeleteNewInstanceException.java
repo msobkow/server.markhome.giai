@@ -60,7 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.Inz;
 
 /**
  * You can not delete an instance that has not been created yet.

@@ -58,14 +58,12 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
-import java.util.*;
-
 /**
- * GiAIReqKeyHash384 extends GiAIKeyHash384 with the appropriate behavior for the isNull() and setNull() method signatures.
+ * GiAIReqSha256KeyHash extends GiAISha256KeyHash with the appropriate behavior for the isNull() and setNull() method signatures.
  *
  * @author msobkow
  */
-public class GiAIReqKeyHash384 extends GiAIKeyHash384 implements IGiAIRequired, IGiAIReqKeyHash384 {
+public class GiAIReqSha256KeyHash extends GiAISha256KeyHash implements IGiAIRequired, IGiAIReqSha256KeyHash {
 
 	/**
 	 *	Is this value null?

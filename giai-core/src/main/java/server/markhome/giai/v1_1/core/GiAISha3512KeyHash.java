@@ -54,7 +54,6 @@
 
 package server.markhome.giai.v1_1.core;
 
-
 import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
@@ -74,18 +73,18 @@ import java.util.Set;
  *
  * @author msobkow
  */
-public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements IGiAIKeyHash384, Serializable {
-  static final long serialVersionUID = 202608160344L;
+public class GiAISha512KeyHash extends GiAIKeyHashBase<GiAISha512KeyHash> implements IGiAISha512KeyHash, Serializable {
+  static final long serialVersionUID = 202608160345L;
   protected byte[] bytes;
 
   @Override
   @SuppressWarnings("unchecked")
-  public int compareTo(IGiAIKeyHash384 o) {
-    int result = compare((IGiAIKeyHash384) this, o);
+  public int compareTo(IGiAISha512KeyHash o) {
+    int result = compare((IGiAISha512KeyHash) this, o);
     return result;
   }
 
-  static public int compareOrdered(IGiAIKeyHash384 h1, IGiAIKeyHash384 h2) {
+  static public int compareOrdered(IGiAISha512KeyHash h1, IGiAISha512KeyHash h2) {
     if (h1 == null) {
       if (h2 == null) {
         return 0;
@@ -147,7 +146,7 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
       e.printStackTrace();
     }
   }
-  
+
   public static byte[] sbytesFromHex(String string) {
     if (string == null) {
       // allowed
@@ -167,58 +166,47 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
     return b;
   }
 
-  public static GiAIKeyHash384 fromHex(String string) {
+  public static GiAISha512KeyHash fromHex(String string) {
     byte[] b = sbytesFromHex(string);
-    GiAIKeyHash384 h = new GiAIKeyHash384();
+    GiAISha512KeyHash h = new GiAISha512KeyHash();
     h.bytes = b;
     return h;
   }
 
-  public static Comparator<IGiAIKeyHash384> getComparator() {
+  public static Comparator<IGiAISha512KeyHash> getComparator() {
 
-    return new Comparator<IGiAIKeyHash384>() {
+    return new Comparator<IGiAISha512KeyHash>() {
       @Override
-      public int compare(IGiAIKeyHash384 a, IGiAIKeyHash384 b) {
+      public int compare(IGiAISha512KeyHash a, IGiAISha512KeyHash b) {
         return compareOrdered(a, b);
       }
     };
   }
 
-  public GiAIKeyHash384 getInstance() {
+  public GiAISha512KeyHash getInstance() {
     super();
   }
 
   /**
    * This is the hex code of the underlying ID. THIS IS NOT A HASHING FUNCTION.
    */
-  public GiAIKeyHash384 getInstance(String hexId) {
+  public GiAISha512KeyHash getInstance(String hexId) {
     super(hexId);
   }
 
-  public GiAIKeyHash384 getInstance(byte[] anId) {
+  public GiAISha512KeyHash getInstance(byte[] anId) {
     super(anId);
   }
 
-  public GiAIKeyHash384 getInstance(IGiAIKeyHash384 otherKey) {
+  public GiAISha512KeyHash getInstance(IGiAISha512KeyHash otherKey) {
 	bytes = new byte[HASH_LENGTH];
 	if(otherKey != null) {
 		System.arraycopy(otherKey.getBytes(), 0, bytes, 0, HASH_LENGTH);
 	}
   }
 
-  public GiAIKeyHash384 getInstance(IGiAIKeyHash512 otherKey) {
-    super();
-    if (otherKey == null) {
-      bytes = new byte[HASH_LENGTH];
-      return;
-    }
-    byte[] _newId = new byte[HASH_LENGTH];
-    System.arraycopy(otherKey.getBytes(), 0, _newId, 0, HASH_LENGTH);
-    this.bytes = _newId;
-  }
-
-  public static GiAIKeyHash384 fromInt(int v) {
-    GiAIKeyHash384 h = nullGet();
+  public static GiAISha512KeyHash fromInt(int v) {
+    GiAISha512KeyHash h = nullGet();
     h.bytes[3] = (byte) (v & 0xFF);
     h.bytes[2] = (byte) ((v >> 8) & 0xFF);
     h.bytes[1] = (byte) ((v >> 16) & 0xFF);
@@ -226,11 +214,11 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
     return h;
   }
 
-  public GiAIKeyHash384 getInstance(int notUsed) {
+  public GiAISha512KeyHash getInstance(int notUsed) {
     super(notUsed);
   }
 
-  public static final boolean isNull(GiAIKeyHash384 anId) {
+  public static final boolean isNull(GiAISha512KeyHash anId) {
     return anId == null || anId.isNull();
   }
 
@@ -242,13 +230,13 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
   /**
    * Get a new hash object with the key set to all 0s
    */
-  static public GiAIKeyHash384 nullGet() {
-    GiAIKeyHash384 k = new GiAIKeyHash384(new byte[HASH_LENGTH]);
+  static public GiAISha512KeyHash nullGet() {
+    GiAISha512KeyHash k = new GiAISha512KeyHash(new byte[HASH_LENGTH]);
     return k;
   }
 
   static public String getNullString() {
-    return "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+    return "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
   }
 
   /**
@@ -274,61 +262,61 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
       System.arraycopy(newBytes, offset, bytes, 0, Math.min(HASH_LENGTH,length));
   }
 
-  public static GiAIKeyHash384 hash(String text) {
+  public static GiAISha512KeyHash hash(String text) {
     if (text != null) {
       try {
         MessageDigest md = MessageDigest.getInstance(HASH_ALGO);
         byte[] buf = text.getBytes("UTF-8");
         md.update(buf);
 
-        return new GiAIKeyHash384(md.digest());
+        return new GiAISha512KeyHash(md.digest());
       }
       catch (Exception ex) {
       }
     }
-    return new GiAIKeyHash384(0);
+    return new GiAISha512KeyHash(0);
   }
 
-  public static GiAIKeyHash384 hash(byte[] payload) {
+  public static GiAISha512KeyHash hash(byte[] payload) {
     try {
       MessageDigest md = MessageDigest.getInstance(HASH_ALGO);
       md.update(payload);
 
-      return new GiAIKeyHash384(md.digest());
+      return new GiAISha512KeyHash(md.digest());
     }
     catch (Exception ex) {
     }
-    return new GiAIKeyHash384(0);
+    return new GiAISha512KeyHash(0);
   }
 
-  public static GiAIKeyHash384 hash(byte[]... payload) {
+  public static GiAISha512KeyHash hash(byte[]... payload) {
     try {
       MessageDigest md = MessageDigest.getInstance(HASH_ALGO);
       for (byte[] bs : payload) {
         md.update(bs);
       }
 
-      return new GiAIKeyHash384(md.digest());
+      return new GiAISha512KeyHash(md.digest());
     }
     catch (Exception ex) {
     }
-    return new GiAIKeyHash384(0);
+    return new GiAISha512KeyHash(0);
   }
 
-  public static GiAIKeyHash384 hash(IGiAIKeyHash384... payload) {
+  public static GiAISha512KeyHash hash(IGiAISha512KeyHash... payload) {
     try {
       MessageDigest md = MessageDigest.getInstance(HASH_ALGO);
-      for (IGiAIKeyHash384 k : payload) {
+      for (IGiAISha512KeyHash k : payload) {
         md.update(k.getBytes());
       }
-      return new GiAIKeyHash384(md.digest());
+      return new GiAISha512KeyHash(md.digest());
     }
     catch (Exception ex) {
     }
-    return new GiAIKeyHash384(0);
+    return new GiAISha512KeyHash(0);
   }
 
-  public static GiAIKeyHash384 hash(int[] payload) {
+  public static GiAISha512KeyHash hash(int[] payload) {
     try {
       MessageDigest md = MessageDigest.getInstance(HASH_ALGO);
       for (int x : payload) {
@@ -338,19 +326,19 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
         md.update((byte) (x & 255));
       }
 
-      return new GiAIKeyHash384(md.digest());
+      return new GiAISha512KeyHash(md.digest());
     }
     catch (Exception ex) {
     }
-    return new GiAIKeyHash384(0);
+    return new GiAISha512KeyHash(0);
   }
 
   @Override
-  public GiAIKeyHash384 deepClone() {
-    return new GiAIKeyHash384(this);
+  public GiAISha512KeyHash deepClone() {
+    return new GiAISha512KeyHash(this);
   }
 
-  static public GiAIKeyHash384 fromHexQuick(String string) {
+  static public GiAISha512KeyHash fromHexQuick(String string) {
     if (string == null) {
       return null;
     }
@@ -376,21 +364,21 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
     }
   }
 
-  public static final GiAIKeyHash384[] toGiAIKeyHash384(String[] ids) {
+  public static final GiAISha512KeyHash[] toGiAISha512KeyHash(String[] ids) {
     if (ids == null) {
       return null;
     }
     if (ids.length == 0) {
-      return new GiAIKeyHash384[0];
+      return new GiAISha512KeyHash[0];
     }
-    GiAIKeyHash384[] r = new GiAIKeyHash384[ids.length];
+    GiAISha512KeyHash[] r = new GiAISha512KeyHash[ids.length];
     for (int i = 0; i < ids.length; i++) {
-      r[i] = new GiAIKeyHash384(ids[i]);
+      r[i] = new GiAISha512KeyHash(ids[i]);
     }
     return r;
   }
 
-  public static final List<GiAIKeyHash384> toGiAIKeyHash384List(String[] ids) {
+  public static final List<GiAISha512KeyHash> toGiAISha512KeyHashList(String[] ids) {
 
     if (ids == null) {
       return null;
@@ -398,15 +386,15 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
     if (ids.length == 0) {
       return Collections.emptyList();
     }
-    List<GiAIKeyHash384> r = new ArrayList<GiAIKeyHash384>(ids.length);
+    List<GiAISha512KeyHash> r = new ArrayList<GiAISha512KeyHash>(ids.length);
     for (int i = 0; i < ids.length; i++) {
-      r.add(new GiAIKeyHash384(ids[i]));
+      r.add(new GiAISha512KeyHash(ids[i]));
     }
     return r;
 
   }
 
-  public static final Set<GiAIKeyHash384> toGiAIKeyHash384Set(String[] ids) {
+  public static final Set<GiAISha512KeyHash> toGiAISha512KeyHashSet(String[] ids) {
 
     if (ids == null) {
       return null;
@@ -414,9 +402,9 @@ public class GiAIKeyHash384 extends GiAIKeyHashBase<GiAIKeyHash384> implements I
     if (ids.length == 0) {
       return Collections.emptySet();
     }
-    Set<GiAIKeyHash384> r = new HashSet<GiAIKeyHash384>(ids.length);
+    Set<GiAISha512KeyHash> r = new HashSet<GiAISha512KeyHash>(ids.length);
     for (int i = 0; i < ids.length; i++) {
-      r.add(new GiAIKeyHash384(ids[i]));
+      r.add(new GiAISha512KeyHash(ids[i]));
     }
     return r;
 

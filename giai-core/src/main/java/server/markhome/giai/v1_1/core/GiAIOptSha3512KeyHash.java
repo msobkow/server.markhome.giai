@@ -58,25 +58,14 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
+import java.util.*;
+
 /**
- * GiAIReqKeyHash256 extends GiAIKeyHash256 with the appropriate behavior for the isNull() and setNull() method signatures.
+ * GiAIOptSha512KeyHash extends GiAISha512KeyHash with the appropriate behavior for the isNull() and setNull() method signatures.
  *
  * @author msobkow
  */
-public class GiAIReqKeyHash256 extends GiAIKeyHash256 implements IGiAIRequired, IGiAIReqKeyHash256 {
-
-	/**
-	 *	Is this value null?
-	 *
-	 *	@throws GiAIInvalidStateException if the superclass implementation of isNull() returns true.
-	 */
-	@Override
-	public boolean isNull() {
-		if (super.isNull()) {
-			throw IGiAIInvalidStateException.getService().getInstance(getClass(), "isNull", 0, "super.isNull()", "superclass value is not allowed to be null", null);
-		}
-		return(false);
-	}
+public class GiAIOptSha512KeyHash extends GiAISha512KeyHash implements IGiAIOptional, IGiAIOptSha512KeyHash {
 
 	/**
 	 *	Make this value null.
@@ -85,6 +74,11 @@ public class GiAIReqKeyHash256 extends GiAIKeyHash256 implements IGiAIRequired, 
 	 */
 	@Override
 	public void setNull() {
-		throw IGiAINullArgumentException.getService().getInstance(getClass(), "setNull", 0, "required-attribute");
+		byte[] ba = getBytes();
+		if (ba != null) {
+			for(int i = 0; i < ba.length; i++) {
+				ba[i] = 0;
+			}
+		}
 	}
 }

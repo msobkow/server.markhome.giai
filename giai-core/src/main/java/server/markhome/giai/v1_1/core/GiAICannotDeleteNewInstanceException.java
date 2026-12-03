@@ -60,7 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.Inz;
 
 /**
  * You can not open an edit if an object is already open for edit.

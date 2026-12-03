@@ -58,7 +58,6 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
-import server.markhome.giai.Inz;
 
 /**
  * GiAIUnsupportedClassException is thrown when an argument is not a supported class instance or derivative.

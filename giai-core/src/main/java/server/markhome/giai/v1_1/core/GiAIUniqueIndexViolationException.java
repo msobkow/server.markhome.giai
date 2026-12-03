@@ -60,7 +60,6 @@ import org.teavm.jso.JSProperty;
 
 import java.util.*;
 
-import server.markhome.giai.Inz;
 
 /**
  * GiAIUniqueIndexViolationException is thrown when there is a violation of a unique index other than the primary key index for an underlying table.
