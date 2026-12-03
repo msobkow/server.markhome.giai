@@ -58,6 +58,8 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
+import java.math.*;
+import java.time.*;
 import java.util.*;
 
 /**
@@ -554,7 +556,7 @@ public interface IGiAIAnyObj extends JSObject {
 	public final static long LibEntryArrayOid = LibEntryOid | ArrayOid;
 
 	@JSProperty
-	public final static long LibEntryArrayOid = LibEntryOid | ArrayOid | InstanceOid;
+	public final static long LibEntryVArrayOid = LibEntryOid | ArrayOid | InstanceOid;
 
 	@JSProperty
 	public final static long BlobOid = 0x040000L;
@@ -683,7 +685,7 @@ public interface IGiAIAnyObj extends JSObject {
 	public final static long LongVArrayOid = Int64VArrayOid;
 
 	@JSProperty
-	public final static long FloatOid = 0x030000L;
+	public final static long FloatOid = 0x0e0000L;
 
 	@JSProperty
 	public final static long FloatArrayOid = FloatOid | ArrayOid;
@@ -801,15 +803,6 @@ public interface IGiAIAnyObj extends JSObject {
 
 	@JSProperty
 	public final static long TokensOid = 0x1b0000L;
-
-	@JSProperty
-	public final static long TokensArrayOid = TokensOid | ArrayOid;
-
-	@JSProperty
-	public final static long TokensVArrayOid = TokensOid | ArrayOid | InstanceOid;
-
-	@JSProperty
-	public final static long TokensOid = 0x1c0000L;
 
 	@JSProperty
 	public final static long TokensArrayOid = TokensOid | ArrayOid;
@@ -1514,79 +1507,46 @@ public interface IGiAIAnyObj extends JSObject {
 	public final static long RelationTypeOid = 0x7d0000L;
 
 	@JSProperty
-	public final static long RequiredOid = 0x7e0000L;
-
-	@JSProperty
 	public final static long RuntimeExceptionOid = 0x7f0000L;
 
 	@JSProperty
-	public final static long Sha224KeyHashOid = 0x800000L;
+	public final static long StaleCacheDetectedExceptionOid = 0x800000L;
 
 	@JSProperty
-	public final static long Sha256KeyHashOid = 0x810000L;
+	public final static long UniqueIndexViolationExceptionOid = 0x810000L;
 
 	@JSProperty
-	public final static long Sha384KeyHashOid = 0x820000L;
+	public final static long UnrecognizedAttributeExceptionOid = 0x820000L;
 
 	@JSProperty
-	public final static long Sha512KeyHashOid = 0x830000L;
+	public final static long UnresolvedRelationExceptionOid = 0x830000L;
 
 	@JSProperty
-	public final static long Sha3224KeyHashOid = 0x840000L;
+	public final static long UnsupportedClassExceptionOid = 0x840000L;
 
 	@JSProperty
-	public final static long Sha3256KeyHashOid = 0x850000L;
+	public final static long UsageExceptionOid = 0x850000L;
 
 	@JSProperty
-	public final static long Sha3384KeyHashOid = 0x860000L;
+	public final static long XmlCoreContextFactoryOid = 0x860000L;
 
 	@JSProperty
-	public final static long Sha3512KeyHashOid = 0x870000L;
+	public final static long XmlCoreContextOid = 0x870000L;
 
 	@JSProperty
-	public final static long StaleCacheDetectedExceptionOid = 0x880000L;
+	public final static long XmlCoreElementHandlerOid = 0x880000L;
 
 	@JSProperty
-	public final static long UniqueIndexViolationExceptionOid = 0x890000L;
+	public final static long XmlCoreIso8859EncoderOid = 0x890000L;
 
 	@JSProperty
-	public final static long UnrecognizedAttributeExceptionOid = 0x8a0000L;
+	public final static long XmlCoreParserOid = 0x8a0000L;
 
 	@JSProperty
-	public final static long UnresolvedRelationExceptionOid = 0x8f0000L;
+	public final static long XmlCoreSaxParserOid = 0x8b00000L;
 
 	@JSProperty
-	public final static long UnsupportedClassExceptionOid = 0x900000L;
-
-	@JSProperty
-	public final static long UsageExceptionOid = 0x910000L;
-
-	@JSProperty
-	public final static long UuidOid = 0x920000L;
-
-	@JSProperty
-	public final static long Uuid6Oid = 0x930000L;
-
-	@JSProperty
-	public final static long XmlCoreContextFactoryOid = 0x940000L;
-
-	@JSProperty
-	public final static long XmlCoreContextOid = 0x950000L;
-
-	@JSProperty
-	public final static long XmlCoreElementHandlerOid = 0x960000L;
-
-	@JSProperty
-	public final static long XmlCoreIso8859EncoderOid = 0x970000L;
-
-	@JSProperty
-	public final static long XmlCoreParserOid = 0x980000L;
-
-	@JSProperty
-	public final static long XmlCoreSaxParserOid = 0x9900000L;
-
-	@JSProperty
-	public final static long XmlFormatterOid = 0x9a0000L;
+	public final static long XmlFormatterOid = 0x8c0000L;
 
 	@JSProperty
 	public final static long NextOid =		0x9b0000L;
@@ -1743,10 +1703,10 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the cluster id that owns this piece of information.
 	 *
-	 *	@return IGiAIKeyHash256 Owner's cluster id.
+	 *	@return IGiAISha256KeyHash Owner's cluster id.
 	 */
 	@JSExport
-	public static IGiAIKeyHash256 getClusterId() {
+	public static IGiAISha256KeyHash getClusterId() {
 		// The generic base objects know absolutely nothing about the state of the world save for information about themselves.
 		return(null);
 	}
@@ -1754,10 +1714,10 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the node id that owns this piece of information resides.
 	 *
-	 *	@return IGiAIKeyHash256 Data residence node id.
+	 *	@return IGiAISha256KeyHash Data residence node id.
 	 */
 	@JSExport
-	public static IGiAIKeyHash256 getNodeId() {
+	public static IGiAISha256KeyHash getNodeId() {
 		// The generic base objects know absolutely nothing about the state of the world save for information about themselves.
 		return(null);
 	}
@@ -1765,10 +1725,10 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the tenant id that owns this piece of information.
 	 *
-	 *	@return IGiAIKeyHash256 Owner's tenant id.
+	 *	@return IGiAISha256KeyHash Owner's tenant id.
 	 */
 	@JSExport
-	public static IGiAIKeyHash256 getTenantId() {
+	public static IGiAISha256KeyHash getTenantId() {
 		// The generic base objects know absolutely nothing about the state of the world save for information about themselves.
 		return(null);
 	}
@@ -1776,10 +1736,10 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the static security group that applies to this piece of information.
 	 *
-	 *	@return IGiAIKeyHash256 Owner's group id.
+	 *	@return IGiAISha256KeyHash Owner's group id.
 	 */
 	@JSExport
-	public static IGiAIKeyHash256 getSecGroupId() {
+	public static IGiAISha256KeyHash getSecGroupId() {
 		// The generic base objects know absolutely nothing about the state of the world save for information about themselves.
 		return(null);
 	}
@@ -1787,10 +1747,10 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the id of the user that owns this piece of information.
 	 *
-	 *	@return IGiAIKeyHash256 Owner's user id.
+	 *	@return IGiAISha256KeyHash Owner's user id.
 	 */
 	@JSExport
-	public static IGiAIKeyHash256 getUserId() {
+	public static IGiAISha256KeyHash getUserId() {
 		// The generic base objects know absolutely nothing about the state of the world save for information about themselves.
 		return(null);
 	}
@@ -1798,10 +1758,10 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the current session id. Will change between invocations as the threads of this process bind to different data sets.
 	 *
-	 *	@return IGiAIKeyHash256 Current session id.
+	 *	@return IGiAISha256KeyHash Current session id.
 	 */
 	@JSExport
-	public static IGiAIKeyHash256 getSessionId() {
+	public static IGiAISha256KeyHash getSessionId() {
 		// The generic base objects know absolutely nothing about the state of the world save for information about themselves.
 		return(null);
 	}
@@ -1809,10 +1769,10 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the current transaction id. Will change between invocations as the threads of this process bind to different data sets.
 	 *
-	 *	@return IGiAIKeyHash256 Current transaction id.
+	 *	@return IGiAISha256KeyHash Current transaction id.
 	 */
 	@JSExport
-	public static IGiAIKeyHash256 getTxnId() {
+	public static IGiAISha256KeyHash getTxnId() {
 		// The generic base objects know absolutely nothing about the state of the world save for information about themselves.
 		return(null);
 	}
@@ -1820,7 +1780,7 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the current generation definition. Will change between invocations as the threads of this process bind to different data sets.
 	 *
-	 *	@return IGiAIKeyHash256 Current generation defintion.
+	 *	@return IGiAISha256KeyHash Current generation defintion.
 	 */
 	@JSExport
 	public static IGiAIAnyObj getGenDef() {
@@ -1831,7 +1791,7 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the current scope generation definition . Will change between invocations as the threads of this process bind to different data sets.
 	 *
-	 *	@return IGiAIKeyHash256 Current session id.
+	 *	@return IGiAISha256KeyHash Current session id.
 	 */
 	@JSExport
 	public static IGiAIAnyObj getScopeDef() {
@@ -1842,7 +1802,7 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the current object named objName from the current generation definition for the specified qualifyingClass as a starting point. Will change between invocations as the threads of this process bind to different data sets.
 	 *
-	 *	@return IGiAIKeyHash256 Current object named objName with the specified qualifyingClass.
+	 *	@return IGiAISha256KeyHash Current object named objName with the specified qualifyingClass.
 	 */
 	@JSExport
 	public static IGiAIAnyObj getNamedObject(Class<?> qualifyingClass, String objName) {
@@ -1853,7 +1813,7 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the current object named objName from the current generation definition making no presumptions about the qualifyingClass. Will change between invocations as the threads of this process bind to different data sets.
 	 *
-	 *	@return IGiAIKeyHash256 Current object named objName with an indeterminate qualifyingClass.
+	 *	@return IGiAISha256KeyHash Current object named objName with an indeterminate qualifyingClass.
 	 */
 	@JSExport
 	public static IGiAIAnyObj getNamedObject(String objName) {
@@ -1864,7 +1824,7 @@ public interface IGiAIAnyObj extends JSObject {
 	/**
 	 *	Get the object qualifier for the specified qualifying class from the engine. Will change between invocations as the threads of this process bind to different data sets.
 	 *
-	 *	@return IGiAIKeyHash256 Current object qualifier for the specified qualifyingClass.
+	 *	@return IGiAISha256KeyHash Current object qualifier for the specified qualifyingClass.
 	 */
 	@JSExport
 	public static IGiAIAnyObj getObjQualifier(Class<?> qualifyingClass) {

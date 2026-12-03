@@ -73,7 +73,7 @@ import java.util.Set;
  *	@since 2026
  *	@author Mark Sobkow (mark.sobkow@gmail.com)
  */
-public interface IGiAIMd5KeyHash extends IGiAIKeyHashBase<IGiAIMd5KeyHash> {
+public interface IGiAIMd5KeyHash extends IGiAIKeyHashBase {
 
 	/**
 	 *	The hash algorithm used by keys of this type to encode the randomized data bytes in the Base implementation.

@@ -187,22 +187,6 @@ public interface IGiAIKeyHashBase {
 	static final int CONCURRENT_DIGESTS = Runtime.getRuntime().availableProcessors() * 2;
 
 	/**
-	 *	A set of CONCURRENT_DIGESTS byte arrays of TOTAL_BYTES size will be allocated when the static data is initialized. Access to these buffers is
-	 *	synchronized, so they do not have to be made volatile values.
-	 */
-	static ByteBuffer[] hashBuffer = null;
-
-	/**
-	 *	The rotator is a volatile integer used to rotate through the concurrent digests.
-	 */
-	static volatile int rotator = 0;
-
-	/**
-	 *	The counter is a volatile integer that gets incremented and the value copied into the appropriate header field of the selected concurrent digest.
-	 */
-	static volatile long counter = 1;
-
-	/**
 	 *	IGiAIKeyHashBase getInstance()
 	 *		Get an instance that provides the service method implementations.
 	 *

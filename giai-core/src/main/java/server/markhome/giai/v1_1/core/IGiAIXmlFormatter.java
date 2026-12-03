@@ -58,11 +58,11 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
+import java.math.*;
+import java.time.*;
 import java.util.*;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
-import java.util.*;
-import java.time.*;
 import java.time.format.DateTimeFormatter;
 
 import org.apache.commons.codec.binary.Base64;

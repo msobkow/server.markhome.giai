@@ -58,9 +58,9 @@ import org.teavm.jso.JSExport;
 import org.teavm.jso.JSObject;
 import org.teavm.jso.JSProperty;
 
-import java.util.*;
-
 import java.math.*;
+import java.time.*;
+import java.util.*;
 
 /**
  * IGiAIArgumentOverflowException indicates that an argument exceeds the permitted value range.

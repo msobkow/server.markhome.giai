@@ -67,7 +67,7 @@ import java.net.UnknownHostException;
  * @since 2026
  * @author msobkow
  */
-public final interface IGiAIHostAddr extends IGiAIAnyObj {
+public interface IGiAIHostAddr extends IGiAIAnyObj {
 
 	/**
 	 *	The service singleton has to be thread-safe.
