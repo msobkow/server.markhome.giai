@@ -4,6 +4,7 @@ installer
 *.swp
 *~
 build
+core
 Servers
 .metadata
 .cproject
@@ -12,6 +13,7 @@ Servers
 .settings
 .libs
 _libs
+core
 Debug
 debug
 marktemp

@@ -4,14 +4,14 @@
   <parent>
     <groupId>server.markhome.giai</groupId>
     <artifactId>server.markhome.giai.v1_1</artifactId>
-    <version>1.1.42-alpha20-202611290000-1.1.42-alpha20-202611290000</version>
+    <version>1.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000</version>
   </parent>
 
   <groupId>server.markhome.giai.v1_1</groupId>
   <artifactId>server.markhome.giai.v1_1.secure.secure</artifactId>
-  <version>1.1.42-alpha20-202611290000-1.1.42-alpha20-202611290000</version>
+  <version>1.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000</version>
   <name>server.markhome.giai.v1_1.secure.secure</name>
-  <description>giai 1.1.42-alpha20-202611290000-1.1.42-alpha20-202611290000 Secure Secure - Core package of foundation objects</description>
+  <description>giai 1.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000 Secure Secure - Core package of foundation objects</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -34,12 +34,12 @@
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf</artifactId>
-      <version>3.1.42-alpha20-202611290000-1.1.42-alpha20-202611290000</version>
+      <version>3.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf.dbutil</artifactId>
-      <version>3.1.42-alpha20-202611290000-1.1.42-alpha20-202611290000</version>
+      <version>3.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
         <groupId>ch.qos.logback</groupId>
@@ -86,12 +86,12 @@
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
-        <version>1.1.42-alpha20-202611290000-1.1.42-alpha20-202611290000</version>
+        <version>1.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secureprot</artifactId>
-        <version>1.1.42-alpha20-202611290000-1.1.42-alpha20-202611290000</version>
+        <version>1.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000</version>
     </dependency>
   </dependencies>
 

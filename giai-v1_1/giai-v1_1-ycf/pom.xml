@@ -3,7 +3,7 @@
     <modelVersion>4.1.0</modelVersion>
     <groupId>org.msscf</groupId>
     <artifactId>org.msscf.msscf</artifactId>
-    <version>2.13.42-alpha20-202611290000</version>
+    <version>2.13.42-alpha21-202612030100</version>
     <name>org.msscf.msscf</name>
     <description>MSS Code Factory</description>
     <packaging>pom</packaging>

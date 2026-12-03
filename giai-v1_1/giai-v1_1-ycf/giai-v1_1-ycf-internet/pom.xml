@@ -4,12 +4,12 @@
   <parent>
     <groupId>org.msscf.msscf</groupId>
     <artifactId>org.msscf.msscf.v2_13</artifactId>
-    <version>2.13.42-alpha20-202611290000</version>
+    <version>2.13.42-alpha21-202612030100</version>
   </parent>
 
   <groupId>org.msscf.msscf.v2_13</groupId>
   <artifactId>org.msscf.msscf.v2_13.cfint</artifactId>
-  <version>2.13.42-alpha20-202611290000</version>
+  <version>2.13.42-alpha21-202612030100</version>
   <name>org.msscf.msscf.v2_13.cfint</name>
   <description>msscf CFInt 2.13 CFInt</description>
   <url>https://msscf.org/msscf/</url>
@@ -28,12 +28,12 @@
     <dependency>
       <groupId>org.msscf.msscf.v2_13</groupId>
       <artifactId>org.msscf.msscf.v2_13.cflib.CFLib</artifactId>
-      <version>2.13.42-alpha20-202611290000</version>
+      <version>2.13.42-alpha21-202612030100</version>
     </dependency>
     <dependency>
       <groupId>org.msscf.msscf.v2_13</groupId>
       <artifactId>org.msscf.msscf.v2_13.cfsec</artifactId>
-      <version>2.13.42-alpha20-202611290000</version>
+      <version>2.13.42-alpha21-202612030100</version>
     </dependency>
   </dependencies>
 

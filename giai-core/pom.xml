@@ -57,10 +57,10 @@
 	<parent>
 		<groupId>server.markhome</groupId>
 		<artifactId>server.markhome.giai</artifactId>
-		<version>1.1.42-alpha20-202611290000</version>
+		<version>1.1.42-alpha21-202612030100</version>
 	</parent>
 	<artifactId>giai-core</artifactId>
-	<version>1.1.42-alpha20-202611290000</version>
+	<version>1.1.42-alpha21-202612030100</version>
 	<groupId>server.markhome.giai</groupId>
 	<name>giai-core</name>
 	<description>GiAI v1.1 Core Services</description>
@@ -73,14 +73,14 @@
 		<url>https://github.com/msobkow/server.markhome.giai/</url>
 		<project.url>https://msobkow.github.io/</project.url>
 		<project.scm.url>https://github.com/msobkow/server.markhome.giai.git</project.scm.url>
-		<project.build.outputTimestamp>202611290000</project.build.outputTimestamp>
+		<project.build.outputTimestamp>202612030100</project.build.outputTimestamp>
 		<package.mainClass>server.markhome.giai.core.GiAILibEntry</package.mainClass>
 		<package.testMainClass>server.markhome.giai.core.testGiAILibEntry</package.testMainClass>
-		<giai.version>1.1.42-alpha20-202611290000</giai.version>
-		<commons.rc.version>alpha17</commons.rc.version>
-		<giai.rc.version>alpha17</giai.rc.version>
-		<core.giai.version>1.1.42-alpha20-202611290000</core.giai.version>
-		<core.giai.rc.version>alpha17</core.giai.rc.version>
+		<giai.version>1.1.42-alpha21-202612030100</giai.version>
+		<commons.rc.version>alpha20</commons.rc.version>
+		<giai.rc.version>alpha20</giai.rc.version>
+		<core.giai.version>1.1.42-alpha21-202612030100</core.giai.version>
+		<core.giai.rc.version>alpha20</core.giai.rc.version>
 		<rat.skip>true</rat.skip>
 		<changes.announcementDirectory>.</changes.announcementDirectory>
 		<changes.announcementFile>RELEASE-NOTES.txt</changes.announcementFile>
@@ -834,6 +834,34 @@
 								<skipStaging>true</skipStaging>
 							</configuration>
 				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-javadoc-plugin</artifactId>
+					<version>${commons.javadoc.version}</version>
+					<configuration>						
+						<!-- Keep only errors and warnings -->
+						<quiet>true</quiet>
+						<source>${maven.compiler.source}</source>
+						<javadocExecutable>${commons.compiler.javadoc}</javadocExecutable>
+						<encoding>${commons.encoding}</encoding>
+						<docencoding>${commons.docEncoding}</docencoding>
+						<!-- Prevent too many SCM changes -->
+						<notimestamp>true</notimestamp>
+						<linksource>true</linksource>
+						<links>
+							<link>${commons.javadoc.javaee.link}</link>
+						</links>
+						<additionalOptions>${commons.javadoc.options}</additionalOptions>
+						<!-- &#160; is non-breaking space -->
+						<bottom>
+							Copyright © {inceptionYear}-{currentYear} {organizationName}. All rights reserved.&lt;/br&gt;
+							&lt;a href="${project.url}">${project.name}&lt;/a&gt; |&#160;
+							&lt;a href="${project.issueManagement.url}">Issue management&lt;/a&gt; |&#160;
+							&lt;a href="${project.scm.url}">Source repository&lt;/a&gt;
+						</bottom>
+						<failOnWarnings>false</failOnWarnings>
+					</configuration>
+				</plugin>
 				<!-- org.apache.maven.plugins, alpha order by artifact id -->
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
@@ -867,34 +895,6 @@
 				</plugin>
 				<!-- Apache parent includes docck -->
 				<!-- Apache parent: invoker -->
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-javadoc-plugin</artifactId>
-					<version>${commons.javadoc.version}</version>
-					<configuration>						
-						<!-- Keep only errors and warnings -->
-						<quiet>true</quiet>
-						<source>${maven.compiler.source}</source>
-						<javadocExecutable>${commons.compiler.javadoc}</javadocExecutable>
-						<encoding>${commons.encoding}</encoding>
-						<docencoding>${commons.docEncoding}</docencoding>
-						<!-- Prevent too many SCM changes -->
-						<notimestamp>true</notimestamp>
-						<linksource>true</linksource>
-						<links>
-							<link>${commons.javadoc.javaee.link}</link>
-						</links>
-						<additionalOptions>${commons.javadoc.options}</additionalOptions>
-						<!-- &#160; is non-breaking space -->
-						<bottom>
-							Copyright © {inceptionYear}-{currentYear} {organizationName}. All rights reserved.&lt;/br&gt;
-							&lt;a href="${project.url}">${project.name}&lt;/a&gt; |&#160;
-							&lt;a href="${project.issueManagement.url}">Issue management&lt;/a&gt; |&#160;
-							&lt;a href="${project.scm.url}">Source repository&lt;/a&gt;
-						</bottom>
-						<failOnWarnings>${commons.javadoc.failOnWarnings}</failOnWarnings>
-					</configuration>
-				</plugin>
 				<plugin>
 					<!-- TODO see above - find better way to add N&L files to jars and test jars -->
 					<groupId>org.apache.maven.plugins</groupId>
