@@ -1,9 +1,0 @@
-#!/bin/bash
-export proc=`docker ps | grep 'tensorflow/tensorflow:latest-jupyter' | cut -f 1 --delim " "`
-if [ "$proc" == "" ]; then
-	echo "Installing docker tensorflow/tensorflow:latest-jupyter image..."
-	docker run -it --rm -v $(realpath ~/notebooks):/tf/notebooks -p 8888:8888 --add-host=host.docker.internal:host-gateway tensorflow/tensorflow:latest-jupyter
-else
-	echo "Docker tensorflow/tensorflow:latest-jupyter image is already running."
-fi
-docker ps | grep 'tensorflow/tensorflow:latest-jupyter'

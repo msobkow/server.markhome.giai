@@ -1,7 +1,0 @@
-#!/bin/bash
-. $HOME/bin/backupinit
-sudo systemctl daemon-reload
-sudo systemctl stop postgresql
-sleep 5
-echo "### PostgreSQL Processes ###"
-ps -ef | grep postgres | grep -v grep | grep -v nexus | grep -v bash | tail -10

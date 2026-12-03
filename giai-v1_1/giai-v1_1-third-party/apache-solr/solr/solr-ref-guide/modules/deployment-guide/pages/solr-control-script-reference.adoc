@@ -1,0 +1,172 @@
+= Solr Control Script Reference
+// Licensed to the Apache Software Foundation (ASF) under one
+// or more contributor license agreements.  See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership.  The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License.  You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+The SolrCLI, available as the `bin/solr` script, is a versatile command-line tool that allows you to perform many common operations on your Solr installation or cluster.
+
+You can start and stop Solr, create and delete collections or cores, perform operations on ZooKeeper and check the status of Solr and configured shards.
+
+You can find the script in the `bin/` directory of your Solr installation.
+The SolrCLI makes Solr easier to work with by providing simple commands and options to quickly accomplish common goals.
+
+More examples of SolrCLI in use are available throughout this Guide, particularly in the sections xref:installing-solr.adoc#starting-solr[Starting Solr] and xref:getting-started:tutorial-solrcloud.adoc[].
+
+[NOTE]
+====
+By default, `bin/solr` uses a picocli-based implementation.
+See xref:cli/index.adoc[] for its commands and options.
+
+xref:cli/commons-cli-reference.adoc[] describes the Apache Commons CLI implementation, which you can switch to by setting `SOLR_PICOCLI=false` in case you run into a problem with the default.
+Options and the output may differ from the Commons CLI.
+====
+
+== Setting Java System Properties
+
+The `bin/solr` script will pass any additional parameters that begin with `-D` to the JVM, which allows you to set arbitrary Java system properties.
+
+For example, to set the auto soft-commit frequency to 3 seconds, you can do:
+
+`bin/solr start -Dsolr.autoSoftCommit.maxTime=3000`
+
+Solr will also convert any environment variable on the format `SOLR_FOO_BAR` to
+system property `solr.foo.bar`, making it possible to inject most properties
+through the environment, e.g:
+
+`SOLR_LOG_LEVEL=debug bin/solr start`
+
+The `SOLR_OPTS` environment variable is also available to set additional System Properties for Solr.
+
+In order to set custom System Properties when running any Solr utility other than `start` (e.g. `stop`, `create`, `auth`, `status`, `api`),
+the `SOLR_TOOL_OPTS` environment variable should be used.
+
+== SolrCloud Mode
+
+This is the default mode for running Solr.
+
+If you specify a ZooKeeper connection string, such as `-z 192.168.1.4:2181`, then Solr will connect to ZooKeeper and join the cluster.
+
+NOTE: If you have defined `ZK_HOST` in `solr.in.sh`/`solr.in.cmd` (see xref:zookeeper-ensemble.adoc#updating-solr-include-files[Updating Solr Include Files]) you can omit `-z <zk host string>` from all `bin/solr` commands.
+
+When starting Solr in SolrCloud mode, if you do not define `ZK_HOST` in `solr.in.sh`/`solr.in.cmd` nor specify the `-z` option, then Solr will launch an embedded ZooKeeper server listening on the Solr port + 1000.
+For example, if Solr is running on port 8983, then the embedded ZooKeeper will listen on port 9983.
+
+[IMPORTANT]
+====
+If your ZooKeeper connection string uses a chroot, such as `localhost:2181/solr`, then you need to create the /solr znode before launching SolrCloud using the `bin/solr` script.
+
+To do this use the `mkroot` command outlined below, for example: `bin/solr zk mkroot /solr -z 192.168.1.4:2181`
+====
+
+When starting in SolrCloud mode, the interactive script session will prompt you to choose a configset to use.
+
+For more information about starting Solr in SolrCloud mode, see also the section xref:getting-started:tutorial-solrcloud.adoc[].
+
+== User Managed Mode
+
+`bin/solr start --user-managed` starts Solr in User Managed mode (AKA Standalone mode).  This was the default mode up until Solr 10x.
+
+For more information about the different modes, see the section xref:getting-started:cluster-types.adoc[].
+
+
+== Running with Example Configurations
+
+`bin/solr start -e <name>`
+
+The example configurations allow you to get started quickly with a configuration that mirrors what you hope to accomplish with Solr.
+
+Each example launches Solr with a managed schema, which allows use of the xref:indexing-guide:schema-api.adoc[] to make schema edits, but does not allow manual editing of a Schema file.
+
+If you would prefer to manually modify a `schema.xml` file directly, you can change this default as described in the section xref:configuration-guide:schema-factory.adoc[].
+
+Unless otherwise noted in the descriptions below, the examples do not enable xref:indexing-guide:schemaless-mode.adoc[].
+
+The following examples are provided:
+
+* *cloud*: This example starts a 1-4 node SolrCloud cluster on a single machine.
+When chosen, an interactive session will start to guide you through options to select the initial configset to use, the number of nodes for your example cluster, the ports to use, and name of the collection to be created.
++
+When using this example, you can choose from any of the available configsets found in `$SOLR_TIP/server/solr/configsets`.
+
+* *techproducts*: This example starts a standalone Solr instance with a schema designed for the sample documents included in the `$SOLR_HOME/example/exampledocs` directory.
++
+The configset used can be found in `$SOLR_TIP/server/solr/configsets/sample_techproducts_configs`.
++
+The data used can be found in `$SOLR_HOME/example/exampledocs/`.
+
+* *secure*: This example starts two local SolrCloud nodes with PKCS12 certificates, Basic Authentication, and ZooKeeper digest ACLs.
+It uses demonstration passwords and keeps ZooKeeper transport on loopback without TLS.
+See xref:getting-started:tutorial-securing-solr.adoc[] for the equivalent manual steps.
+
+* *schemaless*: This example starts a standalone Solr instance using a managed schema, as described in the section xref:configuration-guide:schema-factory.adoc[], and provides a very minimal pre-defined schema.
+Solr will run in xref:indexing-guide:schemaless-mode.adoc[] with this configuration, where Solr will create fields in the schema on the fly and will guess field types used in incoming documents.
++
+The configset used can be found in `$SOLR_TIP/server/solr/configsets/_default`.
+
+* *films*: This example starts a standalone Solr instance using a managed schema, as described in the section xref:configuration-guide:schema-factory.adoc[], and then uses the Schema API to create some custom fields.
+Solr will run in xref:indexing-guide:schemaless-mode.adoc[] with this configuration, where Solr will create fields in the schema on the fly and will guess field types used in incoming documents as well.
+It then loads some sample film data.
++
+The configset used can be found in `$SOLR_TIP/server/solr/configsets/_default`.
++
+The film data used can be found in `$SOLR_HOME/example/films/films.json`.
+
+[IMPORTANT]
+====
+The run in-foreground option (`-f`) is not compatible with the `-e` option since the script needs to perform additional tasks after starting the Solr server.
+====
+
+=== Configsets and SolrCloud
+
+Collections in SolrCloud require a _configset_ -- a configuration directory that includes a `solrconfig.xml`, `schema.xml`, and other supporting files.
+We'll assume SolrCloud stores them in ZooKeeper for this documentation but it's actually configurable.
+Configsets might be provisioned or uploaded in advance (as the `_default` one is), or they can be uploaded on-the-fly with the `create` command.
+The `create` command supports several use cases for how collections and configsets work.
+The main decision you need to make is whether a configset should be shared across multiple collections.
+
+Let's work through a few examples to illustrate how configsets work in SolrCloud.
+
+First, if you don't provide the `-d` or `-n` options, then the default configset (`$SOLR_TIP/server/solr/configsets/_default/conf`) is uploaded using the same name as the collection.
+For example, the following command will result in the `_default` configset being uploaded to ZooKeeper under `/configs/contacts`: `bin/solr create -c contacts`.
+
+If you create another collection with `bin/solr create -c contacts2`, then another copy of the `_default` configset will be uploaded to ZooKeeper under `/configs/contacts2`.
+
+Any changes you make to the configset for the `contacts` collection will not affect the `contacts2` collection.
+Put simply, the default behavior creates a unique copy of the configset for each collection you create.
+
+You can override the name given to the uploaded configset by using the `-n` option.
+For instance, the command `bin/solr create -c logs -d _default -n basic` will upload the `server/solr/configsets/_default/conf` directory to ZooKeeper as `/configs/basic`.
+
+Notice that we used the `-d` option to specify a different configset than the default.
+Solr provides several built-in configsets under `server/solr/configsets`.
+However you can also provide the path to your own using the `-d` option.
+For instance, the command `bin/solr create -c mycoll -d /tmp/myconfigs`, will upload `/tmp/myconfigs` into ZooKeeper under `/configs/mycoll`.
+
+To reiterate, the configset is named after the collection unless you override it using the `-n` option.
+
+Other collections can share the same configset by using the `-n` option.
+For instance, the following command will create a new collection that shares the `basic` configset created previously: `bin/solr create -c logs2 -n basic`.
+
+== Data-driven Schema and Shared Configsets
+
+The `_default` schema can mutate as data is indexed, since it has schemaless functionality (i.e., data-driven changes to the schema).
+Consequently, we recommend that you do not share data-driven configsets between collections unless you are certain that all collections should inherit the changes made when indexing data into one of the collections.
+
+You can turn off schemaless functionality for a collection with the following command, assuming the collection name is `mycollection`.
+
+[source,bash]
+$ bin/solr config -c mycollection --action set-user-property --property update.autoCreateFields --value false
+

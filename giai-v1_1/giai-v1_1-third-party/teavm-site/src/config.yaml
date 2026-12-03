@@ -1,0 +1,153 @@
+site:
+  name: TeaVM
+  email: info@teavm.org
+  forum: https://discord.gg/QvcBHmdE5J
+  issues: https://github.com/konsoletyper/teavm/issues
+  vcs: https://github.com/konsoletyper/teavm
+  githubPath: https://github.com/konsoletyper/teavm-site/edit/master/src/docs
+  donate: https://github.com/sponsors/konsoletyper
+  pages:
+    - category: docs
+      name: Docs
+      path: /docs/intro/overview.html
+    - category: gallery
+      name: Gallery
+      path: /gallery.html
+    - category: playground
+      name: Playground
+      path: /playground.html
+  teavmVersion: 0.17.0
+  teavmDevVersion: 0.11.0-dev-1
+  teavmBranch: 0.17.x
+  playgroundVersion: 4
+
+documents:
+  - title: Introduction
+    path: intro
+    synthesized: true
+    children:
+      - title: Overview
+        path: intro/overview
+      - title: Getting started
+        path: intro/getting-started
+      - title: Troubleshooting
+        path: intro/troubleshooting
+      - title: Preview builds
+        path: intro/preview-builds
+      - title: Release notes
+        synthesized: true
+        path: release-notes
+        children:
+          - title: Release 0.17.0
+            path: release-notes/0.17.0
+          - title: Release 0.16.0
+            path: release-notes/0.16.0
+          - title: Release 0.15.0
+            path: release-notes/0.15.0
+          - title: Release 0.14.0
+            path: release-notes/0.14.0
+          - title: Release 0.13.0
+            path: release-notes/0.13.0
+          - title: Release 0.12.1
+            path: release-notes/0.12.1
+          - title: Release 0.12.0
+            path: release-notes/0.12.0
+          - title: Release 0.11.0
+            path: release-notes/0.11.0
+          - title: Release 0.10.0
+            path: release-notes/0.10.0
+          - title: Release 0.9.2
+            path: release-notes/0.9.2
+          - title: Release 0.9.0
+            path: release-notes/0.9.0
+
+
+  - title: Runtime API
+    path: runtime
+    synthesized: true
+    children:
+      - title: Interacting with JavaScript
+        path: runtime/jso
+      - title: Creating JavaScript modules
+        path: runtime/js-modules
+      - title: Coroutines
+        path: runtime/coroutines
+      - title: Metaprogramming API
+        path: runtime/metaprogramming
+      - title: Tuning Java class library
+        path: runtime/java-classes
+      - title: Compiler extensions
+        path: runtime/compiler-extensions
+
+  - title: Wasm GC backend
+    path: wasm-gc-backend
+    synthesized: true
+    children:
+      - title: Loader API
+        path: wasm-gc-backend/loader
+      - title: Emscripten integration
+        path: wasm-gc-backend/emscripten
+
+  - title: C backend
+    path: c-backend
+    synthesized: true
+    children:
+      - title: Getting started
+        path: c-backend/getting-started
+      - title: Calling native code
+        path: c-backend/native
+
+  - title: Tooling
+    path: tooling
+    synthesized: true
+    children:
+      - title: Using Maven
+        path: tooling/maven
+      - title: Using Gradle
+        path: tooling/gradle
+      - title: Using IDEA
+        path: tooling/idea
+      - title: Debugging
+        path: tooling/debugging
+      - title: Testing
+        path: tooling/testing
+
+  - title: Contributing
+    path: contributing
+    synthesized: true
+    children:
+      - title: General
+        path: contributing/general
+      - title: Testing
+        path: contributing/testing
+      - title: Performance benchmarks
+        path: contributing/benchmarks
+
+gallery:
+  - title: Okyline Studio
+    image: /img/examples/okyline.png
+    path: https://community.studio.okyline.io/
+  - title: JBox2D scene compiled with GWT and TeaVM
+    image: /img/examples/jbox2d.png
+    path: /gallery/jbox2d/index.html
+    source: https://github.com/konsoletyper/teavm/tree/master/samples/benchmark
+  - title: Software 3D renderer in Kotlin
+    image: /img/examples/software3d.png
+    path: /gallery/software3d/index.html
+    source: https://github.com/konsoletyper/teavm/tree/master/samples/software3d
+  - title: Commodore 64 emulator (JSIDPlay2)
+    image: /img/examples/commodore64.png
+    path: https://haendel.ddns.net:8443/static/teavm/c64jukebox.vue?teavmFormat=WASM_GC_SAB
+    source: https://sourceforge.net/p/jsidplay2/git
+  - title: Masamune (featuring libGDX)
+    image: /img/examples/masamune.png
+    path: https://quillraven.github.io/Masamune/
+    source: https://github.com/Quillraven/Masamune
+  - title: WebFX example (JavaFX port)
+    image: /img/examples/webfx.png
+    path: https://cube-wasm.webfx.dev
+    source: https://github.com/webfx-demos/webfx-demo-cube
+  - title: Slicer (Java decompiler)
+    image: /img/examples/slicer.png
+    path: https://slicer.run/
+    source: https://github.com/run-slicer/slicer

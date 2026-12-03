@@ -1,0 +1,79 @@
+{
+  "name": "open-collaboration-agent",
+  "version": "0.3.1",
+  "license": "MIT",
+  "description": "AI agent for the Open Collaboration Tools project",
+  "files": [
+    "bin",
+    "lib",
+    "src"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      ".": [
+        "lib/index.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "oct-agent": "./bin/agent"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "dev": "tsx watch src/main.ts",
+    "dev:nodemon": "nodemon --exec tsx src/main.ts --ext ts,js,json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^0.13.1",
+    "commander": "~13.1.0",
+    "dotenv": "^16.5.0",
+    "open-collaboration-protocol": "~0.3.3",
+    "open-collaboration-yjs": "~0.3.1",
+    "yjs": "^13.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0",
+    "vitest": "^2.0.0",
+    "@vitest/ui": "^2.0.0"
+  },
+  "keywords": [
+    "collaboration",
+    "live-share",
+    "ai",
+    "agent",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eclipse-oct/open-collaboration-tools",
+    "directory": "packages/open-collaboration-agent"
+  },
+  "bugs": {
+    "url": "https://github.com/eclipse-oct/open-collaboration-tools/issues"
+  },
+  "homepage": "https://www.open-collab.tools/",
+  "author": {
+    "name": "TypeFox",
+    "url": "https://www.typefox.io/"
+  },
+  "volta": {
+    "node": "22.14.0",
+    "npm": "10.9.2"
+  },
+  "engines": {
+    "node": ">=20.10.0",
+    "npm": ">=10.2.3"
+  }
+}

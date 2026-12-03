@@ -1,8 +1,0 @@
-#!/bin/bash
-. $HOME/bin/backupinit
-$HOME/bin/dostartdockeremailserver
-sudo systemctl daemon-reload
-sudo systemctl restart plexmediaserver
-sleep 10
-echo "### PlexTV Media Server Processes ###"
-ps -ef | grep plexmediaserver | grep -v grep | grep -v bash | tail -10

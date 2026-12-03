@@ -1,5 +1,0 @@
-#!/bin/bash
-. $HOME/bin/backupinit
-$HOME/bin/doshutdownall
-$HOME/bin/dostartdockeremailserver
-$HOME/bin/dostartall

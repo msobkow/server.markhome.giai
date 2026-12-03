@@ -1,5 +1,0 @@
-nameserver 10.0.0.3
-search mfj.local
-nameserver 8.8.8.8
-nameserver 8.8.8.4
-options edns0 trust-ad

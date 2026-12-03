@@ -1,8 +1,0 @@
-#!/bin/bash
-. $HOME/bin/backupinit
-$HOME/bin/doshutdownnexus
-$HOME/bin/doshutdowndocker
-$HOME/bin/doshutdownplex
-$HOME/bin/doshutdownollama
-$HOME/bin/doshutdownpostgresql
-$HOME/bin/doshutdownnginx

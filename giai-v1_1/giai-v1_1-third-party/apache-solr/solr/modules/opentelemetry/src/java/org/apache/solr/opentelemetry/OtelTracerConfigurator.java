@@ -1,0 +1,184 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.apache.solr.opentelemetry;
+
+import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
+import io.opentelemetry.sdk.resources.Resource;
+import java.lang.invoke.MethodHandles;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import org.apache.solr.common.util.EnvUtils;
+import org.apache.solr.common.util.NamedList;
+import org.apache.solr.core.OpenTelemetryConfigurator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * An {@link OpenTelemetryConfigurator} implementation which exports spans to OpenTelemetry in OTLP
+ * format.
+ */
+public class OtelTracerConfigurator extends OpenTelemetryConfigurator {
+  private static final Logger log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+  private final Map<String, String> currentEnv;
+
+  private volatile Resource resource;
+
+  public OtelTracerConfigurator() {
+    this(System.getenv());
+  }
+
+  OtelTracerConfigurator(Map<String, String> currentEnv) {
+    this.currentEnv = currentEnv;
+  }
+
+  @Override
+  public void init(NamedList<?> args) {
+    prepareConfiguration(args);
+  }
+
+  @Override
+  public OpenTelemetry createOpenTelemetry() {
+    // deliberately build() and not initialize(); the latter sets GlobalOpenTelemetry, which is
+    // OpenTelemetryConfigurator's job
+    return AutoConfiguredOpenTelemetrySdk.builder()
+        // Solr owns the meter providers, and honours OTEL_METRICS_EXPORTER in its own OTLP exporter
+        .addPropertiesCustomizer(
+            config -> Map.of("otel.metrics.exporter", "none", "otel.logs.exporter", "none"))
+        // Hand the resolved resource back to Solr so its metrics carry the same one as these traces
+        .addResourceCustomizer(
+            (resource, config) -> {
+              this.resource = resource;
+              return resource;
+            })
+        .build()
+        .getOpenTelemetrySdk();
+  }
+
+  @Override
+  protected Resource getResource() {
+    return resource;
+  }
+
+  void prepareConfiguration(NamedList<?> args) {
+    injectPluginSettingsIfNotConfigured(args);
+    // The SDK ranks OTEL_SERVICE_NAME above a service.name attribute; don't default over one.
+    if (!parseResourceAttributes(getEnvOrSysprop("OTEL_RESOURCE_ATTRIBUTES"))
+        .containsKey("service.name")) {
+      setDefaultIfNotConfigured("OTEL_SERVICE_NAME", "solr");
+    }
+    setDefaultIfNotConfigured("OTEL_TRACES_EXPORTER", "otlp");
+    setDefaultIfNotConfigured("OTEL_EXPORTER_OTLP_PROTOCOL", "http/protobuf");
+    setDefaultIfNotConfigured("OTEL_TRACES_SAMPLER", "parentbased_always_on");
+    setDefaultIfNotConfigured("OTEL_PROPAGATORS", "tracecontext,baggage");
+
+    final String currentConfig = getCurrentOtelConfigAsString();
+    log.info("OpenTelemetry tracer enabled with configuration: {}", currentConfig);
+
+    String logsExporter = getEnvOrSysprop("OTEL_LOGS_EXPORTER");
+    if (logsExporter != null && !Objects.equals(logsExporter, "none")) {
+      log.warn(
+          "The opentelemetry module does not support LOGS. Ignoring OTEL_LOGS_EXPORTER={}",
+          logsExporter);
+    }
+    String metricsExporter = getEnvOrSysprop("OTEL_METRICS_EXPORTER");
+    if (metricsExporter != null
+        && !Objects.equals(metricsExporter, "none")
+        && !metricsExporter.contains("otlp")) {
+      log.warn(
+          "Solr only exports metrics over OTLP. Ignoring OTEL_METRICS_EXPORTER={}",
+          metricsExporter);
+    }
+  }
+
+  /**
+   * Will inject plugin configuration values into system properties if not already setup (existing
+   * system properties take precedence)
+   */
+  private void injectPluginSettingsIfNotConfigured(NamedList<?> args) {
+    args.forEach(
+        (k, v) -> {
+          var asSysName = envNameToSyspropName(k);
+          if (asSysName.startsWith("otel.")) {
+            setDefaultIfNotConfigured(asSysName, v.toString());
+          }
+        });
+  }
+
+  /** Prepares a string with all configuration K/V pairs sorted and semicolon separated */
+  String getCurrentOtelConfigAsString() {
+    return getCurrentOtelConfig().entrySet().stream()
+        .sorted(Map.Entry.comparingByKey())
+        .map(e -> e.getKey() + "=" + e.getValue())
+        .collect(Collectors.joining("; "));
+  }
+
+  /**
+   * Finds all configuration based on environment with prefix <code>OTEL_</code> or System
+   * Properties with prefix <code>otel.</code>.
+   *
+   * @return a unified map of config, using the ENV_VAR as keys, even if the config was pulled from
+   *     a system property.
+   */
+  Map<String, String> getCurrentOtelConfig() {
+    HashMap<String, String> currentConfig = new HashMap<>();
+    currentEnv.entrySet().stream()
+        .filter(e -> e.getKey().startsWith("OTEL_"))
+        .forEach(entry -> currentConfig.put(entry.getKey(), entry.getValue()));
+    EnvUtils.getProperties().entrySet().stream()
+        .filter(e -> e.getKey().startsWith("otel."))
+        .forEach(
+            entry -> {
+              String key = entry.getKey();
+              String envKey = key.toUpperCase(Locale.ROOT).replace('.', '_');
+              String value = entry.getValue();
+              currentConfig.put(envKey, value);
+            });
+    return currentConfig;
+  }
+
+  /**
+   * Returns system property if found, else returns environment variable, or null if none found.
+   *
+   * @param envName the environment variable to look for
+   * @return the resolved value
+   */
+  String getEnvOrSysprop(String envName) {
+    return getConfig(envName, currentEnv);
+  }
+
+  /**
+   * First checks if the property is defined in environment or properties. If not, we set it as a
+   * property.
+   *
+   * @param envName environment variable name, should start with OTEL_
+   * @param defaultValue the value to set if not already configured
+   */
+  void setDefaultIfNotConfigured(String envName, String defaultValue) {
+    String incomingValue = getEnvOrSysprop(envName);
+    if (incomingValue == null) {
+      EnvUtils.setProperty(envNameToSyspropName(envName), defaultValue);
+      if (log.isDebugEnabled()) {
+        log.debug("Using default setting {}={}", envName, getEnvOrSysprop(envName));
+      }
+    }
+  }
+}

@@ -1,0 +1,2523 @@
+Apache Commons Parent 108 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 108.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Document the use of @{argLine} (not ${argLine}) to preserve the JaCoCo agent when a component sets the maven-surefire-plugin argLine. Thanks to Alex Herbert.
+
+Changes
+-------
+*                   Rename the JDK-activated profiles to `java-N-up` and `java-below-N`. Thanks to Piotr P. Karwasz.
+*                   Bump com.puppycrawl.tools:checkstyle from 14.3.0 to 14.5.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.28.0 to 7.30.0. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.26.5 to 0.28.0. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:animal-sniffer-maven-plugin from 1.28 to 1.29. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:build-helper-maven-plugin from 3.6.2 to 3.9.0. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.23.0 to 2.25.3. Thanks to Gary Gregory.
+*                   Bump org.apache.bcel:bcel from 6.13.0 to 6.14.1. Thanks to Gary Gregory.
+*                   Bump biz.aQute.bnd:biz.aQute.bndlib from 7.4.0 to 7.5.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump org.apache.commons:commons-release-plugin from 1.9.2 to 1.10.0. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:animal-sniffer-maven-plugin from 1.29 to 1.29.2. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.6.4 to 3.8.0. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:taglist-maven-plugin from 3.2.3 to 3.3.1. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.24.0 to 2.25.2. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.6.6 to 4.8.6.8 on Java 8 to 10. Thanks to Piotr P. Karwasz.
+*                   Bump org.spdx:spdx-maven-plugin from 0.5.5 to 0.6.5 on Java 11 to 16. Thanks to Piotr P. Karwasz.
+*                   Bump org.mockito:mockito-bom from 4.11.0 to 5.25.0 on Java 11 and up; Mockito 4 fails on Java 28. Thanks to Piotr P. Karwasz.
+
+Removed
+-------
+*                   Remove the `jdk7-plugin-fix-version` profile, since Java 8 or later is required. Thanks to Piotr P. Karwasz.
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 107 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 107.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Add AGENTS.md. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.26.3 to 0.26.5. Thanks to Gary Gregory.
+*                   Bump commons.asm.version from 9.11 to 9.11.1. Thanks to Gary Gregory.
+*                   Bump maven-failsafe-plugin from 3.6.0 to 3.6.1. Thanks to Gary Gregory.
+*                   Bump maven-surefire-plugin from 3.6.0 to 3.6.1. Thanks to Gary Gregory.
+*                   Bump maven-surefire-report-plugin from 3.6.0 to 3.6.1. Thanks to Gary Gregory.
+*                   Bump org.jacoco:jacoco-maven-plugin from 0.8.15 to 0.8.16. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 106 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 106.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump org.apache.bcel:bcel from 6.12.0 to 6.13.0. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.10.4.0 to 4.10.5.0. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs from 4.10.4 to 4.10.5. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:animal-sniffer-maven-plugin from 1.27 to 1.28. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:build-helper-maven-plugin from 3.6.1 to 3.6.2. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.6.3 to 3.6.4. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:taglist-maven-plugin from 3.2.2 to 3.2.3. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.21.0 to 2.23.0. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-artifact-plugin from 3.6.1 to 3.7.0. Thanks to Gary Gregory.
+*                   Bump org.apache.felix:maven-bundle-plugin from 6.1.2 to 6.2.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump org.apache:apache from 39 to 40 (parent POM). Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.27.0 to 7.28.0. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 14.1.0 to 14.3.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.26.2 to 0.26.3. Thanks to Gary Gregory.
+*                   Bump org.ow2.asm:asm from 9.10.1 to 9.11. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 105 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 105.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Ignore references to the signature-polymorphic java.lang.invoke.MethodHandle in the Animal Sniffer check: javac records ad-hoc call-site descriptors that no signature database lists. Thanks to Piotr P. Karwasz.
+
+Changes
+-------
+*                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.9.2 to 2.9.3. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.8.3 to 4.10.4.0 on Java 11 and up. Thanks to Gary Gregory.
+*                   Bump org.apache.felix:maven-bundle-plugin from 6.0.2 to 6.1.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.26.0 to 7.27.0. Thanks to Gary Gregory.
+*                   Bump commons.compiler.version from 3.15.0 to 3.16.0. Thanks to Gary Gregory.
+*                   Bump commons.checkstyle.version from 14.0.0 to 14.1.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump maven-surefire-plugin to 3.5.6 to 3.6.0. Thanks to Gary Gregory.
+*                   Bump maven-surefire-report-plugin to 3.5.6 to 3.6.0. Thanks to Gary Gregory.
+*                   Bump org.apache.felix:maven-bundle-plugin from 6.1.0 to 6.1.2 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.26.1 to 0.26.2. Thanks to Gary Gregory.
+*                   Bump maven-failsafe-plugin from 3.5.6 to 3.6.0. Thanks to Gary Gregory.
+*                   Bump commons-skin from 5.2.0 to 5.3.0. Thanks to Alex Herbert.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 104 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 104.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Java EE Javadoc has been republished with Java > 8 and is no longer compatible with Javadoc 8. Disable commons.javadoc.javaee.link on Java 8 and 9. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump org.junit:junit-bom from 5.14.3 to 5.14.4. Thanks to Arnout Engelen.
+*                   Bump com.github.spotbugs:spotbugs from 3.9.8 to 4.10.4 Thanks to Arnout Engelen, Gary Gregory.
+*                   Bump maven-jar-plugin from 3.5.0 to 3.5.1. Thanks to Gary Gregory.
+*                   Bump biz.aQute.bnd:biz.aQute.bndlib from 7.3.0 to 7.4.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump commons.checkstyle.version from 13.8.0 to 14.0.0 on Java 21 and up. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 104 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 104.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Java EE Javadoc has been republished with Java > 8 and is no longer compatible with Javadoc 8. Disable commons.javadoc.javaee.link on Java 8 and 9. Thanks to Arnout Engelen.
+
+Changes
+-------
+*                   Bump org.junit:junit-bom from 5.14.3 to 5.14.4. Thanks to Arnout Engelen.
+*                   Bump com.github.spotbugs:spotbugs from 3.9.8 to 4.10.4 Thanks to Arnout Engelen, Gary Gregory.
+*                   Bump maven-jar-plugin from 3.5.0 to 3.5.1. Thanks to Gary Gregory.
+*                   Bump biz.aQute.bnd:biz.aQute.bndlib from 7.3.0 to 7.4.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump commons.checkstyle.version from 13.8.0 to 14.0.0 on Java 21 and up. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 103 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 103.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump org.apache:apache from 38 to 39. Thanks to Gary Gregory.
+*                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.9.1 to 2.9.2. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 13.5.0 to 13.8.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-* from 7.25.0 to 7.26.0. Thanks to Gary Gregory.
+*                   Bump org.spdx:spdx-maven-plugin from 1.0.3 to 1.0.4 on Java 17 and up. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 102 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 102.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Configure JaCoCo to exclude the platform class loader such that it can prepare the agent when the embedded ASM version doesn't support the current bytecode version. See https://github.com/jacoco/jacoco/issues/2152 Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump biz.aQute.bnd:biz.aQute.bndlib from 7.2.3 to 7.3.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 13.4.2 to 13.5.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump org.jacoco:jacoco-maven-plugin from 0.8.14 to 0.8.15. Official Java 26 support. Experimental Java 27 support. Java 24-26 fixes. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 101 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 101.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Allow maven-pmd-plugin to override the org.ow2.asm:asm version (fixes Java 27-ea build: Unsupported class file major version 71). Thanks to Gary Gregory.
+*                   Fix broken Maven Central badges in COMPONENTS.adoc (#709). Thanks to Jack Green, Gary Gregory.
+
+Changes
+-------
+*                   Bump commons.asm.version from 9.1.1 to 9.10.1 (adds Java 27 opcode support, fixes SpotBugs Unsupported class file major version 71). Thanks to Gary Gregory.
+*                   Bump maven-site-plugin from 3.21.0 to 3.22.0. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.25.7 to 0.26.1. Thanks to Gary Gregory.
+*                   Bump maven-failsafe-plugin from 3.5.5 to 3.5.6. Thanks to Gary Gregory.
+*                   Bump maven-surefire-plugin from 3.5.5 to 3.5.6. Thanks to Gary Gregory.
+*                   Bump maven-surefire-report-plugin from 3.5.5 to 3.5.6. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-* from 7.24.0 to 7.25.0. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 100 Release Notes
+---------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 100.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Remove redundant manifest entries for Javadoc and source plugins, now inherited from org.apache:parent:36 #703. Thanks to Slawomir Jaranowski.
+
+Changes
+-------
+*                   Bump org.apache:apache from 37 to 38. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-source-plugin from 3.2.1 to 3.4.0. Thanks to Slawomir Jaranowski.
+*                   Bump net.sourceforge.pmd:pmd-* from 7.23.0 to 7.24.0. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 13.4.0 to 13.4.2 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.25.6 to 0.25.7. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 99 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 99.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+New features
+------------
+*                   Add REPOSITORIES.md. Thanks to Piotr P. Karwasz, Gary Gregory, Alex Herbert.
+
+Fixed Bugs
+----------
+*                   Migrate from deprecated XML tags in Apache RAT POM configuration. Thanks to Alex Herbert.
+
+Changes
+-------
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.25.4 to 0.25.6, fixes https://github.com/siom79/japicmp/issues/504. Thanks to Gary Gregory.
+*                   Bump minimalMavenBuildVersion from 3.8.1 to 3.9. Thanks to Gary Gregory.
+*                   Bump commons.junit.version from 5.14.2 to 5.14.3. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 98 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 98.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump net.sourceforge.pmd:pmd-* from 7.21.0 to 7.23.0. Thanks to Gary Gregory.
+*                   Bump org.apache.felix:maven-bundle-plugin from 6.0.0 to 6.0.2 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 12.3.1 to 13.3.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump biz.aQute.bnd:biz.aQute.bndlib from 7.2.1 to 7.2.3 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.8.2 to 4.9.8.3. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 13.2.0 to 13.4.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump commons.rat.version from 0.17.0 to 0.18 on Java 17 and up. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 97 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 97.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump org.apache.bcel:bcel from 6.11.0 to 6.12.0. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-* from 7.20.0 to 7.21.0. Thanks to Gary Gregory.
+*                   Bump commons.animal-sniffer.version from 1.26 to 1.27. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.20.1 to 2.21.0. Thanks to Gary Gregory.
+*                   Bump org.apache.commons:commons-build-plugin from 1.16.0 to 1.16.1. Thanks to Gary Gregory.
+*                   Bump org.apache.commons:commons-release-plugin from 1.9.1 to 1.9.2. Thanks to Gary Gregory.
+*                   Bump maven-compiler-plugin from 3.14.1 to 3.15.0. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 13.0.0 to 13.2.0 on Java 21 and up. Thanks to Gary Gregory.
+*                   Bump maven-failsafe-plugin from 3.5.4 to 3.5.5. Thanks to Gary Gregory.
+*                   Bump maven-surefire-plugin from 3.5.4 to 3.5.5. Thanks to Gary Gregory.
+*                   Bump maven-surefire-report-plugin from 3.5.4 to 3.5.5. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 96 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 96.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump org.apache:apache from 36 to 37. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.25.1 to 0.25.4. Thanks to Gary Gregory.
+*                   Bump commons.junit.version from 5.14.1 to 5.14.2. Thanks to Gary Gregory.
+*                   Bump biz.aQute.bnd:biz.aQute.bndlib from 7.2.0 to 7.2.1 on Java 17 and up. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 95 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 95.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Use spdx 0.5.5 on Java 11; spdx can require Java 17 depending on undocumented behavior that sometimes applies to us on macOS (but never on Java 8). Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 12.3.0 to 12.3.1 #691. Thanks to Gary Gregory, Dependabot.
+*                   Bump commons.pmd-impl.version from 7.19.0 to 7.20.0 #689. Thanks to Gary Gregory, Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 12.3.1 to 13.0.0 on Java 21 and up. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache:apache from 35 to 36. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 94 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 94.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Fix the benchmark profile to generate `test-classes/META-INF/BenchmarkList`. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump minimalMavenBuildVersion from 3.6.3 to 3.8.1. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:taglist-maven-plugin from 3.2.1 to 3.2.2. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.8.1 to 4.9.8.2. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.19.1 to 2.20.1. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.24.2 to 0.25.1. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-* from 7.18.0 to 7.19.0. Thanks to Gary Gregory.
+*                   Bump maven-assembly-plugin from 3.7.1 to 3.8.0. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 12.1.2 to 12.3.0 #687. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.ow2.asm:asm from 9.9 to 9.9.1. Thanks to Gary Gregory.
+*                   Bump biz.aQute.bnd:biz.aQute.bndlib from 7.1.0 to 7.2.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.6.2 to 3.6.3. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 93 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 93.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   POM issueManagement/url now reuses the property `commons.jira.id`. Thanks to Gary Gregory.
+*                   Fix the maven-changes-plugin template for Jira issue links. Thanks to Gary Gregory.
+*                   POM /issueManagement/url now reuses the `commons.repo.name` property. Thanks to Gary Gregory.
+*                   Fix the configuration for the Apache Maven RAT plugin to not use deprecated XML elements. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump com.puppycrawl.tools:checkstyle from 12.1.1 to 12.1.2 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump JUnit from 5.13.4 to 5.14.1. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-jar-plugin from 3.4.2 to 3.5.0 #686. Thanks to Gary Gregory, Dependabot.
+
+Removed
+-------
+*                   Remove buildnumber-maven-plugin #683. Thanks to Gary Gregory.
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 92 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 92.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+New features
+------------
+*                   Add POM property `commons.repo.name` as `commons-${commons.componentid}` and use it in project/scm values. Thanks to Gary Gregory.
+*                   Add the POM project/scm/tag element. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump com.puppycrawl.tools:checkstyle from 12.1.0 to 12.1.0 on Java 17 and up. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.17.0 to 7.18.0 #680. Thanks to Gary Gregory, Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 91 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 91.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump org.apache.commons:commons-skin from 5.1.0 to 5.2.0, new Apache Commons Oak logotype. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs from 4.9.7 to 4.9.8. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.7.0 to 4.9.8.1. Thanks to Gary Gregory.
+*                   Bump org.apache.rat:apache-rat-plugin from 0.16.1 to 0.17. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.6.1 to 3.6.2. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 12.1.0 on Java 17 and up. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 90 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 90.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.6.0 to 3.6.1 #673. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.codehaus.mojo:animal-sniffer-maven-plugin from 1.24 to 1.26 #671. Thanks to Gary Gregory, Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 11.1.0 to 12.0.1 on Java 17 and up. Thanks to Gary Gregory, Dependabot.
+*                   Bump maven-pmd-plugin from 3.27.0 to 3.28.0. Discontinue using Rule name category/java/errorprone.xml/UselessOperationOnImmutable as it is scheduled for removal from PMD. PMD 8.0.0 will remove support for this Rule. Thanks to Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.24.1 to 0.24.2. Thanks to Gary Gregory.
+*                   Bump org.jacoco:jacoco-maven-plugin from 0.8.13 to 0.8.14. Thanks to Gary Gregory.
+*                   Bump org.apache.bcel:bcel from 6.10.0 to 6.11.0. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs from 4.9.6 to 4.9.7. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.6.0 to 4.9.7.0. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 89 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 89.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.5.0 to 4.9.6.0 #662. Thanks to Gary Gregory, Dependabot.
+*                   Bump com.github.spotbugs:spotbugs from 4.9.5 to 4.9.6. Thanks to Gary Gregory.
+*                   Bump maven-javadoc-plugin from 3.11.3 to 3.12.0. Fixes "[WARNING] Javadoc 1.4+ doesn't support the -1.1 switch anymore. Ignore this option." Thanks to Gary Gregory.
+*                   Bump maven-compiler-plugin from 3.14.0 to 3.14.1. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.19.0 to 2.19.1. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 11.0.1 to 11.1.0. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.5.1 to 3.6.0. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-artifact-plugin from 3.6.0 to 3.6.1 #668. Thanks to Gary Gregory, Dependabot.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.23.1 to 0.24.1. Thanks to Gary Gregory.
+*                   Bump org.ow2.asm:asm from 9.8 to 9.9. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 88 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 88.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+New features
+------------
+*                   Generated sites now use the new Apache "Oak" logo. Thanks to Gary Gregory.
+*                   Apache RAT plugin now ignores SVG and Gimp XCF files. Thanks to Gary Gregory.
+
+Fixed Bugs
+----------
+*                   Drop reference to the old Apache "Feather".
+
+Changes
+-------
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.3.2 to 4.9.5.0 #656, #660. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.18.0 to 2.19.0 #655. Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 11.0.0 to 11.0.1 #657 #655. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.16.0 to 7.17.0 #659. Thanks to Gary Gregory.
+*                   Bump maven-failsafe-plugin from 3.5.3 to 3.5.4. Thanks to Gary Gregory.
+*                   Bump maven-surefire-plugin from 3.5.3 to 3.5.4. Thanks to Gary Gregory.
+*                   Bump maven-surefire-report-plugin from 3.5.3 to 3.5.4. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs from 4.9.4 to 4.9.5. Thanks to Gary Gregory.
+*                   Bump org.apache.commons:commons-skin from 5.0.0 to 5.1.0. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 87 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 87.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Use Checkstyle 10.x on Java 11-16; Checkstyle 11.x requires Java 17. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump maven-javadoc-plugin from 3.11.2 to 3.11.3. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 86 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 86.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Use -XX:+EnableDynamicAgentLoading on the argument line to avoid JVM warnings when tests use Mockito and ByteBuddy. Thanks to Gary Gregory.
+*                   Fix spacing in Javadoc footer. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump org.junit:junit-bom from 5.13.1 to 5.13.4. Fixes discovery issue for cycle in inner class hierarchy without @Nested fails build since JUnit 5.13 https://github.com/junit-team/junit-framework/issues/4661 for Commons Collections, #640. Thanks to Gary Gregory, Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.25.0 to 11.0.0 on Java 11 and up. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-core from 7.14.0 to 7.16.0. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-java from 7.14.0 to 7.16.0. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-javascript from 7.14.0 to 7.16.0. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-jsp from 7.14.0 to 7.16.0. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.9.3.0 to 4.9.3.2. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs from 4.9.3 to 4.9.4. Thanks to Gary Gregory.
+*                   Bump maven-pmd-plugin from 3.26.0 to 3.27.0. Thanks to Gary Gregory.
+*                   Bump org.apache.commons:commons-build-plugin from 1.15.0 to 1.16.0. Thanks to Gary Gregory.
+*                   Bump org.moditect:moditect-maven-plugin from 1.2.2.Final to 1.3.0.Final. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.15.0 to 7.16.0 #641. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.commons:commons-release-plugin from 1.9.0 to 1.9.1. Thanks to Gary Gregory.
+*                   Bump org.spdx:spdx-maven-plugin from 1.0.2 to 1.0.3. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 85 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 85.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+New features
+------------
+*                   Exclude Eclipse files from Apache RAT.
+
+Changes
+-------
+*                   Bump com.puppycrawl.tools:checkstyle from 10.23.1 to 10.25.0 on Java 11 and up. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.5.0 to 3.5.1. Thanks to Gary Gregory.
+*                   Bump org.junit:junit-bom from 5.12.2 to 5.13.1 #626. Thanks to Gary Gregory, Dependabot.
+*                   Bump net.sourceforge.pmd:pmd-core from 7.13.0 to 7.14.0. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-java from 7.13.0 to 7.14.0. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-javascript from 7.13.0 to 7.14.0. Thanks to Gary Gregory.
+*                   Bump net.sourceforge.pmd:pmd-jsp from 7.13.0 to 7.14.0. Thanks to Gary Gregory.
+*                   Bump org.codehaus.mojo:build-helper-maven-plugin from 3.6.0 to 3.6.1 #630. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache:apache from 34 to 35 #632. Thanks to Gary Gregory, Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 84 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 84.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Changes
+-------
+*                   Bump org.spdx:spdx-maven-plugin from 1.0.0 to 1.0.2 #620. Thanks to Arnout Engelen, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-changes-plugin from 3.0.0-M2 to 3.0.0-M3 (fixes Apache Commons Exec build). Thanks to Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.23.0 to 10.23.1 on Java 11 and up. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 83 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 83.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Freeze the SpotBugs implementation (commons.spotbugs.impl.version) on Java 8, 9, and 10 at 4.8.6; SpotBugs version 4.9.0 requires Java 11. Thanks to Gary Gregory.
+*                   Freeze the SpotBugs plugin (ommons.spotbugs.plugin.version) on Java 8, 9, and 10 at 4.8.6.6; SpotBugs version 4.9.0 requires Java 11. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump commons.pmd-impl.version from 7.12.0 to 7.13.0 #617. Thanks to Gary Gregory, Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 82 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 82.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Don't fork maven-jxr-plugin as it breaks in multi-module builds. Thanks to Gary Gregory.
+*                   Use maven-bundle-plugin 6 on Java 17+ to generate MANIFEST.MF. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump org.apache.maven.plugins:maven-compiler-plugin from 3.13.0 to 3.14.0 #590. Thanks to Arnout Engelen, Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.21.1 to 10.23.0 on Java 11+. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.9.0 to 7.12.0 #583, #592, #605. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.junit:junit-bom from 5.11.4 to 5.12.2. Thanks to Gary Gregory, Dependabot.
+*                   Bump com.github.spotbugs:spotbugs from 4.9.0 to 4.9.3. SB 4.9.1 fixes https://github.com/spotbugs/spotbugs/issues/3266: Exception analyzing org.apache.commons.io.input.BOMInputStream using detector edu.umd.cs.findbugs.detect.FindReturnRef. Thanks to Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.6.6 to 4.9.3.0. Thanks to Gary Gregory.
+*                   Bump org.spdx:spdx-maven-plugin from 0.7.4 to 1.0.0, #593. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-project-info-reports-plugin from 3.8.0 to 3.9.0. Thanks to Gary Gregory.
+*                   Bump org.apache:apache from 33 to 34. Thanks to Gary Gregory.
+*                   Bump org.ow2.asm:asm from 9.7.1 to 9.8 #609. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-surefire-plugin from 3.5.2 to 3.5.3 #610. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-failsafe-plugin from 3.5.2 to 3.5.3 #606. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-surefire-report-plugin from 3.5.2 to 3.5.3 #607. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.jacoco:jacoco-maven-plugin from 0.8.12 to 0.8.13 #613. Thanks to Gary Gregory, Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 81 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 81.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Fixed Bugs
+----------
+*                   Use com.github.spotbugs:4.8.6 on Java less than 11. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+Apache Commons Parent 80 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 80.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+New features
+------------
+*                   Add property commons.main.branch. Thanks to Gary Gregory.
+*                   Add property commons.release.branch. Thanks to Gary Gregory.
+*                   Add property commons.javadoc.failOnWarnings set to true. Thanks to Gary Gregory.
+
+Fixed Bugs
+----------
+*                   Fix broken Mockito dependency. Thanks to Gary Gregory.
+*                   Don't configure the Javadoc plugin to link to a fixed Java version; let the build pick up the matching version for that component. Thanks to Gary Gregory, Sylwester Lachiewicz.
+*                   Remove -nouses directive from maven-bundle-plugin. OSGi package imports now state 'uses' definitions for package imports; this doesn't affect JPMS #581. Thanks to Christoph Läubrich, Piotr P. Karwasz, Gary Gregory, Bernd.
+
+Changes
+-------
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.23.0 to 0.23.1 #574. Thanks to Dependabot, Arnout Engelen.
+*                   Bump org.apache.commons:commons-release-plugin from 1.8.3 to 1.9.0 #576. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.commons:commons-build-plugin from 1.14.1 to 1.15.0 #577. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-remote-resources-plugin from 3.2.0 to 3.3.0 (maven-artifact-plugin:3.6.0:check-buildplan (check-buildplan) reports plugin with non-reproducible output: 3.2.0, require minimum 3.3.0). Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-artifact-plugin from 3.5.3 to 3.6.0 #580. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs from 4.8.6 to 4.9.0 #579. Thanks to Dependabot, Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 79 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 79.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+This is a feature and maintenance release. Java 8 or later is required.
+
+Updating changes.xml to use the version 2 XSD is also required. Some site XML files may also need updates.
+
+New features
+------------
+*                   Add org.junit-pioneer:junit-pioneer to dependencyManagement. Thanks to Gary Gregory.
+*                   Add org.apache.maven.plugins:maven-changes-plugin to pluginManagement. Thanks to Gary Gregory.
+*                   Add mockito to dependencyManagement #568. Thanks to Arnout Engelen.
+*                   Run maven-changes-plugin changes-validate on verify. Thanks to Gary Gregory.
+
+Fixed Bugs
+----------
+*                   Disable annotation processing during compilation.
+                    Background: https://www.oracle.com/java/technologies/javase/23-relnote-issues.html#JDK-8321314
+                    Background: https://xdev.software/en/news/detail/discovering-the-perfect-java-supply-chain-attack-vector-and-how-it-got-fixed Thanks to Gary Gregory.
+*                   The property commons.encoding is now set to UTF-8; see also the Doxia 2 migration https://github.com/apache/commons-skin/pull/179. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Update the site skin and report plugins with the Doxia 2 stack. Thanks to Slawomir Jaranowski.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.6.4 to 4.8.6.6 #518, #544. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.junit:junit-bom from 5.11.2 to 5.11.4 #519, #558. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-artifact-plugin from 3.5.1 to 3.5.3 #522, #538. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.4.1 to 3.5.0 #523. Thanks to Gary Gregory, Dependabot.
+*                   Bump commons.pmd-impl.version from 7.6.0 to 7.9.0 #524, #549, #565. Thanks to Gary Gregory, Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.18.2 to 10.21.1 on Java 11 and up. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-javadoc-plugin from 3.10.1 to 3.11.2 #537, #555. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-surefire-report-plugin from 3.5.1 to 3.5.2 #535, #541. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-failsafe-plugin from 3.5.1 to 3.5.2 #539. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.commons:commons-release-plugin from 1.8.2 to 1.8.3 #540. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.commons:commons-build-plugin from 1.14.0 to 1.14.1 #542. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.17.1 to 2.18.0 #543. Thanks to Gary Gregory, Dependabot.
+*                   Bump org.apache.maven.plugins:maven-checkstyle-plugin from 3.5.0 to 3.6.0. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-jxr-plugin from 3.5.0 to 3.6.0. Thanks to Gary Gregory.
+*                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.9.0 to 2.9.1 #550. Thanks to Gary Gregory, Dependabot.
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 78 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 78.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Version 778: Maintenance and dependency updates.
+
+New features
+------------
+*                   Add property commons.asm.version with the value "9.7.1". Thanks to Gary Gregory.
+*                   Add property commons.taglist.version with the value "3.2.1"; fixes https://github.com/mojohaus/taglist-maven-plugin/issues/165. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Fix spotbugs:check on Java 24-ea. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-failsafe-plugin from 3.5.0 to 3.5.1. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-plugin from 3.5.0 to 3.5.1. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-report-plugin from 3.5.0 to 3.5.1. Thanks to Gary Gregory.
+*                   Bump org.ow2.asm:asm from 9.7.0 to 9.7.1. Thanks to Gary Gregory.
+*                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.8.2 to 2.9.0 #511. Thanks to Gary Gregory, Dependabot.
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 77 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 77.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Fixed Bugs
+----------
+*                   Pin maven-pmd-plugin to 3.24.0; site compatibility is broken in 3.25.0. Thanks to Dependabot, Gary Gregory.
+
+Changes
+-------
+*                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.8.1 to 2.8.2 #498. Thanks to Dependabot, Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.5.0 to 7.6.0 #501. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-javadoc-plugin from 3.10.0 to 3.10.1 #503. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.18.1 to 10.18.2 on Java 11 and up. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.junit:junit-bom from 5.11.1 to 5.11.2 #506. Thanks to Dependabot, Gary Gregory.
+
+Removed
+-------
+*                   Remove the "cobertura" profile; we use JaCoCo, and Cobertura is unmaintained. Thanks to Gary Gregory.
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 76 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 76.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump the default URL for Java EE Javadoc to EE8; also avoids Javadoc issuing redirect warnings. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.6.3 to 4.8.6.4 #496. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.junit:junit-bom from 5.11.0 to 5.11.1 #497. Thanks to Dependabot, Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 75 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 75.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump org.apache.maven.plugins:maven-failsafe-plugin from 3.4.0 to 3.5.0 #479. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-pmd-plugin from 3.24.0 to 3.25.0 #481. Thanks to Dependabot, Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.4.0 to 7.5.0, supports Java 23 #487. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-report-plugin from 3.4.0 to 3.5.0 #482. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-plugin from 3.4.0 to 3.5.0 #483. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-javadoc-plugin from 3.8.0 to 3.10.0 #484. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.18.0 to 10.18.1 on Java 11 and up #490. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.codehaus.mojo:buildnumber-maven-plugin from 3.2.0 to 3.2.1 #489. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.6.2 to 4.8.6.3 #491. Thanks to Dependabot, Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 74 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 74.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump org.apache.maven.plugins:maven-failsafe-plugin from 3.3.1 to 3.4.0 #468. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-plugin from 3.3.1 to 3.4.0 #469. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-report-plugin from 3.3.1 to 3.4.0 #470. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.22.0 to 0.23.0 #472. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-jxr-plugin from 3.4.0 to 3.5.0 #473. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-checkstyle-plugin from 3.4.0 to 3.5.0 #475. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.spdx:spdx-maven-plugin from 0.7.3 to 0.7.4 #476;
+                    Fixes https://github.com/spdx/Spdx-Java-Library/issues/247 
+                    Warning message for License list version. Thanks to Dependabot, Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 73 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 73.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.21.2 to 0.22.0 #453. Thanks to Dependabot, Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.3.0 to 7.4.0 #456. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.bcel:bcel from 6.9.0 to 6.10.0 #454. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.junit:junit-bom from 5.11.0-M2 to 5.11.0 #457, #465. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.8.0 to 2.8.1 #460. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.3.0 to 3.4.1 #461, #466. Thanks to Dependabot, Gary Gregory.
+*                   Remove broken Maven profile for Java 11. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 72 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 72.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+New features
+------------
+*                   Add org.codehaus.mojo:taglist-maven-plugin:3.1.0 to plugin management. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump org.apache:apache from 32 to 33 #445. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-pmd-plugin from 3.22.0 to 3.24.0 #428, #450. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-failsafe-plugin from 3.2.5 to 3.3.1 #434, #443. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-project-info-reports-plugin from 3.5.0 to 3.6.2 #433, #436. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-report-plugin from 3.2.5 to 3.3.1 #432, #444. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-surefire-plugin from 3.2.5 to 3.3.1 #431, #446. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs from 4.8.5 to 4.8.6. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-jar-plugin from 3.4.1 to 3.4.2 #435. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.5.0 to 4.8.6.2 #437, #449. Thanks to Dependabot, Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.2.0 to 7.3.0 #438. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.moditect:moditect-maven-plugin from 1.2.1.Final to 1.2.2.Final #439. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.codehaus.mojo:versions-maven-plugin from 2.16.2 to 2.17.1 #440, #451. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.codehaus.mojo:animal-sniffer-maven-plugin from 1.23 to 1.24 #441. Thanks to Dependabot.
+*                   Bump org.apache.maven.plugins:maven-javadoc-plugin from 3.7.0 to 3.8.0 #452.. Thanks to Dependabot, Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 71 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 71.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump org.junit:junit-bom from 5.11.0-M1 to 5.11.0-M2 #419. Thanks to Dependabot.
+*                   Bump org.codehaus.mojo:build-helper-maven-plugin from 3.5.0 to 3.6.0 #418. Thanks to Dependabot.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.2.0 to 3.3.0 #417. Thanks to Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.16.0 to 10.17.0 on Java 11 and up. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 7.1.0 to 7.2.0 #422. Thanks to Dependabot.
+*                   Bump org.apache.maven.plugins:maven-javadoc-plugin from 3.6.3 to 3.7.0 #424. Thanks to Dependabot.
+*                   Bump org.apache.maven.plugins:maven-checkstyle-plugin from 3.3.1 to 3.4.0 #425. Thanks to Dependabot.
+*                   Bump org.apache.maven.plugins:maven-checkstyle-plugin from 3.3.1 to 3.4.0 #425. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 70 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 70.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+New features
+------------
+*                   Add the benchmark profile for JMH benchmarks. Thanks to Gary Gregory.
+*                   Add JMH to the dependency management section. Thanks to Gary Gregory.
+
+Fixed Bugs
+----------
+*                   Set the Javadoc link to the latest Java API LTS version. Thanks to Gary Gregory.
+*                   Set JaCoCo defaults to 1.00. Thanks to Gary Gregory.
+
+Changes
+-------
+*                   Bump com.puppycrawl.tools:checkstyle from 10.14.2 to 10.16.0 on Java 11 and up. Thanks to Gary Gregory.
+*                   Bump org.jacoco:jacoco-maven-plugin from 0.8.11 to 0.8.12 #392. Thanks to Dependabot.
+*                   Bump org.apache.maven.plugins:maven-artifact-plugin from 3.5.0 to 3.5.1 #393. Thanks to Dependabot.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.3.1 to 4.8.5.0 #394, #411. Thanks to Dependabot.
+*                   Bump com.github.spotbugs:spotbugs from 4.8.3 to 4.8.5. Thanks to Dependabot.
+*                   Bump org.apache:apache (parent POM) from 31 to 32. Thanks to Dependabot.
+*                   Bump org.apache.commons:commons-build-plugin from 1.13 to 1.14.0 #397. Thanks to Dependabot.
+*                   Bump org.apache.maven.plugins:maven-jar-plugin from 3.3.0 to 3.4.1 #398. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.commons:commons-release-plugin from 1.8.1 to 1.8.2 #401. Thanks to Dependabot, Gary Gregory.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.20.0 to 0.21.2 #403, #410. Thanks to Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-pmd-plugin from 3.21.2 to 3.22.0 #404. Thanks to Gary Gregory.
+*                   Bump commons.pmd-impl.version from 6.55.0 to 7.1.0 #388, #408. Thanks to Gary Gregory.
+*                   Bump org.apache.bcel:bcel from 6.8.2 to 6.9.0. Thanks to Gary Gregory.
+*                   Bump org.junit.jupiter:junit-* from 5.10.2 to 5.11.0-M1. Thanks to Gary Gregory.
+*                   Bump org.junit.platform:junit-platform-* from 5.10.2 to 5.11.0-M1. Thanks to Gary Gregory.
+*                   Bump org.junit.vintage:junit-vintage-engine from 5.10.2 to 5.11.0-M1. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+Enjoy!
+Apache Commons Team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 69 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 69.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.7.11 to 2.8.0 #389. Thanks to Dependabot.
+*                   Bump org.moditect:moditect-maven-plugin from 1.2.0.Final to 1.2.1.Final #390. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 68 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 68.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump org.apache.maven.plugins:maven-assembly-plugin from 3.6.0 to 3.7.1 #378, #384. Thanks to Dependabot.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.18.5 to 0.20.0 #376. Thanks to Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.14.0 to 10.14.2 on Java 11 and up. Thanks to Gary Gregory.
+*                   Bump org.moditect:moditect-maven-plugin from 1.1.0 to 1.2.0.Final #379. Thanks to Dependabot, Gary Gregory.
+*                   Bump org.apache.maven.plugins:maven-compiler-plugin from 3.12.1 to 3.13.0 #385. Thanks to Dependabot, Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 67 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 67.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes
+-------
+*                   Bump org.junit:junit-bom from 5.10.1 to 5.10.2. Thanks to Dependabot.
+*                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.3.0 to 4.8.3.1 #366. Thanks to Dependabot.
+*                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.18.3 to 0.18.5 #365, #368. Thanks to Dependabot.
+*                   Bump org.codehaus.mojo:exec-maven-plugin from 3.1.1 to 3.2.0 #369. Thanks to Dependabot.
+*                   Bump org.apache.bcel:bcel from 6.8.1 to 6.8.2. Thanks to Dependabot.
+*                   Bump com.puppycrawl.tools:checkstyle from 10.13.0 to 10.14.0 on Java 11 and up. Thanks to Gary Gregory.
+*                   Bump org.spdx:spdx-maven-plugin from 0.7.2 to 0.7.3 #371. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 66 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 66.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+New features:
+o                   Add property commons.javadoc21.java.link.
+o                   Add artifact:check-buildplan to the validate phase.
+
+Fixed Bugs:
+o                   Drop markmail from mailingList section
+
+Changes:
+o                   Bump maven-project-info-reports-plugin from 3.4.5 to 3.5.0. Thanks to Gary Gregory.
+o                   Bump org.codehaus.mojo:build-helper-maven-plugin from 3.4.0 to 3.5.0. Thanks to Gary Gregory.
+o                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.8.1.0 to 4.8.3.0. Thanks to Gary Gregory.
+o                   Bump com.github.spotbugs:spotbugs from 4.8.1 to 4.8.3. Thanks to Gary Gregory.
+o                   Bump maven-javadoc-plugin from 3.6.2 to 3.6.3. Thanks to Gary Gregory.
+o                   Bump com.puppycrawl.tools:checkstyle from 10.12.5 to 10.12.6 on Java 11 and up. Thanks to Gary Gregory.
+o                   Bump maven-failsafe-plugin from 3.2.2 to 3.2.5. Thanks to Gary Gregory.
+o                   Bump maven-surefire-plugin from 3.2.2 to 3.2.5. Thanks to Gary Gregory.
+o                   Bump maven-surefire-report-plugin from 3.2.2 to 3.2.5. Thanks to Gary Gregory.
+o                   Bump org.spdx:spdx-maven-plugin from 0.7.0 to 0.7.2. Thanks to Dependabot.
+o                   Bump maven-compiler-plugin from 3.11.0 to 3.12.1. Thanks to Gary Gregory.
+o                   Bump com.puppycrawl.tools:checkstyle from 10.12.6 to 10.13.0 on Java 11 and up. Thanks to Gary Gregory.
+o                   Bump org.apache.maven.plugins:maven-jxr-plugin from 3.3.1 to 3.3.2. Thanks to Gary Gregory.
+o                   Bump org.apache.rat:apache-rat-plugin from 0.15 to 0.16.1. Thanks to Gary Gregory.
+o                   Bump org.apache.bcel:bcel from 6.8.0 to 6.8.1. Thanks to Dependabot.
+o                   Bump org.cyclonedx:cyclonedx-maven-plugin from 2.7.10 to 2.7.11. Thanks to Dependabot.
+o                   Drop Javadoc properties commons.javadocX.java.link for non-LTS Java versions. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 65 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 65.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+New features:
+o                   Add exec-maven-plugin to the plugin management section.
+
+Fixed Bugs:
+o                   s/commons.surefire-report.version/commons.surefire.version/ incorrectly added in 714c3a9
+
+Changes:
+o                   Bump com.github.spotbugs:spotbugs from 4.7.3 to 4.8.1 #317. Thanks to Dependabot, Gary Gregory.
+o                   Bump org.jacoco:jacoco-maven-plugin from 0.8.10 to 0.8.11 #321. Thanks to Dependabot.
+o                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.18.1 to 0.18.3 #320. Thanks to Dependabot, Gary Gregory.
+o                   Bump maven-failsafe-plugin from 3.1.2 to 3.2.1. Thanks to Gary Gregory.
+o                   Bump maven-jxr-plugin from 3.3.0 to 3.3.1. Thanks to Gary Gregory.
+o                   Bump maven-surefire-plugin from 3.1.2 to 3.2.1. Thanks to Gary Gregory.
+o                   Bump maven-surefire-report-plugin from 3.1.2 to 3.2.1. Thanks to Gary Gregory.
+o                   Bump maven-checkstyle-plugin from 3.3.0 to 3.3.1. Thanks to Gary Gregory.
+o                   Bump org.codehaus.mojo:javancss-maven-plugin from undefined to 2.1. Thanks to Gary Gregory.
+o                   Bump cyclonedx-maven-plugin from 2.7.9 to 2.7.10. Thanks to Gary Gregory.
+o                   Bump maven-pmd-plugin from 3.21.0 to 3.21.2. Thanks to Gary Gregory.
+o                   Bump maven-javadoc-plugin from 3.6.0 to 3.6.2. Thanks to Gary Gregory.
+o                   Bump JUnit from 5.10.0 to 5.10.1. Thanks to Gary Gregory.
+o                   Bump org.moditect:moditect-maven-plugin from 1.0.0.Final to 1.1.0. Thanks to Gary Gregory.
+o                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.7.3.6 to 4.8.1.0. Thanks to Gary Gregory.
+o                   Bump maven-failsafe-plugin from 3.2.1 to 3.2.2. Thanks to Gary Gregory.
+o                   Bump maven-surefire-plugin from 3.2.1 to 3.2.2. Thanks to Gary Gregory.
+o                   Bump maven-surefire-report-plugin from 3.2.1 to 3.2.2. Thanks to Gary Gregory.
+o                   Bump org.apache:apache from 30 to 31. Thanks to Gary Gregory.
+o                   Bump com.puppycrawl.tools:checkstyle from 10.12.4 to 10.12.5 when on Java 11 and up. Thanks to Gary Gregory.
+o                   Bump org.codehaus.mojo:versions-maven-plugin from 2.16.1 to 2.16.2 #330. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 64 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 64.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+New features:
+o                   Restore building on Java 8 (com.puppycrawl.tools:checkstyle 10.x requires Java 11). Thanks to Gary Gregory.
+o                   Rename profile 'moditect' to 'java-9-up'. Thanks to Gary Gregory.
+o                   Merge profile 'jdk9-compiler' into 'java-9-up' and remove 'jdk9-compiler'. Thanks to Gary Gregory.
+
+Changes:
+o                   Use Checkstyle 9.x on Java less than 11 and Checkstyle 10.x on Java 11 and up. Thanks to Gary Gregory.
+
+Removed:
+o                   Remove 'javasvn' profile. Thanks to Gary Gregory.
+o                   Remove '.svn'-activated profile. Thanks to Gary Gregory.
+o                   Remove 'jdk9-compiler.' profile. Thanks to Gary Gregory.
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 63 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 63.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+New features:
+o                   Add commons.conf.dir property defaulting to src/conf. Thanks to Dependabot.
+
+Changes:
+o                   Bump GitHub actions. Thanks to Dependabot.
+o                   Bump com.github.siom79.japicmp:japicmp-maven-plugin from 0.17.2 to 0.18.1 #302, #313. Thanks to Dependabot, Gary Gregory.
+o                   Bump maven-javadoc-plugin from 3.5.0 to 3.6.0. Thanks to Gary Gregory.
+o                   Bump org.codehaus.mojo:versions-maven-plugin from 2.16.0 to 2.16.1 #309. Thanks to Dependabot.
+o                   Bump com.github.spotbugs:spotbugs-maven-plugin from 4.7.3.5 to 4.7.3.6 #312. Thanks to Dependabot.
+
+Removed:
+o                   Remove obsolete Travis CI profiles. Thanks to Gary Gregory.
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 62 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 62.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+Fixed Bugs:
+o Use addServiceUses when generating JPMS module info. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 61 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 61.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+Fixed Bugs:
+o Always use version.maven-source-plugin 3.2.1 (workaround MSOURCES-143). Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 60 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 60.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+New features:
+o Add SPDX SBOM in the package phase. Thanks to Gary Gregory.
+
+Fixed Bugs:
+o Reuse the parent POM's maven-enforcer-plugin configuration. Thanks to Slawomir Jaranowski.
+o Work around MSOURCES-143 by using version.maven-source-plugin 3.2.1 on Java 8. Thanks to Gary Gregory.
+o Remove property commons.source-plugin.version and reuse the parent POM's version.maven-source-plugin. Thanks to Gary Gregory.
+
+Changes:
+o Bump JUnit from 5.9.3 to 5.10.0. Thanks to Dependabot.
+o Bump maven-assembly-plugin from 3.5.0 to 3.6.0. Thanks to Dependabot.
+o Bump maven-checkstyle-plugin from 3.2.2 to 3.3.0. Thanks to Dependabot.
+o Bump maven-failsafe-plugin from 3.0.0 to 3.1.2. Thanks to Dependabot.
+o Bump maven-surefire-plugin from 3.0.0 to 3.1.2. Thanks to Dependabot.
+o Bump maven-pmd-plugin from 3.20.0 to 3.21.0. Thanks to Dependabot.
+o Bump maven-project-info-reports-plugin from 3.4.3 to 3.4.5. Thanks to Dependabot.
+o Bump maven-source-plugin from 3.2.1 to 3.3.0. Thanks to Dependabot.
+o Bump org.apache.felix:maven-bundle-plugin from 5.1.8 to 5.1.9. Thanks to Dependabot.
+o Bump org.spdx:spdx-maven-plugin from 0.6.5 to 0.7.0. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 59 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 59.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+New features:
+o Add moditect profile for JPMS on Java >= 9. Thanks to Gary Gregory.
+o Add POM property commons.javadoc.javaee8.link. Thanks to Gary Gregory.
+o Add POM property commons.javadoc.javaee9.link. Thanks to Gary Gregory.
+o Add POM property commons.javadoc.javaee9.1.link. Thanks to Gary Gregory.
+o Add POM property commons.javadoc.javaee10.link. Thanks to Gary Gregory.
+o Don't use the Animal Sniffer plugin on Java >=9; use the release flag instead. Thanks to Gary Gregory.
+
+Changes:
+o Bump GitHub actions in .github. Thanks to Dependabot.
+o Bump versions-maven-plugin from 2.15.0 to 2.16.0 #276. Thanks to Dependabot.
+o Bump buildnumber-maven-plugin from 3.1.0 to 3.2.0 #277. Thanks to Dependabot.
+o Bump biz.aQute.bndlib from 6.4.0 to 6.4.1 #279. Thanks to Dependabot.
+o Bump spotbugs-maven-plugin from 4.7.3.4 to 4.7.3.5 #284. Thanks to Dependabot.
+o Bump org:apache:apache (parent POM) from 29 to 30. Thanks to Dependabot.
+o Bump commons-release-plugin from 1.8.0 to 1.8.1. Thanks to Dependabot.
+o Bump commons-build-plugin from 1.12 to 1.13. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 58 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 58.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+New features:
+o Add commons.javadoc20.java.link. Thanks to Gary Gregory.
+
+Changes:
+o Bump cyclonedx-maven-plugin from 2.7.7 to 2.7.9 #266, #272. Thanks to Dependabot.
+o Bump jacoco-maven-plugin from 0.8.9 to 0.8.10 #265. Thanks to Dependabot.
+o Bump junit-bom from 5.9.2 to 5.9.3 #263. Thanks to Dependabot.
+o Bump build-helper-maven-plugin from 3.3.0 to 3.4.0 #270. Thanks to Dependabot.
+o Bump buildnumber-maven-plugin from 3.0.0 to 3.1.0 #271. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 57 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 57.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+Fixed Bugs:
+o Fix cyclonedx-maven-plugin configuration for multi-module projects. Thanks to Hervé Boutemy.
+o Drop non-reproducible Implementation-Build in jar #242. Thanks to Hervé Boutemy.
+o Use Java compiler release flag when compiling with Java >= 9. Thanks to Gary Gregory.
+
+Changes:
+o Bump github/codeql-action from 2.1.37 to 2.1.38 #201. Thanks to Dependabot.
+o Bump cyclonedx-maven-plugin from 2.7.3 to 2.7.7 #195, #220, #253, #262. Thanks to Dependabot.
+o Bump junit-bom from 5.9.1 to 5.9.2 #198. Thanks to Dependabot.
+o Bump maven-pmd-plugin from 3.19.0 to 3.20.0 #206. Thanks to Dependabot.
+o Bump commons.pmd-impl.version from 6.54.0 to 6.55.0 #227. Thanks to Dependabot.
+o Bump maven-failsafe-plugin from 3.0.0-M7 to 3.0.0 #202, #222, #235. Thanks to Dependabot.
+o Bump maven-surefire-plugin from 3.0.0-M8 to 3.0.0 #219, #236. Thanks to Dependabot.
+o Bump maven-surefire-report-plugin from 3.0.0-M7 to 3.0.0 #205, #207, #221, #237. Thanks to Dependabot.
+o Bump maven-checkstyle-plugin from 3.2.0 to 3.2.2 #204, #260. Thanks to Dependabot.
+o Bump maven-project-info-reports-plugin from 3.4.1 to 3.4.3 #203, @262. Thanks to Dependabot.
+o Bump maven-enforcer-plugin from 3.1.0 to 3.3.0 #212, #255. Thanks to Dependabot.
+o Bump spdx-maven-plugin from 0.6.3 to 0.6.5 #213, #259. Thanks to Dependabot.
+o Bump maven-javadoc-plugin from 3.4.1 to 3.5.0 #218. Thanks to Dependabot.
+o Bump versions-maven-plugin from 2.14.2 to 2.15.0 #224. Thanks to Dependabot.
+o Bump maven-assembly-plugin from 3.4.2 to 3.5.0 #226. Thanks to Dependabot.
+o Bump spotbugs-maven-plugin from 4.7.3.0 to 4.7.3.4 #225, #231, #243, #254. Thanks to Dependabot.
+o Bump maven-compiler-plugin from 3.10.1 to 3.11.0 #229. Thanks to Dependabot.
+o Bump japicmp-maven-plugin from 0.17.1 to 0.17.2 #230. Thanks to Dependabot.
+o Bump commons.javadoc.java.link from Java 7 to 8. Thanks to Gary Gregory.
+o Bump minimum Maven version from 3.3.9 to 3.6.3. Thanks to Gary Gregory.
+o Bump jacoco-maven-plugin from 0.8.8 to 0.8.9 #256. Thanks to Dependabot.
+o Bump animal-sniffer-maven-plugin from 1.22 to 1.23 #251. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 56 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 56.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+Fixed Bugs:
+o Add a Privacy link to site.xml.
+
+Changes:
+o Bump apache from 28 to 29 #182. Thanks to Dependabot.
+o Bump versions-maven-plugin from 2.13.0 to 2.14.2 #181, #187, #191. Thanks to Dependabot.
+o Bump wagon-ssh from 3.5.2 to 3.5.3 #190. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 55 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 55.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Maintenance and dependency updates.
+
+Changes in this version include:
+
+Changes:
+o Make CycloneDX work better with multi-module projects. Thanks to Gary Gregory.
+o New interface methods must be default methods to maintain BC. Thanks to Gary Gregory.
+o Add property commons.javadoc19.java.link. Thanks to Gary Gregory.
+o Bump actions/cache from 3.0.8 to 3.0.11 #152, #155, #160. Thanks to Dependabot.
+o Bump actions/checkout from 3.0.2 to 3.1.0 #154. Thanks to Dependabot.
+o Bump actions/setup-java from 3.5.1 to 3.6.0 #164. Thanks to Dependabot.
+o Bump actions/upload-artifact from 3.1.0 to 3.1.1 #165 Thanks to Dependabot.
+o Bump github/codeql-action from 2.1.27 to 2.1.35 #162, #166, #168, #178. Thanks to Dependabot.
+o Bump github/codeql-action from 2.1.23 to 2.1.31 #148, #150, #156, #172. Thanks to Gary Gregory, Dependabot.
+o Bump ossf/scorecard-action from 1.1.2 to 2.0.6 #163. Thanks to Gary Gregory, Dependabot.
+o Bump apache from 27 to 28 #175 Thanks to Dependabot.
+o Bump JUnit from 5.9.0 to 5.9.1. Thanks to Gary Gregory.
+o Bump spdx-maven-plugin from 0.5.5 to 0.6.3. Version 0.6.2 fixes NPE https://github.com/spdx/spdx-maven-plugin/issues/53 #159 Thanks to Gary Gregory, Dependabot.
+o Bump pmd from 6.49.0 to 6.52.0. Thanks to Gary Gregory.
+o Bump Apache Commons BCEL from 6.5.0 to 6.7.0. Thanks to Gary Gregory.
+o Bump cyclonedx-maven-plugin from 2.7.1 to 2.7.3 #157, #173. Thanks to Dependabot.
+o Bump spotbugs-maven-plugin from 4.7.2.0 to 4.7.3.0 #158, #170, #171. Thanks to Dependabot.
+o Bump spotbugs from 4.7.2 to 4.7.3 #161. Thanks to Dependabot.
+o Bump versions-maven-plugin from 2.12.0 to 2.13.0 #167. Thanks to Dependabot.
+o Bump japicmp-maven-plugin from 0.16.0 to 0.17.1 #174. Thanks to Dependabot.
+o Bump biz.aQute.bndlib from 6.3.1 to 6.4.0 #176. Thanks to Dependabot.
+
+
+Historical list of changes: https://commons.apache.org/proper/commons-parent/changes.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/proper/commons-parent/
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 54 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 54.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+SBOMs, drop JDepend, replace FindBugs with SpotBugs, dependency bumps.
+
+Changes in this version include:
+
+New features:
+o Add .vscode/* to RAT excludes.
+o Add property commons.javadoc18.java.link. Thanks to Dependabot.
+o Add JUnit BOM to dependency management.
+o Add CycloneDX SBOM generation #122. Thanks to Steve Springett.
+o Add SPDX SBOM generation. Thanks to Gary Gregory.
+
+Changes:
+o Bump actions/cache from 3 to 3.0.8, #118. Thanks to Gary Gregory, Dependabot.
+o Bump actions/checkout from 3 to 3.0.2. Thanks to Gary Gregory.
+o Bump actions/setup-java from 2 to 3. Thanks to Gary Gregory.
+o Bump apache from 24 to 27 #112, #127. Thanks to Dependabot.
+o Bump build-helper-maven-plugin from 3.2.0 to 3.3.0 #105. Thanks to Dependabot.
+o Bump jacoco-maven-plugin from 0.8.7 to 0.8.8. Thanks to Gary Gregory.
+o Bump spotbugs from 4.5.3 to 4.7.2 #120, #143. Thanks to Gary Gregory, Dependabot.
+o Bump spotbugs-maven-plugin from 4.5.3.0 to 4.7.2.0, #129, #142. Thanks to Gary Gregory, Dependabot.
+o Bump maven-project-info-reports-plugin from 3.2.2 to 3.4.1 #107, #128. Thanks to Dependabot.
+o Bump maven-site-plugin from 3.11.0 to 3.12.1 #108, #132. Fix [WARNING] An issue has occurred with apache-rat-plugin:0.14:rat report, skipping LinkageError org.apache.rat.mp.RatReportMojo.generate(Lorg/codehaus/doxia/sink/Sink;Ljava/util/Locale;)V, Thanks to Dependabot.
+o Bump maven-bundle-plugin from 5.1.4 to 5.1.8, #111, #126, #133. Thanks to Gary Gregory, Dependabot.
+o Bump net.sourceforge.pmd:pmd-* from 6.44.0 to 6.49.0, #138. Thanks to Gary Gregory, Dependabot.
+o Bump maven-jxr-plugin from 3.1.1 to 3.3.0 #110, #136. Thanks to Dependabot.
+o Bump maven-javadoc-plugin from 3.3.2 to 3.4.1 #114. Thanks to Dependabot, Gary Gregory.
+o Bump apache-rat from 0.13 to 0.15. Thanks to Gary Gregory.
+o Bump biz.aQute.bndlib from 6.2.0 to 6.3.1. Thanks to Gary Gregory.
+o Bump maven-pmd-plugin from 3.16.0 to 3.19.0 #141. Thanks to Gary Gregory, Dependabot.
+o Bump maven-enforcer-plugin from 3.0.0 to 3.1.0. Thanks to Gary Gregory.
+o Bump org.apache.maven.wagon:wagon-ssh 3.5.1 to 3.5.2. Thanks to Gary Gregory.
+o Bump maven-assembly-plugin from 3.3.0 to 3.4.2 #123. Thanks to Dependabot, Gary Gregory.
+o Bump Surefire 2.22.2 to 3.0.0-M7. Thanks to Gary Gregory.
+o Bump Failsafe 2.22.2 to 3.0.0-M7. Thanks to Gary Gregory.
+o Bump animal-sniffer-maven-plugin from 1.21 to 1.22. Thanks to Gary Gregory.
+o Bump maven-checkstyle-plugin from 3.1.2 to 3.2.0. Thanks to Gary Gregory.
+o Bump japicmp-maven-plugin from 0.15.7 to 0.16.0 #140. Thanks to Gary Gregory.
+o Bump versions-maven-plugin from 2.11.0 to 2.12.0 #144. Thanks to Dependabot.
+o Bump maven-jar-plugin from 3.2.2 to 3.3.0 #147. Thanks to Dependabot.
+
+Removed:
+o Remove org.codehaus.mojo:jdepend-maven-plugin 2.0; it does not work with current versions of RAT and site plugins. Thanks to Gary Gregory.
+o Remove FindBugs properties; use SpotBugs instead. Thanks to Gary Gregory.
+o Remove Maven Clirr plugin in favor of JApiCmp. Thanks to Gary Gregory.
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.htmlchanges.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 53 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 53
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+WARNING: The Checkstyle version has been updated; there are breaking changes that may require updates to checkstyle.xml files.
+
+Changes in this version include:
+
+New features:
+o Add .asf.yaml to RAT excludes.
+o Add versions-maven-plugin run for this build.
+o Add maven-checkstyle-plugin to pluginManagement.
+o Allow the Maven PMD plugin to override PMD implementation JARs with the property "commons.pmd-impl.version".
+o Add property commons.javadoc16.java.link.
+o Add and use property commons.enforcer-plugin.version.
+o Add SpotBugs to the plugin management section.
+o Add and use property commons.buildnumber-plugin.version.
+o Add property commons.javadoc17.java.link.
+
+Fixed Bugs:
+o Use HTTPS for Javadoc links to Oracle.
+o Use HTTPS for most links to Apache.
+o Rename property biz.aQute.bndlib.version -> commons.biz.aQute.bndlib.version.
+
+Changes:
+o Bump versions-maven-plugin from 2.7 to 2.10.0 #97, #101. Thanks to Dependabot, Gary Gregory.
+o Bump maven-project-info-reports-plugin from 3.1.0 to 3.2.2 #19, #41, #89, #103. Thanks to Dependabot.
+o Bump Jacoco from 0.8.5 to 0.8.7, #42.
+o Bump actions/setup-java from v1.4.0 to v2, #18, #22. Thanks to Dependabot, Gary Gregory.
+o Bump commons-build-plugin 1.11 -> 1.12
+o Bump biz.aQute.bndlib from 5.1.2 to 6.2.0, #23, #31, #64, #76. Thanks to Dependabot.
+o Bump actions/checkout from 2.3.1 to 3, #15, #21, #25, #66, #71, #79. Thanks to Dependabot.
+o Bump com.github.siom79.japicmp:japicmp-maven-plugin 0.14.3 -> 0.15.7, #34, #68, #93. Thanks to Gary Gregory, Depe
+ndabot.
+o Bump org.apache.maven.wagon:wagon-ssh 3.4.0 -> 3.4.3, #32
+o Bump maven-pmd-plugin 3.13.0 -> 3.16.0 #91. Thanks to Gary Gregory, Dependabot.
+o Bump commons.checkstyle-plugin.version 3.1.1 -> 3.1.2.
+o Bump actions/cache from 2 to 3 #29, #38, #44, #102. Thanks to Dependabot.
+o Bump animal-sniffer-maven-plugin from 1.19 to 1.21 #30. Thanks to Dependabot, Gary Gregory.
+o Bump com.puppycrawl.tools:checkstyle from 8.40 to 9.0.2 #33, #45, #48, #54, #55, #38, #77. Thanks to Dependabot,
+Gary Gregory.
+o Bump maven-bundle-plugin from 5.1.1 to 5.1.4 #35, #82, #87. Thanks to Dependabot.
+o Bump maven-jxr-plugin from 3.0.0 to 3.1.1 #39. Thanks to Dependabot.
+o Bump maven-javadoc-plugin from 3.2.0 to 3.3.2 #43, #59, #96. Thanks to Dependabot.
+o Bump commons.pmd-impl.version from 6.29.0 to 6.44.0 #46, #47, #53, #57, #62, #80, #90, #99. Thanks to Dependabot,
+ Gary Gregory.
+o Bump spotbugs-maven-plugin from 4.0.4 to 4.5.3.0 #50, #60, #83, #100. Thanks to Dependabot.
+o Bump spotbugs from 4.0.6 to 4.5.3.
+o Bump maven-enforcer-plugin from 3.0.0-M3 to 3.0.0 #52. Thanks to Dependabot.
+o Bump buildnumber-maven-plugin from 1.4 to 3.0.0 #81. Thanks to Dependabot.
+o Bump maven-site-plugin from 3.9.1 to 3.11.0 #84, #98. Thanks to Dependabot.
+o Bump wagon-ssh from 3.4.3 to 3.5.1 #85. Thanks to Dependabot.
+o Bump checkstyle from 9.2 to 9.3 #86. Thanks to Dependabot, Gary Gregory.
+o Bump maven-compiler-plugin from 3.8.1 to 3.10.1 #88. Thanks to Dependabot, Gary Gregory.
+o Bump maven-jar-plugin from 3.2.0 to 3.2.2 #92. Thanks to Dependabot.
+o Bump commons-release-plugin from 1.7 to 1.8.0. Thanks to Gary Gregory.
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.htmlchanges.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 52 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 52.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Add support for Java 15.
+
+Changes in this version include:
+
+New features:
+o Align the Javadoc version with the Java override profile.
+
+Changes:
+o Update maven-site-plugin version 3.8.2 -> 3.9.1.
+o Update biz.aQute.bndlib version 5.1.0 -> 5.1.2, Java 15 support.
+o Update maven-bundle-plugin from 4.2.1 to 5.1.1, Java 15 support.
+o Update animal-sniffer-maven-plugin from 1.18 to 1.19.
+o Update build-helper-maven-plugin from 3.1.0 to 3.2.0.
+o Update commons.checkstyle-plugin.version from 3.1.0 to 3.1.1.
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.htmlchanges.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+Have fun!
+-Apache Commons Parent team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 51 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 51.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Fix incompatibility issues with Java 7.
+Add support for Java 13.
+Update various plugin versions.
+
+Changes in this version include:
+
+New features:
+o  Allow override of changes.announcementFile/announcementDirectory
+
+Fixed Bugs:
+o  Allow Java7 builds: commons.animal-sniffer.version=1.17; biz.aQute.bndlib.version=3.5.0
+o  PR#5: Change <docEncoding> to <docencoding> for the Maven Javadoc plugin.
+
+Changes:
+o  JApiCmp 0.14.1 -> 0.14.3.
+o  maven-enforcer-plugin 3.0.0-M2 -> 3.0.0-M3.
+o  maven-source-plugin 3.2.0 -> 3.2.1.
+o  commons.spotbugs.version 3.1.6 -> 3.1.12.2.
+o  org.apache:apache 21 -> 23.
+o  maven-javadoc-plugin 3.1.1 -> 3.2.0.
+o  commons.pmd.version 3.12.0 -> 3.13.0.
+o  Fix https://github.com/bndtools/bnd/issues/3903 seen with Commons CSV.
+o  commons.project-info.version 3.0.0 -> 3.1.0
+o  Add support for Java 13
+o  Support NOTICE and LICENSE alongside .txt versions
+o  commons.wagon-ssh.version 3.0.0 -> 3.1.0
+o  biz.aQute.bndlib.version 5.0.1 => 5.1.0
+o  bcel version 6.4.1 => 6.5.0
+o  Maven prerequisite 3.0.5 => 3.5.0
+o  commons.build-helper.version 3.0.0 => 3.1.0
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.htmlchanges.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 50 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 50.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Notes on site generation in 50
+------------------------------
+
+This release updates commons-skin, which is used by projects to render the site using a
+'Commons' style. It restores the correct copyright notice to the footer of site pages.
+The new skin allows a project to add custom XHTML to the <head> tag of its site
+descriptor (site.xml).
+
+
+Changes in this version include:
+
+Changes:
+o site.xml: Removed custom head element. PrettyPrint functionality is loaded by commons-skin-4.2.
+o site.xml: commons-skin 4.1 -> 4.2
+o site.xml: Removed CDATA tag around the custom footer element
+o commons.wagon-ssh.version 3.3.3 -> 3.3.4
+o commons.assembly-plugin.version 3.1.1 -> 3.2.0
+o commons.source-plugin.version 3.1.0 -> 3.2.0
+o commons.jar-plugin.version 3.1.2 -> 3.2.0
+o jacoco-maven-plugin 0.8.4 -> 0.8.5
+o Move japicmp reporting section to the profile for opt-in behavior. Remove japicmp.skip flag used to skip the report.
+o Disable jacoco non-aggregate reports.
+o Update site build from Apache Commons BCEL 6.3.1 to 6.4.1.
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.htmlchanges.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+Have fun!
+-Apache Commons Parent team
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 49 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 49.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Changes in this version include:
+
+New features:
+o Add commons.pmd.version
+o Add commons.checkstyle-plugin.version
+o Add property commons.release.4.desc (see Apache Commons Pool).
+o Add property commons.release.4.binary.suffix (see Apache Commons Pool).
+
+Fixed Bugs:
+o Downgrade the Felix plugin to work on Java 7.
+o commons.scmPubUrl was not built properly, for example, using 'pool' instead of 'commons-pool'.
+
+Changes:
+o maven-site-plugin 3.7.1 -> 3.8.2
+o commons.felix.version=maven-bundle-plugin 4.2.0 -> 4.2.1
+o commons-build-plugin 1.10 -> 1.11
+o Update maven-project-info-reports-plugin's Apache Commons BCEL from 6.3 to 6.3.1.
+o japicmp-maven-plugin 0.13.0 -> 0.13.1
+o maven-bundle-plugin 4.1.0 -> 4.2.0
+o japicmp-maven-plugin 0.13.1 -> 0.14.0
+o japicmp-maven-plugin should not break builds on source-incompatible changes by default.
+o commons.compiler.version 3.8.0 ->3.8.1.
+o Add properties commons.javadoc6.java.link through commons.javadoc12.java.link
+o Add properties commons.javadoc.javaee5.link through commons.javadoc.javaee7.link
+o Maven Surefire and Failsafe plugins 2.22.1 -> 2.22.2
+o commons.jar-plugin.version 3.1.1 -> 3.1.2
+o Add profile java-1.12
+o maven-source-plugin 3.0.1 -> 3.1.0
+o japicmp-maven-plugin 0.14.0 -> 0.14.1
+o commons.wagon-ssh.version 3.3.2 -> 3.3.3
+o commons.javadoc.version 3.1.0 -> 3.1.1
+o Add missing source config for Javadoc plugin.
+o Adding Java 8 default methods should not break binary compatibility.
+o Set Javadoc source option to Maven compiler source setting.
+o jacoco-maven-plugin 0.8.3 -> 0.8.4.
+o commons-release-plugin 1.6 -> 1.7.
+o animal-sniffer-maven-plugin 1.17 -> 1.18.
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.htmlchanges.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 48 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the commons-parent-48 release!
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Changes in this version include:
+
+
+Fixed Bugs:
+o Revert the reversion of the change to commons.scmPubUrl in Parent 47; use commons.packageId for OSGi.
+o Revert the change to commons.scmPubUrl in Parent 47.  Issue: COMMONSSITE-124.
+o Re-enabled japicmp and introduced the japicmp.skip property that
+                controls whether japicmp reports are run. It is disabled by
+                default and enabled via a special profile enabled by the
+                presence of the file src/site/resources/profile.japicmp
+                - org.apache.felix:maven-bundle-plugin 3.5.0 -> 3.5.1
+
+Changes:
+o Run "apache-rat:check" as part of "mvn validate"
+o commons.build-plugin.version: 1.9 -> 1.10
+o commons.release-plugin.version: 1.5 -> 1.6
+o commons.spotbugs.version: 3.1.3 -> 3.1.6
+o japicmp-maven-plugin: 0.12.0 -> 0.13.0
+o Update parent from org.apache:apache 19 to 20.
+o maven-compiler-plugin 3.7.0 -> 3.8.0
+o org.apache.felix:maven-bundle-plugin 3.5.0 -> 3.5.1
+o org.jacoco:jacoco-maven-plugin 0.8.1 -> 0.8.3 (Java 11)
+o org.apache.maven.wagon:wagon-ssh 3.1.0 -> 3.2.0
+o maven-surefire-plugin 2.22.0 -> 2.22.1
+o maven-surefire-report-plugin 2.22.0 -> 2.22.1
+o maven-failsafe-plugin 2.22.0 -> 2.22.1
+o versions-maven-plugin 2.5 -> 2.7
+o org.apache.felix:maven-bundle-plugin 3.5.1 -> 4.1.0
+o maven-jxr-plugin 2.5 -> 3.0.0
+o org.apache.rat:apache-rat-plugin 0.12 -> 0.13
+o commons.wagon-ssh.version 3.2.0 -> 3.3.1
+o maven-assembly-plugin 3.1.0 -> 3.1.1
+o commons.jar-plugin.version 3.1.0 -> 3.1.1
+o commons.animal-sniffer.version 1.16 -> 1.17
+o org.apache.bcel:bcel 6.2 -> 6.3
+o commons-release-plugin 1.4 -> 1.5
+o org.apache.maven.wagon:wagon-ssh 3.3.1 -> 3.3.2
+o org.apache.maven.plugins:maven-javadoc-plugin 3.0.1 -> 3.1.0
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 47 Release Notes
+--------------------------------------
+
+
+The Apache Commons Parent team is pleased to announce the commons-parent-47 release!
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Changes in this version include:
+
+New features:
+o New properties: commons.distSvnStagingUrl, commons.releaseManagerName, commons.releaseManagerKey
+
+
+Changes:
+o Set the version of Apache Commons BCEL used by maven-project-info-reports-plugin to avoid
+                "org.apache.bcel.classfile.ClassFormatException: Invalid byte tag in constant pool: 19"
+o Allows JApiCmp's ignoreMissingClasses parameter to be easily overridden with the property commons.japicmp.ignoreMissingClasses.
+o japicmp-maven-plugin 0.11.1 -> 0.12.0
+o maven-javadoc-plugin 3.0.0 -> 3.0.1 (Java 10 compatibility)
+o maven-site-plugin 3.7.0 -> 3.7.1.
+o org.apache.maven.wagon:wagon-ssh 3.0.0 -> 3.1.0
+o maven-surefire-report-plugin 2.21.0 -> 2.22.0
+o maven-enforcer-plugin 3.0.0-M1 -> 3.0.0-M2
+o commons-release-plugin 1.2 -> 1.3
+o commons-build-plugin 1.8 -> 1.9
+o maven-surefire-plugin 2.21.0 -> 2.22.0
+o maven-project-info-reports-plugin 2.9 -> 3.0.0
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 46 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the commons-parent-46 release!
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Updates plugins and generally requires Java 7.
+
+Plugin updates
+
+Notes on japicmp usage in 46
+----------------------------
+For japicmp to work when running 'mvn site', we must first run package
+because japicmp needs a built artifact to which to compare the previous
+version. Thus, we run 'mvn package site' to get an appropriate japicmp
+report. During the project build, we see the following warning and
+stack trace during site generation:
+
+[debug] No packaging support defined, no filtering
+[info] Skipping execution because packaging of this module is 'pom'.
+[debug] Searching for versions in versionRange: (,46)
+[info] Unable to find a previous version of the project in the repository.
+[warn] No new version specified and file '/..../commons-parent/pom.xml' of artifact could not be opened as jar archive: error in opening zip file
+
+java.util.zip.ZipException: error in opening zip file
+        at java.util.zip.ZipFile.open(Native Method)
+        at java.util.zip.ZipFile.<init>(ZipFile.java:225)
+        at java.util.zip.ZipFile.<init>(ZipFile.java:155)
+        at java.util.jar.JarFile.<init>(JarFile.java:166)
+        at java.util.jar.JarFile.<init>(JarFile.java:130)
+        at japicmp.maven.JApiCmpMojo.populateArchivesListsFromParameters(JApiCmpMojo.java:345)
+        at japicmp.maven.JApiCmpMojo.getOptions(JApiCmpMojo.java:708)
+        at japicmp.maven.JApiCmpReport.getOptions(JApiCmpReport.java:108)
+        at japicmp.maven.JApiCmpReport.getDescription(JApiCmpReport.java:127)
+        at org.apache.maven.plugins.site.render.CategorySummaryDocumentRenderer.renderDocument(CategorySummaryDocumentRenderer.java:155)
+
+
+Changes in this version include:
+
+New features:
+o Add java-1.10 profile
+o Add java-1.11 profile
+
+
+Changes:
+o japicmp-maven-plugin 0.11.0 -> 0.11.1
+o maven-surefire-report-plugin 2.20.1 -> 2.21.0
+o jacoco-maven-plugin 0.8.0 -> 0.8.1
+o commons-build-plugin 1.7 -> 1.8
+o commons-release-plugin 1.1 -> 1.2
+o japicmp-maven-plugin: oldVersionPattern=\d+\.\d+\.\d*
+o maven-assembly-plugin: 3.0.0 -> 3.1.0
+
+Removed:
+o The prerequisites tag should only be used for maven-plugins; use maven-enforcer-plugin instead.
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 45 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the commons-parent-45 release!
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Updates plugins and generally requires Java 7.
+
+
+Changes in this version include:
+
+
+Changes:
+o Rearranging plugin order in -Prelease, removing commons-release-plugin from build>pluginManagement
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 44 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 44.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+Updates plugins and generally requires Java 7.
+
+Notes on Building version 44.
+-----------------------------
+When building, an issue with japicmp causes an erroneous stack trace
+without causing the build to fail. Specifically, we see:
+
+[warn] No new version specified and file './commons-parent/pom.xml' of artifact could not be opened as
+      jar archive: error in opening zip file
+java.util.zip.ZipException: error in opening zip file
+
+This is mainly caused by an error in
+japicmp.maven.JApiCmpMojo.populateArchivesListsFromParameters(JApiCmpMojo.java:341).
+
+We have asked for this to be addressed in the GitHub issue: https://github.com/siom79/japicmp/issues/195
+
+Changes in this version include:
+--------------------------------
+New features:
+o New profile module-name to add 'Automatic-Module-Name' entry to the manifest
+o COMMONSSITE-105: Add commons-release-plugin version 1.1
+o COMMONSSITE-106: Add spotbugs-maven-plugin version 3.1.3
+
+
+Changes:
+o felix:maven-bundle-plugin 3.4.0 -> 3.5.0.
+o Always build the -test.jar, -sources.jar, and -test-sources.jar artifacts.
+o Set the maven-enforcer-plugin version to 3.0.0-M1 and update the Maven requirement from 3.0.0 to 3.0.5 (the latest 3.0.x).
+o jacoco-maven-plugin 0.7.9 -> 0.8.0.
+o Fix japicmp config: add to reporting section and define ignoreMissingNewVersion explicitly
+o org.apache:apache 18 -> 19
+o maven-surefire-plugin 2.20.1 -> 2.21.0
+o maven-failsafe-plugin 2.20.1 -> 2.21.0
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------
+
+Apache Commons Parent 43 Release Notes
+--------------------------------------
+
+The Apache Commons Parent team is pleased to announce the release of Apache Commons Parent 43.
+
+The Apache Commons Parent POM provides common settings for all Apache Commons components.
+
+TBD
+
+Changes in this version include:
+
+Changes:
+o site.xml: commons-skin 4.1 -> 4.2
+o site.xml: Removed CDATA tag around the custom footer element
+o commons.wagon-ssh.version 3.3.3 -> 3.3.4
+o commons.assembly-plugin.version 3.1.1 -> 3.2.0
+o commons.source-plugin.version 3.1.0 -> 3.2.0
+o commons.jar-plugin.version 3.1.2 -> 3.2.0
+o jacoco-maven-plugin 0.8.4 -> 0.8.5
+o Move japicmp reporting section to the profile for opt-in behavior. Remove japicmp.skip flag used to skip the report.
+o Disable jacoco non-aggregate reports.
+o Update site build from Apache Commons BCEL 6.3.1 to 6.4.1.
+
+
+Historical list of changes: https://commons.apache.org/commons-parent-pom.htmlchanges.html
+
+For complete information on Apache Commons Parent, including instructions on how to submit bug reports,
+patches, or suggestions for improvement, see the Apache Commons Parent website:
+
+https://commons.apache.org/commons-parent-pom.html
+
+-----------------------------------------------------------------------------

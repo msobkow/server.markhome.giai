@@ -10,7 +10,6 @@
 
 	<modules>
 		<module>giai-core</module>
-		<!--module>giai-ycf</module-->
 	</modules>
 
 	<properties>

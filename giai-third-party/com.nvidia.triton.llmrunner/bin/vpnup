@@ -1,6 +1,0 @@
-#!/bin/bash
-sudo wg-quick up wg0
-sleep 1
-rm -f /etc/resolv.conf
-cp /home/msobkow/bin/resolv.conf-vpn /etc/resolv.conf
-chmod 444 /etc/resolv.conf

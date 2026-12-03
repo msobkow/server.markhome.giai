@@ -1,9 +1,0 @@
-#!/bin/bash
-. $HOME/bin/backupinit
-export container=`docker ps | grep anythingllm | cut -f 1 --delim " "`
-if [ "${container}" != "" ]; then
-	echo "AnythingLLM docker container is running"
-	docker ps | grep anythingllm
-else
-	echo "docker container for AnythingLLM is not running."
-fi

@@ -1,6 +1,0 @@
-#!/bin/bash
-. $HOME/bin/backupinit
-$HOME/bin/statuszonos
-#$HOME/bin/statusanythingllm # done by statusollama
-$HOME/bin/statusollama
-$HOME/bin/statusdockeremailserver

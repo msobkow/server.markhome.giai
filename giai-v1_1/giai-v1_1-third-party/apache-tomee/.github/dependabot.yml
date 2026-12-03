@@ -1,0 +1,164 @@
+#
+#  Licensed to the Apache Software Foundation (ASF) under one or more
+#  contributor license agreements.  See the NOTICE file distributed with
+#  this work for additional information regarding copyright ownership.
+#  The ASF licenses this file to You under the Apache License, Version 2.0
+#  (the "License"); you may not use this file except in compliance with
+#  the License.  You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+#
+version: 2
+updates:
+
+  - package-ecosystem: maven
+    directory: "/"
+    exclude-paths:
+      - "boms/**"
+      - "examples/**"
+    target-branch: "main"
+    schedule:
+      interval: monthly
+      time: '04:00'
+    open-pull-requests-limit: 10
+    ignore:
+        # Ignore JavaFX - needed in a specific version by TCKs
+      - dependency-name: "org.openjfx:*"
+        # Ignore MicroProfile Implementation Updates - need to be carefully reviewed to align with target MP spec version
+      - dependency-name: "io.smallrye:*"
+      - dependency-name: "io.smallrye.*:*"
+        # Ignore MicroMeter Implementation Updates - need to be carefully reviewed to align with target MP spec version
+      - dependency-name: "io.micrometer:*"
+      - dependency-name: "io.opentelemetry:*"
+      - dependency-name: "io.opentracing:*"
+        # Ignore Santuario XML Security - need to be aligned with CXF
+      - dependency-name: "org.apache.santuario:*"
+        # Ignore Woodstox - need to be aligned with CXF
+      - dependency-name: "com.fasterxml.woodstox:*"
+        # Ignore OpenSAML - need to be aligned with CXF
+      - dependency-name: "org.opensaml:*"
+        # Ignore Spec Updates
+      - dependency-name: "jakarta.*:*"
+        # Ignore Spec Updates
+      - dependency-name: "org.eclipse.microprofile:*"
+      - dependency-name: "org.eclipse.microprofile.*:*"
+        # Ignore Glassfish (required version for TCKs)
+      - dependency-name: "org.glassfish.*:*"
+        # Ignore WebJars from Examples
+      - dependency-name: "org.webjars:*"
+        # Ignore HTNML Unit from Examples
+      - dependency-name: "org.htmlunit:*"
+
+        # Ignore implementations for newer specs
+      - dependency-name: "org.apache.myfaces.core:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.glassfish:jakarta.faces"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.apache.tomcat:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.apache.cxf:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.apache.activemq:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+
+        # Ignore Maven 4 only plugin releases - the build runs on Maven 3
+      - dependency-name: "org.apache.maven.plugins:*"
+        versions:
+          - ">= 4.0.0-alpha-1"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "daily"
+
+  - package-ecosystem: maven
+    directory: "/"
+    exclude-paths:
+      - "boms"
+      - "examples"
+    schedule:
+      interval: monthly
+      time: '04:00'
+    open-pull-requests-limit: 10
+    target-branch: "tomee-10.x"
+    commit-message:
+      prefix: "[tomee-10.x]"
+    ignore:
+      # Ignore JavaFX - needed in a specific version by TCKs
+      - dependency-name: "org.openjfx:*"
+        # Ignore MicroProfile Implementation Updates - need to be carefully reviewed to align with target MP spec version
+      - dependency-name: "io.smallrye:*"
+      - dependency-name: "io.smallrye.*:*"
+        # Ignore MicroMeter Implementation Updates - need to be carefully reviewed to align with target MP spec version
+      - dependency-name: "io.micrometer:*"
+      - dependency-name: "io.opentelemetry:*"
+      - dependency-name: "io.opentracing:*"
+        # Ignore Santuario XML Security - need to be aligned with CXF
+      - dependency-name: "org.apache.santuario:*"
+        # Ignore Woodstox - need to be aligned with CXF
+      - dependency-name: "com.fasterxml.woodstox:*"
+        # Ignore OpenSAML - need to be aligned with CXF
+      - dependency-name: "org.opensaml:*"
+        # Ignore Spec Updates
+      - dependency-name: "jakarta.*:*"
+        # Ignore Spec Updates
+      - dependency-name: "org.eclipse.microprofile:*"
+      - dependency-name: "org.eclipse.microprofile.*:*"
+        # Ignore Glassfish (required version for TCKs)
+      - dependency-name: "org.glassfish.*:*"
+        # Ignore WebJars from Examples
+      - dependency-name: "org.webjars:*"
+        # Ignore HTNML Unit from Examples
+      - dependency-name: "org.htmlunit:*"
+
+        # Ignore implementations for newer specs
+      - dependency-name: "org.apache.myfaces.core:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.glassfish:jakarta.faces"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.apache.tomcat:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.apache.cxf:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "org.apache.activemq:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+
+        # Ignore Maven 4 only plugin releases - the build runs on Maven 3
+      - dependency-name: "org.apache.maven.plugins:*"
+        versions:
+          - ">= 4.0.0-alpha-1"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "tomee-10.x"
+    commit-message:
+      prefix: "[tomee-10.x]"
+    schedule:
+      interval: "daily"

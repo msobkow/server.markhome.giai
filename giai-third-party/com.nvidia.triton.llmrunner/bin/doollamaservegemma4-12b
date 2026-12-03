@@ -1,2 +1,0 @@
-#!/bin/bash
-llama serve --reasoning-preserve --parallel 2 -c 128000 --jinja -hf unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL

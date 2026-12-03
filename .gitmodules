@@ -1,3 +1,51 @@
 [submodule "giai-core"]
 	path = giai-core
 	url = git@github.com:msobkow/server.markhome.giai.giai-core.git
+[submodule "giai-third-party/teavm-site"]
+	path = giai-third-party/teavm-site
+	url = git@github.com:konsoletyper/teavm-site.git
+[submodule "giai-third-party/teavm"]
+	path = giai-third-party/teavm
+	url = git@github.com:konsoletyper/teavm.git
+[submodule "giai-third-party/apache-jena"]
+	path = giai-third-party/apache-jena
+	url = git@github.com:apache/jena.git
+[submodule "giai-third-party/apache-maven"]
+	path = giai-third-party/apache-maven
+	url = git@github.com:apache/maven.git
+[submodule "giai-third-party/apache-tomcat"]
+	path = giai-third-party/apache-tomcat
+	url = git@github.com:apache/tomcat.git
+[submodule "giai-third-party/apache-solr"]
+	path = giai-third-party/apache-solr
+	url = git@github.com:apache/solr.git
+[submodule "giai-third-party/apache-cassandra"]
+	path = giai-third-party/apache-cassandra
+	url = git@github.com:apache/cassandra.git
+[submodule "giai-third-party/apache-lucene"]
+	path = giai-third-party/apache-lucene
+	url = git@github.com:apache/lucene.git
+[submodule "giai-third-party/apache-commons-lang"]
+	path = giai-third-party/apache-commons-lang
+	url = git@github.com:apache/commons-lang.git
+[submodule "giai-third-party/apache-tomee"]
+	path = giai-third-party/apache-tomee
+	url = git@github.com:apache/tomee.git
+[submodule "giai-third-party/eclipse-oct"]
+	path = giai-third-party/eclipse-oct
+	url = git@github.com:eclipse-oct/open-collaboration-tools.git
+[submodule "giai-third-party/jakartaee11-starter-boilerplate"]
+	path = giai-third-party/jakartaee11-starter-boilerplate
+	url = git@github.com:hantsy/jakartaee11-starter-boilerplate.git
+[submodule "giai-third-party/jakarta3311-archetype-jdk21"]
+	path = giai-third-party/jakarta3311-archetype-jdk21
+	url = git@github.com:juneau001/jakartaee11_archetype_jdk21.git
+[submodule "giai-third-party/apache-commons-parent"]
+	path = giai-third-party/apache-commons-parent
+	url = git@github.com:apache/commons-parent.git
+[submodule "giai-v1_1/giai-v1_1-third-party/jakartaee11-archetype-jdk21"]
+	path = giai-v1_1/giai-v1_1-third-party/jakartaee11-archetype-jdk21
+	url = git@github.com:juneau001/jakartaee11_archetype_jdk21.git
+[submodule "giai-v1_1/giai-v1_1-third-party/nvidia-triton-inference-server"]
+	path = giai-v1_1/giai-v1_1-third-party/nvidia-triton-inference-server
+	url = git@github.com:triton-inference-server/server.git

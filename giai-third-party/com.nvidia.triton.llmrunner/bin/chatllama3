@@ -1,2 +1,0 @@
-#!/bin/bash
-ollama run llama3:8b

@@ -1,8 +1,0 @@
-#!/bin/bash
-. $HOME/bin/backupinit
-$HOME/bin/dostartdockeremailserver
-sudo systemctl daemon-reload
-sudo systemctl restart ollama
-sleep 3
-echo "### Ollama Processes ###"
-ps -ef | grep ollama | grep -v grep | grep -v bash | tail -10
