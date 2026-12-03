@@ -9,9 +9,9 @@
 
   <groupId>server.markhome.giai.v1_1</groupId>
   <artifactId>server.markhome.giai.v1_1.internet.internetjpatest</artifactId>
-  <version>1.1.42-alpha21-202612070000</version>
+  <version>1.1.42-alpha22-202612070000</version>
   <name>server.markhome.giai.v1_1.internet.internetjpatest</name>
-  <description>giai 1.1.42-alpha21-202612030100-1.1.42-alpha21-202612030000 InterNet InterNet - JPA Test program to make sure database instantiates</description>
+  <description>giai 1.1.42-alpha22-202612030100-1.1.42-alpha22-202612030000 InterNet InterNet - JPA Test program to make sure database instantiates</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -36,12 +36,12 @@
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf</artifactId>
-      <version>1.1.42-alpha21-202612070000</version>
+      <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf.dbutil</artifactId>
-      <version>1.1.42-alpha21-202612070000</version>
+      <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>ch.qos.logback</groupId>
@@ -100,42 +100,42 @@
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetpub</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secureprot</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetprot</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secure</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internet</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.securejpa</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetjpa</artifactId>
-        <version>1.1.42-alpha21-202612070000</version>
+        <version>1.1.42-alpha22-202612070000</version>
     </dependency>
   </dependencies>
 

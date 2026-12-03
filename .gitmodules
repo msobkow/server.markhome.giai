@@ -1,0 +1,3 @@
+[submodule "giai-core"]
+	path = giai-core
+	url = git@github.com:msobkow/server.markhome.giai.giai-core.git
