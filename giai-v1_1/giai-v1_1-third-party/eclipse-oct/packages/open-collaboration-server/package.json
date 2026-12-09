@@ -39,7 +39,7 @@
     "express": "~5.1.0",
     "inversify": "~6.2.2",
     "jose": "~6.0.10",
-    "nanoid": "~5.1.5",
+    "nanoid": "~5.1.16",
     "open-collaboration-protocol": "~0.3.1",
     "passport": "~0.7.0",
     "passport-github": "~1.1.0",
