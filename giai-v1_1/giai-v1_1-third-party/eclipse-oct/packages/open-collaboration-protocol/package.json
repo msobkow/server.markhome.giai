@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "base64-js": "~1.5.1",
-    "fflate": "~0.8.2",
+    "fflate": "~0.8.4",
     "msgpackr": "~1.11.2",
     "semver": "~7.7.1",
     "socket.io-client": "~4.8.1"
