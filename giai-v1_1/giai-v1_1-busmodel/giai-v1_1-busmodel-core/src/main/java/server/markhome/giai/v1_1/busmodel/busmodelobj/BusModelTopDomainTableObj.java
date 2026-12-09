@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public class BusModelTopDomainTableObj
@@ -606,28 +608,28 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public IInterNetTopDomainObj readTopDomainByIdIdx( ICFKeyHash256 Id )
+	public IInterNetTopDomainObj readTopDomainByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readTopDomainByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IInterNetTopDomainObj readTopDomainByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IInterNetTopDomainObj readTopDomainByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IInterNetTopDomainObj obj = readTopDomain( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IInterNetTopDomainObj> readTopDomainByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetTopDomainObj> readTopDomainByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readTopDomainByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetTopDomainObj> readTopDomainByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IInterNetTopDomainObj> readTopDomainByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTopDomainByTenantIdx";
@@ -713,14 +715,14 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public List<IInterNetTopDomainObj> readTopDomainByTldIdx( ICFKeyHash256 TldId )
+	public List<IInterNetTopDomainObj> readTopDomainByTldIdx( ICFKeyHash384 TldId )
 	{
 		return( readTopDomainByTldIdx( TldId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetTopDomainObj> readTopDomainByTldIdx( ICFKeyHash256 TldId,
+	public List<IInterNetTopDomainObj> readTopDomainByTldIdx( ICFKeyHash384 TldId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTopDomainByTldIdx";
@@ -806,7 +808,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public IInterNetTopDomainObj readTopDomainByNameIdx( ICFKeyHash256 TldId,
+	public IInterNetTopDomainObj readTopDomainByNameIdx( ICFKeyHash384 TldId,
 		String Name )
 	{
 		return( readTopDomainByNameIdx( TldId,
@@ -815,7 +817,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public IInterNetTopDomainObj readTopDomainByNameIdx( ICFKeyHash256 TldId,
+	public IInterNetTopDomainObj readTopDomainByNameIdx( ICFKeyHash384 TldId,
 		String Name, boolean forceRead )
 	{
 		if( indexByNameIdx == null ) {
@@ -844,7 +846,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public IInterNetTopDomainObj readCachedTopDomainByIdIdx( ICFKeyHash256 Id )
+	public IInterNetTopDomainObj readCachedTopDomainByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTopDomainObj obj = null;
 		obj = readCachedTopDomain( Id );
@@ -852,7 +854,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public List<IInterNetTopDomainObj> readCachedTopDomainByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetTopDomainObj> readCachedTopDomainByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedTopDomainByTenantIdx";
 		IInterNetTopDomainByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopDomain().newByTenantIdxKey();
@@ -929,7 +931,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public List<IInterNetTopDomainObj> readCachedTopDomainByTldIdx( ICFKeyHash256 TldId )
+	public List<IInterNetTopDomainObj> readCachedTopDomainByTldIdx( ICFKeyHash384 TldId )
 	{
 		final String S_ProcName = "readCachedTopDomainByTldIdx";
 		IInterNetTopDomainByTldIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopDomain().newByTldIdxKey();
@@ -1006,7 +1008,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public IInterNetTopDomainObj readCachedTopDomainByNameIdx( ICFKeyHash256 TldId,
+	public IInterNetTopDomainObj readCachedTopDomainByNameIdx( ICFKeyHash384 TldId,
 		String Name )
 	{
 		IInterNetTopDomainObj obj = null;
@@ -1044,7 +1046,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deepDisposeTopDomainByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeTopDomainByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTopDomainObj obj = readCachedTopDomainByIdIdx( Id );
 		if( obj != null ) {
@@ -1053,7 +1055,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deepDisposeTopDomainByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeTopDomainByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeTopDomainByTenantIdx";
 		IInterNetTopDomainObj obj;
@@ -1070,7 +1072,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deepDisposeTopDomainByTldIdx( ICFKeyHash256 TldId )
+	public void deepDisposeTopDomainByTldIdx( ICFKeyHash384 TldId )
 	{
 		final String S_ProcName = "deepDisposeTopDomainByTldIdx";
 		IInterNetTopDomainObj obj;
@@ -1087,7 +1089,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deepDisposeTopDomainByNameIdx( ICFKeyHash256 TldId,
+	public void deepDisposeTopDomainByNameIdx( ICFKeyHash384 TldId,
 		String Name )
 	{
 		IInterNetTopDomainObj obj = readCachedTopDomainByNameIdx( TldId,
@@ -1116,7 +1118,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deleteTopDomainByIdIdx( ICFKeyHash256 Id )
+	public void deleteTopDomainByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTopDomainObj obj = readTopDomain(Id);
 		if( obj != null ) {
@@ -1146,7 +1148,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deleteTopDomainByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteTopDomainByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IInterNetTopDomainByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopDomain().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1180,7 +1182,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deleteTopDomainByTldIdx( ICFKeyHash256 TldId )
+	public void deleteTopDomainByTldIdx( ICFKeyHash384 TldId )
 	{
 		IInterNetTopDomainByTldIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopDomain().newByTldIdxKey();
 		key.setRequiredTldId( TldId );
@@ -1214,7 +1216,7 @@ public class BusModelTopDomainTableObj
 	}
 
 	@Override
-	public void deleteTopDomainByNameIdx( ICFKeyHash256 TldId,
+	public void deleteTopDomainByNameIdx( ICFKeyHash384 TldId,
 		String Name )
 	{
 		if( indexByNameIdx == null ) {

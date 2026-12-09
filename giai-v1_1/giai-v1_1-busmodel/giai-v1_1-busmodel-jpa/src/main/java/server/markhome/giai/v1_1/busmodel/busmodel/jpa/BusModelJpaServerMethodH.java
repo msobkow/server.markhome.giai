@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaServerMethodH provides history objects matching the BusModelServerMethod change history.
@@ -102,13 +104,13 @@ public class BusModelJpaServerMethodH extends BusModelJpaScopeH
     implements IBusModelServerMethodH
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 	@Column( name="short_name", nullable=true, length=16 )
@@ -136,8 +138,8 @@ public class BusModelJpaServerMethodH extends BusModelJpaScopeH
 
     public BusModelJpaServerMethodH() {
             super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubServerMethod.TABLEID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubServerMethod.TABLEID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubServerMethod.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
@@ -158,11 +160,11 @@ public class BusModelJpaServerMethodH extends BusModelJpaScopeH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -173,11 +175,11 @@ public class BusModelJpaServerMethodH extends BusModelJpaScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 

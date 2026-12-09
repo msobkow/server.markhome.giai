@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -212,7 +215,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByTenantIdx";
 		IBusModelScope buffList[] = schema.getTableScope().readDerivedByTenantIdx( Authorization,
@@ -235,7 +238,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readDerivedByUNameIdx";
@@ -255,7 +258,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readDerivedByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId )
+		ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readDerivedByMethTableIdx";
 		IBusModelServerMethod buffList[] = schema.getTableServerMethod().readDerivedByMethTableIdx( Authorization,
@@ -301,7 +304,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readDerivedByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readDerivedByMethTableVisIdx";
@@ -326,7 +329,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readDerivedByDefSchemaIdx";
 		IBusModelServerMethod buffList[] = schema.getTableServerMethod().readDerivedByDefSchemaIdx( Authorization,
@@ -349,7 +352,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByIdIdx() ";
 		IBusModelServerProc buff;
@@ -404,7 +407,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByIdIdx() ";
 		IBusModelServerProc buff = readDerivedByIdIdx( Authorization,
@@ -419,7 +422,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByTenantIdx() ";
 		IBusModelServerProc buff;
@@ -437,7 +440,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readRecByUNameIdx() ";
@@ -454,7 +457,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readRecByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId )
+		ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readRecByMethTableIdx() ";
 		IBusModelServerProc buff;
@@ -490,7 +493,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readRecByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readRecByMethTableVisIdx() ";
@@ -510,7 +513,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public IBusModelServerProc[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamServerMethod.readRecByDefSchemaIdx() ";
 		IBusModelServerProc buff;
@@ -607,7 +610,7 @@ public class BusModelRamServerProcTable
 	}
 	@Override
 	public void deleteServerProcByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		BusModelBuffServerMethodByUNameIdxKey key = (BusModelBuffServerMethodByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryServerMethod().newByUNameIdxKey();
@@ -646,7 +649,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public void deleteServerProcByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		BusModelBuffServerMethodByMethTableIdxKey key = (BusModelBuffServerMethodByMethTableIdxKey)schema.getBusModelBuffFactory().getFactoryServerMethod().newByMethTableIdxKey();
 		key.setRequiredTableId( argTableId );
@@ -718,7 +721,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public void deleteServerProcByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis )
 	{
 		BusModelBuffServerMethodByMethTableVisIdxKey key = (BusModelBuffServerMethodByMethTableVisIdxKey)schema.getBusModelBuffFactory().getFactoryServerMethod().newByMethTableVisIdxKey();
@@ -757,7 +760,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public void deleteServerProcByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffServerMethodByDefSchemaIdxKey key = (BusModelBuffServerMethodByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryServerMethod().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -822,7 +825,7 @@ public class BusModelRamServerProcTable
 
 	@Override
 	public void deleteServerProcByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		BusModelBuffScopeByTenantIdxKey key = (BusModelBuffScopeByTenantIdxKey)schema.getBusModelBuffFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( argTenantId );

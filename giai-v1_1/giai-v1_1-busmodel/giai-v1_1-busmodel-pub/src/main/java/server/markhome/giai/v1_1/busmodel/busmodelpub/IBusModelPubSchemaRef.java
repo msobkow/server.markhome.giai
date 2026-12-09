@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -79,54 +80,54 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
 public interface IBusModelPubSchemaRef
 	extends IBusModelPubScope
 {
-	public static final String S_SCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 SCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_SCHEMAID_INIT_VALUE );
+	public static final String S_SCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 SCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_SCHEMAID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public static final String REFMODELNAME_INIT_VALUE = new String( "" );
 	public static final String INCLUDEROOT_INIT_VALUE = new String( "" );
-	public static final String S_REFSCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 REFSCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_REFSCHEMAID_INIT_VALUE );
-	public static final String S_PREVID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 PREVID_INIT_VALUE = CFDbKeyHash256.fromHex( S_PREVID_INIT_VALUE );
-	public static final String S_NEXTID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 NEXTID_INIT_VALUE = CFDbKeyHash256.fromHex( S_NEXTID_INIT_VALUE );
+	public static final String S_REFSCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 REFSCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_REFSCHEMAID_INIT_VALUE );
+	public static final String S_PREVID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 PREVID_INIT_VALUE = CFDbKeyHash384.fromHex( S_PREVID_INIT_VALUE );
+	public static final String S_NEXTID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 NEXTID_INIT_VALUE = CFDbKeyHash384.fromHex( S_NEXTID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa803;
 	public final static String S_CLASS_CODE = "a803";
 
 	public IBusModelPubSchemaDef getRequiredContainerSchema();
 
 	public void setRequiredContainerSchema(IBusModelPubSchemaDef argObj);
-	public void setRequiredContainerSchema(ICFKeyHash256 argSchemaId);
+	public void setRequiredContainerSchema(ICFKeyHash384 argSchemaId);
 
 	public IBusModelPubSchemaDef getOptionalLookupRefSchema();
 
 	public void setOptionalLookupRefSchema(IBusModelPubSchemaDef argObj);
-	public void setOptionalLookupRefSchema(ICFKeyHash256 argRefSchemaId);
+	public void setOptionalLookupRefSchema(ICFKeyHash384 argRefSchemaId);
 
 	public IBusModelPubSchemaRef getOptionalLookupPrev();
 
 	public void setOptionalLookupPrev(IBusModelPubSchemaRef argObj);
-	public void setOptionalLookupPrev(ICFKeyHash256 argPrevId);
+	public void setOptionalLookupPrev(ICFKeyHash384 argPrevId);
 
 	public IBusModelPubSchemaRef getOptionalLookupNext();
 
 	public void setOptionalLookupNext(IBusModelPubSchemaRef argObj);
-	public void setOptionalLookupNext(ICFKeyHash256 argNextId);
+	public void setOptionalLookupNext(ICFKeyHash384 argNextId);
 
-	public CFDbKeyHash256 getRequiredSchemaId();
-	public void setRequiredSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredSchemaId();
+	public void setRequiredSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getRequiredRefModelName();
 	public void setRequiredRefModelName( String value );
 	public String getRequiredIncludeRoot();
 	public void setRequiredIncludeRoot( String value );
-	public CFDbKeyHash256 getOptionalRefSchemaId();
-	public void setOptionalRefSchemaId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalPrevId();
-	public void setOptionalPrevId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalNextId();
-	public void setOptionalNextId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalRefSchemaId();
+	public void setOptionalRefSchemaId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalPrevId();
+	public void setOptionalPrevId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalNextId();
+	public void setOptionalNextId( CFDbKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

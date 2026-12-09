@@ -124,7 +124,7 @@ public interface IBusModelUuid6GenTable
 	 *	@param	SchemaDefId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the Uuid6Gen instances identified by the key SchemaIdx.
@@ -154,7 +154,7 @@ public interface IBusModelUuid6GenTable
 	 *	@param	Name	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -174,7 +174,7 @@ public interface IBusModelUuid6GenTable
 	 *	@param	ScopeId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the Uuid6Gen instances identified by the key ScopeIdx.
@@ -193,7 +193,7 @@ public interface IBusModelUuid6GenTable
 	 *	@param	DefSchemaId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Uuid6Gen instances identified by the key DefSchemaIdx.
@@ -212,7 +212,7 @@ public interface IBusModelUuid6GenTable
 	 *	@param	PrevId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Uuid6Gen instances identified by the key PrevIdx.
@@ -231,7 +231,7 @@ public interface IBusModelUuid6GenTable
 	 *	@param	NextId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Uuid6Gen instances identified by the key NextIdx.
@@ -252,8 +252,8 @@ public interface IBusModelUuid6GenTable
 	 *	@param	PrevId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Uuid6Gen instances identified by the key ContPrevIdx.
@@ -274,8 +274,8 @@ public interface IBusModelUuid6GenTable
 	 *	@param	NextId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
 	void deleteUuid6GenByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Uuid6Gen instances identified by the key ContNextIdx.
@@ -334,7 +334,7 @@ public interface IBusModelUuid6GenTable
 	 *		no such existing key value.
 	 */
 	IBusModelUuid6Gen readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived Uuid6Gen record instance identified by the unique key UNameIdx.
@@ -349,7 +349,7 @@ public interface IBusModelUuid6GenTable
 	 *		no such existing key value.
 	 */
 	IBusModelUuid6Gen readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -362,7 +362,7 @@ public interface IBusModelUuid6GenTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUuid6Gen[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived Uuid6Gen record instances identified by the duplicate key DefSchemaIdx.
@@ -374,7 +374,7 @@ public interface IBusModelUuid6GenTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUuid6Gen[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Uuid6Gen record instances identified by the duplicate key PrevIdx.
@@ -386,7 +386,7 @@ public interface IBusModelUuid6GenTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUuid6Gen[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Uuid6Gen record instances identified by the duplicate key NextIdx.
@@ -398,7 +398,7 @@ public interface IBusModelUuid6GenTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUuid6Gen[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Uuid6Gen record instances identified by the duplicate key ContPrevIdx.
@@ -412,8 +412,8 @@ public interface IBusModelUuid6GenTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUuid6Gen[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Uuid6Gen record instances identified by the duplicate key ContNextIdx.
@@ -427,8 +427,8 @@ public interface IBusModelUuid6GenTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUuid6Gen[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Uuid6Gen record instances identified by the duplicate key SchemaIdx.
@@ -440,7 +440,7 @@ public interface IBusModelUuid6GenTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUuid6Gen[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read the specific Uuid6Gen record instance identified by the primary key.
@@ -494,7 +494,7 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific Uuid6Gen record instance identified by the unique key UNameIdx.
@@ -511,7 +511,7 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -526,7 +526,7 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific Uuid6Gen record instances identified by the duplicate key DefSchemaIdx.
@@ -540,7 +540,7 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Uuid6Gen record instances identified by the duplicate key PrevIdx.
@@ -554,7 +554,7 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Uuid6Gen record instances identified by the duplicate key NextIdx.
@@ -568,7 +568,7 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Uuid6Gen record instances identified by the duplicate key ContPrevIdx.
@@ -584,8 +584,8 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Uuid6Gen record instances identified by the duplicate key ContNextIdx.
@@ -601,8 +601,8 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Uuid6Gen record instances identified by the duplicate key SchemaIdx.
@@ -616,7 +616,7 @@ public interface IBusModelUuid6GenTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUuid6Gen[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -624,7 +624,7 @@ public interface IBusModelUuid6GenTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelUuid6Gen moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -633,6 +633,6 @@ public interface IBusModelUuid6GenTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelUuid6Gen moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -88,13 +90,13 @@ public class BusModelPubBuffPopDep
 	extends BusModelPubBuffScope
 	implements IBusModelPopDep
 {
-	protected ICFKeyHash256 optionalDefSchemaId;
-	protected ICFKeyHash256 requiredRelationId;
+	protected ICFKeyHash384 optionalDefSchemaId;
+	protected ICFKeyHash384 requiredRelationId;
 
 	public BusModelPubBuffPopDep() {
 		super();
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
-		requiredRelationId = CFDbKeyHash256.fromHex( IBusModelPubPopDep.RELATIONID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
+		requiredRelationId = CFDbKeyHash384.fromHex( IBusModelPubPopDep.RELATIONID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -103,7 +105,7 @@ public class BusModelPubBuffPopDep
 	}
 
 	@Override
-	public IBusModelPubRelation getRequiredLookupRelation(ICFKeyHash256 argRelationId) {
+	public IBusModelPubRelation getRequiredLookupRelation(ICFKeyHash384 argRelationId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredLookupRelation", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -116,7 +118,7 @@ public class BusModelPubBuffPopDep
 	}
 
 	@Override
-	public void setRequiredLookupRelation(ICFKeyHash256 argRelationId) {
+	public void setRequiredLookupRelation(ICFKeyHash384 argRelationId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredLookupRelation-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -150,7 +152,7 @@ public class BusModelPubBuffPopDep
 	}
 
 	@Override
-	public IBusModelPubSchemaDef getOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId) {
+	public IBusModelPubSchemaDef getOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupDefSchema", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -163,7 +165,7 @@ public class BusModelPubBuffPopDep
 	}
 
 	@Override
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId) {
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupDefSchema-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -194,20 +196,20 @@ public class BusModelPubBuffPopDep
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredRelationId() {
+	public ICFKeyHash384 getRequiredRelationId() {
 		return(requiredRelationId);
 	}
 
-	public void setRequiredRelationId( ICFKeyHash256 value ) {
+	public void setRequiredRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredRelationId",

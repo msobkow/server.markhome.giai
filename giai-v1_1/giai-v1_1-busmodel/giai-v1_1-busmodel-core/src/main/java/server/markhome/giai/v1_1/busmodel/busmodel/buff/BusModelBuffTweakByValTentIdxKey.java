@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,17 +91,17 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffTweakByValTentIdxKey
 	implements IBusModelTweakByValTentIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredTenantId;
+	protected ICFKeyHash384 requiredTenantId;
 	public BusModelBuffTweakByValTentIdxKey() {
-		requiredTenantId = CFDbKeyHash256.fromHex( IBusModelPubTweak.TENANTID_INIT_VALUE.toString() );
+		requiredTenantId = CFDbKeyHash384.fromHex( IBusModelPubTweak.TENANTID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTenantId() {
+	public ICFKeyHash384 getRequiredTenantId() {
 		return(requiredTenantId);
 	}
 
-	public void setRequiredTenantId( ICFKeyHash256 value ) {
+	public void setRequiredTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTenantId",

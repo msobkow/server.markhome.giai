@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaSchemaRoleH provides history objects matching the BusModelSchemaRole change history.
@@ -100,15 +102,15 @@ public class BusModelJpaSchemaRoleH extends BusModelJpaRoleDefH
     implements IBusModelSchemaRoleH
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="SchemaDefId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="SchemaDefId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredSchemaDefId;
+	protected ICFKeyHash384 requiredSchemaDefId;
 	@Column( name="RoleScopeId", nullable=false )
 	protected IBusModelPubSchema.RoleScopeEnum requiredRoleScope;
 
     public BusModelJpaSchemaRoleH() {
             super();
-		requiredSchemaDefId = CFDbKeyHash256.fromHex( IBusModelPubSchemaRole.SCHEMADEFID_INIT_VALUE.toString() );
+		requiredSchemaDefId = CFDbKeyHash384.fromHex( IBusModelPubSchemaRole.SCHEMADEFID_INIT_VALUE.toString() );
 		requiredRoleScope = IBusModelPubSchemaRole.ROLESCOPE_INIT_VALUE;
     }
 
@@ -118,11 +120,11 @@ public class BusModelJpaSchemaRoleH extends BusModelJpaRoleDefH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredSchemaDefId() {
+	public ICFKeyHash384 getRequiredSchemaDefId() {
 		return(requiredSchemaDefId);
 	}
 
-	public void setRequiredSchemaDefId( ICFKeyHash256 value ) {
+	public void setRequiredSchemaDefId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredSchemaDefId",

@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtAtomTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	The Atom-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtAtomObj readAtom( CFDbKeyHash256 pkey );
+	IBusModelProtAtomObj readAtom( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a Atom-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	The Atom-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtAtomObj readAtom( CFDbKeyHash256 pkey,
+	IBusModelProtAtomObj readAtom( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtAtomObj readCachedAtom( CFDbKeyHash256 pkey );
+	IBusModelProtAtomObj readCachedAtom( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeAtom( IBusModelProtAtomObj obj );
 
-	void deepDisposeAtom( CFDbKeyHash256 pkey );
+	void deepDisposeAtom( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtAtomObj lockAtom( CFDbKeyHash256 pkey );
+	IBusModelProtAtomObj lockAtom( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the Atom-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtAtomObj readAtomByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtAtomObj readAtomByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtValueObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtAtomObj readAtomByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtAtomObj readAtomByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtAtomObj readAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtAtomObj readAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -222,7 +224,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtAtomObj readAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtAtomObj readAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -234,7 +236,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelProtAtomObj> readAtomByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of IBusModelProtAtomObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -244,7 +246,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelProtAtomObj> readAtomByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -255,7 +257,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtAtomObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -265,7 +267,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -276,7 +278,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtAtomObj> readAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtAtomObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -286,7 +288,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtAtomObj> readAtomByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -297,7 +299,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtAtomObj> readAtomByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtAtomObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -307,7 +309,7 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtAtomObj> readAtomByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -320,8 +322,8 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelProtAtomObj> readAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtAtomObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -333,8 +335,8 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelProtAtomObj> readAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -347,8 +349,8 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelProtAtomObj> readAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtAtomObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -360,47 +362,47 @@ public interface IBusModelProtAtomTableObj
 	 *	@return	List of IBusModelProtAtomObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtAtomObj> readAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelProtAtomObj> readAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelProtValueObj readCachedAtomByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtValueObj readCachedAtomByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtValueObj readCachedAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtValueObj readCachedAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<List<IBusModelProtValueObj>> readCachedAtomByScopeIdx( ICFKeyHash256 ScopeId );
+	List<List<IBusModelProtValueObj>> readCachedAtomByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<List<IBusModelProtValueObj>> readCachedAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtValueObj>> readCachedAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtValueObj>> readCachedAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedAtomByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedAtomByNextIdx( CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtValueObj>> readCachedAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeAtomByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeAtomByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeAtomByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeAtomByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeAtomByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeAtomByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -417,7 +419,7 @@ public interface IBusModelProtAtomTableObj
 	 *
 	 *	@param	Id	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByIdIdx( ICFKeyHash256 Id );
+	void deleteAtomByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -426,7 +428,7 @@ public interface IBusModelProtAtomTableObj
 	 *
 	 *	@param	Name	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -434,28 +436,28 @@ public interface IBusModelProtAtomTableObj
 	 *
 	 *	@param	ScopeId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteAtomByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByNextIdx( CFDbKeyHash256 NextId );
+	void deleteAtomByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -464,8 +466,8 @@ public interface IBusModelProtAtomTableObj
 	 *
 	 *	@param	PrevId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -474,8 +476,8 @@ public interface IBusModelProtAtomTableObj
 	 *
 	 *	@param	NextId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the IBusModelProtAtomObj instance up in the chain.  The instance is always refreshed.

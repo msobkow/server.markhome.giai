@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubDateDefObj
 	extends IBusModelPubAtomObj
@@ -104,11 +106,11 @@ public interface IBusModelPubDateDefObj
 	IBusModelPubDateDef getDateDefRec();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
 	 *	Get the optional String attribute Dummy.

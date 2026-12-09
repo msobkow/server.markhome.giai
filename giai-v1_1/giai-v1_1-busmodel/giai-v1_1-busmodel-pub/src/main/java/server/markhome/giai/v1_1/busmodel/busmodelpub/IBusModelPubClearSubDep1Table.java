@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@param	ClearTopDepId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteClearSubDep1ByClearTopDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argClearTopDepId );
+		CFDbKeyHash384 argClearTopDepId );
 
 	/**
 	 *	Delete the ClearSubDep1 instances identified by the key ClearTopDepIdx.
@@ -147,7 +149,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@param	Name	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteClearSubDep1ByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argClearTopDepId,
+		CFDbKeyHash384 argClearTopDepId,
 		String argName );
 
 	/**
@@ -167,7 +169,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@param	RelationId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteClearSubDep1ByClearDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRelationId );
+		CFDbKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the ClearSubDep1 instances identified by the key ClearDepIdx.
@@ -186,7 +188,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@param	DefSchemaId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteClearSubDep1ByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ClearSubDep1 instances identified by the key DefSchemaIdx.
@@ -205,7 +207,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteClearSubDep1ByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the ClearSubDep1 instances identified by the key TenantIdx.
 	 *
@@ -214,7 +216,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@param	TenantId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteClearSubDep1ByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ClearSubDep1 instances identified by the key TenantIdx.
@@ -238,7 +240,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubClearSubDep1 pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived ClearSubDep1 record instance by primary key.
@@ -251,7 +253,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubClearSubDep1 publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all ClearSubDep1 instances.
@@ -273,7 +275,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubClearSubDep1 pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ClearSubDep1 record instances identified by the duplicate key TenantIdx.
@@ -285,7 +287,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived ClearSubDep1 record instances identified by the duplicate key ClearDepIdx.
@@ -297,7 +299,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadDerivedByClearDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived ClearSubDep1 record instances identified by the duplicate key DefSchemaIdx.
@@ -309,7 +311,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived ClearSubDep1 record instances identified by the duplicate key ClearTopDepIdx.
@@ -321,7 +323,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadDerivedByClearTopDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ClearTopDepId );
+		CFDbKeyHash384 ClearTopDepId );
 
 	/**
 	 *	Read the derived ClearSubDep1 record instance identified by the unique key UNameIdx.
@@ -336,7 +338,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubClearSubDep1 pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ClearTopDepId,
+		CFDbKeyHash384 ClearTopDepId,
 		String Name );
 
 	/**
@@ -352,7 +354,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1 pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific ClearSubDep1 record instance identified by the primary key.
@@ -367,7 +369,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1 publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific ClearSubDep1 record instances.
@@ -391,7 +393,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1 pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ClearSubDep1 record instances identified by the duplicate key TenantIdx.
@@ -405,7 +407,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific ClearSubDep1 record instances identified by the duplicate key ClearDepIdx.
@@ -419,7 +421,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadRecByClearDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific ClearSubDep1 record instances identified by the duplicate key DefSchemaIdx.
@@ -433,7 +435,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific ClearSubDep1 record instances identified by the duplicate key ClearTopDepIdx.
@@ -447,7 +449,7 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1[] pubreadRecByClearTopDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ClearTopDepId );
+		CFDbKeyHash384 ClearTopDepId );
 
 	/**
 	 *	Read the specific ClearSubDep1 record instance identified by the unique key UNameIdx.
@@ -464,6 +466,6 @@ public interface IBusModelPubClearSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubClearSubDep1 pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ClearTopDepId,
+		CFDbKeyHash384 ClearTopDepId,
 		String Name );
 }

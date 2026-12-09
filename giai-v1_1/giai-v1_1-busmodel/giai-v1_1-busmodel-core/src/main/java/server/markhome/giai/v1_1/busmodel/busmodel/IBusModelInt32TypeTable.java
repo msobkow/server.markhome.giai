@@ -124,7 +124,7 @@ public interface IBusModelInt32TypeTable
 	 *	@param	SchemaDefId	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the Int32Type instances identified by the key SchemaIdx.
@@ -154,7 +154,7 @@ public interface IBusModelInt32TypeTable
 	 *	@param	Name	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -174,7 +174,7 @@ public interface IBusModelInt32TypeTable
 	 *	@param	ScopeId	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the Int32Type instances identified by the key ScopeIdx.
@@ -193,7 +193,7 @@ public interface IBusModelInt32TypeTable
 	 *	@param	DefSchemaId	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Int32Type instances identified by the key DefSchemaIdx.
@@ -212,7 +212,7 @@ public interface IBusModelInt32TypeTable
 	 *	@param	PrevId	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Int32Type instances identified by the key PrevIdx.
@@ -231,7 +231,7 @@ public interface IBusModelInt32TypeTable
 	 *	@param	NextId	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Int32Type instances identified by the key NextIdx.
@@ -252,8 +252,8 @@ public interface IBusModelInt32TypeTable
 	 *	@param	PrevId	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Int32Type instances identified by the key ContPrevIdx.
@@ -274,8 +274,8 @@ public interface IBusModelInt32TypeTable
 	 *	@param	NextId	The Int32Type key attribute of the instance generating the id.
 	 */
 	void deleteInt32TypeByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Int32Type instances identified by the key ContNextIdx.
@@ -334,7 +334,7 @@ public interface IBusModelInt32TypeTable
 	 *		no such existing key value.
 	 */
 	IBusModelInt32Type readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived Int32Type record instance identified by the unique key UNameIdx.
@@ -349,7 +349,7 @@ public interface IBusModelInt32TypeTable
 	 *		no such existing key value.
 	 */
 	IBusModelInt32Type readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -362,7 +362,7 @@ public interface IBusModelInt32TypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelInt32Type[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived Int32Type record instances identified by the duplicate key DefSchemaIdx.
@@ -374,7 +374,7 @@ public interface IBusModelInt32TypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelInt32Type[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Int32Type record instances identified by the duplicate key PrevIdx.
@@ -386,7 +386,7 @@ public interface IBusModelInt32TypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelInt32Type[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Int32Type record instances identified by the duplicate key NextIdx.
@@ -398,7 +398,7 @@ public interface IBusModelInt32TypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelInt32Type[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Int32Type record instances identified by the duplicate key ContPrevIdx.
@@ -412,8 +412,8 @@ public interface IBusModelInt32TypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelInt32Type[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Int32Type record instances identified by the duplicate key ContNextIdx.
@@ -427,8 +427,8 @@ public interface IBusModelInt32TypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelInt32Type[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Int32Type record instances identified by the duplicate key SchemaIdx.
@@ -440,7 +440,7 @@ public interface IBusModelInt32TypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelInt32Type[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read the specific Int32Type record instance identified by the primary key.
@@ -494,7 +494,7 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific Int32Type record instance identified by the unique key UNameIdx.
@@ -511,7 +511,7 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -526,7 +526,7 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific Int32Type record instances identified by the duplicate key DefSchemaIdx.
@@ -540,7 +540,7 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Int32Type record instances identified by the duplicate key PrevIdx.
@@ -554,7 +554,7 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Int32Type record instances identified by the duplicate key NextIdx.
@@ -568,7 +568,7 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Int32Type record instances identified by the duplicate key ContPrevIdx.
@@ -584,8 +584,8 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Int32Type record instances identified by the duplicate key ContNextIdx.
@@ -601,8 +601,8 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Int32Type record instances identified by the duplicate key SchemaIdx.
@@ -616,7 +616,7 @@ public interface IBusModelInt32TypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelInt32Type[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -624,7 +624,7 @@ public interface IBusModelInt32TypeTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelInt32Type moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -633,6 +633,6 @@ public interface IBusModelInt32TypeTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelInt32Type moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

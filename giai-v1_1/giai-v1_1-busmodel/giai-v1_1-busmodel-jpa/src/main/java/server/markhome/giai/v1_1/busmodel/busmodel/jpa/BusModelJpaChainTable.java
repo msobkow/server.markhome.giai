@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -335,7 +337,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public void deleteChainByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "deleteChainByChainTableIdx";
 		boolean permissionGranted = canDeleteChain(S_ProcName, Authorization);
@@ -376,7 +378,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public void deleteChainByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteChainByDefSchemaIdx";
 		boolean permissionGranted = canDeleteChain(S_ProcName, Authorization);
@@ -419,7 +421,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public void deleteChainByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "deleteChainByUNameIdx";
@@ -463,7 +465,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public void deleteChainByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevRelationId )
+		ICFKeyHash384 argPrevRelationId )
 	{
 		final String S_ProcName = "deleteChainByPrevRelIdx";
 		boolean permissionGranted = canDeleteChain(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public void deleteChainByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextRelationId )
+		ICFKeyHash384 argNextRelationId )
 	{
 		final String S_ProcName = "deleteChainByNextRelIdx";
 		boolean permissionGranted = canDeleteChain(S_ProcName, Authorization);
@@ -621,7 +623,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -655,7 +657,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readDerivedByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "readDerivedByChainTableIdx";
 		boolean permissionGranted = false;
@@ -685,7 +687,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -718,7 +720,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -754,7 +756,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readDerivedByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevRelationId )
+		ICFKeyHash384 argPrevRelationId )
 	{
 		final String S_ProcName = "readDerivedByPrevRelIdx";
 		boolean permissionGranted = false;
@@ -784,7 +786,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readDerivedByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextRelationId )
+		ICFKeyHash384 argNextRelationId )
 	{
 		final String S_ProcName = "readDerivedByNextRelIdx";
 		boolean permissionGranted = false;
@@ -886,7 +888,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -912,7 +914,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readRecByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "readRecByChainTableIdx";
 		boolean permissionGranted = false;
@@ -938,7 +940,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -967,7 +969,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -994,7 +996,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readRecByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevRelationId )
+		ICFKeyHash384 argPrevRelationId )
 	{
 		final String S_ProcName = "readRecByPrevRelIdx";
 		boolean permissionGranted = false;
@@ -1020,7 +1022,7 @@ public class BusModelJpaChainTable implements IBusModelChainTable
 	 */
 	@Override
 	public IBusModelChain[] readRecByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextRelationId )
+		ICFKeyHash384 argNextRelationId )
 	{
 		final String S_ProcName = "readRecByNextRelIdx";
 		boolean permissionGranted = false;

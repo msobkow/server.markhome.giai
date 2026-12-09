@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtPopDepEditObj
@@ -132,17 +134,17 @@ public interface IBusModelProtPopDepEditObj
 	void setOptionalLookupDefSchema( IBusModelProtSchemaDefObj value );
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute RelationId.
+	 *	Get the required ICFKeyHash384 attribute RelationId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute RelationId.
+	 *	@return	The required ICFKeyHash384 attribute RelationId.
 	 */
-	ICFKeyHash256 getRequiredRelationId();
+	ICFKeyHash384 getRequiredRelationId();
 
 }

@@ -2,62 +2,41 @@
 // Description: Java 25 protlic DbIO interface for License.
 
 /*
- *	server.markhome.giai.BusModel
+ *	com.tournamenthouse.mms.MovMemSys
  *
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	Copyright (c) 2021-2027 Robert Pomedli rpomedli@tournamenthouse.com
  *	
- *	server.markhome.giai.busmodel - Guided Intelligence Architecture Implementation v1.1.42 BusModel - Business Model
+ *	Tournamenthouse International Movement Memory System (MMS) 1.1
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+ *	This file and related directories are part of The Tournamenthouse International
+ *	Movement Memory System, Version 1.1.
  *	
- *	Licensed under the GNU General Public License, Version 3.0 or later with classpath exception, or under a Commercial License
- *	purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal
- *	requirements for your product and tool development plans, arrange payment using Canadian legal currency transfer facilities,
- *	and receive your customized Commercial License granting permission to extend and enhance the GNU GPL 3.0 or later licensed
- *	code base that comprises the Guided Intelligence Business Model definition and implementation.
+ *	This file and related directories consist of proprietary software copyright
+ *	and owned by Robert Pomedli of Tournamenthouse.com headquartered in Orleans,
+ *	Ontario, Canada, and produced in accordance with Canadian Legal requirements.
  *	
- *	In the event that you purchase a Commercial Development License, your License will be terminated if your organization distributes the application source
- *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate
- *	International or Canadian Legal Restrictions on Software Development and Deployment.
+ *	All rights reserved. You may not possess, review, reference, or use this
+ *	file or the subdirectories below unless authorized in writing by Robert Pomedli.
  *	
- *	In the event that you purchase a Commercial Distribution License, your License will be terminated if your oganization is rebranded, merged, or restructured.
+ *	Unless required by applicable law or agreed to in writing, software
+ *	distributed under the License is distributed on an "AS IS" BASIS,
+ *	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+ *	unless required by the Canadian Legal System or international Treaties that
+ *	Canada has signed on to.
  *	
- *	In the event that you purchase a Transferrable Commercial License, your License is only terminated if your organization develops or produces illegal software
- *	tools and technologies according to International Treaty Law, or Laws of the Country of Canada, in accordance with the legal restrictions on Canadian Application
- *	Source Code Development, Deployment, and Distribution.
+ *	See the License for the specific language governing permissions and
+ *	limitations under the License.
  *	
- *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
- *	License or Commercial License applicable to the source code files in question.
+ *	This project incorporates and requires the giai-core 1.1 services from Mark
+ *	Stephen Sobkow's projects:
  *	
- *	Samples of the Commercial License permission grants are available at the following URL.  You should also have received samples of the commercial licenses with
- *	this module of application code or configuration and driver data.
+ *		git clone git://github.com/msobkow/server.markhome.giai.giai-core.git
  *	
- *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
- *		file:sample-giai-v1_1-ethical-development-license.txt
- *		file:sample-giai-v1_1-ethical-deployment-license.txt
- *		file:sample-giai-v1_1-ethical-distribution-license.txt
- *		file:sample-giai-v1_1-transferrable-ethical-license.txt
+ *	Tournamenthouse International and Robert Pomedli are granted a Commercial Distribution
+ *	License for giai-core by Mark Stephen Sobkow effective 2026-12-01T00:00:00Z as described
+ *	by the sample license included with this project source, allowing them to distribute
+ *	modified versions of the giai-core source code if they so require.
  *	
- *	but do not actually grant any permissions to your organization as they have not yet been negotiated for, paid for, or delivered to your organization; they are
- *	only examples of what permissions the Commercial Licenses grant.
- *	
- *	You may obtain a copy of the General Public License at:
- *	
- *		http://gnu.org/
- *	
- *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
- *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
- *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
- *	and limitations under the Licenses.
- *	
- *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow
- *	for a commercial license at mark.sobkow@gmail.com.
- *	
- *	SPDX-License-Identifier: GPL-3.0-or-later
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
  */
 
 package server.markhome.giai.v1_1.internet.internetprot;
@@ -152,7 +131,7 @@ extends IInterNetPubLicenseTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteLicenseByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the License instances identified by the key LicnTenantIdx.
 	 *
@@ -161,7 +140,7 @@ extends IInterNetPubLicenseTable
 	 *	@param	TenantId	The License key attribute of the instance generating the id.
 	 */
 	public void protdeleteLicenseByLicnTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the License instances identified by the key LicnTenantIdx.
@@ -189,7 +168,7 @@ extends IInterNetPubLicenseTable
 	 *	@param	TopDomainId	The License key attribute of the instance generating the id.
 	 */
 	public void protdeleteLicenseByDomainIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTopDomainId );
+		ICFKeyHash384 argTopDomainId );
 
 	/**
 	 *	Delete the License instances identified by the key DomainIdx.
@@ -219,7 +198,7 @@ extends IInterNetPubLicenseTable
 	 *	@param	Name	The License key attribute of the instance generating the id.
 	 */
 	public void protdeleteLicenseByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTopDomainId,
+		ICFKeyHash384 argTopDomainId,
 		String argName );
 
 	/**
@@ -263,7 +242,7 @@ extends IInterNetPubLicenseTable
 	 *		no such existing key value.
 	 */
 	public IInterNetProtLicense protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived License record instance by protected primary key.
@@ -276,7 +255,7 @@ extends IInterNetPubLicenseTable
 	 *		no such existing key value.
 	 */
 	public IInterNetProtLicense protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all License instances.
@@ -298,7 +277,7 @@ extends IInterNetPubLicenseTable
 	 *		no such existing key value.
 	 */
 	public IInterNetProtLicense protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived License record instances identified by the duplicate key LicnTenantIdx.
@@ -310,7 +289,7 @@ extends IInterNetPubLicenseTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IInterNetProtLicense[] protreadDerivedByLicnTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived License record instances identified by the duplicate key DomainIdx.
@@ -322,7 +301,7 @@ extends IInterNetPubLicenseTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IInterNetProtLicense[] protreadDerivedByDomainIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TopDomainId );
+		ICFKeyHash384 TopDomainId );
 
 	/**
 	 *	Read the derived License record instance identified by the unique key UNameIdx.
@@ -337,7 +316,7 @@ extends IInterNetPubLicenseTable
 	 *		no such existing key value.
 	 */
 	public IInterNetProtLicense protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TopDomainId,
+		ICFKeyHash384 TopDomainId,
 		String Name );
 
 	/**
@@ -353,7 +332,7 @@ extends IInterNetPubLicenseTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IInterNetProtLicense protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific License record instance identified by the primary key.
@@ -368,7 +347,7 @@ extends IInterNetPubLicenseTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IInterNetProtLicense protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific License record instances.
@@ -392,7 +371,7 @@ extends IInterNetPubLicenseTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IInterNetProtLicense protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific License record instances identified by the duplicate key LicnTenantIdx.
@@ -406,7 +385,7 @@ extends IInterNetPubLicenseTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IInterNetProtLicense[] protreadRecByLicnTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific License record instances identified by the duplicate key DomainIdx.
@@ -420,7 +399,7 @@ extends IInterNetPubLicenseTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IInterNetProtLicense[] protreadRecByDomainIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TopDomainId );
+		ICFKeyHash384 TopDomainId );
 
 	/**
 	 *	Read the specific License record instance identified by the unique key UNameIdx.
@@ -437,6 +416,6 @@ extends IInterNetPubLicenseTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IInterNetProtLicense protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TopDomainId,
+		ICFKeyHash384 TopDomainId,
 		String Name );
 }

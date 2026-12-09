@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -90,12 +92,12 @@ public class BusModelBuffDelSubDep3
 	extends BusModelBuffDelDep
 	implements IBusModelDelSubDep3
 {
-	protected ICFKeyHash256 requiredDelSubDep2Id;
+	protected ICFKeyHash384 requiredDelSubDep2Id;
 	protected String requiredName;
 
 	public BusModelBuffDelSubDep3() {
 		super();
-		requiredDelSubDep2Id = CFDbKeyHash256.fromHex( IBusModelPubDelSubDep3.DELSUBDEP2ID_INIT_VALUE.toString() );
+		requiredDelSubDep2Id = CFDbKeyHash384.fromHex( IBusModelPubDelSubDep3.DELSUBDEP2ID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubDelSubDep3.NAME_INIT_VALUE;
 	}
 
@@ -147,7 +149,7 @@ public class BusModelBuffDelSubDep3
 	}
 
 	@Override
-	public void setRequiredContainerDelSubDep2(ICFKeyHash256 argDelSubDep2Id) {
+	public void setRequiredContainerDelSubDep2(ICFKeyHash384 argDelSubDep2Id) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerDelSubDep2-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -179,11 +181,11 @@ public class BusModelBuffDelSubDep3
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredDelSubDep2Id() {
+	public ICFKeyHash384 getRequiredDelSubDep2Id() {
 		return(requiredDelSubDep2Id);
 	}
 
-	public void setRequiredDelSubDep2Id( ICFKeyHash256 value ) {
+	public void setRequiredDelSubDep2Id( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredDelSubDep2Id",

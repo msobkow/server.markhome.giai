@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtRoleDefTableObj
@@ -145,7 +147,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	The RoleDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDef( CFDbKeyHash256 pkey );
+	IBusModelProtRoleDefObj readRoleDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a RoleDef-derived instance by it's primary key.
@@ -155,19 +157,19 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	The RoleDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDef( CFDbKeyHash256 pkey,
+	IBusModelProtRoleDefObj readRoleDef( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtRoleDefObj readCachedRoleDef( CFDbKeyHash256 pkey );
+	IBusModelProtRoleDefObj readCachedRoleDef( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeRoleDef( IBusModelProtRoleDefObj obj );
 
-	void deepDisposeRoleDef( CFDbKeyHash256 pkey );
+	void deepDisposeRoleDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtRoleDefObj lockRoleDef( CFDbKeyHash256 pkey );
+	IBusModelProtRoleDefObj lockRoleDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the RoleDef-derived instances in the database.
@@ -195,7 +197,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	IBusModelProtRoleDefObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtRoleDefObj readRoleDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtRoleDefObj instance for the primary key attributes.
@@ -205,7 +207,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	IBusModelProtRoleDefObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDefByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtRoleDefObj readRoleDefByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -218,7 +220,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	IBusModelProtRoleDefObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDefByUNameIdx(ICFKeyHash256 ScopeId,
+	IBusModelProtRoleDefObj readRoleDefByUNameIdx(ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -231,7 +233,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	IBusModelProtRoleDefObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDefByUNameIdx(ICFKeyHash256 ScopeId,
+	IBusModelProtRoleDefObj readRoleDefByUNameIdx(ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -243,7 +245,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	List of List<IBusModelProtRoleDefObj> cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtRoleDefObj> readRoleDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelProtRoleDefObj> readRoleDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of List<IBusModelProtRoleDefObj> instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -253,7 +255,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	List of List<IBusModelProtRoleDefObj> cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtRoleDefObj> readRoleDefByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelProtRoleDefObj> readRoleDefByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -264,7 +266,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	List of List<IBusModelProtRoleDefObj> cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtRoleDefObj> readRoleDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtRoleDefObj> readRoleDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of List<IBusModelProtRoleDefObj> instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -274,7 +276,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	List of List<IBusModelProtRoleDefObj> cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtRoleDefObj> readRoleDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtRoleDefObj> readRoleDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -289,8 +291,8 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	IBusModelProtRoleDefObj cached instance for the unique UDefIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDefByUDefIdx(ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	IBusModelProtRoleDefObj readRoleDefByUDefIdx(ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -305,35 +307,35 @@ public interface IBusModelProtRoleDefTableObj
 	 *	@return	IBusModelProtRoleDefObj refreshed instance for the unique UDefIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtRoleDefObj readRoleDefByUDefIdx(ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	IBusModelProtRoleDefObj readRoleDefByUDefIdx(ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name,
 		boolean forceRead );
 
-	IBusModelProtRoleDefObj readCachedRoleDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtRoleDefObj readCachedRoleDefByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtRoleDefObj readCachedRoleDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtRoleDefObj readCachedRoleDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<List<IBusModelProtRoleDefObj>> readCachedRoleDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<List<IBusModelProtRoleDefObj>> readCachedRoleDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<List<IBusModelProtRoleDefObj>> readCachedRoleDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtRoleDefObj>> readCachedRoleDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	IBusModelProtRoleDefObj readCachedRoleDefByUDefIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	IBusModelProtRoleDefObj readCachedRoleDefByUDefIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
-	void deepDisposeRoleDefByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeRoleDefByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeRoleDefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeRoleDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeRoleDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeRoleDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeRoleDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeRoleDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeRoleDefByUDefIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	void deepDisposeRoleDefByUDefIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -351,7 +353,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *
 	 *	@param	Id	The RoleDef key attribute of the instance generating the id.
 	 */
-	void deleteRoleDefByIdIdx( ICFKeyHash256 Id );
+	void deleteRoleDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -360,7 +362,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *
 	 *	@param	Name	The RoleDef key attribute of the instance generating the id.
 	 */
-	void deleteRoleDefByUNameIdx(ICFKeyHash256 ScopeId,
+	void deleteRoleDefByUNameIdx(ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -368,14 +370,14 @@ public interface IBusModelProtRoleDefTableObj
 	 *
 	 *	@param	ScopeId	The RoleDef key attribute of the instance generating the id.
 	 */
-	void deleteRoleDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteRoleDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The RoleDef key attribute of the instance generating the id.
 	 */
-	void deleteRoleDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteRoleDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -386,7 +388,7 @@ public interface IBusModelProtRoleDefTableObj
 	 *
 	 *	@param	Name	The RoleDef key attribute of the instance generating the id.
 	 */
-	void deleteRoleDefByUDefIdx(ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	void deleteRoleDefByUDefIdx(ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 }

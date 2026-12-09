@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -78,20 +79,20 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
  */
 public interface IBusModelPubSchemaRefH extends IBusModelPubScopeH
 {
-	public CFDbKeyHash256 getRequiredSchemaId();
-	public void setRequiredSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredSchemaId();
+	public void setRequiredSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getRequiredRefModelName();
 	public void setRequiredRefModelName( String value );
 	public String getRequiredIncludeRoot();
 	public void setRequiredIncludeRoot( String value );
-	public CFDbKeyHash256 getOptionalRefSchemaId();
-	public void setOptionalRefSchemaId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalPrevId();
-	public void setOptionalPrevId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalNextId();
-	public void setOptionalNextId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalRefSchemaId();
+	public void setOptionalRefSchemaId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalPrevId();
+	public void setOptionalPrevId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalNextId();
+	public void setOptionalNextId( CFDbKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

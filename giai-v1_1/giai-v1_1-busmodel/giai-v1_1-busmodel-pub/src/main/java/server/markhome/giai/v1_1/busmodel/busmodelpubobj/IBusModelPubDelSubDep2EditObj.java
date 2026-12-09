@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubDelSubDep2EditObj
 	extends IBusModelPubDelSubDep2Obj, IBusModelPubDelDepEditObj
@@ -117,11 +119,11 @@ public interface IBusModelPubDelSubDep2EditObj
 	List<IBusModelPubDelSubDep3Obj> getOptionalComponentsDelDep();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute DelSubDep1Id.
+	 *	Get the required CFDbKeyHash384 attribute DelSubDep1Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute DelSubDep1Id.
+	 *	@return	The required CFDbKeyHash384 attribute DelSubDep1Id.
 	 */
-	CFDbKeyHash256 getRequiredDelSubDep1Id();
+	CFDbKeyHash384 getRequiredDelSubDep1Id();
 
 	/**
 	 *	Get the required String attribute Name.

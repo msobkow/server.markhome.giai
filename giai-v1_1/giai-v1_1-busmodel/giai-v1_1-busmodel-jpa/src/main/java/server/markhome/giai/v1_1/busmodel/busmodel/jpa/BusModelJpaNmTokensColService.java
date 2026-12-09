@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaNmTokensColService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredContainerScope() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -175,7 +176,7 @@ public class BusModelJpaNmTokensColService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -318,7 +319,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaNmTokensCol find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaNmTokensCol find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11NmTokensColRepository.get(requiredId));
 	}
 
@@ -343,7 +344,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaNmTokensCol findByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaNmTokensCol findByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11NmTokensColRepository.findByUNameIdx(requiredScopeId,
 			requiredName));
@@ -369,7 +370,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return List&lt;BusModelJpaNmTokensCol&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> findByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaNmTokensCol> findByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11NmTokensColRepository.findByScopeIdx(requiredScopeId));
 	}
 
@@ -393,7 +394,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return List&lt;BusModelJpaNmTokensCol&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaNmTokensCol> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11NmTokensColRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -417,7 +418,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return List&lt;BusModelJpaNmTokensCol&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> findByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaNmTokensCol> findByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11NmTokensColRepository.findByPrevIdx(optionalPrevId));
 	}
 
@@ -441,7 +442,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return List&lt;BusModelJpaNmTokensCol&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> findByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaNmTokensCol> findByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11NmTokensColRepository.findByNextIdx(optionalNextId));
 	}
 
@@ -466,8 +467,8 @@ public class BusModelJpaNmTokensColService {
 	 *		@return List&lt;BusModelJpaNmTokensCol&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> findByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaNmTokensCol> findByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11NmTokensColRepository.findByContPrevIdx(requiredScopeId,
 			optionalPrevId));
 	}
@@ -493,8 +494,8 @@ public class BusModelJpaNmTokensColService {
 	 *		@return List&lt;BusModelJpaNmTokensCol&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> findByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaNmTokensCol> findByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11NmTokensColRepository.findByContNextIdx(requiredScopeId,
 			optionalNextId));
 	}
@@ -525,7 +526,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return List&lt;BusModelJpaNmTokensCol&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> findByTableIdx(@Param("tableId") ICFKeyHash256 requiredTableId) {
+	public List<BusModelJpaNmTokensCol> findByTableIdx(@Param("tableId") ICFKeyHash384 requiredTableId) {
 		return( busmodel11NmTokensColRepository.findByTableIdx(requiredTableId));
 	}
 
@@ -551,7 +552,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaNmTokensCol lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaNmTokensCol lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11NmTokensColRepository.lockByIdIdx(requiredId));
 	}
 
@@ -564,7 +565,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaNmTokensCol lockByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaNmTokensCol lockByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11NmTokensColRepository.lockByUNameIdx(requiredScopeId,
 			requiredName));
@@ -590,7 +591,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> lockByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaNmTokensCol> lockByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11NmTokensColRepository.lockByScopeIdx(requiredScopeId));
 	}
 
@@ -614,7 +615,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaNmTokensCol> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11NmTokensColRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -638,7 +639,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> lockByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaNmTokensCol> lockByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11NmTokensColRepository.lockByPrevIdx(optionalPrevId));
 	}
 
@@ -662,7 +663,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> lockByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaNmTokensCol> lockByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11NmTokensColRepository.lockByNextIdx(optionalNextId));
 	}
 
@@ -687,8 +688,8 @@ public class BusModelJpaNmTokensColService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> lockByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaNmTokensCol> lockByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11NmTokensColRepository.lockByContPrevIdx(requiredScopeId,
 			optionalPrevId));
 	}
@@ -714,8 +715,8 @@ public class BusModelJpaNmTokensColService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> lockByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaNmTokensCol> lockByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11NmTokensColRepository.lockByContNextIdx(requiredScopeId,
 			optionalNextId));
 	}
@@ -746,7 +747,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaNmTokensCol> lockByTableIdx(@Param("tableId") ICFKeyHash256 requiredTableId) {
+	public List<BusModelJpaNmTokensCol> lockByTableIdx(@Param("tableId") ICFKeyHash384 requiredTableId) {
 		return( busmodel11NmTokensColRepository.lockByTableIdx(requiredTableId));
 	}
 
@@ -770,7 +771,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11NmTokensColRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -781,7 +782,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		busmodel11NmTokensColRepository.deleteByUNameIdx(requiredScopeId,
 			requiredName);
@@ -803,7 +804,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@param requiredScopeId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		busmodel11NmTokensColRepository.deleteByScopeIdx(requiredScopeId);
 	}
 
@@ -823,7 +824,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11NmTokensColRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -843,7 +844,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@param optionalPrevId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		busmodel11NmTokensColRepository.deleteByPrevIdx(optionalPrevId);
 	}
 
@@ -863,7 +864,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@param optionalNextId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public void deleteByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		busmodel11NmTokensColRepository.deleteByNextIdx(optionalNextId);
 	}
 
@@ -884,8 +885,8 @@ public class BusModelJpaNmTokensColService {
 	 *		@param optionalPrevId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public void deleteByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		busmodel11NmTokensColRepository.deleteByContPrevIdx(requiredScopeId,
 			optionalPrevId);
 	}
@@ -907,8 +908,8 @@ public class BusModelJpaNmTokensColService {
 	 *		@param optionalNextId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public void deleteByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		busmodel11NmTokensColRepository.deleteByContNextIdx(requiredScopeId,
 			optionalNextId);
 	}
@@ -935,7 +936,7 @@ public class BusModelJpaNmTokensColService {
 	 *		@param requiredTableId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByTableIdx(@Param("tableId") ICFKeyHash256 requiredTableId) {
+	public void deleteByTableIdx(@Param("tableId") ICFKeyHash384 requiredTableId) {
 		busmodel11NmTokensColRepository.deleteByTableIdx(requiredTableId);
 	}
 

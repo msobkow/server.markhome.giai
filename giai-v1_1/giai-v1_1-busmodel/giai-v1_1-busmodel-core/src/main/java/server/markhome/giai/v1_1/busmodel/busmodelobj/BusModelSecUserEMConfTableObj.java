@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecUserEMConfTableObj
@@ -651,14 +653,14 @@ public class BusModelSecUserEMConfTableObj
 	}
 
 	@Override
-	public ISecureSecUserEMConfObj readSecUserEMConfByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserEMConfObj readSecUserEMConfByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		return( readSecUserEMConfByIdIdx( SecUserId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecUserEMConfObj readSecUserEMConfByIdIdx( ICFKeyHash256 SecUserId, boolean forceRead )
+	public ISecureSecUserEMConfObj readSecUserEMConfByIdIdx( ICFKeyHash384 SecUserId, boolean forceRead )
 	{
 		ISecureSecUserEMConfObj obj = readSecUserEMConf( SecUserId, forceRead );
 		return( obj );
@@ -977,7 +979,7 @@ public class BusModelSecUserEMConfTableObj
 	}
 
 	@Override
-	public ISecureSecUserEMConfObj readCachedSecUserEMConfByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserEMConfObj readCachedSecUserEMConfByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserEMConfObj obj = null;
 		obj = readCachedSecUserEMConf( SecUserId );
@@ -1252,7 +1254,7 @@ public class BusModelSecUserEMConfTableObj
 	}
 
 	@Override
-	public void deepDisposeSecUserEMConfByIdIdx( ICFKeyHash256 SecUserId )
+	public void deepDisposeSecUserEMConfByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserEMConfObj obj = readCachedSecUserEMConfByIdIdx( SecUserId );
 		if( obj != null ) {
@@ -1339,7 +1341,7 @@ public class BusModelSecUserEMConfTableObj
 	}
 
 	@Override
-	public void deleteSecUserEMConfByIdIdx( ICFKeyHash256 SecUserId )
+	public void deleteSecUserEMConfByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserEMConfObj obj = readSecUserEMConf(SecUserId);
 		if( obj != null ) {

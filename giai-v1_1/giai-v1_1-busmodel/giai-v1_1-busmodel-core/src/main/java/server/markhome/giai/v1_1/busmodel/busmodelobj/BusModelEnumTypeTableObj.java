@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -786,21 +788,21 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public IBusModelEnumTypeObj readEnumTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelEnumTypeObj readEnumTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readEnumTypeByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelEnumTypeObj readEnumTypeByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelEnumTypeObj readEnumTypeByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelEnumTypeObj obj = readEnumType( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelEnumTypeObj readEnumTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelEnumTypeObj readEnumTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readEnumTypeByUNameIdx( ScopeId,
@@ -809,7 +811,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public IBusModelEnumTypeObj readEnumTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelEnumTypeObj readEnumTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -838,14 +840,14 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelEnumTypeObj> readEnumTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readEnumTypeByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelEnumTypeObj> readEnumTypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTypeByScopeIdx";
@@ -931,14 +933,14 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelEnumTypeObj> readEnumTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readEnumTypeByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelEnumTypeObj> readEnumTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTypeByDefSchemaIdx";
@@ -1024,14 +1026,14 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelEnumTypeObj> readEnumTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readEnumTypeByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelEnumTypeObj> readEnumTypeByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTypeByPrevIdx";
@@ -1117,14 +1119,14 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelEnumTypeObj> readEnumTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readEnumTypeByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelEnumTypeObj> readEnumTypeByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTypeByNextIdx";
@@ -1210,8 +1212,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelEnumTypeObj> readEnumTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readEnumTypeByContPrevIdx( ScopeId,
 			PrevId,
@@ -1219,8 +1221,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelEnumTypeObj> readEnumTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTypeByContPrevIdx";
@@ -1308,8 +1310,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelEnumTypeObj> readEnumTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readEnumTypeByContNextIdx( ScopeId,
 			NextId,
@@ -1317,8 +1319,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelEnumTypeObj> readEnumTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTypeByContNextIdx";
@@ -1406,14 +1408,14 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelEnumTypeObj> readEnumTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		return( readEnumTypeBySchemaIdx( SchemaDefId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readEnumTypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelEnumTypeObj> readEnumTypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTypeBySchemaIdx";
@@ -1499,7 +1501,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public IBusModelEnumTypeObj readCachedEnumTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelEnumTypeObj readCachedEnumTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelEnumTypeObj obj = null;
 		obj = readCachedEnumType( Id );
@@ -1507,7 +1509,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public IBusModelEnumTypeObj readCachedEnumTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelEnumTypeObj readCachedEnumTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelEnumTypeObj obj = null;
@@ -1545,7 +1547,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readCachedEnumTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelEnumTypeObj> readCachedEnumTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedEnumTypeByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1622,7 +1624,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readCachedEnumTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelEnumTypeObj> readCachedEnumTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedEnumTypeByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1699,7 +1701,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readCachedEnumTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelEnumTypeObj> readCachedEnumTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedEnumTypeByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1776,7 +1778,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readCachedEnumTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelEnumTypeObj> readCachedEnumTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedEnumTypeByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1853,8 +1855,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readCachedEnumTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelEnumTypeObj> readCachedEnumTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedEnumTypeByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1932,8 +1934,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readCachedEnumTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelEnumTypeObj> readCachedEnumTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedEnumTypeByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -2011,7 +2013,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTypeObj> readCachedEnumTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelEnumTypeObj> readCachedEnumTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "readCachedEnumTypeBySchemaIdx";
 		IBusModelEnumTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumType().newBySchemaIdxKey();
@@ -2088,7 +2090,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeEnumTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelEnumTypeObj obj = readCachedEnumTypeByIdIdx( Id );
 		if( obj != null ) {
@@ -2097,7 +2099,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeEnumTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelEnumTypeObj obj = readCachedEnumTypeByUNameIdx( ScopeId,
@@ -2108,7 +2110,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeEnumTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeEnumTypeByScopeIdx";
 		IBusModelEnumTypeObj obj;
@@ -2125,7 +2127,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeEnumTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeEnumTypeByDefSchemaIdx";
 		IBusModelEnumTypeObj obj;
@@ -2142,7 +2144,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeEnumTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeEnumTypeByPrevIdx";
 		IBusModelEnumTypeObj obj;
@@ -2159,7 +2161,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeEnumTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeEnumTypeByNextIdx";
 		IBusModelEnumTypeObj obj;
@@ -2176,8 +2178,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeEnumTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeEnumTypeByContPrevIdx";
 		IBusModelEnumTypeObj obj;
@@ -2195,8 +2197,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeEnumTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeEnumTypeByContNextIdx";
 		IBusModelEnumTypeObj obj;
@@ -2214,7 +2216,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deepDisposeEnumTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "deepDisposeEnumTypeBySchemaIdx";
 		IBusModelEnumTypeObj obj;
@@ -2259,7 +2261,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByIdIdx( ICFKeyHash256 Id )
+	public void deleteEnumTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelEnumTypeObj obj = readEnumType(Id);
 		if( obj != null ) {
@@ -2289,7 +2291,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteEnumTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2317,7 +2319,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteEnumTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2351,7 +2353,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteEnumTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2385,7 +2387,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteEnumTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2419,7 +2421,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deleteEnumTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2453,8 +2455,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteEnumTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2492,8 +2494,8 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteEnumTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2531,7 +2533,7 @@ public class BusModelEnumTypeTableObj
 	}
 
 	@Override
-	public void deleteEnumTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deleteEnumTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		IBusModelEnumTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumType().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( SchemaDefId );

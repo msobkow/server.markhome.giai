@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,19 +91,19 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffRelationColByUNameIdxKey
 	implements IBusModelRelationColByUNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredRelationId;
+	protected ICFKeyHash384 requiredRelationId;
 	protected String requiredName;
 	public BusModelBuffRelationColByUNameIdxKey() {
-		requiredRelationId = CFDbKeyHash256.fromHex( IBusModelPubRelationCol.RELATIONID_INIT_VALUE.toString() );
+		requiredRelationId = CFDbKeyHash384.fromHex( IBusModelPubRelationCol.RELATIONID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubRelationCol.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredRelationId() {
+	public ICFKeyHash384 getRequiredRelationId() {
 		return(requiredRelationId);
 	}
 
-	public void setRequiredRelationId( ICFKeyHash256 value ) {
+	public void setRequiredRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredRelationId",

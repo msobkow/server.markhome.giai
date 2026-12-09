@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecUserPWHistoryTableObj
@@ -362,14 +364,14 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readSecUserPWHistory( ICFKeyHash256 SecUserId,
+	public ISecureSecUserPWHistoryObj readSecUserPWHistory( ICFKeyHash384 SecUserId,
 		LocalDateTime PWSetStamp ) {
 		return( readSecUserPWHistory( SecUserId,
 			PWSetStamp, false ) );
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readSecUserPWHistory( ICFKeyHash256 SecUserId,
+	public ISecureSecUserPWHistoryObj readSecUserPWHistory( ICFKeyHash384 SecUserId,
 		LocalDateTime PWSetStamp, boolean forceRead ) {
 		ISecureSecUserPWHistoryObj obj = null;
 		ISecureSecUserPWHistory readRec = schema.getSecureBackingStore().getTableSecUserPWHistory().readDerivedByIdIdx( null,
@@ -591,7 +593,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByIdIdx( ICFKeyHash256 SecUserId,
+	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByIdIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime PWSetStamp )
 	{
 		return( readSecUserPWHistoryByIdIdx( SecUserId,
@@ -600,7 +602,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByIdIdx( ICFKeyHash256 SecUserId,
+	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByIdIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime PWSetStamp, boolean forceRead )
 	{
 		ISecureSecUserPWHistoryPKey pkey = schema.getSecureBackingStore().getSecureFactory().getFactorySecUserPWHistory().newPKey();
@@ -611,14 +613,14 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByUserIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByUserIdx( ICFKeyHash384 SecUserId )
 	{
 		return( readSecUserPWHistoryByUserIdx( SecUserId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByUserIdx( ICFKeyHash256 SecUserId, boolean forceRead )
+	public ISecureSecUserPWHistoryObj readSecUserPWHistoryByUserIdx( ICFKeyHash384 SecUserId, boolean forceRead )
 	{
 		if( indexByUserIdx == null ) {
 			indexByUserIdx = new HashMap< ISecureSecUserPWHistoryByUserIdxKey,
@@ -710,7 +712,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readCachedSecUserPWHistoryByIdIdx( ICFKeyHash256 SecUserId,
+	public ISecureSecUserPWHistoryObj readCachedSecUserPWHistoryByIdIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime PWSetStamp )
 	{
 		ISecureSecUserPWHistoryObj obj = null;
@@ -724,7 +726,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWHistoryObj readCachedSecUserPWHistoryByUserIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserPWHistoryObj readCachedSecUserPWHistoryByUserIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPWHistoryObj obj = null;
 		ISecureSecUserPWHistoryByUserIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecUserPWHistory().newByUserIdxKey();
@@ -832,7 +834,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public void deepDisposeSecUserPWHistoryByIdIdx( ICFKeyHash256 SecUserId,
+	public void deepDisposeSecUserPWHistoryByIdIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime PWSetStamp )
 	{
 		ISecureSecUserPWHistoryObj obj = readCachedSecUserPWHistoryByIdIdx( SecUserId,
@@ -843,7 +845,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public void deepDisposeSecUserPWHistoryByUserIdx( ICFKeyHash256 SecUserId )
+	public void deepDisposeSecUserPWHistoryByUserIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPWHistoryObj obj = readCachedSecUserPWHistoryByUserIdx( SecUserId );
 		if( obj != null ) {
@@ -888,7 +890,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public void deleteSecUserPWHistoryByIdIdx( ICFKeyHash256 SecUserId,
+	public void deleteSecUserPWHistoryByIdIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime PWSetStamp )
 	{
 		ISecureSecUserPWHistoryObj obj = readSecUserPWHistory(SecUserId,
@@ -921,7 +923,7 @@ public class BusModelSecUserPWHistoryTableObj
 	}
 
 	@Override
-	public void deleteSecUserPWHistoryByUserIdx( ICFKeyHash256 SecUserId )
+	public void deleteSecUserPWHistoryByUserIdx( ICFKeyHash384 SecUserId )
 	{
 		if( indexByUserIdx == null ) {
 			indexByUserIdx = new HashMap< ISecureSecUserPWHistoryByUserIdxKey,

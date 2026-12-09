@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -90,11 +92,11 @@ public class BusModelBuffInt32Type
 	extends BusModelBuffInt32Def
 	implements IBusModelInt32Type
 {
-	protected ICFKeyHash256 requiredSchemaDefId;
+	protected ICFKeyHash384 requiredSchemaDefId;
 
 	public BusModelBuffInt32Type() {
 		super();
-		requiredSchemaDefId = CFDbKeyHash256.fromHex( IBusModelPubInt32Type.SCHEMADEFID_INIT_VALUE.toString() );
+		requiredSchemaDefId = CFDbKeyHash384.fromHex( IBusModelPubInt32Type.SCHEMADEFID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -103,7 +105,7 @@ public class BusModelBuffInt32Type
 	}
 
 	@Override
-	public void setRequiredContainerScope(ICFKeyHash256 argSchemaDefId) {
+	public void setRequiredContainerScope(ICFKeyHash384 argSchemaDefId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerSchemaDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -208,7 +210,7 @@ public class BusModelBuffInt32Type
 	}
 
 	@Override
-	public void setRequiredContainerScope(ICFKeyHash256 argSchemaDefId) {
+	public void setRequiredContainerScope(ICFKeyHash384 argSchemaDefId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerSchemaDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -231,7 +233,7 @@ public class BusModelBuffInt32Type
 	}
 
 	@Override
-	public void setRequiredContainerSchemaDef(ICFKeyHash256 argSchemaDefId) {
+	public void setRequiredContainerSchemaDef(ICFKeyHash384 argSchemaDefId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerSchemaDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -264,11 +266,11 @@ public class BusModelBuffInt32Type
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSchemaDefId() {
+	public ICFKeyHash384 getRequiredSchemaDefId() {
 		return(requiredSchemaDefId);
 	}
 
-	public void setRequiredSchemaDefId( ICFKeyHash256 value ) {
+	public void setRequiredSchemaDefId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredSchemaDefId",

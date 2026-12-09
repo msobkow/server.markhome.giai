@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -78,10 +79,10 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
  */
 public interface IBusModelPubRelationH extends IBusModelPubScopeH
 {
-	public CFDbKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -98,12 +99,12 @@ public interface IBusModelPubRelationH extends IBusModelPubScopeH
 	public void setOptionalDbName( String value );
 	public String getOptionalSuffix();
 	public void setOptionalSuffix( String value );
-	public CFDbKeyHash256 getRequiredFromIndexId();
-	public void setRequiredFromIndexId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getRequiredToTableId();
-	public void setRequiredToTableId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getRequiredToIndexId();
-	public void setRequiredToIndexId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredFromIndexId();
+	public void setRequiredFromIndexId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getRequiredToTableId();
+	public void setRequiredToTableId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getRequiredToIndexId();
+	public void setRequiredToIndexId( CFDbKeyHash384 value );
 	public boolean getRequiredIsRequired();
 	public void setRequiredIsRequired( boolean value );
 	public boolean getRequiredIsXsdContainer();
@@ -112,8 +113,8 @@ public interface IBusModelPubRelationH extends IBusModelPubScopeH
 	public void setRequiredIsLateResolver( boolean value );
 	public boolean getRequiredAllowAddendum();
 	public void setRequiredAllowAddendum( boolean value );
-	public CFDbKeyHash256 getOptionalNarrowedId();
-	public void setOptionalNarrowedId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalNarrowedId();
+	public void setOptionalNarrowedId( CFDbKeyHash384 value );
 	public IBusModelPubSchema.CodeVisibilityEnum getRequiredCodeVis();
 	public void setRequiredCodeVis( IBusModelPubSchema.CodeVisibilityEnum value );
 	@Override

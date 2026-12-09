@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -318,7 +321,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamTweak.readDerivedByUNameIdx";
@@ -338,7 +341,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak[] readDerivedByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamTweak.readDerivedByValTentIdx";
 		BusModelBuffTweakByValTentIdxKey key = (BusModelBuffTweakByValTentIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByValTentIdxKey();
@@ -366,7 +369,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId )
+		ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "BusModelRamTweak.readDerivedByScopeIdx";
 		BusModelBuffTweakByScopeIdxKey key = (BusModelBuffTweakByScopeIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByScopeIdxKey();
@@ -394,7 +397,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamTweak.readDerivedByDefSchemaIdx";
 		BusModelBuffTweakByDefSchemaIdxKey key = (BusModelBuffTweakByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByDefSchemaIdxKey();
@@ -422,10 +425,10 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak readDerivedByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamTweak.readDerivedByUDefIdx";
@@ -448,7 +451,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamTweak.readDerivedByIdIdx() ";
 		IBusModelTweak buff;
@@ -503,7 +506,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamTweak.readRecByIdIdx() ";
 		IBusModelTweak buff = readDerivedByIdIdx( Authorization,
@@ -518,7 +521,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamTweak.readRecByUNameIdx() ";
@@ -535,7 +538,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak[] readRecByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamTweak.readRecByValTentIdx() ";
 		IBusModelTweak buff;
@@ -553,7 +556,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId )
+		ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "BusModelRamTweak.readRecByScopeIdx() ";
 		IBusModelTweak buff;
@@ -571,7 +574,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamTweak.readRecByDefSchemaIdx() ";
 		IBusModelTweak buff;
@@ -589,10 +592,10 @@ public class BusModelRamTweakTable
 
 	@Override
 	public IBusModelTweak readRecByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamTweak.readRecByUDefIdx() ";
@@ -916,7 +919,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public void deleteTweakByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		BusModelBuffTweakByUNameIdxKey key = (BusModelBuffTweakByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByUNameIdxKey();
@@ -971,7 +974,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public void deleteTweakByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		BusModelBuffTweakByValTentIdxKey key = (BusModelBuffTweakByValTentIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByValTentIdxKey();
 		key.setRequiredTenantId( argTenantId );
@@ -1023,7 +1026,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public void deleteTweakByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		BusModelBuffTweakByScopeIdxKey key = (BusModelBuffTweakByScopeIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByScopeIdxKey();
 		key.setRequiredScopeId( argScopeId );
@@ -1075,7 +1078,7 @@ public class BusModelRamTweakTable
 
 	@Override
 	public void deleteTweakByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffTweakByDefSchemaIdxKey key = (BusModelBuffTweakByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -1129,10 +1132,10 @@ public class BusModelRamTweakTable
 
 	@Override
 	public void deleteTweakByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaTenantId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argTenantId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaTenantId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		BusModelBuffTweakByUDefIdxKey key = (BusModelBuffTweakByUDefIdxKey)schema.getBusModelBuffFactory().getFactoryTweak().newByUDefIdxKey();

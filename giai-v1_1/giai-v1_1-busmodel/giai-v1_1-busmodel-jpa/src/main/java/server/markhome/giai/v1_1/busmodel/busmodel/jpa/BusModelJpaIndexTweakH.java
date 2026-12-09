@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaIndexTweakH provides history objects matching the BusModelIndexTweak change history.
@@ -98,13 +100,13 @@ public class BusModelJpaIndexTweakH extends BusModelJpaTweakH
     implements IBusModelIndexTweakH
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="IndexId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="IndexId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredIndexId;
+	protected ICFKeyHash384 requiredIndexId;
 
     public BusModelJpaIndexTweakH() {
             super();
-		requiredIndexId = CFDbKeyHash256.fromHex( IBusModelPubIndexTweak.INDEXID_INIT_VALUE.toString() );
+		requiredIndexId = CFDbKeyHash384.fromHex( IBusModelPubIndexTweak.INDEXID_INIT_VALUE.toString() );
     }
 
     @Override
@@ -113,11 +115,11 @@ public class BusModelJpaIndexTweakH extends BusModelJpaTweakH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredIndexId() {
+	public ICFKeyHash384 getRequiredIndexId() {
 		return(requiredIndexId);
 	}
 
-	public void setRequiredIndexId( ICFKeyHash256 value ) {
+	public void setRequiredIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredIndexId",

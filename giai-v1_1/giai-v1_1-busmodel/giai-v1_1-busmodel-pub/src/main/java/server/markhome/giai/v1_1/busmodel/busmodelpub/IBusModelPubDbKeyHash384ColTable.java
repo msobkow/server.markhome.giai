@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	TableId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId );
+		CFDbKeyHash384 argTableId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key TableIdx.
@@ -145,7 +147,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteDbKeyHash384ColByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key UNameIdx.
 	 *
@@ -156,7 +158,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	Name	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
+		CFDbKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -176,7 +178,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	ScopeId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId );
+		CFDbKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key ScopeIdx.
@@ -195,7 +197,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	DefSchemaId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key DefSchemaIdx.
@@ -214,7 +216,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	PrevId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key PrevIdx.
@@ -233,7 +235,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	NextId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key NextIdx.
@@ -254,8 +256,8 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	PrevId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key ContPrevIdx.
@@ -276,8 +278,8 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@param	NextId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDbKeyHash384ColByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key ContNextIdx.
@@ -301,7 +303,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDbKeyHash384Col pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived DbKeyHash384Col record instance by primary key.
@@ -314,7 +316,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDbKeyHash384Col publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all DbKeyHash384Col instances.
@@ -336,7 +338,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDbKeyHash384Col pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived DbKeyHash384Col record instance identified by the unique key UNameIdx.
@@ -351,7 +353,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDbKeyHash384Col pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -364,7 +366,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key DefSchemaIdx.
@@ -376,7 +378,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key PrevIdx.
@@ -388,7 +390,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key NextIdx.
@@ -400,7 +402,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key ContPrevIdx.
@@ -414,8 +416,8 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key ContNextIdx.
@@ -429,8 +431,8 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key TableIdx.
@@ -442,7 +444,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadDerivedByTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 
 	/**
 	 *	Read the specific DbKeyHash384Col record instance identified by the primary key.
@@ -457,7 +459,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific DbKeyHash384Col record instance identified by the primary key.
@@ -472,7 +474,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific DbKeyHash384Col record instances.
@@ -496,7 +498,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific DbKeyHash384Col record instance identified by the unique key UNameIdx.
@@ -513,7 +515,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -528,7 +530,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key DefSchemaIdx.
@@ -542,7 +544,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key PrevIdx.
@@ -556,7 +558,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key NextIdx.
@@ -570,7 +572,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key ContPrevIdx.
@@ -586,8 +588,8 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key ContNextIdx.
@@ -603,8 +605,8 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key TableIdx.
@@ -618,7 +620,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDbKeyHash384Col[] pubreadRecByTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -626,7 +628,7 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubDbKeyHash384Col pubmoveRecUp( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id,
+		CFDbKeyHash384 Id,
 		int revision );
 
 	/**
@@ -635,6 +637,6 @@ public interface IBusModelPubDbKeyHash384ColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubDbKeyHash384Col pubmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

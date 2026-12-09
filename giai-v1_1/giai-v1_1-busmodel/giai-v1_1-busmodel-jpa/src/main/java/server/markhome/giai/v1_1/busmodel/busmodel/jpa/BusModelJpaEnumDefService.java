@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaEnumDefService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredContainerScope() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -190,7 +191,7 @@ public class BusModelJpaEnumDefService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -347,7 +348,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumDef find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaEnumDef find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11EnumDefRepository.get(requiredId));
 	}
 
@@ -372,7 +373,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumDef findByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaEnumDef findByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11EnumDefRepository.findByUNameIdx(requiredScopeId,
 			requiredName));
@@ -398,7 +399,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return List&lt;BusModelJpaEnumDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> findByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaEnumDef> findByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11EnumDefRepository.findByScopeIdx(requiredScopeId));
 	}
 
@@ -422,7 +423,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return List&lt;BusModelJpaEnumDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaEnumDef> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11EnumDefRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -446,7 +447,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return List&lt;BusModelJpaEnumDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> findByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaEnumDef> findByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11EnumDefRepository.findByPrevIdx(optionalPrevId));
 	}
 
@@ -470,7 +471,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return List&lt;BusModelJpaEnumDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> findByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaEnumDef> findByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11EnumDefRepository.findByNextIdx(optionalNextId));
 	}
 
@@ -495,8 +496,8 @@ public class BusModelJpaEnumDefService {
 	 *		@return List&lt;BusModelJpaEnumDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> findByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaEnumDef> findByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11EnumDefRepository.findByContPrevIdx(requiredScopeId,
 			optionalPrevId));
 	}
@@ -522,8 +523,8 @@ public class BusModelJpaEnumDefService {
 	 *		@return List&lt;BusModelJpaEnumDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> findByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaEnumDef> findByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11EnumDefRepository.findByContNextIdx(requiredScopeId,
 			optionalNextId));
 	}
@@ -556,7 +557,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumDef lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaEnumDef lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11EnumDefRepository.lockByIdIdx(requiredId));
 	}
 
@@ -569,7 +570,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumDef lockByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaEnumDef lockByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11EnumDefRepository.lockByUNameIdx(requiredScopeId,
 			requiredName));
@@ -595,7 +596,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> lockByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaEnumDef> lockByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11EnumDefRepository.lockByScopeIdx(requiredScopeId));
 	}
 
@@ -619,7 +620,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaEnumDef> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11EnumDefRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -643,7 +644,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> lockByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaEnumDef> lockByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11EnumDefRepository.lockByPrevIdx(optionalPrevId));
 	}
 
@@ -667,7 +668,7 @@ public class BusModelJpaEnumDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> lockByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaEnumDef> lockByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11EnumDefRepository.lockByNextIdx(optionalNextId));
 	}
 
@@ -692,8 +693,8 @@ public class BusModelJpaEnumDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> lockByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaEnumDef> lockByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11EnumDefRepository.lockByContPrevIdx(requiredScopeId,
 			optionalPrevId));
 	}
@@ -719,8 +720,8 @@ public class BusModelJpaEnumDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumDef> lockByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaEnumDef> lockByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11EnumDefRepository.lockByContNextIdx(requiredScopeId,
 			optionalNextId));
 	}
@@ -751,7 +752,7 @@ public class BusModelJpaEnumDefService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11EnumDefRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -762,7 +763,7 @@ public class BusModelJpaEnumDefService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		busmodel11EnumDefRepository.deleteByUNameIdx(requiredScopeId,
 			requiredName);
@@ -784,7 +785,7 @@ public class BusModelJpaEnumDefService {
 	 *		@param requiredScopeId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		busmodel11EnumDefRepository.deleteByScopeIdx(requiredScopeId);
 	}
 
@@ -804,7 +805,7 @@ public class BusModelJpaEnumDefService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11EnumDefRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -824,7 +825,7 @@ public class BusModelJpaEnumDefService {
 	 *		@param optionalPrevId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		busmodel11EnumDefRepository.deleteByPrevIdx(optionalPrevId);
 	}
 
@@ -844,7 +845,7 @@ public class BusModelJpaEnumDefService {
 	 *		@param optionalNextId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public void deleteByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		busmodel11EnumDefRepository.deleteByNextIdx(optionalNextId);
 	}
 
@@ -865,8 +866,8 @@ public class BusModelJpaEnumDefService {
 	 *		@param optionalPrevId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public void deleteByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		busmodel11EnumDefRepository.deleteByContPrevIdx(requiredScopeId,
 			optionalPrevId);
 	}
@@ -888,8 +889,8 @@ public class BusModelJpaEnumDefService {
 	 *		@param optionalNextId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public void deleteByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		busmodel11EnumDefRepository.deleteByContNextIdx(requiredScopeId,
 			optionalNextId);
 	}

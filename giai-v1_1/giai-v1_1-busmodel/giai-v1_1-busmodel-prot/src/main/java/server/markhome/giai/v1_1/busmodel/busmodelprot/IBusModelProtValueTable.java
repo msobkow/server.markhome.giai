@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -152,7 +154,7 @@ extends IBusModelPubValueTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteValueByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the Value instances identified by the key UNameIdx.
 	 *
@@ -163,7 +165,7 @@ extends IBusModelPubValueTable
 	 *	@param	Name	The Value key attribute of the instance generating the id.
 	 */
 	public void protdeleteValueByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -192,7 +194,7 @@ extends IBusModelPubValueTable
 	 *	@param	ScopeId	The Value key attribute of the instance generating the id.
 	 */
 	public void protdeleteValueByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the Value instances identified by the key ScopeIdx.
@@ -220,7 +222,7 @@ extends IBusModelPubValueTable
 	 *	@param	DefSchemaId	The Value key attribute of the instance generating the id.
 	 */
 	public void protdeleteValueByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Value instances identified by the key DefSchemaIdx.
@@ -248,7 +250,7 @@ extends IBusModelPubValueTable
 	 *	@param	PrevId	The Value key attribute of the instance generating the id.
 	 */
 	public void protdeleteValueByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Value instances identified by the key PrevIdx.
@@ -276,7 +278,7 @@ extends IBusModelPubValueTable
 	 *	@param	NextId	The Value key attribute of the instance generating the id.
 	 */
 	public void protdeleteValueByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Value instances identified by the key NextIdx.
@@ -306,8 +308,8 @@ extends IBusModelPubValueTable
 	 *	@param	PrevId	The Value key attribute of the instance generating the id.
 	 */
 	public void protdeleteValueByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Value instances identified by the key ContPrevIdx.
@@ -337,8 +339,8 @@ extends IBusModelPubValueTable
 	 *	@param	NextId	The Value key attribute of the instance generating the id.
 	 */
 	public void protdeleteValueByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Value instances identified by the key ContNextIdx.
@@ -381,7 +383,7 @@ extends IBusModelPubValueTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtValue protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Value record instance by protected primary key.
@@ -394,7 +396,7 @@ extends IBusModelPubValueTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtValue protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all Value instances.
@@ -416,7 +418,7 @@ extends IBusModelPubValueTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtValue protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived Value record instance identified by the unique key UNameIdx.
@@ -431,7 +433,7 @@ extends IBusModelPubValueTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtValue protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -444,7 +446,7 @@ extends IBusModelPubValueTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtValue[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived Value record instances identified by the duplicate key DefSchemaIdx.
@@ -456,7 +458,7 @@ extends IBusModelPubValueTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtValue[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Value record instances identified by the duplicate key PrevIdx.
@@ -468,7 +470,7 @@ extends IBusModelPubValueTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtValue[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Value record instances identified by the duplicate key NextIdx.
@@ -480,7 +482,7 @@ extends IBusModelPubValueTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtValue[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Value record instances identified by the duplicate key ContPrevIdx.
@@ -494,8 +496,8 @@ extends IBusModelPubValueTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtValue[] protreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Value record instances identified by the duplicate key ContNextIdx.
@@ -509,8 +511,8 @@ extends IBusModelPubValueTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtValue[] protreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific Value record instance identified by the primary key.
@@ -525,7 +527,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Value record instance identified by the primary key.
@@ -540,7 +542,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Value record instances.
@@ -564,7 +566,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific Value record instance identified by the unique key UNameIdx.
@@ -581,7 +583,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -596,7 +598,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific Value record instances identified by the duplicate key DefSchemaIdx.
@@ -610,7 +612,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Value record instances identified by the duplicate key PrevIdx.
@@ -624,7 +626,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Value record instances identified by the duplicate key NextIdx.
@@ -638,7 +640,7 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Value record instances identified by the duplicate key ContPrevIdx.
@@ -654,8 +656,8 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue[] protreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Value record instances identified by the duplicate key ContNextIdx.
@@ -671,8 +673,8 @@ extends IBusModelPubValueTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtValue[] protreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -680,7 +682,7 @@ extends IBusModelPubValueTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtValue protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -689,6 +691,6 @@ extends IBusModelPubValueTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtValue protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

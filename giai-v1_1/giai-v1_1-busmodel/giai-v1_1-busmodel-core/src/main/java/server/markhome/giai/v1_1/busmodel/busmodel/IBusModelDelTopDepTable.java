@@ -124,7 +124,7 @@ public interface IBusModelDelTopDepTable
 	 *	@param	TableId	The DelTopDep key attribute of the instance generating the id.
 	 */
 	void deleteDelTopDepByDelTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the DelTopDep instances identified by the key DelTopDepTblIdx.
@@ -145,7 +145,7 @@ public interface IBusModelDelTopDepTable
 	 *	@param	Name	The DelTopDep key attribute of the instance generating the id.
 	 */
 	void deleteDelTopDepByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -165,7 +165,7 @@ public interface IBusModelDelTopDepTable
 	 *	@param	PrevId	The DelTopDep key attribute of the instance generating the id.
 	 */
 	void deleteDelTopDepByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the DelTopDep instances identified by the key PrevIdx.
@@ -184,7 +184,7 @@ public interface IBusModelDelTopDepTable
 	 *	@param	NextId	The DelTopDep key attribute of the instance generating the id.
 	 */
 	void deleteDelTopDepByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the DelTopDep instances identified by the key NextIdx.
@@ -203,7 +203,7 @@ public interface IBusModelDelTopDepTable
 	 *	@param	DefSchemaId	The DelTopDep key attribute of the instance generating the id.
 	 */
 	void deleteDelTopDepByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the DelTopDep instances identified by the key DefSchemaIdx.
@@ -222,7 +222,7 @@ public interface IBusModelDelTopDepTable
 	 *	@param	RelationId	The DelTopDep key attribute of the instance generating the id.
 	 */
 	void deleteDelTopDepByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId );
+		ICFKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the DelTopDep instances identified by the key DelDepIdx.
@@ -250,7 +250,7 @@ public interface IBusModelDelTopDepTable
 	 *	@param	TenantId	The DelTopDep key attribute of the instance generating the id.
 	 */
 	void deleteDelTopDepByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the DelTopDep instances identified by the key TenantIdx.
@@ -309,7 +309,7 @@ public interface IBusModelDelTopDepTable
 	 *		no such existing key value.
 	 */
 	IBusModelDelTopDep readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived DelTopDep record instances identified by the duplicate key TenantIdx.
@@ -321,7 +321,7 @@ public interface IBusModelDelTopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelTopDep[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived DelTopDep record instances identified by the duplicate key DefSchemaIdx.
@@ -333,7 +333,7 @@ public interface IBusModelDelTopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelTopDep[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived DelTopDep record instances identified by the duplicate key DelDepIdx.
@@ -345,7 +345,7 @@ public interface IBusModelDelTopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelTopDep[] readDerivedByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived DelTopDep record instances identified by the duplicate key DelTopDepTblIdx.
@@ -357,7 +357,7 @@ public interface IBusModelDelTopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelTopDep[] readDerivedByDelTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read the derived DelTopDep record instance identified by the unique key UNameIdx.
@@ -372,7 +372,7 @@ public interface IBusModelDelTopDepTable
 	 *		no such existing key value.
 	 */
 	IBusModelDelTopDep readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -385,7 +385,7 @@ public interface IBusModelDelTopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelTopDep[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived DelTopDep record instances identified by the duplicate key NextIdx.
@@ -397,7 +397,7 @@ public interface IBusModelDelTopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelTopDep[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific DelTopDep record instance identified by the primary key.
@@ -451,7 +451,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific DelTopDep record instances identified by the duplicate key TenantIdx.
@@ -465,7 +465,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific DelTopDep record instances identified by the duplicate key DefSchemaIdx.
@@ -479,7 +479,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific DelTopDep record instances identified by the duplicate key DelDepIdx.
@@ -493,7 +493,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep[] readRecByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific DelTopDep record instances identified by the duplicate key DelTopDepTblIdx.
@@ -507,7 +507,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep[] readRecByDelTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read the specific DelTopDep record instance identified by the unique key UNameIdx.
@@ -524,7 +524,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -539,7 +539,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific DelTopDep record instances identified by the duplicate key NextIdx.
@@ -553,7 +553,7 @@ public interface IBusModelDelTopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelTopDep[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -561,7 +561,7 @@ public interface IBusModelDelTopDepTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelDelTopDep moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -570,6 +570,6 @@ public interface IBusModelDelTopDepTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelDelTopDep moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

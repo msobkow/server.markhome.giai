@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	SchemaDefId	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the TokenType instances identified by the key SchemaIdx.
@@ -181,7 +183,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteTokenTypeByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the TokenType instances identified by the key UNameIdx.
 	 *
@@ -192,7 +194,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	Name	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -221,7 +223,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	ScopeId	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the TokenType instances identified by the key ScopeIdx.
@@ -249,7 +251,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	DefSchemaId	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the TokenType instances identified by the key DefSchemaIdx.
@@ -277,7 +279,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	PrevId	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the TokenType instances identified by the key PrevIdx.
@@ -305,7 +307,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	NextId	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the TokenType instances identified by the key NextIdx.
@@ -335,8 +337,8 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	PrevId	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the TokenType instances identified by the key ContPrevIdx.
@@ -366,8 +368,8 @@ extends IBusModelProtTokenDefTable,
 	 *	@param	NextId	The TokenType key attribute of the instance generating the id.
 	 */
 	public void protdeleteTokenTypeByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the TokenType instances identified by the key ContNextIdx.
@@ -410,7 +412,7 @@ extends IBusModelProtTokenDefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTokenType protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived TokenType record instance by protected primary key.
@@ -423,7 +425,7 @@ extends IBusModelProtTokenDefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTokenType protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all TokenType instances.
@@ -445,7 +447,7 @@ extends IBusModelProtTokenDefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTokenType protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived TokenType record instance identified by the unique key UNameIdx.
@@ -460,7 +462,7 @@ extends IBusModelProtTokenDefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTokenType protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -473,7 +475,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTokenType[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived TokenType record instances identified by the duplicate key DefSchemaIdx.
@@ -485,7 +487,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTokenType[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived TokenType record instances identified by the duplicate key PrevIdx.
@@ -497,7 +499,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTokenType[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived TokenType record instances identified by the duplicate key NextIdx.
@@ -509,7 +511,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTokenType[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived TokenType record instances identified by the duplicate key ContPrevIdx.
@@ -523,8 +525,8 @@ extends IBusModelProtTokenDefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTokenType[] protreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived TokenType record instances identified by the duplicate key ContNextIdx.
@@ -538,8 +540,8 @@ extends IBusModelProtTokenDefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTokenType[] protreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived TokenType record instances identified by the duplicate key SchemaIdx.
@@ -551,7 +553,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTokenType[] protreadDerivedBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read the specific TokenType record instance identified by the primary key.
@@ -566,7 +568,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific TokenType record instance identified by the primary key.
@@ -581,7 +583,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific TokenType record instances.
@@ -605,7 +607,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific TokenType record instance identified by the unique key UNameIdx.
@@ -622,7 +624,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -637,7 +639,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific TokenType record instances identified by the duplicate key DefSchemaIdx.
@@ -651,7 +653,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific TokenType record instances identified by the duplicate key PrevIdx.
@@ -665,7 +667,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific TokenType record instances identified by the duplicate key NextIdx.
@@ -679,7 +681,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific TokenType record instances identified by the duplicate key ContPrevIdx.
@@ -695,8 +697,8 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType[] protreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific TokenType record instances identified by the duplicate key ContNextIdx.
@@ -712,8 +714,8 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType[] protreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific TokenType record instances identified by the duplicate key SchemaIdx.
@@ -727,7 +729,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTokenType[] protreadRecBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -735,7 +737,7 @@ extends IBusModelProtTokenDefTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtTokenType protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -744,6 +746,6 @@ extends IBusModelProtTokenDefTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtTokenType protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

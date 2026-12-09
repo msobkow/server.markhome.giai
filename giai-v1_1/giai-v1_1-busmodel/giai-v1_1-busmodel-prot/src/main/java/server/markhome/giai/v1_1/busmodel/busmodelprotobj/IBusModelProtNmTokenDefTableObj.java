@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtNmTokenDefTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	The NmTokenDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtNmTokenDefObj readNmTokenDef( CFDbKeyHash256 pkey );
+	IBusModelProtNmTokenDefObj readNmTokenDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a NmTokenDef-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	The NmTokenDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtNmTokenDefObj readNmTokenDef( CFDbKeyHash256 pkey,
+	IBusModelProtNmTokenDefObj readNmTokenDef( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtNmTokenDefObj readCachedNmTokenDef( CFDbKeyHash256 pkey );
+	IBusModelProtNmTokenDefObj readCachedNmTokenDef( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeNmTokenDef( IBusModelProtNmTokenDefObj obj );
 
-	void deepDisposeNmTokenDef( CFDbKeyHash256 pkey );
+	void deepDisposeNmTokenDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtNmTokenDefObj lockNmTokenDef( CFDbKeyHash256 pkey );
+	IBusModelProtNmTokenDefObj lockNmTokenDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the NmTokenDef-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtNmTokenDefObj readNmTokenDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtNmTokenDefObj readNmTokenDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtValueObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtNmTokenDefObj readNmTokenDefByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtNmTokenDefObj readNmTokenDefByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtNmTokenDefObj readNmTokenDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtNmTokenDefObj readNmTokenDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -222,7 +224,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtNmTokenDefObj readNmTokenDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtNmTokenDefObj readNmTokenDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -234,7 +236,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of IBusModelProtNmTokenDefObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -244,7 +246,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -255,7 +257,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtNmTokenDefObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -265,7 +267,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -276,7 +278,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtNmTokenDefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -286,7 +288,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -297,7 +299,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtNmTokenDefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -307,7 +309,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -320,8 +322,8 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtNmTokenDefObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -333,8 +335,8 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -347,8 +349,8 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtNmTokenDefObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -360,47 +362,47 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *	@return	List of IBusModelProtNmTokenDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelProtNmTokenDefObj> readNmTokenDefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelProtValueObj readCachedNmTokenDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtValueObj readCachedNmTokenDefByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtValueObj readCachedNmTokenDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtValueObj readCachedNmTokenDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByNextIdx( CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedNmTokenDefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeNmTokenDefByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeNmTokenDefByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeNmTokenDefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeNmTokenDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeNmTokenDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeNmTokenDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeNmTokenDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeNmTokenDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeNmTokenDefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeNmTokenDefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeNmTokenDefByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeNmTokenDefByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeNmTokenDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeNmTokenDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeNmTokenDefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeNmTokenDefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -417,7 +419,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *
 	 *	@param	Id	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByIdIdx( ICFKeyHash256 Id );
+	void deleteNmTokenDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -426,7 +428,7 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *
 	 *	@param	Name	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteNmTokenDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -434,28 +436,28 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *
 	 *	@param	ScopeId	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteNmTokenDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteNmTokenDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteNmTokenDefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByNextIdx( CFDbKeyHash256 NextId );
+	void deleteNmTokenDefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -464,8 +466,8 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *
 	 *	@param	PrevId	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteNmTokenDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -474,8 +476,8 @@ public interface IBusModelProtNmTokenDefTableObj
 	 *
 	 *	@param	NextId	The NmTokenDef key attribute of the instance generating the id.
 	 */
-	void deleteNmTokenDefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteNmTokenDefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the IBusModelProtNmTokenDefObj instance up in the chain.  The instance is always refreshed.

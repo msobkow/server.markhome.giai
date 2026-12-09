@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -742,28 +744,28 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public IBusModelServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash256 Id )
+	public IBusModelServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readServerObjFuncByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelServerObjFuncObj obj = readServerObjFunc( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readServerObjFuncByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readServerObjFuncByTenantIdx";
@@ -849,7 +851,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public IBusModelServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	public IBusModelServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		return( readServerObjFuncByUNameIdx( TableId,
@@ -858,7 +860,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public IBusModelServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	public IBusModelServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -887,14 +889,14 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash256 TableId )
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash384 TableId )
 	{
 		return( readServerObjFuncByMethTableIdx( TableId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash256 TableId,
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readServerObjFuncByMethTableIdx";
@@ -1073,7 +1075,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis )
 	{
 		return( readServerObjFuncByMethTableVisIdx( TableId,
@@ -1082,7 +1084,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis,
 		boolean forceRead )
 	{
@@ -1171,14 +1173,14 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readServerObjFuncByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readServerObjFuncByDefSchemaIdx";
@@ -1264,14 +1266,14 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByRetTblIdx( ICFKeyHash256 RetTableId )
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByRetTblIdx( ICFKeyHash384 RetTableId )
 	{
 		return( readServerObjFuncByRetTblIdx( RetTableId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readServerObjFuncByRetTblIdx( ICFKeyHash256 RetTableId,
+	public List<IBusModelServerObjFuncObj> readServerObjFuncByRetTblIdx( ICFKeyHash384 RetTableId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readServerObjFuncByRetTblIdx";
@@ -1357,7 +1359,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public IBusModelServerObjFuncObj readCachedServerObjFuncByIdIdx( ICFKeyHash256 Id )
+	public IBusModelServerObjFuncObj readCachedServerObjFuncByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelServerObjFuncObj obj = null;
 		obj = readCachedServerObjFunc( Id );
@@ -1365,7 +1367,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedServerObjFuncByTenantIdx";
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
@@ -1442,7 +1444,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public IBusModelServerObjFuncObj readCachedServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	public IBusModelServerObjFuncObj readCachedServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		IBusModelServerObjFuncObj obj = null;
@@ -1480,7 +1482,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByMethTableIdx( ICFKeyHash256 TableId )
+	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByMethTableIdx( ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "readCachedServerObjFuncByMethTableIdx";
 		IBusModelServerMethodByMethTableIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryServerMethod().newByMethTableIdxKey();
@@ -1634,7 +1636,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis )
 	{
 		final String S_ProcName = "readCachedServerObjFuncByMethTableVisIdx";
@@ -1713,7 +1715,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedServerObjFuncByDefSchemaIdx";
 		IBusModelServerMethodByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryServerMethod().newByDefSchemaIdxKey();
@@ -1790,7 +1792,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByRetTblIdx( ICFKeyHash256 RetTableId )
+	public List<IBusModelServerObjFuncObj> readCachedServerObjFuncByRetTblIdx( ICFKeyHash384 RetTableId )
 	{
 		final String S_ProcName = "readCachedServerObjFuncByRetTblIdx";
 		IBusModelServerObjFuncByRetTblIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryServerObjFunc().newByRetTblIdxKey();
@@ -1867,7 +1869,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deepDisposeServerObjFuncByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeServerObjFuncByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelServerObjFuncObj obj = readCachedServerObjFuncByIdIdx( Id );
 		if( obj != null ) {
@@ -1876,7 +1878,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deepDisposeServerObjFuncByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeServerObjFuncByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeServerObjFuncByTenantIdx";
 		IBusModelServerObjFuncObj obj;
@@ -1893,7 +1895,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deepDisposeServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	public void deepDisposeServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		IBusModelServerObjFuncObj obj = readCachedServerObjFuncByUNameIdx( TableId,
@@ -1904,7 +1906,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deepDisposeServerObjFuncByMethTableIdx( ICFKeyHash256 TableId )
+	public void deepDisposeServerObjFuncByMethTableIdx( ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "deepDisposeServerObjFuncByMethTableIdx";
 		IBusModelServerObjFuncObj obj;
@@ -1938,7 +1940,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deepDisposeServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	public void deepDisposeServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis )
 	{
 		final String S_ProcName = "deepDisposeServerObjFuncByMethTableVisIdx";
@@ -1957,7 +1959,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deepDisposeServerObjFuncByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeServerObjFuncByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeServerObjFuncByDefSchemaIdx";
 		IBusModelServerObjFuncObj obj;
@@ -1974,7 +1976,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deepDisposeServerObjFuncByRetTblIdx( ICFKeyHash256 RetTableId )
+	public void deepDisposeServerObjFuncByRetTblIdx( ICFKeyHash384 RetTableId )
 	{
 		final String S_ProcName = "deepDisposeServerObjFuncByRetTblIdx";
 		IBusModelServerObjFuncObj obj;
@@ -2011,7 +2013,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deleteServerObjFuncByIdIdx( ICFKeyHash256 Id )
+	public void deleteServerObjFuncByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelServerObjFuncObj obj = readServerObjFunc(Id);
 		if( obj != null ) {
@@ -2041,7 +2043,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deleteServerObjFuncByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteServerObjFuncByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -2075,7 +2077,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deleteServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	public void deleteServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2103,7 +2105,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deleteServerObjFuncByMethTableIdx( ICFKeyHash256 TableId )
+	public void deleteServerObjFuncByMethTableIdx( ICFKeyHash384 TableId )
 	{
 		IBusModelServerMethodByMethTableIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryServerMethod().newByMethTableIdxKey();
 		key.setRequiredTableId( TableId );
@@ -2171,7 +2173,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deleteServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	public void deleteServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis )
 	{
 		IBusModelServerMethodByMethTableVisIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryServerMethod().newByMethTableVisIdxKey();
@@ -2210,7 +2212,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deleteServerObjFuncByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteServerObjFuncByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelServerMethodByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryServerMethod().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2244,7 +2246,7 @@ public class BusModelServerObjFuncTableObj
 	}
 
 	@Override
-	public void deleteServerObjFuncByRetTblIdx( ICFKeyHash256 RetTableId )
+	public void deleteServerObjFuncByRetTblIdx( ICFKeyHash384 RetTableId )
 	{
 		IBusModelServerObjFuncByRetTblIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryServerObjFunc().newByRetTblIdxKey();
 		key.setOptionalRetTableId( RetTableId );

@@ -124,7 +124,7 @@ public interface IBusModelSchemaRefTable
 	 *	@param	SchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRefBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaId );
+		ICFKeyHash384 argSchemaId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key SchemaIdx.
@@ -145,7 +145,7 @@ public interface IBusModelSchemaRefTable
 	 *	@param	Name	The SchemaRef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRefByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaId,
+		ICFKeyHash384 argSchemaId,
 		String argName );
 
 	/**
@@ -165,7 +165,7 @@ public interface IBusModelSchemaRefTable
 	 *	@param	RefSchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRefByRefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRefSchemaId );
+		ICFKeyHash384 argRefSchemaId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key RefSchemaIdx.
@@ -184,7 +184,7 @@ public interface IBusModelSchemaRefTable
 	 *	@param	PrevId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRefByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key PrevIdx.
@@ -203,7 +203,7 @@ public interface IBusModelSchemaRefTable
 	 *	@param	NextId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRefByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key NextIdx.
@@ -231,7 +231,7 @@ public interface IBusModelSchemaRefTable
 	 *	@param	TenantId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRefByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key TenantIdx.
@@ -290,7 +290,7 @@ public interface IBusModelSchemaRefTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaRef readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key TenantIdx.
@@ -302,7 +302,7 @@ public interface IBusModelSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRef[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key SchemaIdx.
@@ -314,7 +314,7 @@ public interface IBusModelSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRef[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaId );
+		ICFKeyHash384 SchemaId );
 
 	/**
 	 *	Read the derived SchemaRef record instance identified by the unique key UNameIdx.
@@ -329,7 +329,7 @@ public interface IBusModelSchemaRefTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaRef readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaId,
+		ICFKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -342,7 +342,7 @@ public interface IBusModelSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRef[] readDerivedByRefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RefSchemaId );
+		ICFKeyHash384 RefSchemaId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key PrevIdx.
@@ -354,7 +354,7 @@ public interface IBusModelSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRef[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key NextIdx.
@@ -366,7 +366,7 @@ public interface IBusModelSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRef[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific SchemaRef record instance identified by the primary key.
@@ -420,7 +420,7 @@ public interface IBusModelSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRef readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key TenantIdx.
@@ -434,7 +434,7 @@ public interface IBusModelSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRef[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key SchemaIdx.
@@ -448,7 +448,7 @@ public interface IBusModelSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRef[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaId );
+		ICFKeyHash384 SchemaId );
 
 	/**
 	 *	Read the specific SchemaRef record instance identified by the unique key UNameIdx.
@@ -465,7 +465,7 @@ public interface IBusModelSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRef readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaId,
+		ICFKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -480,7 +480,7 @@ public interface IBusModelSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRef[] readRecByRefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RefSchemaId );
+		ICFKeyHash384 RefSchemaId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key PrevIdx.
@@ -494,7 +494,7 @@ public interface IBusModelSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRef[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key NextIdx.
@@ -508,7 +508,7 @@ public interface IBusModelSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRef[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -516,7 +516,7 @@ public interface IBusModelSchemaRefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelSchemaRef moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -525,6 +525,6 @@ public interface IBusModelSchemaRefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelSchemaRef moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

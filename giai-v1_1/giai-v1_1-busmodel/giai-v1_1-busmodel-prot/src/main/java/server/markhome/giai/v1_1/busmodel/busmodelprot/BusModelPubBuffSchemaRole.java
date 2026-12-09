@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -88,12 +90,12 @@ public class BusModelPubBuffSchemaRole
 	extends BusModelPubBuffRoleDef
 	implements IBusModelSchemaRole
 {
-	protected ICFKeyHash256 requiredSchemaDefId;
+	protected ICFKeyHash384 requiredSchemaDefId;
 	protected IBusModelPubSchema.RoleScopeEnum requiredRoleScope;
 
 	public BusModelPubBuffSchemaRole() {
 		super();
-		requiredSchemaDefId = CFDbKeyHash256.fromHex( IBusModelPubSchemaRole.SCHEMADEFID_INIT_VALUE.toString() );
+		requiredSchemaDefId = CFDbKeyHash384.fromHex( IBusModelPubSchemaRole.SCHEMADEFID_INIT_VALUE.toString() );
 		requiredRoleScope = IBusModelPubSchemaRole.ROLESCOPE_INIT_VALUE;
 	}
 
@@ -103,7 +105,7 @@ public class BusModelPubBuffSchemaRole
 	}
 
 	@Override
-	public IBusModelPubSchemaDef getRequiredContainerSchemaDef(ICFKeyHash256 argSchemaDefId) {
+	public IBusModelPubSchemaDef getRequiredContainerSchemaDef(ICFKeyHash384 argSchemaDefId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerSchemaDef", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -116,7 +118,7 @@ public class BusModelPubBuffSchemaRole
 	}
 
 	@Override
-	public void setRequiredContainerScopeDef(ICFKeyHash256 argSchemaDefId) {
+	public void setRequiredContainerScopeDef(ICFKeyHash384 argSchemaDefId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerSchemaDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -139,7 +141,7 @@ public class BusModelPubBuffSchemaRole
 	}
 $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	@Override
-	public void setRequiredContainerSchemaDef(ICFKeyHash256 argSchemaDefId) {
+	public void setRequiredContainerSchemaDef(ICFKeyHash384 argSchemaDefId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerSchemaDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -173,11 +175,11 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSchemaDefId() {
+	public ICFKeyHash384 getRequiredSchemaDefId() {
 		return(requiredSchemaDefId);
 	}
 
-	public void setRequiredSchemaDefId( ICFKeyHash256 value ) {
+	public void setRequiredSchemaDefId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredSchemaDefId",

@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubTextDefTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	The TextDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubTextDefObj readTextDef( ICFKeyHash256 pkey );
+	IBusModelPubTextDefObj readTextDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a TextDef-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	The TextDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubTextDefObj readTextDef( ICFKeyHash256 pkey,
+	IBusModelPubTextDefObj readTextDef( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubTextDefObj readCachedTextDef( ICFKeyHash256 pkey );
+	IBusModelPubTextDefObj readCachedTextDef( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeTextDef( IBusModelPubTextDefObj obj );
 
-	void deepDisposeTextDef( ICFKeyHash256 pkey );
+	void deepDisposeTextDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubTextDefObj lockTextDef( ICFKeyHash256 pkey );
+	IBusModelPubTextDefObj lockTextDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the TextDef-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTextDefObj readTextDefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubTextDefObj readTextDefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTextDefObj readTextDefByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubTextDefObj readTextDefByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTextDefObj readTextDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubTextDefObj readTextDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTextDefObj readTextDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubTextDefObj readTextDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubTextDefObj> readTextDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubTextDefObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubTextDefObj> readTextDefByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubTextDefObj> readTextDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubTextDefObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubTextDefObj> readTextDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubTextDefObj> readTextDefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubTextDefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubTextDefObj> readTextDefByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubTextDefObj> readTextDefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubTextDefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubTextDefObj> readTextDefByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubTextDefObj> readTextDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubTextDefObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubTextDefObj> readTextDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubTextDefObj> readTextDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubTextDefObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,47 +360,47 @@ public interface IBusModelPubTextDefTableObj
 	 *	@return	List of BusModelPubTextDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTextDefObj> readTextDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubTextDefObj> readTextDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelPubTextDefObj readCachedTextDefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubTextDefObj readCachedTextDefByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubTextDefObj readCachedTextDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubTextDefObj readCachedTextDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubTextDefObj> readCachedTextDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubTextDefObj> readCachedTextDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubTextDefObj> readCachedTextDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubTextDefObj> readCachedTextDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubTextDefObj> readCachedTextDefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubTextDefObj> readCachedTextDefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubTextDefObj> readCachedTextDefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubTextDefObj> readCachedTextDefByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubTextDefObj> readCachedTextDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubTextDefObj> readCachedTextDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubTextDefObj> readCachedTextDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubTextDefObj> readCachedTextDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeTextDefByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeTextDefByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeTextDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeTextDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTextDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeTextDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeTextDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeTextDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeTextDefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeTextDefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeTextDefByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeTextDefByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeTextDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeTextDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeTextDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeTextDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -415,7 +417,7 @@ public interface IBusModelPubTextDefTableObj
 	 *
 	 *	@param	Id	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByIdIdx( CFDbKeyHash256 Id );
+	void deleteTextDefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -424,7 +426,7 @@ public interface IBusModelPubTextDefTableObj
 	 *
 	 *	@param	Name	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteTextDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -432,28 +434,28 @@ public interface IBusModelPubTextDefTableObj
 	 *
 	 *	@param	ScopeId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteTextDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteTextDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteTextDefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByNextIdx( CFDbKeyHash256 NextId );
+	void deleteTextDefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -462,8 +464,8 @@ public interface IBusModelPubTextDefTableObj
 	 *
 	 *	@param	PrevId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteTextDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -472,8 +474,8 @@ public interface IBusModelPubTextDefTableObj
 	 *
 	 *	@param	NextId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteTextDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelPubTextDefObj instance up in the chain.  The instance is always refreshed.

@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -93,93 +94,93 @@ public class BusModelJpaIdGenService {
     private LocalContainerEntityManagerFactoryBean busmodelEntityManagerFactory;
 
 	/**
-	 *	Generate a ChainIdGen CFDbKeyHash256 id.
+	 *	Generate a ChainIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateChainIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateChainIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a EnumTagIdGen CFDbKeyHash256 id.
+	 *	Generate a EnumTagIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateEnumTagIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateEnumTagIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a IndexColIdGen CFDbKeyHash256 id.
+	 *	Generate a IndexColIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateIndexColIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateIndexColIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a ParamIdGen CFDbKeyHash256 id.
+	 *	Generate a ParamIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateParamIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateParamIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a RelationColIdGen CFDbKeyHash256 id.
+	 *	Generate a RelationColIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateRelationColIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateRelationColIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a TweakIdGen CFDbKeyHash256 id.
+	 *	Generate a TweakIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateTweakIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateTweakIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a ScopeIdGen CFDbKeyHash256 id.
+	 *	Generate a ScopeIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateScopeIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateScopeIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a ValueIdGen CFDbKeyHash256 id.
+	 *	Generate a ValueIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateValueIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateValueIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
-	 *	Generate a RoleIdGen CFDbKeyHash256 id.
+	 *	Generate a RoleIdGen CFDbKeyHash384 id.
 	 *
 	 *		@return A cryptographically-random generated CFDBKeyHash128 value
 	 */
 	@Transactional(propagation = Propagation.MANDATORY, noRollbackFor = NoResultException.class, transactionManager = "busmodelTransactionManager")
-	public CFDbKeyHash256 generateRoleIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 generateRoleIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 }

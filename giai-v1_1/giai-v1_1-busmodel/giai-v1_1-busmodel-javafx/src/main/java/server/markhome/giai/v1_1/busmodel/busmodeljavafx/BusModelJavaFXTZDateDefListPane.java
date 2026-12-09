@@ -86,12 +86,15 @@ import server.markhome.cf.javafx.*;
 import org.apache.commons.codec.binaryCFCore64;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.secure.securejavafx.*;
 import server.markhome.giai.v1_1.internet.internetjavafx.*;
+import server.markhome.giai.v1_1.fractal.gikbjavafx.*;
 
 /**
  *	BusModelJavaFXTZDateDefListPane JavaFX List of Obj Pane implementation
@@ -118,7 +121,7 @@ implements IBusModelJavaFXTZDateDefPaneList
 	protected CFButton buttonDeleteSelected = null;
 	protected TableView<IBusModelTZDateDefObj> dataTable = null;
 	protected TableColumn<IBusModelTZDateDefObj,String> tableColumnObjKind = null;
-	protected TableColumn<IBusModelTZDateDefObj, ICFKeyHash256> tableColumnId = null;
+	protected TableColumn<IBusModelTZDateDefObj, ICFKeyHash384> tableColumnId = null;
 	protected TableColumn<IBusModelTZDateDefObj, String> tableColumnName = null;
 	protected TableColumn<IBusModelTZDateDefObj, String> tableColumnShortName = null;
 	protected TableColumn<IBusModelTZDateDefObj, String> tableColumnLabel = null;
@@ -242,26 +245,26 @@ implements IBusModelJavaFXTZDateDefPaneList
 			}
 		});
 		dataTable.getColumns().add( tableColumnObjKind );
-		tableColumnId = new TableColumn<IBusModelTZDateDefObj,ICFKeyHash256>( "Id" );
-		tableColumnId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTZDateDefObj,ICFKeyHash256>,ObservableValue<ICFKeyHash256> >() {
-			public ObservableValue<ICFKeyHash256> call( CellDataFeatures<IBusModelTZDateDefObj, ICFKeyHash256> p ) {
+		tableColumnId = new TableColumn<IBusModelTZDateDefObj,ICFKeyHash384>( "Id" );
+		tableColumnId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTZDateDefObj,ICFKeyHash384>,ObservableValue<ICFKeyHash384> >() {
+			public ObservableValue<ICFKeyHash384> call( CellDataFeatures<IBusModelTZDateDefObj, ICFKeyHash384> p ) {
 				IBusModelValueObj obj = p.getValue();
 				if( obj == null ) {
 					return( null );
 				}
 				else {
-					ICFKeyHash256 value = obj.getRequiredId();
-					ReadOnlyObjectWrapper<ICFKeyHash256> observable = new ReadOnlyObjectWrapper<ICFKeyHash256>();
+					ICFKeyHash384 value = obj.getRequiredId();
+					ReadOnlyObjectWrapper<ICFKeyHash384> observable = new ReadOnlyObjectWrapper<ICFKeyHash384>();
 					observable.setValue( value );
 					return( observable );
 				}
 			}
 		});
-		tableColumnId.setCellFactory( new Callback<TableColumn<IBusModelTZDateDefObj,ICFKeyHash256>,TableCell<IBusModelTZDateDefObj,ICFKeyHash256>>() {
-			@Override public TableCell<IBusModelTZDateDefObj,ICFKeyHash256> call(
-				TableColumn<IBusModelTZDateDefObj,ICFKeyHash256> arg)
+		tableColumnId.setCellFactory( new Callback<TableColumn<IBusModelTZDateDefObj,ICFKeyHash384>,TableCell<IBusModelTZDateDefObj,ICFKeyHash384>>() {
+			@Override public TableCell<IBusModelTZDateDefObj,ICFKeyHash384> call(
+				TableColumn<IBusModelTZDateDefObj,ICFKeyHash384> arg)
 			{
-				return new CFDbKeyHash256TableCell<IBusModelTZDateDefObj>();
+				return new CFDbKeyHash384TableCell<IBusModelTZDateDefObj>();
 			}
 		});
 		dataTable.getColumns().add( tableColumnId );

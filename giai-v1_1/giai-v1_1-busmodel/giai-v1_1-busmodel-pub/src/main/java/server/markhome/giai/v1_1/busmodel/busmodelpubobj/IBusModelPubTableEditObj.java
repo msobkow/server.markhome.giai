@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubTableEditObj
 	extends IBusModelPubTableObj, IBusModelPubScopeEditObj
@@ -278,18 +280,18 @@ public interface IBusModelPubTableEditObj
 	List<IBusModelPubTweakObj> getOptionalComponentsTweaks();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute SchemaDefId.
+	 *	Get the required CFDbKeyHash384 attribute SchemaDefId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute SchemaDefId.
+	 *	@return	The required CFDbKeyHash384 attribute SchemaDefId.
 	 */
-	CFDbKeyHash256 getRequiredSchemaDefId();
+	CFDbKeyHash384 getRequiredSchemaDefId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -390,11 +392,11 @@ public interface IBusModelPubTableEditObj
 	void setRequiredPageData(boolean value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrimaryIndexId.
+	 *	Get the optional CFDbKeyHash384 attribute PrimaryIndexId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrimaryIndexId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrimaryIndexId.
 	 */
-	CFDbKeyHash256 getOptionalPrimaryIndexId();
+	CFDbKeyHash384 getOptionalPrimaryIndexId();
 
 	/**
 	 *	Get the required String attribute TableClassCode.
@@ -411,25 +413,25 @@ public interface IBusModelPubTableEditObj
 	void setRequiredTableClassCode(String value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute LookupIndexId.
+	 *	Get the optional CFDbKeyHash384 attribute LookupIndexId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute LookupIndexId.
+	 *	@return	The optional CFDbKeyHash384 attribute LookupIndexId.
 	 */
-	CFDbKeyHash256 getOptionalLookupIndexId();
+	CFDbKeyHash384 getOptionalLookupIndexId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute AltIndexId.
+	 *	Get the optional CFDbKeyHash384 attribute AltIndexId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute AltIndexId.
+	 *	@return	The optional CFDbKeyHash384 attribute AltIndexId.
 	 */
-	CFDbKeyHash256 getOptionalAltIndexId();
+	CFDbKeyHash384 getOptionalAltIndexId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute QualifyingTableId.
+	 *	Get the optional CFDbKeyHash384 attribute QualifyingTableId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute QualifyingTableId.
+	 *	@return	The optional CFDbKeyHash384 attribute QualifyingTableId.
 	 */
-	CFDbKeyHash256 getOptionalQualifyingTableId();
+	CFDbKeyHash384 getOptionalQualifyingTableId();
 
 	/**
 	 *	Get the required boolean attribute IsInstantiable.

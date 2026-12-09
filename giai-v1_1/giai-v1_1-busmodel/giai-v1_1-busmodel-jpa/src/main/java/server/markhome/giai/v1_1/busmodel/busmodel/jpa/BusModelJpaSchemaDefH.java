@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaSchemaDefH provides history objects matching the BusModelSchemaDef change history.
@@ -103,13 +105,13 @@ public class BusModelJpaSchemaDefH extends BusModelJpaScopeH
     implements IBusModelSchemaDefH
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="CTenantId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="CTenantId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredCTenantId;
+	protected ICFKeyHash384 requiredCTenantId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="MinorVersionId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="MinorVersionId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredMinorVersionId;
+	protected ICFKeyHash384 requiredMinorVersionId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 	@Column( name="DbName", nullable=true, length=12 )
@@ -135,8 +137,8 @@ public class BusModelJpaSchemaDefH extends BusModelJpaScopeH
 
     public BusModelJpaSchemaDefH() {
             super();
-		requiredCTenantId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
-		requiredMinorVersionId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
+		requiredCTenantId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
+		requiredMinorVersionId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubSchemaDef.NAME_INIT_VALUE;
 		optionalDbName = null;
 		optionalShortName = null;
@@ -156,11 +158,11 @@ public class BusModelJpaSchemaDefH extends BusModelJpaScopeH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredCTenantId() {
+	public ICFKeyHash384 getRequiredCTenantId() {
 		return(requiredCTenantId);
 	}
 
-	public void setRequiredCTenantId( ICFKeyHash256 value ) {
+	public void setRequiredCTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredCTenantId",
@@ -171,11 +173,11 @@ public class BusModelJpaSchemaDefH extends BusModelJpaScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredMinorVersionId() {
+	public ICFKeyHash384 getRequiredMinorVersionId() {
 		return(requiredMinorVersionId);
 	}
 
-	public void setRequiredMinorVersionId( ICFKeyHash256 value ) {
+	public void setRequiredMinorVersionId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredMinorVersionId",

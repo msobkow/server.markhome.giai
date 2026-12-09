@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaRelationH provides history objects matching the BusModelRelation change history.
@@ -106,13 +108,13 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
     implements IBusModelRelationH
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 	@Column( name="short_name", nullable=true, length=16 )
@@ -130,17 +132,17 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 	@Column( name="Suffix", nullable=true, length=16 )
 	protected String optionalSuffix;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="FromIndexId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="FromIndexId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredFromIndexId;
+	protected ICFKeyHash384 requiredFromIndexId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="ToTableId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="ToTableId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredToTableId;
+	protected ICFKeyHash384 requiredToTableId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="ToIndexId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="ToIndexId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredToIndexId;
+	protected ICFKeyHash384 requiredToIndexId;
 	@Column( name="IsRequired", nullable=false )
 	protected boolean requiredIsRequired;
 	@Column( name="IsXsdContainer", nullable=false )
@@ -150,16 +152,16 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 	@Column( name="AllowAddendum", nullable=false )
 	protected boolean requiredAllowAddendum;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="NarrowedId", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="NarrowedId", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalNarrowedId;
+	protected ICFKeyHash384 optionalNarrowedId;
 	@Column( name="codevis", nullable=false )
 	protected IBusModelPubSchema.CodeVisibilityEnum requiredCodeVis;
 
     public BusModelJpaRelationH() {
             super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubRelation.TABLEID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubRelation.TABLEID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubRelation.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
@@ -168,14 +170,14 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 		requiredRelationType = IBusModelPubRelation.RELATIONTYPE_INIT_VALUE;
 		optionalDbName = null;
 		optionalSuffix = null;
-		requiredFromIndexId = CFDbKeyHash256.fromHex( IBusModelPubRelation.FROMINDEXID_INIT_VALUE.toString() );
-		requiredToTableId = CFDbKeyHash256.fromHex( IBusModelPubRelation.TOTABLEID_INIT_VALUE.toString() );
-		requiredToIndexId = CFDbKeyHash256.fromHex( IBusModelPubRelation.TOINDEXID_INIT_VALUE.toString() );
+		requiredFromIndexId = CFDbKeyHash384.fromHex( IBusModelPubRelation.FROMINDEXID_INIT_VALUE.toString() );
+		requiredToTableId = CFDbKeyHash384.fromHex( IBusModelPubRelation.TOTABLEID_INIT_VALUE.toString() );
+		requiredToIndexId = CFDbKeyHash384.fromHex( IBusModelPubRelation.TOINDEXID_INIT_VALUE.toString() );
 		requiredIsRequired = IBusModelPubRelation.ISREQUIRED_INIT_VALUE;
 		requiredIsXsdContainer = IBusModelPubRelation.ISXSDCONTAINER_INIT_VALUE;
 		requiredIsLateResolver = IBusModelPubRelation.ISLATERESOLVER_INIT_VALUE;
 		requiredAllowAddendum = IBusModelPubRelation.ALLOWADDENDUM_INIT_VALUE;
-		optionalNarrowedId = CFDbKeyHash256.nullGet();
+		optionalNarrowedId = CFDbKeyHash384.nullGet();
 		requiredCodeVis = IBusModelPubRelation.CODEVIS_INIT_VALUE;
     }
 
@@ -185,11 +187,11 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -200,11 +202,11 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -349,11 +351,11 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredFromIndexId() {
+	public ICFKeyHash384 getRequiredFromIndexId() {
 		return(requiredFromIndexId);
 	}
 
-	public void setRequiredFromIndexId( ICFKeyHash256 value ) {
+	public void setRequiredFromIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredFromIndexId",
@@ -364,11 +366,11 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredToTableId() {
+	public ICFKeyHash384 getRequiredToTableId() {
 		return(requiredToTableId);
 	}
 
-	public void setRequiredToTableId( ICFKeyHash256 value ) {
+	public void setRequiredToTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredToTableId",
@@ -379,11 +381,11 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredToIndexId() {
+	public ICFKeyHash384 getRequiredToIndexId() {
 		return(requiredToIndexId);
 	}
 
-	public void setRequiredToIndexId( ICFKeyHash256 value ) {
+	public void setRequiredToIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredToIndexId",
@@ -430,11 +432,11 @@ public class BusModelJpaRelationH extends BusModelJpaScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNarrowedId() {
+	public ICFKeyHash384 getOptionalNarrowedId() {
 		return(optionalNarrowedId);
 	}
 
-	public void setOptionalNarrowedId( ICFKeyHash256 value ) {
+	public void setOptionalNarrowedId( ICFKeyHash384 value ) {
 		optionalNarrowedId = value;
 	}
 

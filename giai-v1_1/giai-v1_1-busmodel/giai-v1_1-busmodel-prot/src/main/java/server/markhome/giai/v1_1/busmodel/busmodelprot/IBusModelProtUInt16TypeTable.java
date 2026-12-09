@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	SchemaDefId	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the UInt16Type instances identified by the key SchemaIdx.
@@ -181,7 +183,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteUInt16TypeByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the UInt16Type instances identified by the key UNameIdx.
 	 *
@@ -192,7 +194,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	Name	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -221,7 +223,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	ScopeId	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the UInt16Type instances identified by the key ScopeIdx.
@@ -249,7 +251,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	DefSchemaId	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the UInt16Type instances identified by the key DefSchemaIdx.
@@ -277,7 +279,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	PrevId	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the UInt16Type instances identified by the key PrevIdx.
@@ -305,7 +307,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	NextId	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the UInt16Type instances identified by the key NextIdx.
@@ -335,8 +337,8 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	PrevId	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the UInt16Type instances identified by the key ContPrevIdx.
@@ -366,8 +368,8 @@ extends IBusModelProtUInt16DefTable,
 	 *	@param	NextId	The UInt16Type key attribute of the instance generating the id.
 	 */
 	public void protdeleteUInt16TypeByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the UInt16Type instances identified by the key ContNextIdx.
@@ -410,7 +412,7 @@ extends IBusModelProtUInt16DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUInt16Type protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived UInt16Type record instance by protected primary key.
@@ -423,7 +425,7 @@ extends IBusModelProtUInt16DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUInt16Type protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all UInt16Type instances.
@@ -445,7 +447,7 @@ extends IBusModelProtUInt16DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUInt16Type protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived UInt16Type record instance identified by the unique key UNameIdx.
@@ -460,7 +462,7 @@ extends IBusModelProtUInt16DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUInt16Type protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -473,7 +475,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUInt16Type[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived UInt16Type record instances identified by the duplicate key DefSchemaIdx.
@@ -485,7 +487,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUInt16Type[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived UInt16Type record instances identified by the duplicate key PrevIdx.
@@ -497,7 +499,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUInt16Type[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived UInt16Type record instances identified by the duplicate key NextIdx.
@@ -509,7 +511,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUInt16Type[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived UInt16Type record instances identified by the duplicate key ContPrevIdx.
@@ -523,8 +525,8 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUInt16Type[] protreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived UInt16Type record instances identified by the duplicate key ContNextIdx.
@@ -538,8 +540,8 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUInt16Type[] protreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived UInt16Type record instances identified by the duplicate key SchemaIdx.
@@ -551,7 +553,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUInt16Type[] protreadDerivedBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read the specific UInt16Type record instance identified by the primary key.
@@ -566,7 +568,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific UInt16Type record instance identified by the primary key.
@@ -581,7 +583,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific UInt16Type record instances.
@@ -605,7 +607,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific UInt16Type record instance identified by the unique key UNameIdx.
@@ -622,7 +624,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -637,7 +639,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific UInt16Type record instances identified by the duplicate key DefSchemaIdx.
@@ -651,7 +653,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific UInt16Type record instances identified by the duplicate key PrevIdx.
@@ -665,7 +667,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific UInt16Type record instances identified by the duplicate key NextIdx.
@@ -679,7 +681,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific UInt16Type record instances identified by the duplicate key ContPrevIdx.
@@ -695,8 +697,8 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type[] protreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific UInt16Type record instances identified by the duplicate key ContNextIdx.
@@ -712,8 +714,8 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type[] protreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific UInt16Type record instances identified by the duplicate key SchemaIdx.
@@ -727,7 +729,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUInt16Type[] protreadRecBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -735,7 +737,7 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtUInt16Type protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -744,6 +746,6 @@ extends IBusModelProtUInt16DefTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtUInt16Type protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

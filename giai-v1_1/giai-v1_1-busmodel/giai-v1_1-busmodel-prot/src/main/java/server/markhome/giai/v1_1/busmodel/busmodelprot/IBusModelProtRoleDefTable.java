@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -152,7 +154,7 @@ extends IBusModelPubRoleDefTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteRoleDefByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the RoleDef instances identified by the key UNameIdx.
 	 *
@@ -163,7 +165,7 @@ extends IBusModelPubRoleDefTable
 	 *	@param	Name	The RoleDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteRoleDefByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -192,7 +194,7 @@ extends IBusModelPubRoleDefTable
 	 *	@param	ScopeId	The RoleDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteRoleDefByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the RoleDef instances identified by the key ScopeIdx.
@@ -220,7 +222,7 @@ extends IBusModelPubRoleDefTable
 	 *	@param	DefSchemaId	The RoleDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteRoleDefByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the RoleDef instances identified by the key DefSchemaIdx.
@@ -252,8 +254,8 @@ extends IBusModelPubRoleDefTable
 	 *	@param	Name	The RoleDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteRoleDefByUDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argDefSchemaId,
 		String argName );
 
 	/**
@@ -297,7 +299,7 @@ extends IBusModelPubRoleDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRoleDef protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived RoleDef record instance by protected primary key.
@@ -310,7 +312,7 @@ extends IBusModelPubRoleDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRoleDef protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all RoleDef instances.
@@ -332,7 +334,7 @@ extends IBusModelPubRoleDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRoleDef protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived RoleDef record instance identified by the unique key UNameIdx.
@@ -347,7 +349,7 @@ extends IBusModelPubRoleDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRoleDef protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -360,7 +362,7 @@ extends IBusModelPubRoleDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRoleDef[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived RoleDef record instances identified by the duplicate key DefSchemaIdx.
@@ -372,7 +374,7 @@ extends IBusModelPubRoleDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRoleDef[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived RoleDef record instance identified by the unique key UDefIdx.
@@ -389,8 +391,8 @@ extends IBusModelPubRoleDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRoleDef protreadDerivedByUDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -406,7 +408,7 @@ extends IBusModelPubRoleDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRoleDef protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific RoleDef record instance identified by the primary key.
@@ -421,7 +423,7 @@ extends IBusModelPubRoleDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRoleDef protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific RoleDef record instances.
@@ -445,7 +447,7 @@ extends IBusModelPubRoleDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRoleDef protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific RoleDef record instance identified by the unique key UNameIdx.
@@ -462,7 +464,7 @@ extends IBusModelPubRoleDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRoleDef protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -477,7 +479,7 @@ extends IBusModelPubRoleDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRoleDef[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific RoleDef record instances identified by the duplicate key DefSchemaIdx.
@@ -491,7 +493,7 @@ extends IBusModelPubRoleDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRoleDef[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific RoleDef record instance identified by the unique key UDefIdx.
@@ -510,7 +512,7 @@ extends IBusModelPubRoleDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRoleDef protreadRecByUDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 }

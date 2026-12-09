@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubEnumTagObj
 	extends ICFAnyObj
@@ -234,18 +236,18 @@ public interface IBusModelPubEnumTagObj
 	/**
 	 *	Get the primary key of this instance.
 	 *
-	 *	@return	ICFKeyHash256 primary key for this instance.
+	 *	@return	ICFKeyHash384 primary key for this instance.
 	 */
-	ICFKeyHash256 getPKey();
+	ICFKeyHash384 getPKey();
 
 	/**
 	 *	Set the primary key of this instance.
 	 *	<p>
 	 *	This method should only be invoked by implementation internals.
 	 *
-	 *	@param ICFKeyHash256 primary key value for this instance.
+	 *	@param ICFKeyHash384 primary key value for this instance.
 	 */
-	void setPKey( ICFKeyHash256 value );
+	void setPKey( ICFKeyHash384 value );
 
 	/**
 	 *	Is this a new instance?
@@ -321,25 +323,25 @@ public interface IBusModelPubEnumTagObj
 	IBusModelPubEnumTagObj getOptionalLookupNext( boolean forceRead );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute EnumId.
+	 *	Get the required CFDbKeyHash384 attribute EnumId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute EnumId.
+	 *	@return	The required CFDbKeyHash384 attribute EnumId.
 	 */
-	CFDbKeyHash256 getRequiredEnumId();
+	CFDbKeyHash384 getRequiredEnumId();
 
 	/**
 	 *	Get the optional Short attribute EnumCode.
@@ -356,18 +358,18 @@ public interface IBusModelPubEnumTagObj
 	String getRequiredName();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrevId.
+	 *	Get the optional CFDbKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrevId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrevId.
 	 */
-	CFDbKeyHash256 getOptionalPrevId();
+	CFDbKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NextId.
+	 *	Get the optional CFDbKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NextId.
+	 *	@return	The optional CFDbKeyHash384 attribute NextId.
 	 */
-	CFDbKeyHash256 getOptionalNextId();
+	CFDbKeyHash384 getOptionalNextId();
 
 	/**
 	 *	Internal use only.

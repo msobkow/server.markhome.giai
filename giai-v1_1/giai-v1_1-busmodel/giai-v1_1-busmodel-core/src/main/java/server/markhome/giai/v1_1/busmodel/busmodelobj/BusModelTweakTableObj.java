@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -734,21 +736,21 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public IBusModelTweakObj readTweakByIdIdx( ICFKeyHash256 Id )
+	public IBusModelTweakObj readTweakByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readTweakByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelTweakObj readTweakByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelTweakObj readTweakByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelTweakObj obj = readTweak( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelTweakObj readTweakByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTweakObj readTweakByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readTweakByUNameIdx( ScopeId,
@@ -757,7 +759,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public IBusModelTweakObj readTweakByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTweakObj readTweakByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -786,14 +788,14 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash384 TenantId )
 	{
 		return( readTweakByValTentIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash256 TenantId,
+	public List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTweakByValTentIdx";
@@ -879,14 +881,14 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readTweakByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTweakByScopeIdx";
@@ -972,14 +974,14 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readTweakByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTweakByDefSchemaIdx";
@@ -1065,10 +1067,10 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public IBusModelTweakObj readTweakByUDefIdx( ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	public IBusModelTweakObj readTweakByUDefIdx( ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		return( readTweakByUDefIdx( TenantId,
@@ -1080,10 +1082,10 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public IBusModelTweakObj readTweakByUDefIdx( ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	public IBusModelTweakObj readTweakByUDefIdx( ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUDefIdx == null ) {
@@ -1118,7 +1120,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public IBusModelTweakObj readCachedTweakByIdIdx( ICFKeyHash256 Id )
+	public IBusModelTweakObj readCachedTweakByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTweakObj obj = null;
 		obj = readCachedTweak( Id );
@@ -1126,7 +1128,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public IBusModelTweakObj readCachedTweakByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTweakObj readCachedTweakByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelTweakObj obj = null;
@@ -1164,7 +1166,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readCachedTweakByValTentIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelTweakObj> readCachedTweakByValTentIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedTweakByValTentIdx";
 		IBusModelTweakByValTentIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTweak().newByValTentIdxKey();
@@ -1241,7 +1243,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readCachedTweakByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelTweakObj> readCachedTweakByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedTweakByScopeIdx";
 		IBusModelTweakByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTweak().newByScopeIdxKey();
@@ -1318,7 +1320,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public List<IBusModelTweakObj> readCachedTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelTweakObj> readCachedTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedTweakByDefSchemaIdx";
 		IBusModelTweakByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTweak().newByDefSchemaIdxKey();
@@ -1395,10 +1397,10 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public IBusModelTweakObj readCachedTweakByUDefIdx( ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	public IBusModelTweakObj readCachedTweakByUDefIdx( ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		IBusModelTweakObj obj = null;
@@ -1439,7 +1441,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deepDisposeTweakByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeTweakByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTweakObj obj = readCachedTweakByIdIdx( Id );
 		if( obj != null ) {
@@ -1448,7 +1450,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deepDisposeTweakByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeTweakByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelTweakObj obj = readCachedTweakByUNameIdx( ScopeId,
@@ -1459,7 +1461,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deepDisposeTweakByValTentIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeTweakByValTentIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeTweakByValTentIdx";
 		IBusModelTweakObj obj;
@@ -1476,7 +1478,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deepDisposeTweakByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeTweakByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeTweakByScopeIdx";
 		IBusModelTweakObj obj;
@@ -1493,7 +1495,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deepDisposeTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeTweakByDefSchemaIdx";
 		IBusModelTweakObj obj;
@@ -1510,10 +1512,10 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deepDisposeTweakByUDefIdx( ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	public void deepDisposeTweakByUDefIdx( ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		IBusModelTweakObj obj = readCachedTweakByUDefIdx( TenantId,
@@ -1547,7 +1549,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deleteTweakByIdIdx( ICFKeyHash256 Id )
+	public void deleteTweakByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTweakObj obj = readTweak(Id);
 		if( obj != null ) {
@@ -1577,7 +1579,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deleteTweakByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteTweakByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -1605,7 +1607,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deleteTweakByValTentIdx( ICFKeyHash256 TenantId )
+	public void deleteTweakByValTentIdx( ICFKeyHash384 TenantId )
 	{
 		IBusModelTweakByValTentIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTweak().newByValTentIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1639,7 +1641,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deleteTweakByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteTweakByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelTweakByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTweak().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -1673,7 +1675,7 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deleteTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelTweakByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTweak().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -1707,10 +1709,10 @@ public class BusModelTweakTableObj
 	}
 
 	@Override
-	public void deleteTweakByUDefIdx( ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	public void deleteTweakByUDefIdx( ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		if( indexByUDefIdx == null ) {

@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -88,16 +90,16 @@ public class BusModelPubBuffTableCol
 	extends BusModelPubBuffValue
 	implements IBusModelTableCol
 {
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 	protected String optionalDbName;
-	protected ICFKeyHash256 optionalDataId;
+	protected ICFKeyHash384 optionalDataId;
 	protected String optionalXmlElementName;
 
 	public BusModelPubBuffTableCol() {
 		super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubTableCol.TABLEID_INIT_VALUE.toString() );
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubTableCol.TABLEID_INIT_VALUE.toString() );
 		optionalDbName = null;
-		optionalDataId = CFDbKeyHash256.nullGet();
+		optionalDataId = CFDbKeyHash384.nullGet();
 		optionalXmlElementName = null;
 	}
 
@@ -107,7 +109,7 @@ public class BusModelPubBuffTableCol
 	}
 
 	@Override
-	public IBusModelPubTable getRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public IBusModelPubTable getRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerTable", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -120,7 +122,7 @@ public class BusModelPubBuffTableCol
 	}
 
 	@Override
-	public void setRequiredContainerScope(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerScope(ICFKeyHash384 argTableId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTable-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -143,7 +145,7 @@ public class BusModelPubBuffTableCol
 	}
 $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	@Override
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTable-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -177,7 +179,7 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public IBusModelPubValue getRequiredParentDataType(ICFKeyHash256 argDataId) {
+	public IBusModelPubValue getRequiredParentDataType(ICFKeyHash384 argDataId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredParentDataType", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -190,7 +192,7 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public void setRequiredParentDataType(ICFKeyHash256 argDataId) {
+	public void setRequiredParentDataType(ICFKeyHash384 argDataId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredParentDataType-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -224,11 +226,11 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -256,11 +258,11 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDataId() {
+	public ICFKeyHash384 getOptionalDataId() {
 		return(optionalDataId);
 	}
 
-	public void setOptionalDataId( ICFKeyHash256 value ) {
+	public void setOptionalDataId( ICFKeyHash384 value ) {
 		optionalDataId = value;
 	}
 

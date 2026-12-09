@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@param	RetTableId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerObjFuncByRetTblIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRetTableId );
+		CFDbKeyHash384 argRetTableId );
 
 	/**
 	 *	Delete the ServerObjFunc instances identified by the key RetTblIdx.
@@ -147,7 +149,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@param	Name	The ServerObjFunc key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerObjFuncByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId,
+		CFDbKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -167,7 +169,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@param	TableId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerObjFuncByMethTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId );
+		CFDbKeyHash384 argTableId );
 
 	/**
 	 *	Delete the ServerObjFunc instances identified by the key MethTableIdx.
@@ -207,7 +209,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@param	CodeVis	The ServerObjFunc key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerObjFuncByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId,
+		CFDbKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -227,7 +229,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@param	DefSchemaId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerObjFuncByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ServerObjFunc instances identified by the key DefSchemaIdx.
@@ -246,7 +248,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteServerObjFuncByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the ServerObjFunc instances identified by the key TenantIdx.
 	 *
@@ -255,7 +257,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@param	TenantId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerObjFuncByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ServerObjFunc instances identified by the key TenantIdx.
@@ -279,7 +281,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerObjFunc pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived ServerObjFunc record instance by primary key.
@@ -292,7 +294,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerObjFunc publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all ServerObjFunc instances.
@@ -314,7 +316,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerObjFunc pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ServerObjFunc record instances identified by the duplicate key TenantIdx.
@@ -326,7 +328,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived ServerObjFunc record instance identified by the unique key UNameIdx.
@@ -341,7 +343,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerObjFunc pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -354,7 +356,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadDerivedByMethTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived ServerObjFunc record instances identified by the duplicate key MethCodeVisIdx.
@@ -380,7 +382,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadDerivedByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -393,7 +395,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived ServerObjFunc record instances identified by the duplicate key RetTblIdx.
@@ -405,7 +407,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadDerivedByRetTblIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RetTableId );
+		CFDbKeyHash384 RetTableId );
 
 	/**
 	 *	Read the specific ServerObjFunc record instance identified by the primary key.
@@ -420,7 +422,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific ServerObjFunc record instance identified by the primary key.
@@ -435,7 +437,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific ServerObjFunc record instances.
@@ -459,7 +461,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ServerObjFunc record instances identified by the duplicate key TenantIdx.
@@ -473,7 +475,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific ServerObjFunc record instance identified by the unique key UNameIdx.
@@ -490,7 +492,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -505,7 +507,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadRecByMethTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific ServerObjFunc record instances identified by the duplicate key MethCodeVisIdx.
@@ -535,7 +537,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadRecByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -550,7 +552,7 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific ServerObjFunc record instances identified by the duplicate key RetTblIdx.
@@ -564,5 +566,5 @@ public interface IBusModelPubServerObjFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerObjFunc[] pubreadRecByRetTblIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RetTableId );
+		CFDbKeyHash384 RetTableId );
 }

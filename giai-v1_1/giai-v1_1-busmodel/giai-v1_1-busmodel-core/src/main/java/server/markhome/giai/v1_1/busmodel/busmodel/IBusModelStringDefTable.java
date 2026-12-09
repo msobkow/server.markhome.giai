@@ -135,7 +135,7 @@ public interface IBusModelStringDefTable
 	 *	@param	Name	The StringDef key attribute of the instance generating the id.
 	 */
 	void deleteStringDefByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -155,7 +155,7 @@ public interface IBusModelStringDefTable
 	 *	@param	ScopeId	The StringDef key attribute of the instance generating the id.
 	 */
 	void deleteStringDefByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key ScopeIdx.
@@ -174,7 +174,7 @@ public interface IBusModelStringDefTable
 	 *	@param	DefSchemaId	The StringDef key attribute of the instance generating the id.
 	 */
 	void deleteStringDefByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key DefSchemaIdx.
@@ -193,7 +193,7 @@ public interface IBusModelStringDefTable
 	 *	@param	PrevId	The StringDef key attribute of the instance generating the id.
 	 */
 	void deleteStringDefByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key PrevIdx.
@@ -212,7 +212,7 @@ public interface IBusModelStringDefTable
 	 *	@param	NextId	The StringDef key attribute of the instance generating the id.
 	 */
 	void deleteStringDefByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key NextIdx.
@@ -233,8 +233,8 @@ public interface IBusModelStringDefTable
 	 *	@param	PrevId	The StringDef key attribute of the instance generating the id.
 	 */
 	void deleteStringDefByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key ContPrevIdx.
@@ -255,8 +255,8 @@ public interface IBusModelStringDefTable
 	 *	@param	NextId	The StringDef key attribute of the instance generating the id.
 	 */
 	void deleteStringDefByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key ContNextIdx.
@@ -315,7 +315,7 @@ public interface IBusModelStringDefTable
 	 *		no such existing key value.
 	 */
 	IBusModelStringDef readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived StringDef record instance identified by the unique key UNameIdx.
@@ -330,7 +330,7 @@ public interface IBusModelStringDefTable
 	 *		no such existing key value.
 	 */
 	IBusModelStringDef readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -343,7 +343,7 @@ public interface IBusModelStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelStringDef[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key DefSchemaIdx.
@@ -355,7 +355,7 @@ public interface IBusModelStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelStringDef[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key PrevIdx.
@@ -367,7 +367,7 @@ public interface IBusModelStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelStringDef[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key NextIdx.
@@ -379,7 +379,7 @@ public interface IBusModelStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelStringDef[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key ContPrevIdx.
@@ -393,8 +393,8 @@ public interface IBusModelStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelStringDef[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key ContNextIdx.
@@ -408,8 +408,8 @@ public interface IBusModelStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelStringDef[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific StringDef record instance identified by the primary key.
@@ -463,7 +463,7 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific StringDef record instance identified by the unique key UNameIdx.
@@ -480,7 +480,7 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -495,7 +495,7 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key DefSchemaIdx.
@@ -509,7 +509,7 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key PrevIdx.
@@ -523,7 +523,7 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key NextIdx.
@@ -537,7 +537,7 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key ContPrevIdx.
@@ -553,8 +553,8 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key ContNextIdx.
@@ -570,8 +570,8 @@ public interface IBusModelStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelStringDef[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -579,7 +579,7 @@ public interface IBusModelStringDefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelStringDef moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -588,6 +588,6 @@ public interface IBusModelStringDefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelStringDef moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

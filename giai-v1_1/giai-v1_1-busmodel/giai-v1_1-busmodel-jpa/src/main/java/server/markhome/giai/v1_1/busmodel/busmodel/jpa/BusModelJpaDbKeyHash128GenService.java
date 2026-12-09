@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaDbKeyHash128GenService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredContainerScope() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -191,7 +192,7 @@ public class BusModelJpaDbKeyHash128GenService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -353,7 +354,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaDbKeyHash128Gen find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaDbKeyHash128Gen find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11DbKeyHash128GenRepository.get(requiredId));
 	}
 
@@ -378,7 +379,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaDbKeyHash128Gen findByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaDbKeyHash128Gen findByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11DbKeyHash128GenRepository.findByUNameIdx(requiredScopeId,
 			requiredName));
@@ -404,7 +405,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return List&lt;BusModelJpaDbKeyHash128Gen&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> findByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaDbKeyHash128Gen> findByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11DbKeyHash128GenRepository.findByScopeIdx(requiredScopeId));
 	}
 
@@ -428,7 +429,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return List&lt;BusModelJpaDbKeyHash128Gen&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaDbKeyHash128Gen> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11DbKeyHash128GenRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -452,7 +453,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return List&lt;BusModelJpaDbKeyHash128Gen&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> findByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaDbKeyHash128Gen> findByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11DbKeyHash128GenRepository.findByPrevIdx(optionalPrevId));
 	}
 
@@ -476,7 +477,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return List&lt;BusModelJpaDbKeyHash128Gen&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> findByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaDbKeyHash128Gen> findByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11DbKeyHash128GenRepository.findByNextIdx(optionalNextId));
 	}
 
@@ -501,8 +502,8 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return List&lt;BusModelJpaDbKeyHash128Gen&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> findByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaDbKeyHash128Gen> findByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11DbKeyHash128GenRepository.findByContPrevIdx(requiredScopeId,
 			optionalPrevId));
 	}
@@ -528,8 +529,8 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return List&lt;BusModelJpaDbKeyHash128Gen&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> findByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaDbKeyHash128Gen> findByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11DbKeyHash128GenRepository.findByContNextIdx(requiredScopeId,
 			optionalNextId));
 	}
@@ -560,7 +561,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return List&lt;BusModelJpaDbKeyHash128Gen&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> findBySchemaIdx(@Param("schemaDefId") ICFKeyHash256 requiredSchemaDefId) {
+	public List<BusModelJpaDbKeyHash128Gen> findBySchemaIdx(@Param("schemaDefId") ICFKeyHash384 requiredSchemaDefId) {
 		return( busmodel11DbKeyHash128GenRepository.findBySchemaIdx(requiredSchemaDefId));
 	}
 
@@ -588,7 +589,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaDbKeyHash128Gen lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaDbKeyHash128Gen lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11DbKeyHash128GenRepository.lockByIdIdx(requiredId));
 	}
 
@@ -601,7 +602,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaDbKeyHash128Gen lockByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaDbKeyHash128Gen lockByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11DbKeyHash128GenRepository.lockByUNameIdx(requiredScopeId,
 			requiredName));
@@ -627,7 +628,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> lockByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaDbKeyHash128Gen> lockByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11DbKeyHash128GenRepository.lockByScopeIdx(requiredScopeId));
 	}
 
@@ -651,7 +652,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaDbKeyHash128Gen> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11DbKeyHash128GenRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -675,7 +676,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> lockByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaDbKeyHash128Gen> lockByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11DbKeyHash128GenRepository.lockByPrevIdx(optionalPrevId));
 	}
 
@@ -699,7 +700,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> lockByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaDbKeyHash128Gen> lockByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11DbKeyHash128GenRepository.lockByNextIdx(optionalNextId));
 	}
 
@@ -724,8 +725,8 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> lockByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaDbKeyHash128Gen> lockByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11DbKeyHash128GenRepository.lockByContPrevIdx(requiredScopeId,
 			optionalPrevId));
 	}
@@ -751,8 +752,8 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> lockByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaDbKeyHash128Gen> lockByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11DbKeyHash128GenRepository.lockByContNextIdx(requiredScopeId,
 			optionalNextId));
 	}
@@ -783,7 +784,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDbKeyHash128Gen> lockBySchemaIdx(@Param("schemaDefId") ICFKeyHash256 requiredSchemaDefId) {
+	public List<BusModelJpaDbKeyHash128Gen> lockBySchemaIdx(@Param("schemaDefId") ICFKeyHash384 requiredSchemaDefId) {
 		return( busmodel11DbKeyHash128GenRepository.lockBySchemaIdx(requiredSchemaDefId));
 	}
 
@@ -809,7 +810,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11DbKeyHash128GenRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -820,7 +821,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		busmodel11DbKeyHash128GenRepository.deleteByUNameIdx(requiredScopeId,
 			requiredName);
@@ -842,7 +843,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param requiredScopeId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		busmodel11DbKeyHash128GenRepository.deleteByScopeIdx(requiredScopeId);
 	}
 
@@ -862,7 +863,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11DbKeyHash128GenRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -882,7 +883,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param optionalPrevId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		busmodel11DbKeyHash128GenRepository.deleteByPrevIdx(optionalPrevId);
 	}
 
@@ -902,7 +903,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param optionalNextId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public void deleteByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		busmodel11DbKeyHash128GenRepository.deleteByNextIdx(optionalNextId);
 	}
 
@@ -923,8 +924,8 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param optionalPrevId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByContPrevIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public void deleteByContPrevIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		busmodel11DbKeyHash128GenRepository.deleteByContPrevIdx(requiredScopeId,
 			optionalPrevId);
 	}
@@ -946,8 +947,8 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param optionalNextId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByContNextIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public void deleteByContNextIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("nextId") ICFKeyHash384 optionalNextId) {
 		busmodel11DbKeyHash128GenRepository.deleteByContNextIdx(requiredScopeId,
 			optionalNextId);
 	}
@@ -974,7 +975,7 @@ public class BusModelJpaDbKeyHash128GenService {
 	 *		@param requiredSchemaDefId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteBySchemaIdx(@Param("schemaDefId") ICFKeyHash256 requiredSchemaDefId) {
+	public void deleteBySchemaIdx(@Param("schemaDefId") ICFKeyHash384 requiredSchemaDefId) {
 		busmodel11DbKeyHash128GenRepository.deleteBySchemaIdx(requiredSchemaDefId);
 	}
 

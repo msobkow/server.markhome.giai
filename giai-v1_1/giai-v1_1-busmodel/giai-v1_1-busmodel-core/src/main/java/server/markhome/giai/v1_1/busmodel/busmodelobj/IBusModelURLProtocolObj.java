@@ -72,13 +72,16 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public interface IBusModelURLProtocolObj
-	extends IInterNetURLProtocolObj
+	extends IInterNetURLProtocolObj,
+		IGiKbURLProtocolObj
 {
 	/**
 	 *	Initially, the class code for an object is IInterNetURLProtocol.CLASS_CODE, but the Obj layer relies on class code translation to map those

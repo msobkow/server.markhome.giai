@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -785,21 +787,21 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public IBusModelInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readInt16TypeByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelInt16TypeObj obj = readInt16Type( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readInt16TypeByUNameIdx( ScopeId,
@@ -808,7 +810,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public IBusModelInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -837,14 +839,14 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readInt16TypeByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readInt16TypeByScopeIdx";
@@ -930,14 +932,14 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelInt16TypeObj> readInt16TypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readInt16TypeByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelInt16TypeObj> readInt16TypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readInt16TypeByDefSchemaIdx";
@@ -1023,14 +1025,14 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelInt16TypeObj> readInt16TypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readInt16TypeByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelInt16TypeObj> readInt16TypeByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readInt16TypeByPrevIdx";
@@ -1116,14 +1118,14 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelInt16TypeObj> readInt16TypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readInt16TypeByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelInt16TypeObj> readInt16TypeByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readInt16TypeByNextIdx";
@@ -1209,8 +1211,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readInt16TypeByContPrevIdx( ScopeId,
 			PrevId,
@@ -1218,8 +1220,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readInt16TypeByContPrevIdx";
@@ -1307,8 +1309,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readInt16TypeByContNextIdx( ScopeId,
 			NextId,
@@ -1316,8 +1318,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readInt16TypeByContNextIdx";
@@ -1405,14 +1407,14 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		return( readInt16TypeBySchemaIdx( SchemaDefId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readInt16TypeBySchemaIdx";
@@ -1498,7 +1500,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public IBusModelInt16TypeObj readCachedInt16TypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelInt16TypeObj readCachedInt16TypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelInt16TypeObj obj = null;
 		obj = readCachedInt16Type( Id );
@@ -1506,7 +1508,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public IBusModelInt16TypeObj readCachedInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelInt16TypeObj readCachedInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelInt16TypeObj obj = null;
@@ -1544,7 +1546,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readCachedInt16TypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelInt16TypeObj> readCachedInt16TypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedInt16TypeByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1621,7 +1623,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readCachedInt16TypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelInt16TypeObj> readCachedInt16TypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedInt16TypeByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1698,7 +1700,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readCachedInt16TypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelInt16TypeObj> readCachedInt16TypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedInt16TypeByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1775,7 +1777,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readCachedInt16TypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelInt16TypeObj> readCachedInt16TypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedInt16TypeByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1852,8 +1854,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readCachedInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelInt16TypeObj> readCachedInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedInt16TypeByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1931,8 +1933,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readCachedInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelInt16TypeObj> readCachedInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedInt16TypeByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -2010,7 +2012,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public List<IBusModelInt16TypeObj> readCachedInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelInt16TypeObj> readCachedInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "readCachedInt16TypeBySchemaIdx";
 		IBusModelInt16TypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryInt16Type().newBySchemaIdxKey();
@@ -2087,7 +2089,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeInt16TypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelInt16TypeObj obj = readCachedInt16TypeByIdIdx( Id );
 		if( obj != null ) {
@@ -2096,7 +2098,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelInt16TypeObj obj = readCachedInt16TypeByUNameIdx( ScopeId,
@@ -2107,7 +2109,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeInt16TypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeInt16TypeByScopeIdx";
 		IBusModelInt16TypeObj obj;
@@ -2124,7 +2126,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeInt16TypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeInt16TypeByDefSchemaIdx";
 		IBusModelInt16TypeObj obj;
@@ -2141,7 +2143,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeInt16TypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeInt16TypeByPrevIdx";
 		IBusModelInt16TypeObj obj;
@@ -2158,7 +2160,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeInt16TypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeInt16TypeByNextIdx";
 		IBusModelInt16TypeObj obj;
@@ -2175,8 +2177,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeInt16TypeByContPrevIdx";
 		IBusModelInt16TypeObj obj;
@@ -2194,8 +2196,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeInt16TypeByContNextIdx";
 		IBusModelInt16TypeObj obj;
@@ -2213,7 +2215,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deepDisposeInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deepDisposeInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "deepDisposeInt16TypeBySchemaIdx";
 		IBusModelInt16TypeObj obj;
@@ -2258,7 +2260,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByIdIdx( ICFKeyHash256 Id )
+	public void deleteInt16TypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelInt16TypeObj obj = readInt16Type(Id);
 		if( obj != null ) {
@@ -2288,7 +2290,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2316,7 +2318,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteInt16TypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2350,7 +2352,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteInt16TypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2384,7 +2386,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteInt16TypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2418,7 +2420,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByNextIdx( ICFKeyHash256 NextId )
+	public void deleteInt16TypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2452,8 +2454,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2491,8 +2493,8 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2530,7 +2532,7 @@ public class BusModelInt16TypeTableObj
 	}
 
 	@Override
-	public void deleteInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deleteInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		IBusModelInt16TypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryInt16Type().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( SchemaDefId );

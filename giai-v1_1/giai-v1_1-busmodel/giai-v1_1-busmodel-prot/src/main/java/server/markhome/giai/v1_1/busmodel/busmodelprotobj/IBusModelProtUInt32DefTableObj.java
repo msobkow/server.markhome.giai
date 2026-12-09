@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtUInt32DefTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	The UInt32Def-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtUInt32DefObj readUInt32Def( CFDbKeyHash256 pkey );
+	IBusModelProtUInt32DefObj readUInt32Def( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a UInt32Def-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	The UInt32Def-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtUInt32DefObj readUInt32Def( CFDbKeyHash256 pkey,
+	IBusModelProtUInt32DefObj readUInt32Def( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtUInt32DefObj readCachedUInt32Def( CFDbKeyHash256 pkey );
+	IBusModelProtUInt32DefObj readCachedUInt32Def( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeUInt32Def( IBusModelProtUInt32DefObj obj );
 
-	void deepDisposeUInt32Def( CFDbKeyHash256 pkey );
+	void deepDisposeUInt32Def( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtUInt32DefObj lockUInt32Def( CFDbKeyHash256 pkey );
+	IBusModelProtUInt32DefObj lockUInt32Def( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the UInt32Def-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtUInt32DefObj readUInt32DefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtUInt32DefObj readUInt32DefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtValueObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtUInt32DefObj readUInt32DefByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtUInt32DefObj readUInt32DefByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtUInt32DefObj readUInt32DefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtUInt32DefObj readUInt32DefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -222,7 +224,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtUInt32DefObj readUInt32DefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtUInt32DefObj readUInt32DefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -234,7 +236,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelProtUInt32DefObj> readUInt32DefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of IBusModelProtUInt32DefObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -244,7 +246,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelProtUInt32DefObj> readUInt32DefByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -255,7 +257,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtUInt32DefObj> readUInt32DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtUInt32DefObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -265,7 +267,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtUInt32DefObj> readUInt32DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -276,7 +278,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtUInt32DefObj> readUInt32DefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtUInt32DefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -286,7 +288,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtUInt32DefObj> readUInt32DefByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -297,7 +299,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtUInt32DefObj> readUInt32DefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtUInt32DefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -307,7 +309,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtUInt32DefObj> readUInt32DefByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -320,8 +322,8 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelProtUInt32DefObj> readUInt32DefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtUInt32DefObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -333,8 +335,8 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelProtUInt32DefObj> readUInt32DefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -347,8 +349,8 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelProtUInt32DefObj> readUInt32DefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtUInt32DefObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -360,47 +362,47 @@ public interface IBusModelProtUInt32DefTableObj
 	 *	@return	List of IBusModelProtUInt32DefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtUInt32DefObj> readUInt32DefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelProtUInt32DefObj> readUInt32DefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelProtValueObj readCachedUInt32DefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtValueObj readCachedUInt32DefByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtValueObj readCachedUInt32DefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtValueObj readCachedUInt32DefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<List<IBusModelProtValueObj>> readCachedUInt32DefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<List<IBusModelProtValueObj>> readCachedUInt32DefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<List<IBusModelProtValueObj>> readCachedUInt32DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtValueObj>> readCachedUInt32DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtValueObj>> readCachedUInt32DefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedUInt32DefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedUInt32DefByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedUInt32DefByNextIdx( CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtValueObj>> readCachedUInt32DefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedUInt32DefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedUInt32DefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedUInt32DefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeUInt32DefByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeUInt32DefByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeUInt32DefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeUInt32DefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeUInt32DefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeUInt32DefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeUInt32DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeUInt32DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeUInt32DefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeUInt32DefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeUInt32DefByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeUInt32DefByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeUInt32DefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeUInt32DefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeUInt32DefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeUInt32DefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -417,7 +419,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *
 	 *	@param	Id	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByIdIdx( ICFKeyHash256 Id );
+	void deleteUInt32DefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -426,7 +428,7 @@ public interface IBusModelProtUInt32DefTableObj
 	 *
 	 *	@param	Name	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteUInt32DefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -434,28 +436,28 @@ public interface IBusModelProtUInt32DefTableObj
 	 *
 	 *	@param	ScopeId	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteUInt32DefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteUInt32DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteUInt32DefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByNextIdx( CFDbKeyHash256 NextId );
+	void deleteUInt32DefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -464,8 +466,8 @@ public interface IBusModelProtUInt32DefTableObj
 	 *
 	 *	@param	PrevId	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteUInt32DefByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -474,8 +476,8 @@ public interface IBusModelProtUInt32DefTableObj
 	 *
 	 *	@param	NextId	The UInt32Def key attribute of the instance generating the id.
 	 */
-	void deleteUInt32DefByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteUInt32DefByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the IBusModelProtUInt32DefObj instance up in the chain.  The instance is always refreshed.

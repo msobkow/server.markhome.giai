@@ -124,7 +124,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	SchemaDefId	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the TimestampType instances identified by the key SchemaIdx.
@@ -154,7 +154,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	Name	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -174,7 +174,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	ScopeId	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the TimestampType instances identified by the key ScopeIdx.
@@ -193,7 +193,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	DefSchemaId	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the TimestampType instances identified by the key DefSchemaIdx.
@@ -212,7 +212,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	PrevId	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the TimestampType instances identified by the key PrevIdx.
@@ -231,7 +231,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	NextId	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the TimestampType instances identified by the key NextIdx.
@@ -252,8 +252,8 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	PrevId	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the TimestampType instances identified by the key ContPrevIdx.
@@ -274,8 +274,8 @@ public interface IBusModelTimestampTypeTable
 	 *	@param	NextId	The TimestampType key attribute of the instance generating the id.
 	 */
 	void deleteTimestampTypeByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the TimestampType instances identified by the key ContNextIdx.
@@ -334,7 +334,7 @@ public interface IBusModelTimestampTypeTable
 	 *		no such existing key value.
 	 */
 	IBusModelTimestampType readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived TimestampType record instance identified by the unique key UNameIdx.
@@ -349,7 +349,7 @@ public interface IBusModelTimestampTypeTable
 	 *		no such existing key value.
 	 */
 	IBusModelTimestampType readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -362,7 +362,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTimestampType[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived TimestampType record instances identified by the duplicate key DefSchemaIdx.
@@ -374,7 +374,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTimestampType[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived TimestampType record instances identified by the duplicate key PrevIdx.
@@ -386,7 +386,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTimestampType[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived TimestampType record instances identified by the duplicate key NextIdx.
@@ -398,7 +398,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTimestampType[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived TimestampType record instances identified by the duplicate key ContPrevIdx.
@@ -412,8 +412,8 @@ public interface IBusModelTimestampTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTimestampType[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived TimestampType record instances identified by the duplicate key ContNextIdx.
@@ -427,8 +427,8 @@ public interface IBusModelTimestampTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTimestampType[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived TimestampType record instances identified by the duplicate key SchemaIdx.
@@ -440,7 +440,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTimestampType[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read the specific TimestampType record instance identified by the primary key.
@@ -494,7 +494,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific TimestampType record instance identified by the unique key UNameIdx.
@@ -511,7 +511,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -526,7 +526,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific TimestampType record instances identified by the duplicate key DefSchemaIdx.
@@ -540,7 +540,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific TimestampType record instances identified by the duplicate key PrevIdx.
@@ -554,7 +554,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific TimestampType record instances identified by the duplicate key NextIdx.
@@ -568,7 +568,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific TimestampType record instances identified by the duplicate key ContPrevIdx.
@@ -584,8 +584,8 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific TimestampType record instances identified by the duplicate key ContNextIdx.
@@ -601,8 +601,8 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific TimestampType record instances identified by the duplicate key SchemaIdx.
@@ -616,7 +616,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTimestampType[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -624,7 +624,7 @@ public interface IBusModelTimestampTypeTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelTimestampType moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -633,6 +633,6 @@ public interface IBusModelTimestampTypeTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelTimestampType moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

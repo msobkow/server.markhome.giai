@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -84,16 +86,16 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelProtClearDep
 	extends IBusModelProtScope
 {
-	public static final String S_RELATIONID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 RELATIONID_INIT_VALUE = CFDbKeyHash256.fromHex( S_RELATIONID_INIT_VALUE );
-	public static final String S_DEFSCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DEFSCHEMAID_INIT_VALUE );
+	public static final String S_RELATIONID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 RELATIONID_INIT_VALUE = CFDbKeyHash384.fromHex( S_RELATIONID_INIT_VALUE );
+	public static final String S_DEFSCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DEFSCHEMAID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa814;
 	public final static String S_CLASS_CODE = "a814";
 
 	public IBusModelProtRelation getRequiredLookupRelation();
 
-	public void setRequiredLookupRelation(ICFKeyHash256 argRelationId);
+	public void setRequiredLookupRelation(ICFKeyHash384 argRelationId);
 
 
 	public void setRequiredLookupRelation(IBusModelProtRelation argObj);
@@ -102,17 +104,17 @@ public interface IBusModelProtClearDep
 
 	public IBusModelProtSchemaDef getOptionalLookupDefSchema();
 
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId);
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId);
 
 
 	public void setOptionalLookupDefSchema(IBusModelProtSchemaDef argObj);
 
 	public void setOptionalLookupDefSchema(IBusModelPubSchemaDef argObj);
 
-	public ICFKeyHash256 getRequiredRelationId();
-	public void setRequiredRelationId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredRelationId();
+	public void setRequiredRelationId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

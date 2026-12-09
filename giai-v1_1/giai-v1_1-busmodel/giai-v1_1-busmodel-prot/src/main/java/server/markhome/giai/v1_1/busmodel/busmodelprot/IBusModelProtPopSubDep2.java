@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -84,15 +86,15 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelProtPopSubDep2
 	extends IBusModelProtPopDep
 {
-	public static final String S_POPSUBDEP1ID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 POPSUBDEP1ID_INIT_VALUE = CFDbKeyHash256.fromHex( S_POPSUBDEP1ID_INIT_VALUE );
+	public static final String S_POPSUBDEP1ID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 POPSUBDEP1ID_INIT_VALUE = CFDbKeyHash384.fromHex( S_POPSUBDEP1ID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa836;
 	public final static String S_CLASS_CODE = "a836";
 
 	public IBusModelProtPopSubDep1 getRequiredContainerPopSubDep1();
 
-	public void setRequiredContainerPopSubDep1(ICFKeyHash256 argPopSubDep1Id);
+	public void setRequiredContainerPopSubDep1(ICFKeyHash384 argPopSubDep1Id);
 
 
 	public void setRequiredContainerPopSubDep1(IBusModelProtPopSubDep1 argObj);
@@ -101,8 +103,8 @@ public interface IBusModelProtPopSubDep2
 
 	public List<IBusModelProtPopSubDep3> getOptionalComponentsPopDep();
 
-	public ICFKeyHash256 getRequiredPopSubDep1Id();
-	public void setRequiredPopSubDep1Id( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredPopSubDep1Id();
+	public void setRequiredPopSubDep1Id( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean equals( Object obj );

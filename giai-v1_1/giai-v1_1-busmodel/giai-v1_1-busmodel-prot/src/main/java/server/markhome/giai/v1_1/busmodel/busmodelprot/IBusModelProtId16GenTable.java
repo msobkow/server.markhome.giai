@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	SchemaDefId	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the Id16Gen instances identified by the key SchemaIdx.
@@ -181,7 +183,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteId16GenByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the Id16Gen instances identified by the key UNameIdx.
 	 *
@@ -192,7 +194,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	Name	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -221,7 +223,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	ScopeId	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the Id16Gen instances identified by the key ScopeIdx.
@@ -249,7 +251,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	DefSchemaId	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Id16Gen instances identified by the key DefSchemaIdx.
@@ -277,7 +279,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	PrevId	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Id16Gen instances identified by the key PrevIdx.
@@ -305,7 +307,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	NextId	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Id16Gen instances identified by the key NextIdx.
@@ -335,8 +337,8 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	PrevId	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Id16Gen instances identified by the key ContPrevIdx.
@@ -366,8 +368,8 @@ extends IBusModelProtInt16TypeTable,
 	 *	@param	NextId	The Id16Gen key attribute of the instance generating the id.
 	 */
 	public void protdeleteId16GenByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Id16Gen instances identified by the key ContNextIdx.
@@ -410,7 +412,7 @@ extends IBusModelProtInt16TypeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtId16Gen protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Id16Gen record instance by protected primary key.
@@ -423,7 +425,7 @@ extends IBusModelProtInt16TypeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtId16Gen protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all Id16Gen instances.
@@ -445,7 +447,7 @@ extends IBusModelProtInt16TypeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtId16Gen protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived Id16Gen record instance identified by the unique key UNameIdx.
@@ -460,7 +462,7 @@ extends IBusModelProtInt16TypeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtId16Gen protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -473,7 +475,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtId16Gen[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived Id16Gen record instances identified by the duplicate key DefSchemaIdx.
@@ -485,7 +487,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtId16Gen[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Id16Gen record instances identified by the duplicate key PrevIdx.
@@ -497,7 +499,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtId16Gen[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Id16Gen record instances identified by the duplicate key NextIdx.
@@ -509,7 +511,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtId16Gen[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Id16Gen record instances identified by the duplicate key ContPrevIdx.
@@ -523,8 +525,8 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtId16Gen[] protreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Id16Gen record instances identified by the duplicate key ContNextIdx.
@@ -538,8 +540,8 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtId16Gen[] protreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Id16Gen record instances identified by the duplicate key SchemaIdx.
@@ -551,7 +553,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtId16Gen[] protreadDerivedBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read the specific Id16Gen record instance identified by the primary key.
@@ -566,7 +568,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Id16Gen record instance identified by the primary key.
@@ -581,7 +583,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Id16Gen record instances.
@@ -605,7 +607,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific Id16Gen record instance identified by the unique key UNameIdx.
@@ -622,7 +624,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -637,7 +639,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific Id16Gen record instances identified by the duplicate key DefSchemaIdx.
@@ -651,7 +653,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Id16Gen record instances identified by the duplicate key PrevIdx.
@@ -665,7 +667,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Id16Gen record instances identified by the duplicate key NextIdx.
@@ -679,7 +681,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Id16Gen record instances identified by the duplicate key ContPrevIdx.
@@ -695,8 +697,8 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen[] protreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Id16Gen record instances identified by the duplicate key ContNextIdx.
@@ -712,8 +714,8 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen[] protreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Id16Gen record instances identified by the duplicate key SchemaIdx.
@@ -727,7 +729,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtId16Gen[] protreadRecBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -735,7 +737,7 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtId16Gen protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -744,6 +746,6 @@ extends IBusModelProtInt16TypeTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtId16Gen protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

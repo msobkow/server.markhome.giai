@@ -79,17 +79,17 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelTableCol
 	extends IBusModelValue
 {
-	public static final String S_TABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TABLEID_INIT_VALUE );
-	public static final String S_DATAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DATAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DATAID_INIT_VALUE );
+	public static final String S_TABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TABLEID_INIT_VALUE );
+	public static final String S_DATAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DATAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DATAID_INIT_VALUE );
 	public static final String XMLELEMENTNAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa85c;
 	public final static String S_CLASS_CODE = "a85c";
 
 	public IBusModelTable getRequiredContainerTable();
 
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId);
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId);
 
 	public void setRequiredContainerTable(IBusModelTable argObj);
 
@@ -99,7 +99,7 @@ public interface IBusModelTableCol
 
 	public IBusModelValue getRequiredParentDataType();
 
-	public void setRequiredParentDataType(ICFKeyHash256 argDataId);
+	public void setRequiredParentDataType(ICFKeyHash384 argDataId);
 
 	public void setRequiredParentDataType(IBusModelValue argObj);
 
@@ -107,12 +107,12 @@ public interface IBusModelTableCol
 
 	public void setRequiredParentDataType(IBusModelPubValue argObj);
 
-	public ICFKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( ICFKeyHash384 value );
 	public String getOptionalDbName();
 	public void setOptionalDbName( String value );
-	public ICFKeyHash256 getOptionalDataId();
-	public void setOptionalDataId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalDataId();
+	public void setOptionalDataId( ICFKeyHash384 value );
 	public String getOptionalXmlElementName();
 	public void setOptionalXmlElementName( String value );
 	public boolean equals( Object obj );

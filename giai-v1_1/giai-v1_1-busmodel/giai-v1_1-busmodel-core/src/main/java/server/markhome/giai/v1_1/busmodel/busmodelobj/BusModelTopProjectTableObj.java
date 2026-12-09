@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public class BusModelTopProjectTableObj
@@ -606,28 +608,28 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public IInterNetTopProjectObj readTopProjectByIdIdx( ICFKeyHash256 Id )
+	public IInterNetTopProjectObj readTopProjectByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readTopProjectByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IInterNetTopProjectObj readTopProjectByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IInterNetTopProjectObj readTopProjectByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IInterNetTopProjectObj obj = readTopProject( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IInterNetTopProjectObj> readTopProjectByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetTopProjectObj> readTopProjectByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readTopProjectByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetTopProjectObj> readTopProjectByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IInterNetTopProjectObj> readTopProjectByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTopProjectByTenantIdx";
@@ -713,14 +715,14 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public List<IInterNetTopProjectObj> readTopProjectByTopDomainIdx( ICFKeyHash256 TopDomainId )
+	public List<IInterNetTopProjectObj> readTopProjectByTopDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		return( readTopProjectByTopDomainIdx( TopDomainId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetTopProjectObj> readTopProjectByTopDomainIdx( ICFKeyHash256 TopDomainId,
+	public List<IInterNetTopProjectObj> readTopProjectByTopDomainIdx( ICFKeyHash384 TopDomainId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTopProjectByTopDomainIdx";
@@ -806,7 +808,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public IInterNetTopProjectObj readTopProjectByNameIdx( ICFKeyHash256 TopDomainId,
+	public IInterNetTopProjectObj readTopProjectByNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		return( readTopProjectByNameIdx( TopDomainId,
@@ -815,7 +817,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public IInterNetTopProjectObj readTopProjectByNameIdx( ICFKeyHash256 TopDomainId,
+	public IInterNetTopProjectObj readTopProjectByNameIdx( ICFKeyHash384 TopDomainId,
 		String Name, boolean forceRead )
 	{
 		if( indexByNameIdx == null ) {
@@ -844,7 +846,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public IInterNetTopProjectObj readCachedTopProjectByIdIdx( ICFKeyHash256 Id )
+	public IInterNetTopProjectObj readCachedTopProjectByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTopProjectObj obj = null;
 		obj = readCachedTopProject( Id );
@@ -852,7 +854,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public List<IInterNetTopProjectObj> readCachedTopProjectByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetTopProjectObj> readCachedTopProjectByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedTopProjectByTenantIdx";
 		IInterNetTopProjectByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopProject().newByTenantIdxKey();
@@ -929,7 +931,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public List<IInterNetTopProjectObj> readCachedTopProjectByTopDomainIdx( ICFKeyHash256 TopDomainId )
+	public List<IInterNetTopProjectObj> readCachedTopProjectByTopDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		final String S_ProcName = "readCachedTopProjectByTopDomainIdx";
 		IInterNetTopProjectByTopDomainIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopProject().newByTopDomainIdxKey();
@@ -1006,7 +1008,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public IInterNetTopProjectObj readCachedTopProjectByNameIdx( ICFKeyHash256 TopDomainId,
+	public IInterNetTopProjectObj readCachedTopProjectByNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		IInterNetTopProjectObj obj = null;
@@ -1044,7 +1046,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deepDisposeTopProjectByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeTopProjectByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTopProjectObj obj = readCachedTopProjectByIdIdx( Id );
 		if( obj != null ) {
@@ -1053,7 +1055,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deepDisposeTopProjectByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeTopProjectByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeTopProjectByTenantIdx";
 		IInterNetTopProjectObj obj;
@@ -1070,7 +1072,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deepDisposeTopProjectByTopDomainIdx( ICFKeyHash256 TopDomainId )
+	public void deepDisposeTopProjectByTopDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		final String S_ProcName = "deepDisposeTopProjectByTopDomainIdx";
 		IInterNetTopProjectObj obj;
@@ -1087,7 +1089,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deepDisposeTopProjectByNameIdx( ICFKeyHash256 TopDomainId,
+	public void deepDisposeTopProjectByNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		IInterNetTopProjectObj obj = readCachedTopProjectByNameIdx( TopDomainId,
@@ -1116,7 +1118,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deleteTopProjectByIdIdx( ICFKeyHash256 Id )
+	public void deleteTopProjectByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTopProjectObj obj = readTopProject(Id);
 		if( obj != null ) {
@@ -1146,7 +1148,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deleteTopProjectByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteTopProjectByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IInterNetTopProjectByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopProject().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1180,7 +1182,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deleteTopProjectByTopDomainIdx( ICFKeyHash256 TopDomainId )
+	public void deleteTopProjectByTopDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		IInterNetTopProjectByTopDomainIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTopProject().newByTopDomainIdxKey();
 		key.setRequiredTopDomainId( TopDomainId );
@@ -1214,7 +1216,7 @@ public class BusModelTopProjectTableObj
 	}
 
 	@Override
-	public void deleteTopProjectByNameIdx( ICFKeyHash256 TopDomainId,
+	public void deleteTopProjectByNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		if( indexByNameIdx == null ) {

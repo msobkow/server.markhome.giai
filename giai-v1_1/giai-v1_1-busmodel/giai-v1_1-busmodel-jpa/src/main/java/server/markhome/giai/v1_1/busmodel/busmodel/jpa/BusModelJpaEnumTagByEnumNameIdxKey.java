@@ -74,26 +74,28 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaEnumTagByEnumNameIdxKey
 	implements IBusModelEnumTagByEnumNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredEnumId;
+	protected ICFKeyHash384 requiredEnumId;
 	protected String requiredName;
 	public BusModelJpaEnumTagByEnumNameIdxKey() {
-		requiredEnumId = CFDbKeyHash256.fromHex( IBusModelPubEnumTag.ENUMID_INIT_VALUE.toString() );
+		requiredEnumId = CFDbKeyHash384.fromHex( IBusModelPubEnumTag.ENUMID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubEnumTag.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredEnumId() {
+	public ICFKeyHash384 getRequiredEnumId() {
 		return(requiredEnumId);
 	}
 
-	public void setRequiredEnumId( ICFKeyHash256 value ) {
+	public void setRequiredEnumId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredEnumId",

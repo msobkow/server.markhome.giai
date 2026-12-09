@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -83,10 +85,10 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
  */
 public interface IBusModelProtSchemaDefH extends IBusModelProtScopeH
 {
-	public ICFKeyHash256 getRequiredCTenantId();
-	public void setRequiredCTenantId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredMinorVersionId();
-	public void setRequiredMinorVersionId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredCTenantId();
+	public void setRequiredCTenantId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredMinorVersionId();
+	public void setRequiredMinorVersionId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalDbName();

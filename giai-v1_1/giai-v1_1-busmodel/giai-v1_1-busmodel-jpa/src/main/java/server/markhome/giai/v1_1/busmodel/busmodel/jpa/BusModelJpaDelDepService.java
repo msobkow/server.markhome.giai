@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaDelDepService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredOwnerTenant() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -153,7 +154,7 @@ public class BusModelJpaDelDepService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -254,7 +255,7 @@ public class BusModelJpaDelDepService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaDelDep find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaDelDep find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11DelDepRepository.get(requiredId));
 	}
 
@@ -278,7 +279,7 @@ public class BusModelJpaDelDepService {
 	 *		@return List&lt;BusModelJpaDelDep&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDelDep> findByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaDelDep> findByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11DelDepRepository.findByTenantIdx(requiredTenantId));
 	}
 
@@ -304,7 +305,7 @@ public class BusModelJpaDelDepService {
 	 *		@return List&lt;BusModelJpaDelDep&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDelDep> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaDelDep> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11DelDepRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -328,7 +329,7 @@ public class BusModelJpaDelDepService {
 	 *		@return List&lt;BusModelJpaDelDep&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDelDep> findByDelDepIdx(@Param("relationId") ICFKeyHash256 requiredRelationId) {
+	public List<BusModelJpaDelDep> findByDelDepIdx(@Param("relationId") ICFKeyHash384 requiredRelationId) {
 		return( busmodel11DelDepRepository.findByDelDepIdx(requiredRelationId));
 	}
 
@@ -354,7 +355,7 @@ public class BusModelJpaDelDepService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaDelDep lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaDelDep lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11DelDepRepository.lockByIdIdx(requiredId));
 	}
 
@@ -366,7 +367,7 @@ public class BusModelJpaDelDepService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDelDep> lockByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaDelDep> lockByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11DelDepRepository.lockByTenantIdx(requiredTenantId));
 	}
 
@@ -392,7 +393,7 @@ public class BusModelJpaDelDepService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDelDep> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaDelDep> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11DelDepRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -416,7 +417,7 @@ public class BusModelJpaDelDepService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaDelDep> lockByDelDepIdx(@Param("relationId") ICFKeyHash256 requiredRelationId) {
+	public List<BusModelJpaDelDep> lockByDelDepIdx(@Param("relationId") ICFKeyHash384 requiredRelationId) {
 		return( busmodel11DelDepRepository.lockByDelDepIdx(requiredRelationId));
 	}
 
@@ -440,7 +441,7 @@ public class BusModelJpaDelDepService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11DelDepRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -450,7 +451,7 @@ public class BusModelJpaDelDepService {
 	 *		@param requiredTenantId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		busmodel11DelDepRepository.deleteByTenantIdx(requiredTenantId);
 	}
 
@@ -472,7 +473,7 @@ public class BusModelJpaDelDepService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11DelDepRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -492,7 +493,7 @@ public class BusModelJpaDelDepService {
 	 *		@param requiredRelationId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDelDepIdx(@Param("relationId") ICFKeyHash256 requiredRelationId) {
+	public void deleteByDelDepIdx(@Param("relationId") ICFKeyHash384 requiredRelationId) {
 		busmodel11DelDepRepository.deleteByDelDepIdx(requiredRelationId);
 	}
 

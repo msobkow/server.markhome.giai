@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	TableId	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the Int64Col instances identified by the key TableIdx.
@@ -181,7 +183,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteInt64ColByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the Int64Col instances identified by the key UNameIdx.
 	 *
@@ -192,7 +194,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	Name	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -221,7 +223,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	ScopeId	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the Int64Col instances identified by the key ScopeIdx.
@@ -249,7 +251,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	DefSchemaId	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Int64Col instances identified by the key DefSchemaIdx.
@@ -277,7 +279,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	PrevId	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Int64Col instances identified by the key PrevIdx.
@@ -305,7 +307,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	NextId	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Int64Col instances identified by the key NextIdx.
@@ -335,8 +337,8 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	PrevId	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Int64Col instances identified by the key ContPrevIdx.
@@ -366,8 +368,8 @@ extends IBusModelProtInt64DefTable,
 	 *	@param	NextId	The Int64Col key attribute of the instance generating the id.
 	 */
 	public void protdeleteInt64ColByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Int64Col instances identified by the key ContNextIdx.
@@ -410,7 +412,7 @@ extends IBusModelProtInt64DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtInt64Col protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Int64Col record instance by protected primary key.
@@ -423,7 +425,7 @@ extends IBusModelProtInt64DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtInt64Col protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all Int64Col instances.
@@ -445,7 +447,7 @@ extends IBusModelProtInt64DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtInt64Col protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived Int64Col record instance identified by the unique key UNameIdx.
@@ -460,7 +462,7 @@ extends IBusModelProtInt64DefTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtInt64Col protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -473,7 +475,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtInt64Col[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived Int64Col record instances identified by the duplicate key DefSchemaIdx.
@@ -485,7 +487,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtInt64Col[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Int64Col record instances identified by the duplicate key PrevIdx.
@@ -497,7 +499,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtInt64Col[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Int64Col record instances identified by the duplicate key NextIdx.
@@ -509,7 +511,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtInt64Col[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Int64Col record instances identified by the duplicate key ContPrevIdx.
@@ -523,8 +525,8 @@ extends IBusModelProtInt64DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtInt64Col[] protreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Int64Col record instances identified by the duplicate key ContNextIdx.
@@ -538,8 +540,8 @@ extends IBusModelProtInt64DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtInt64Col[] protreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Int64Col record instances identified by the duplicate key TableIdx.
@@ -551,7 +553,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtInt64Col[] protreadDerivedByTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read the specific Int64Col record instance identified by the primary key.
@@ -566,7 +568,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Int64Col record instance identified by the primary key.
@@ -581,7 +583,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Int64Col record instances.
@@ -605,7 +607,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific Int64Col record instance identified by the unique key UNameIdx.
@@ -622,7 +624,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -637,7 +639,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific Int64Col record instances identified by the duplicate key DefSchemaIdx.
@@ -651,7 +653,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Int64Col record instances identified by the duplicate key PrevIdx.
@@ -665,7 +667,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Int64Col record instances identified by the duplicate key NextIdx.
@@ -679,7 +681,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Int64Col record instances identified by the duplicate key ContPrevIdx.
@@ -695,8 +697,8 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col[] protreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Int64Col record instances identified by the duplicate key ContNextIdx.
@@ -712,8 +714,8 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col[] protreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Int64Col record instances identified by the duplicate key TableIdx.
@@ -727,7 +729,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtInt64Col[] protreadRecByTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -735,7 +737,7 @@ extends IBusModelProtInt64DefTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtInt64Col protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -744,6 +746,6 @@ extends IBusModelProtInt64DefTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtInt64Col protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

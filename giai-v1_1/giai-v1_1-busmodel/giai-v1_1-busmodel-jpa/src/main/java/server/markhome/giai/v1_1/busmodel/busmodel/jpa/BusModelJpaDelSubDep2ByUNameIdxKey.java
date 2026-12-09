@@ -74,26 +74,28 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaDelSubDep2ByUNameIdxKey
 	implements IBusModelDelSubDep2ByUNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredDelSubDep1Id;
+	protected ICFKeyHash384 requiredDelSubDep1Id;
 	protected String requiredName;
 	public BusModelJpaDelSubDep2ByUNameIdxKey() {
-		requiredDelSubDep1Id = CFDbKeyHash256.fromHex( IBusModelPubDelSubDep2.DELSUBDEP1ID_INIT_VALUE.toString() );
+		requiredDelSubDep1Id = CFDbKeyHash384.fromHex( IBusModelPubDelSubDep2.DELSUBDEP1ID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubDelSubDep2.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredDelSubDep1Id() {
+	public ICFKeyHash384 getRequiredDelSubDep1Id() {
 		return(requiredDelSubDep1Id);
 	}
 
-	public void setRequiredDelSubDep1Id( ICFKeyHash256 value ) {
+	public void setRequiredDelSubDep1Id( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredDelSubDep1Id",

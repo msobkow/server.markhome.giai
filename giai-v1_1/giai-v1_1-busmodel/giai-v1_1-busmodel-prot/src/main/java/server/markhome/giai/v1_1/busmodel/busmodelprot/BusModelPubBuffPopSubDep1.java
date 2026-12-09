@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -88,12 +90,12 @@ public class BusModelPubBuffPopSubDep1
 	extends BusModelPubBuffPopDep
 	implements IBusModelPopSubDep1
 {
-	protected ICFKeyHash256 requiredPopTopDepId;
+	protected ICFKeyHash384 requiredPopTopDepId;
 	protected String requiredName;
 
 	public BusModelPubBuffPopSubDep1() {
 		super();
-		requiredPopTopDepId = CFDbKeyHash256.fromHex( IBusModelPubPopSubDep1.POPTOPDEPID_INIT_VALUE.toString() );
+		requiredPopTopDepId = CFDbKeyHash384.fromHex( IBusModelPubPopSubDep1.POPTOPDEPID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubPopSubDep1.NAME_INIT_VALUE;
 	}
 
@@ -103,7 +105,7 @@ public class BusModelPubBuffPopSubDep1
 	}
 
 	@Override
-	public IBusModelPubPopTopDep getRequiredContainerContPopTopDep(ICFKeyHash256 argPopTopDepId) {
+	public IBusModelPubPopTopDep getRequiredContainerContPopTopDep(ICFKeyHash384 argPopTopDepId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerContPopTopDep", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -116,7 +118,7 @@ public class BusModelPubBuffPopSubDep1
 	}
 
 	@Override
-	public void setRequiredContainerContPopTopDep(ICFKeyHash256 argPopTopDepId) {
+	public void setRequiredContainerContPopTopDep(ICFKeyHash384 argPopTopDepId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerContPopTopDep-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -150,7 +152,7 @@ public class BusModelPubBuffPopSubDep1
 	}
 
 	@Override
-	public List<IBusModelPubPopSubDep2> getOptionalComponentsPopDep(ICFKeyHash256 argId) {
+	public List<IBusModelPubPopSubDep2> getOptionalComponentsPopDep(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsPopDep", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -174,11 +176,11 @@ public class BusModelPubBuffPopSubDep1
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredPopTopDepId() {
+	public ICFKeyHash384 getRequiredPopTopDepId() {
 		return(requiredPopTopDepId);
 	}
 
-	public void setRequiredPopTopDepId( ICFKeyHash256 value ) {
+	public void setRequiredPopTopDepId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredPopTopDepId",

@@ -124,7 +124,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@param	PopTopDepId	The PopSubDep1 key attribute of the instance generating the id.
 	 */
 	void deletePopSubDep1ByPopTopDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPopTopDepId );
+		ICFKeyHash384 argPopTopDepId );
 
 	/**
 	 *	Delete the PopSubDep1 instances identified by the key PopTopDepIdx.
@@ -145,7 +145,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@param	Name	The PopSubDep1 key attribute of the instance generating the id.
 	 */
 	void deletePopSubDep1ByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPopTopDepId,
+		ICFKeyHash384 argPopTopDepId,
 		String argName );
 
 	/**
@@ -165,7 +165,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@param	RelationId	The PopSubDep1 key attribute of the instance generating the id.
 	 */
 	void deletePopSubDep1ByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId );
+		ICFKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the PopSubDep1 instances identified by the key RelationIdx.
@@ -184,7 +184,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@param	DefSchemaId	The PopSubDep1 key attribute of the instance generating the id.
 	 */
 	void deletePopSubDep1ByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the PopSubDep1 instances identified by the key DefSchemaIdx.
@@ -212,7 +212,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@param	TenantId	The PopSubDep1 key attribute of the instance generating the id.
 	 */
 	void deletePopSubDep1ByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the PopSubDep1 instances identified by the key TenantIdx.
@@ -271,7 +271,7 @@ public interface IBusModelPopSubDep1Table
 	 *		no such existing key value.
 	 */
 	IBusModelPopSubDep1 readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived PopSubDep1 record instances identified by the duplicate key TenantIdx.
@@ -283,7 +283,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelPopSubDep1[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived PopSubDep1 record instances identified by the duplicate key RelationIdx.
@@ -295,7 +295,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelPopSubDep1[] readDerivedByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived PopSubDep1 record instances identified by the duplicate key DefSchemaIdx.
@@ -307,7 +307,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelPopSubDep1[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived PopSubDep1 record instances identified by the duplicate key PopTopDepIdx.
@@ -319,7 +319,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelPopSubDep1[] readDerivedByPopTopDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PopTopDepId );
+		ICFKeyHash384 PopTopDepId );
 
 	/**
 	 *	Read the derived PopSubDep1 record instance identified by the unique key UNameIdx.
@@ -334,7 +334,7 @@ public interface IBusModelPopSubDep1Table
 	 *		no such existing key value.
 	 */
 	IBusModelPopSubDep1 readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PopTopDepId,
+		ICFKeyHash384 PopTopDepId,
 		String Name );
 
 	/**
@@ -389,7 +389,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopSubDep1 readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific PopSubDep1 record instances identified by the duplicate key TenantIdx.
@@ -403,7 +403,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopSubDep1[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific PopSubDep1 record instances identified by the duplicate key RelationIdx.
@@ -417,7 +417,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopSubDep1[] readRecByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific PopSubDep1 record instances identified by the duplicate key DefSchemaIdx.
@@ -431,7 +431,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopSubDep1[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific PopSubDep1 record instances identified by the duplicate key PopTopDepIdx.
@@ -445,7 +445,7 @@ public interface IBusModelPopSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopSubDep1[] readRecByPopTopDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PopTopDepId );
+		ICFKeyHash384 PopTopDepId );
 
 	/**
 	 *	Read the specific PopSubDep1 record instance identified by the unique key UNameIdx.
@@ -462,6 +462,6 @@ public interface IBusModelPopSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopSubDep1 readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PopTopDepId,
+		ICFKeyHash384 PopTopDepId,
 		String Name );
 }

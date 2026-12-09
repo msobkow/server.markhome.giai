@@ -124,7 +124,7 @@ public interface IBusModelTableTweakTable
 	 *	@param	TableId	The TableTweak key attribute of the instance generating the id.
 	 */
 	void deleteTableTweakByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key TableIdx.
@@ -154,7 +154,7 @@ public interface IBusModelTableTweakTable
 	 *	@param	Name	The TableTweak key attribute of the instance generating the id.
 	 */
 	void deleteTableTweakByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -174,7 +174,7 @@ public interface IBusModelTableTweakTable
 	 *	@param	TenantId	The TableTweak key attribute of the instance generating the id.
 	 */
 	void deleteTableTweakByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key ValTentIdx.
@@ -193,7 +193,7 @@ public interface IBusModelTableTweakTable
 	 *	@param	ScopeId	The TableTweak key attribute of the instance generating the id.
 	 */
 	void deleteTableTweakByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key ScopeIdx.
@@ -212,7 +212,7 @@ public interface IBusModelTableTweakTable
 	 *	@param	DefSchemaId	The TableTweak key attribute of the instance generating the id.
 	 */
 	void deleteTableTweakByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key DefSchemaIdx.
@@ -239,10 +239,10 @@ public interface IBusModelTableTweakTable
 	 *	@param	Name	The TableTweak key attribute of the instance generating the id.
 	 */
 	void deleteTableTweakByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaTenantId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argTenantId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaTenantId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName );
 
 	/**
@@ -302,7 +302,7 @@ public interface IBusModelTableTweakTable
 	 *		no such existing key value.
 	 */
 	IBusModelTableTweak readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived TableTweak record instance identified by the unique key UNameIdx.
@@ -317,7 +317,7 @@ public interface IBusModelTableTweakTable
 	 *		no such existing key value.
 	 */
 	IBusModelTableTweak readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -330,7 +330,7 @@ public interface IBusModelTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTableTweak[] readDerivedByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived TableTweak record instances identified by the duplicate key ScopeIdx.
@@ -342,7 +342,7 @@ public interface IBusModelTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTableTweak[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived TableTweak record instances identified by the duplicate key DefSchemaIdx.
@@ -354,7 +354,7 @@ public interface IBusModelTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTableTweak[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived TableTweak record instance identified by the unique key UDefIdx.
@@ -375,10 +375,10 @@ public interface IBusModelTableTweakTable
 	 *		no such existing key value.
 	 */
 	IBusModelTableTweak readDerivedByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -391,7 +391,7 @@ public interface IBusModelTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTableTweak[] readDerivedByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read the specific TableTweak record instance identified by the primary key.
@@ -445,7 +445,7 @@ public interface IBusModelTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTableTweak readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific TableTweak record instance identified by the unique key UNameIdx.
@@ -462,7 +462,7 @@ public interface IBusModelTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTableTweak readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -477,7 +477,7 @@ public interface IBusModelTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTableTweak[] readRecByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific TableTweak record instances identified by the duplicate key ScopeIdx.
@@ -491,7 +491,7 @@ public interface IBusModelTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTableTweak[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific TableTweak record instances identified by the duplicate key DefSchemaIdx.
@@ -505,7 +505,7 @@ public interface IBusModelTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTableTweak[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific TableTweak record instance identified by the unique key UDefIdx.
@@ -528,10 +528,10 @@ public interface IBusModelTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTableTweak readRecByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -546,5 +546,5 @@ public interface IBusModelTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTableTweak[] readRecByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 }

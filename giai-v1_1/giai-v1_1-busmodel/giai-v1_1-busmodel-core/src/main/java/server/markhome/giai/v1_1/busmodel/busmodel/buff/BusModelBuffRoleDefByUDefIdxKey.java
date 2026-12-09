@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,21 +91,21 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffRoleDefByUDefIdxKey
 	implements IBusModelRoleDefByUDefIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredScopeId;
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 requiredScopeId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	protected String requiredName;
 	public BusModelBuffRoleDefByUDefIdxKey() {
-		requiredScopeId = CFDbKeyHash256.fromHex( IBusModelPubRoleDef.SCOPEID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredScopeId = CFDbKeyHash384.fromHex( IBusModelPubRoleDef.SCOPEID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubRoleDef.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredScopeId() {
+	public ICFKeyHash384 getRequiredScopeId() {
 		return(requiredScopeId);
 	}
 
-	public void setRequiredScopeId( ICFKeyHash256 value ) {
+	public void setRequiredScopeId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredScopeId",
@@ -114,11 +116,11 @@ public class BusModelBuffRoleDefByUDefIdxKey
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 

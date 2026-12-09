@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubPopSubDep1EditObj
 	extends IBusModelPubPopSubDep1Obj, IBusModelPubPopDepEditObj
@@ -117,11 +119,11 @@ public interface IBusModelPubPopSubDep1EditObj
 	List<IBusModelPubPopSubDep2Obj> getOptionalComponentsPopDep();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute PopTopDepId.
+	 *	Get the required CFDbKeyHash384 attribute PopTopDepId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute PopTopDepId.
+	 *	@return	The required CFDbKeyHash384 attribute PopTopDepId.
 	 */
-	CFDbKeyHash256 getRequiredPopTopDepId();
+	CFDbKeyHash384 getRequiredPopTopDepId();
 
 	/**
 	 *	Get the required String attribute Name.

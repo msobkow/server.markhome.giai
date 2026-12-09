@@ -135,7 +135,7 @@ public interface IBusModelRelationColTable
 	 *	@param	Name	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId,
+		ICFKeyHash384 argRelationId,
 		String argName );
 
 	/**
@@ -155,7 +155,7 @@ public interface IBusModelRelationColTable
 	 *	@param	RelationId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId );
+		ICFKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key RelationIdx.
@@ -174,7 +174,7 @@ public interface IBusModelRelationColTable
 	 *	@param	DefSchemaId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key DefSchemaIdx.
@@ -193,7 +193,7 @@ public interface IBusModelRelationColTable
 	 *	@param	FromColId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByFromColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argFromColId );
+		ICFKeyHash384 argFromColId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key FromColIdx.
@@ -212,7 +212,7 @@ public interface IBusModelRelationColTable
 	 *	@param	ToColId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByToColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argToColId );
+		ICFKeyHash384 argToColId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key ToColIdx.
@@ -231,7 +231,7 @@ public interface IBusModelRelationColTable
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key PrevIdx.
@@ -250,7 +250,7 @@ public interface IBusModelRelationColTable
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key NextIdx.
@@ -271,8 +271,8 @@ public interface IBusModelRelationColTable
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByRelPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argRelationId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key RelPrevIdx.
@@ -293,8 +293,8 @@ public interface IBusModelRelationColTable
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
 	void deleteRelationColByRelNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argRelationId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key RelNextIdx.
@@ -353,7 +353,7 @@ public interface IBusModelRelationColTable
 	 *		no such existing key value.
 	 */
 	IBusModelRelationCol readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived RelationCol record instance identified by the unique key UNameIdx.
@@ -368,7 +368,7 @@ public interface IBusModelRelationColTable
 	 *		no such existing key value.
 	 */
 	IBusModelRelationCol readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId,
+		ICFKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -381,7 +381,7 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key DefSchemaIdx.
@@ -393,7 +393,7 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key FromColIdx.
@@ -405,7 +405,7 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByFromColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 FromColId );
+		ICFKeyHash384 FromColId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key ToColIdx.
@@ -417,7 +417,7 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByToColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ToColId );
+		ICFKeyHash384 ToColId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key PrevIdx.
@@ -429,7 +429,7 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key NextIdx.
@@ -441,7 +441,7 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key RelPrevIdx.
@@ -455,8 +455,8 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByRelPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key RelNextIdx.
@@ -470,8 +470,8 @@ public interface IBusModelRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelationCol[] readDerivedByRelNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific RelationCol record instance identified by the primary key.
@@ -525,7 +525,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific RelationCol record instance identified by the unique key UNameIdx.
@@ -542,7 +542,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId,
+		ICFKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -557,7 +557,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key DefSchemaIdx.
@@ -571,7 +571,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key FromColIdx.
@@ -585,7 +585,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByFromColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 FromColId );
+		ICFKeyHash384 FromColId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key ToColIdx.
@@ -599,7 +599,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByToColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ToColId );
+		ICFKeyHash384 ToColId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key PrevIdx.
@@ -613,7 +613,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key NextIdx.
@@ -627,7 +627,7 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key RelPrevIdx.
@@ -643,8 +643,8 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByRelPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key RelNextIdx.
@@ -660,8 +660,8 @@ public interface IBusModelRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelationCol[] readRecByRelNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -669,7 +669,7 @@ public interface IBusModelRelationColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelRelationCol moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -678,6 +678,6 @@ public interface IBusModelRelationColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelRelationCol moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

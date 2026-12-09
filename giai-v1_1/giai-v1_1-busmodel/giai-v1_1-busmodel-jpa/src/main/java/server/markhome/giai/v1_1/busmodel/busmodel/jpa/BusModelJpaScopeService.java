@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaScopeService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredOwnerTenant() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -136,7 +137,7 @@ public class BusModelJpaScopeService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -214,7 +215,7 @@ public class BusModelJpaScopeService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaScope find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaScope find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11ScopeRepository.get(requiredId));
 	}
 
@@ -238,7 +239,7 @@ public class BusModelJpaScopeService {
 	 *		@return List&lt;BusModelJpaScope&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaScope> findByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaScope> findByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11ScopeRepository.findByTenantIdx(requiredTenantId));
 	}
 
@@ -264,7 +265,7 @@ public class BusModelJpaScopeService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaScope lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaScope lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11ScopeRepository.lockByIdIdx(requiredId));
 	}
 
@@ -276,7 +277,7 @@ public class BusModelJpaScopeService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaScope> lockByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaScope> lockByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11ScopeRepository.lockByTenantIdx(requiredTenantId));
 	}
 
@@ -300,7 +301,7 @@ public class BusModelJpaScopeService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11ScopeRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -310,7 +311,7 @@ public class BusModelJpaScopeService {
 	 *		@param requiredTenantId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		busmodel11ScopeRepository.deleteByTenantIdx(requiredTenantId);
 	}
 

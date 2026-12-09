@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	SchemaDefId	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaDefId );
+		CFDbKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the DateType instances identified by the key SchemaIdx.
@@ -145,7 +147,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteDateTypeByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the DateType instances identified by the key UNameIdx.
 	 *
@@ -156,7 +158,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	Name	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
+		CFDbKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -176,7 +178,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	ScopeId	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId );
+		CFDbKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the DateType instances identified by the key ScopeIdx.
@@ -195,7 +197,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	DefSchemaId	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the DateType instances identified by the key DefSchemaIdx.
@@ -214,7 +216,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	PrevId	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the DateType instances identified by the key PrevIdx.
@@ -233,7 +235,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	NextId	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the DateType instances identified by the key NextIdx.
@@ -254,8 +256,8 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	PrevId	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the DateType instances identified by the key ContPrevIdx.
@@ -276,8 +278,8 @@ public interface IBusModelPubDateTypeTable
 	 *	@param	NextId	The DateType key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDateTypeByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the DateType instances identified by the key ContNextIdx.
@@ -301,7 +303,7 @@ public interface IBusModelPubDateTypeTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDateType pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived DateType record instance by primary key.
@@ -314,7 +316,7 @@ public interface IBusModelPubDateTypeTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDateType publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all DateType instances.
@@ -336,7 +338,7 @@ public interface IBusModelPubDateTypeTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDateType pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived DateType record instance identified by the unique key UNameIdx.
@@ -351,7 +353,7 @@ public interface IBusModelPubDateTypeTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDateType pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -364,7 +366,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDateType[] pubreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived DateType record instances identified by the duplicate key DefSchemaIdx.
@@ -376,7 +378,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDateType[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived DateType record instances identified by the duplicate key PrevIdx.
@@ -388,7 +390,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDateType[] pubreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived DateType record instances identified by the duplicate key NextIdx.
@@ -400,7 +402,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDateType[] pubreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived DateType record instances identified by the duplicate key ContPrevIdx.
@@ -414,8 +416,8 @@ public interface IBusModelPubDateTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDateType[] pubreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived DateType record instances identified by the duplicate key ContNextIdx.
@@ -429,8 +431,8 @@ public interface IBusModelPubDateTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDateType[] pubreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived DateType record instances identified by the duplicate key SchemaIdx.
@@ -442,7 +444,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDateType[] pubreadDerivedBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId );
+		CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read the specific DateType record instance identified by the primary key.
@@ -457,7 +459,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific DateType record instance identified by the primary key.
@@ -472,7 +474,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific DateType record instances.
@@ -496,7 +498,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific DateType record instance identified by the unique key UNameIdx.
@@ -513,7 +515,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -528,7 +530,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType[] pubreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific DateType record instances identified by the duplicate key DefSchemaIdx.
@@ -542,7 +544,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific DateType record instances identified by the duplicate key PrevIdx.
@@ -556,7 +558,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType[] pubreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific DateType record instances identified by the duplicate key NextIdx.
@@ -570,7 +572,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType[] pubreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific DateType record instances identified by the duplicate key ContPrevIdx.
@@ -586,8 +588,8 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType[] pubreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific DateType record instances identified by the duplicate key ContNextIdx.
@@ -603,8 +605,8 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType[] pubreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific DateType record instances identified by the duplicate key SchemaIdx.
@@ -618,7 +620,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDateType[] pubreadRecBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId );
+		CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -626,7 +628,7 @@ public interface IBusModelPubDateTypeTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubDateType pubmoveRecUp( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id,
+		CFDbKeyHash384 Id,
 		int revision );
 
 	/**
@@ -635,6 +637,6 @@ public interface IBusModelPubDateTypeTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubDateType pubmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

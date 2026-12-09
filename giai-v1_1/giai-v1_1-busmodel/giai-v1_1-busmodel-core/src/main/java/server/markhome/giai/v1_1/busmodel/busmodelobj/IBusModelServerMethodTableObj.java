@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerMethodObj readServerMethodByIdIdx( ICFKeyHash256 Id );
+	IBusModelServerMethodObj readServerMethodByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerMethodObj readServerMethodByIdIdx( ICFKeyHash256 Id,
+	IBusModelServerMethodObj readServerMethodByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelServerMethodObj> readServerMethodByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelServerMethodObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelServerMethodObj> readServerMethodByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -232,7 +234,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	BusModelServerMethodObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerMethodObj readServerMethodByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelServerMethodObj readServerMethodByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -245,7 +247,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	BusModelServerMethodObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerMethodObj readServerMethodByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelServerMethodObj readServerMethodByUNameIdx(ICFKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -257,7 +259,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByMethTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelServerMethodObj> readServerMethodByMethTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelServerMethodObj instances sorted by their primary keys for the duplicate MethTableIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByMethTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerMethodObj> readServerMethodByMethTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -301,7 +303,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerMethodObj> readServerMethodByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -314,7 +316,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerMethodObj> readServerMethodByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis,
 		boolean forceRead );
 
@@ -326,7 +328,7 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelServerMethodObj> readServerMethodByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelServerMethodObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -336,40 +338,40 @@ public interface IBusModelServerMethodTableObj
 	 *	@return	List of BusModelServerMethodObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerMethodObj> readServerMethodByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelServerMethodObj> readServerMethodByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
-	IBusModelServerMethodObj readCachedServerMethodByIdIdx( ICFKeyHash256 Id );
+	IBusModelServerMethodObj readCachedServerMethodByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelServerMethodObj> readCachedServerMethodByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelServerMethodObj> readCachedServerMethodByTenantIdx( ICFKeyHash384 TenantId );
 
-	IBusModelServerMethodObj readCachedServerMethodByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelServerMethodObj readCachedServerMethodByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	List<IBusModelServerMethodObj> readCachedServerMethodByMethTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelServerMethodObj> readCachedServerMethodByMethTableIdx( ICFKeyHash384 TableId );
 
 	List<IBusModelServerMethodObj> readCachedServerMethodByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelServerMethodObj> readCachedServerMethodByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerMethodObj> readCachedServerMethodByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelServerMethodObj> readCachedServerMethodByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelServerMethodObj> readCachedServerMethodByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeServerMethodByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeServerMethodByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeServerMethodByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeServerMethodByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeServerMethodByUNameIdx( ICFKeyHash256 TableId,
+	void deepDisposeServerMethodByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeServerMethodByMethTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeServerMethodByMethTableIdx( ICFKeyHash384 TableId );
 
 	void deepDisposeServerMethodByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerMethodByMethTableVisIdx( ICFKeyHash256 TableId,
+	void deepDisposeServerMethodByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerMethodByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeServerMethodByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -386,14 +388,14 @@ public interface IBusModelServerMethodTableObj
 	 *
 	 *	@param	Id	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByIdIdx( ICFKeyHash256 Id );
+	void deleteServerMethodByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteServerMethodByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -402,7 +404,7 @@ public interface IBusModelServerMethodTableObj
 	 *
 	 *	@param	Name	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByUNameIdx(ICFKeyHash256 TableId,
+	void deleteServerMethodByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -410,7 +412,7 @@ public interface IBusModelServerMethodTableObj
 	 *
 	 *	@param	TableId	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByMethTableIdx( ICFKeyHash256 TableId );
+	void deleteServerMethodByMethTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -426,7 +428,7 @@ public interface IBusModelServerMethodTableObj
 	 *
 	 *	@param	CodeVis	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByMethTableVisIdx( ICFKeyHash256 TableId,
+	void deleteServerMethodByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -434,5 +436,5 @@ public interface IBusModelServerMethodTableObj
 	 *
 	 *	@param	DefSchemaId	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteServerMethodByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 }

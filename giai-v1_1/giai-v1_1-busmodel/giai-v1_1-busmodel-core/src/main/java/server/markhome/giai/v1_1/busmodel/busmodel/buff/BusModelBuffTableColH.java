@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,16 +91,16 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffTableColH extends BusModelBuffValueH
     implements IBusModelTableColH
 {
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 	protected String optionalDbName;
-	protected ICFKeyHash256 optionalDataId;
+	protected ICFKeyHash384 optionalDataId;
 	protected String optionalXmlElementName;
 
     public BusModelBuffTableColH() {
             super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubTableCol.TABLEID_INIT_VALUE.toString() );
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubTableCol.TABLEID_INIT_VALUE.toString() );
 		optionalDbName = null;
-		optionalDataId = CFDbKeyHash256.nullGet();
+		optionalDataId = CFDbKeyHash384.nullGet();
 		optionalXmlElementName = null;
     }
 
@@ -108,11 +110,11 @@ public class BusModelBuffTableColH extends BusModelBuffValueH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -140,11 +142,11 @@ public class BusModelBuffTableColH extends BusModelBuffValueH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDataId() {
+	public ICFKeyHash384 getOptionalDataId() {
 		return(optionalDataId);
 	}
 
-	public void setOptionalDataId( ICFKeyHash256 value ) {
+	public void setOptionalDataId( ICFKeyHash384 value ) {
 		optionalDataId = value;
 	}
 

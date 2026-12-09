@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public class BusModelTopProjectObj
@@ -415,7 +417,7 @@ public class BusModelTopProjectObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return( getPKey() );
 	}
 
@@ -468,12 +470,12 @@ public class BusModelTopProjectObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTenantId() {
+	public ICFKeyHash384 getRequiredTenantId() {
 		return( getTopProjectRec().getRequiredTenantId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTopDomainId() {
+	public ICFKeyHash384 getRequiredTopDomainId() {
 		return( getTopProjectRec().getRequiredTopDomainId() );
 	}
 

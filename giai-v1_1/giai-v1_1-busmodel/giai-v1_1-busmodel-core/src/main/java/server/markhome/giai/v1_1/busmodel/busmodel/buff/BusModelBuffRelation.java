@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -90,8 +92,8 @@ public class BusModelBuffRelation
 	extends BusModelBuffScope
 	implements IBusModelRelation
 {
-	protected ICFKeyHash256 requiredTableId;
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 requiredTableId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	protected String requiredName;
 	protected String optionalShortName;
 	protected String optionalLabel;
@@ -100,20 +102,20 @@ public class BusModelBuffRelation
 	protected IBusModelPubSchema.RelationTypeEnum requiredRelationType;
 	protected String optionalDbName;
 	protected String optionalSuffix;
-	protected ICFKeyHash256 requiredFromIndexId;
-	protected ICFKeyHash256 requiredToTableId;
-	protected ICFKeyHash256 requiredToIndexId;
+	protected ICFKeyHash384 requiredFromIndexId;
+	protected ICFKeyHash384 requiredToTableId;
+	protected ICFKeyHash384 requiredToIndexId;
 	protected boolean requiredIsRequired;
 	protected boolean requiredIsXsdContainer;
 	protected boolean requiredIsLateResolver;
 	protected boolean requiredAllowAddendum;
-	protected ICFKeyHash256 optionalNarrowedId;
+	protected ICFKeyHash384 optionalNarrowedId;
 	protected IBusModelPubSchema.CodeVisibilityEnum requiredCodeVis;
 
 	public BusModelBuffRelation() {
 		super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubRelation.TABLEID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubRelation.TABLEID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubRelation.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
@@ -122,14 +124,14 @@ public class BusModelBuffRelation
 		requiredRelationType = IBusModelPubRelation.RELATIONTYPE_INIT_VALUE;
 		optionalDbName = null;
 		optionalSuffix = null;
-		requiredFromIndexId = CFDbKeyHash256.fromHex( IBusModelPubRelation.FROMINDEXID_INIT_VALUE.toString() );
-		requiredToTableId = CFDbKeyHash256.fromHex( IBusModelPubRelation.TOTABLEID_INIT_VALUE.toString() );
-		requiredToIndexId = CFDbKeyHash256.fromHex( IBusModelPubRelation.TOINDEXID_INIT_VALUE.toString() );
+		requiredFromIndexId = CFDbKeyHash384.fromHex( IBusModelPubRelation.FROMINDEXID_INIT_VALUE.toString() );
+		requiredToTableId = CFDbKeyHash384.fromHex( IBusModelPubRelation.TOTABLEID_INIT_VALUE.toString() );
+		requiredToIndexId = CFDbKeyHash384.fromHex( IBusModelPubRelation.TOINDEXID_INIT_VALUE.toString() );
 		requiredIsRequired = IBusModelPubRelation.ISREQUIRED_INIT_VALUE;
 		requiredIsXsdContainer = IBusModelPubRelation.ISXSDCONTAINER_INIT_VALUE;
 		requiredIsLateResolver = IBusModelPubRelation.ISLATERESOLVER_INIT_VALUE;
 		requiredAllowAddendum = IBusModelPubRelation.ALLOWADDENDUM_INIT_VALUE;
-		optionalNarrowedId = CFDbKeyHash256.nullGet();
+		optionalNarrowedId = CFDbKeyHash384.nullGet();
 		requiredCodeVis = IBusModelPubRelation.CODEVIS_INIT_VALUE;
 	}
 
@@ -181,7 +183,7 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId) {
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupDefSchema-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -252,7 +254,7 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public void setRequiredContainerFromTable(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerFromTable(ICFKeyHash384 argTableId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerFromTable-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -326,7 +328,7 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public void setRequiredLookupFromIndex(ICFKeyHash256 argFromIndexId) {
+	public void setRequiredLookupFromIndex(ICFKeyHash384 argFromIndexId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredLookupFromIndex-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -400,7 +402,7 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public void setRequiredLookupToTable(ICFKeyHash256 argToTableId) {
+	public void setRequiredLookupToTable(ICFKeyHash384 argToTableId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredLookupToTable-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -474,7 +476,7 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public void setRequiredLookupToIndex(ICFKeyHash256 argToIndexId) {
+	public void setRequiredLookupToIndex(ICFKeyHash384 argToIndexId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredLookupToIndex-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -548,7 +550,7 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public void setOptionalLookupNarrowed(ICFKeyHash256 argNarrowedId) {
+	public void setOptionalLookupNarrowed(ICFKeyHash384 argNarrowedId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupNarrowed-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -721,11 +723,11 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -736,11 +738,11 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -885,11 +887,11 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredFromIndexId() {
+	public ICFKeyHash384 getRequiredFromIndexId() {
 		return(requiredFromIndexId);
 	}
 
-	public void setRequiredFromIndexId( ICFKeyHash256 value ) {
+	public void setRequiredFromIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredFromIndexId",
@@ -900,11 +902,11 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredToTableId() {
+	public ICFKeyHash384 getRequiredToTableId() {
 		return(requiredToTableId);
 	}
 
-	public void setRequiredToTableId( ICFKeyHash256 value ) {
+	public void setRequiredToTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredToTableId",
@@ -915,11 +917,11 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredToIndexId() {
+	public ICFKeyHash384 getRequiredToIndexId() {
 		return(requiredToIndexId);
 	}
 
-	public void setRequiredToIndexId( ICFKeyHash256 value ) {
+	public void setRequiredToIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredToIndexId",
@@ -966,11 +968,11 @@ public class BusModelBuffRelation
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNarrowedId() {
+	public ICFKeyHash384 getOptionalNarrowedId() {
 		return(optionalNarrowedId);
 	}
 
-	public void setOptionalNarrowedId( ICFKeyHash256 value ) {
+	public void setOptionalNarrowedId( ICFKeyHash384 value ) {
 		optionalNarrowedId = value;
 	}
 

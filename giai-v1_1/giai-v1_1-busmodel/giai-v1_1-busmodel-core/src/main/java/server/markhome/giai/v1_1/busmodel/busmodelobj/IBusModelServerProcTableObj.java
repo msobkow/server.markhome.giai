@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerProcObj readServerProcByIdIdx( ICFKeyHash256 Id );
+	IBusModelServerProcObj readServerProcByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerProcObj readServerProcByIdIdx( ICFKeyHash256 Id,
+	IBusModelServerProcObj readServerProcByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelServerProcObj> readServerProcByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelServerProcObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelServerProcObj> readServerProcByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -232,7 +234,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	BusModelServerMethodObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerProcObj readServerProcByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelServerProcObj readServerProcByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -245,7 +247,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	BusModelServerMethodObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelServerProcObj readServerProcByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelServerProcObj readServerProcByUNameIdx( ICFKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -257,7 +259,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByMethTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelServerProcObj> readServerProcByMethTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelServerProcObj instances sorted by their primary keys for the duplicate MethTableIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByMethTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerProcObj> readServerProcByMethTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -301,7 +303,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerProcObj> readServerProcByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -314,7 +316,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerProcObj> readServerProcByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis,
 		boolean forceRead );
 
@@ -326,7 +328,7 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelServerProcObj> readServerProcByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelServerProcObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -336,40 +338,40 @@ public interface IBusModelServerProcTableObj
 	 *	@return	List of BusModelServerProcObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelServerProcObj> readServerProcByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelServerProcObj> readServerProcByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
-	IBusModelServerProcObj readCachedServerProcByIdIdx( ICFKeyHash256 Id );
+	IBusModelServerProcObj readCachedServerProcByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelServerProcObj> readCachedServerProcByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelServerProcObj> readCachedServerProcByTenantIdx( ICFKeyHash384 TenantId );
 
-	IBusModelServerProcObj readCachedServerProcByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelServerProcObj readCachedServerProcByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	List<IBusModelServerProcObj> readCachedServerProcByMethTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelServerProcObj> readCachedServerProcByMethTableIdx( ICFKeyHash384 TableId );
 
 	List<IBusModelServerProcObj> readCachedServerProcByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelServerProcObj> readCachedServerProcByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelServerProcObj> readCachedServerProcByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelServerProcObj> readCachedServerProcByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelServerProcObj> readCachedServerProcByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeServerProcByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeServerProcByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeServerProcByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeServerProcByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeServerProcByUNameIdx( ICFKeyHash256 TableId,
+	void deepDisposeServerProcByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeServerProcByMethTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeServerProcByMethTableIdx( ICFKeyHash384 TableId );
 
 	void deepDisposeServerProcByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerProcByMethTableVisIdx( ICFKeyHash256 TableId,
+	void deepDisposeServerProcByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerProcByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeServerProcByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -386,14 +388,14 @@ public interface IBusModelServerProcTableObj
 	 *
 	 *	@param	Id	The ServerProc key attribute of the instance generating the id.
 	 */
-	void deleteServerProcByIdIdx( ICFKeyHash256 Id );
+	void deleteServerProcByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The ServerProc key attribute of the instance generating the id.
 	 */
-	void deleteServerProcByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteServerProcByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -402,7 +404,7 @@ public interface IBusModelServerProcTableObj
 	 *
 	 *	@param	Name	The ServerProc key attribute of the instance generating the id.
 	 */
-	void deleteServerProcByUNameIdx( ICFKeyHash256 TableId,
+	void deleteServerProcByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -410,7 +412,7 @@ public interface IBusModelServerProcTableObj
 	 *
 	 *	@param	TableId	The ServerProc key attribute of the instance generating the id.
 	 */
-	void deleteServerProcByMethTableIdx( ICFKeyHash256 TableId );
+	void deleteServerProcByMethTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -426,7 +428,7 @@ public interface IBusModelServerProcTableObj
 	 *
 	 *	@param	CodeVis	The ServerProc key attribute of the instance generating the id.
 	 */
-	void deleteServerProcByMethTableVisIdx( ICFKeyHash256 TableId,
+	void deleteServerProcByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -434,5 +436,5 @@ public interface IBusModelServerProcTableObj
 	 *
 	 *	@param	DefSchemaId	The ServerProc key attribute of the instance generating the id.
 	 */
-	void deleteServerProcByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteServerProcByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 }

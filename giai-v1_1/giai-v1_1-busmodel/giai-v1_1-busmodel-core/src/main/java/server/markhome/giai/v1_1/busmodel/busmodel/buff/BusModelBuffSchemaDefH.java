@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,8 +91,8 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffSchemaDefH extends BusModelBuffScopeH
     implements IBusModelSchemaDefH
 {
-	protected ICFKeyHash256 requiredCTenantId;
-	protected ICFKeyHash256 requiredMinorVersionId;
+	protected ICFKeyHash384 requiredCTenantId;
+	protected ICFKeyHash384 requiredMinorVersionId;
 	protected String requiredName;
 	protected String optionalDbName;
 	protected String optionalShortName;
@@ -105,8 +107,8 @@ public class BusModelBuffSchemaDefH extends BusModelBuffScopeH
 
     public BusModelBuffSchemaDefH() {
             super();
-		requiredCTenantId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
-		requiredMinorVersionId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
+		requiredCTenantId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
+		requiredMinorVersionId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubSchemaDef.NAME_INIT_VALUE;
 		optionalDbName = null;
 		optionalShortName = null;
@@ -126,11 +128,11 @@ public class BusModelBuffSchemaDefH extends BusModelBuffScopeH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredCTenantId() {
+	public ICFKeyHash384 getRequiredCTenantId() {
 		return(requiredCTenantId);
 	}
 
-	public void setRequiredCTenantId( ICFKeyHash256 value ) {
+	public void setRequiredCTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredCTenantId",
@@ -141,11 +143,11 @@ public class BusModelBuffSchemaDefH extends BusModelBuffScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredMinorVersionId() {
+	public ICFKeyHash384 getRequiredMinorVersionId() {
 		return(requiredMinorVersionId);
 	}
 
-	public void setRequiredMinorVersionId( ICFKeyHash256 value ) {
+	public void setRequiredMinorVersionId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredMinorVersionId",

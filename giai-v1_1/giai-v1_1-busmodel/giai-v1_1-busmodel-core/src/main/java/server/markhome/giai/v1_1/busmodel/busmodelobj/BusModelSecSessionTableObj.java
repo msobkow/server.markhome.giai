@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecSessionTableObj
@@ -659,28 +661,28 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public ISecureSecSessionObj readSecSessionByIdIdx( ICFKeyHash256 SecSessionId )
+	public ISecureSecSessionObj readSecSessionByIdIdx( ICFKeyHash384 SecSessionId )
 	{
 		return( readSecSessionByIdIdx( SecSessionId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecSessionObj readSecSessionByIdIdx( ICFKeyHash256 SecSessionId, boolean forceRead )
+	public ISecureSecSessionObj readSecSessionByIdIdx( ICFKeyHash384 SecSessionId, boolean forceRead )
 	{
 		ISecureSecSessionObj obj = readSecSession( SecSessionId, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash256 SecUserId )
+	public List<ISecureSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash384 SecUserId )
 	{
 		return( readSecSessionBySecUserIdx( SecUserId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash256 SecUserId,
+	public List<ISecureSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash384 SecUserId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecSessionBySecUserIdx";
@@ -766,7 +768,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public ISecureSecSessionObj readSecSessionByStartIdx( ICFKeyHash256 SecUserId,
+	public ISecureSecSessionObj readSecSessionByStartIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Start )
 	{
 		return( readSecSessionByStartIdx( SecUserId,
@@ -775,7 +777,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public ISecureSecSessionObj readSecSessionByStartIdx( ICFKeyHash256 SecUserId,
+	public ISecureSecSessionObj readSecSessionByStartIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Start, boolean forceRead )
 	{
 		if( indexByStartIdx == null ) {
@@ -804,7 +806,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	public List<ISecureSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish )
 	{
 		return( readSecSessionByFinishIdx( SecUserId,
@@ -813,7 +815,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	public List<ISecureSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish,
 		boolean forceRead )
 	{
@@ -902,14 +904,14 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readSecSessionBySecProxyIdx( ICFKeyHash256 SecProxyId )
+	public List<ISecureSecSessionObj> readSecSessionBySecProxyIdx( ICFKeyHash384 SecProxyId )
 	{
 		return( readSecSessionBySecProxyIdx( SecProxyId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readSecSessionBySecProxyIdx( ICFKeyHash256 SecProxyId,
+	public List<ISecureSecSessionObj> readSecSessionBySecProxyIdx( ICFKeyHash384 SecProxyId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecSessionBySecProxyIdx";
@@ -995,7 +997,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public ISecureSecSessionObj readCachedSecSessionByIdIdx( ICFKeyHash256 SecSessionId )
+	public ISecureSecSessionObj readCachedSecSessionByIdIdx( ICFKeyHash384 SecSessionId )
 	{
 		ISecureSecSessionObj obj = null;
 		obj = readCachedSecSession( SecSessionId );
@@ -1003,7 +1005,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readCachedSecSessionBySecUserIdx( ICFKeyHash256 SecUserId )
+	public List<ISecureSecSessionObj> readCachedSecSessionBySecUserIdx( ICFKeyHash384 SecUserId )
 	{
 		final String S_ProcName = "readCachedSecSessionBySecUserIdx";
 		ISecureSecSessionBySecUserIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSession().newBySecUserIdxKey();
@@ -1080,7 +1082,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public ISecureSecSessionObj readCachedSecSessionByStartIdx( ICFKeyHash256 SecUserId,
+	public ISecureSecSessionObj readCachedSecSessionByStartIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Start )
 	{
 		ISecureSecSessionObj obj = null;
@@ -1118,7 +1120,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readCachedSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	public List<ISecureSecSessionObj> readCachedSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish )
 	{
 		final String S_ProcName = "readCachedSecSessionByFinishIdx";
@@ -1197,7 +1199,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public List<ISecureSecSessionObj> readCachedSecSessionBySecProxyIdx( ICFKeyHash256 SecProxyId )
+	public List<ISecureSecSessionObj> readCachedSecSessionBySecProxyIdx( ICFKeyHash384 SecProxyId )
 	{
 		final String S_ProcName = "readCachedSecSessionBySecProxyIdx";
 		ISecureSecSessionBySecProxyIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSession().newBySecProxyIdxKey();
@@ -1274,7 +1276,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSessionByIdIdx( ICFKeyHash256 SecSessionId )
+	public void deepDisposeSecSessionByIdIdx( ICFKeyHash384 SecSessionId )
 	{
 		ISecureSecSessionObj obj = readCachedSecSessionByIdIdx( SecSessionId );
 		if( obj != null ) {
@@ -1283,7 +1285,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSessionBySecUserIdx( ICFKeyHash256 SecUserId )
+	public void deepDisposeSecSessionBySecUserIdx( ICFKeyHash384 SecUserId )
 	{
 		final String S_ProcName = "deepDisposeSecSessionBySecUserIdx";
 		ISecureSecSessionObj obj;
@@ -1300,7 +1302,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSessionByStartIdx( ICFKeyHash256 SecUserId,
+	public void deepDisposeSecSessionByStartIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Start )
 	{
 		ISecureSecSessionObj obj = readCachedSecSessionByStartIdx( SecUserId,
@@ -1311,7 +1313,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	public void deepDisposeSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish )
 	{
 		final String S_ProcName = "deepDisposeSecSessionByFinishIdx";
@@ -1330,7 +1332,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSessionBySecProxyIdx( ICFKeyHash256 SecProxyId )
+	public void deepDisposeSecSessionBySecProxyIdx( ICFKeyHash384 SecProxyId )
 	{
 		final String S_ProcName = "deepDisposeSecSessionBySecProxyIdx";
 		ISecureSecSessionObj obj;
@@ -1365,7 +1367,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deleteSecSessionByIdIdx( ICFKeyHash256 SecSessionId )
+	public void deleteSecSessionByIdIdx( ICFKeyHash384 SecSessionId )
 	{
 		ISecureSecSessionObj obj = readSecSession(SecSessionId);
 		if( obj != null ) {
@@ -1395,7 +1397,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deleteSecSessionBySecUserIdx( ICFKeyHash256 SecUserId )
+	public void deleteSecSessionBySecUserIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecSessionBySecUserIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSession().newBySecUserIdxKey();
 		key.setRequiredSecUserId( SecUserId );
@@ -1429,7 +1431,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deleteSecSessionByStartIdx( ICFKeyHash256 SecUserId,
+	public void deleteSecSessionByStartIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Start )
 	{
 		if( indexByStartIdx == null ) {
@@ -1457,7 +1459,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deleteSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	public void deleteSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish )
 	{
 		ISecureSecSessionByFinishIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSession().newByFinishIdxKey();
@@ -1496,7 +1498,7 @@ public class BusModelSecSessionTableObj
 	}
 
 	@Override
-	public void deleteSecSessionBySecProxyIdx( ICFKeyHash256 SecProxyId )
+	public void deleteSecSessionBySecProxyIdx( ICFKeyHash384 SecProxyId )
 	{
 		ISecureSecSessionBySecProxyIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSession().newBySecProxyIdxKey();
 		key.setOptionalSecProxyId( SecProxyId );

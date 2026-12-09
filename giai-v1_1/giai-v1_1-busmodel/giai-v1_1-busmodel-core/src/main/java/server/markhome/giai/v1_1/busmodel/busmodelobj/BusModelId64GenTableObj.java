@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -770,21 +772,21 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public IBusModelId64GenObj readId64GenByIdIdx( ICFKeyHash256 Id )
+	public IBusModelId64GenObj readId64GenByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readId64GenByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelId64GenObj readId64GenByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelId64GenObj readId64GenByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelId64GenObj obj = readId64Gen( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelId64GenObj readId64GenByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelId64GenObj readId64GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readId64GenByUNameIdx( ScopeId,
@@ -793,7 +795,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public IBusModelId64GenObj readId64GenByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelId64GenObj readId64GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -822,14 +824,14 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelId64GenObj> readId64GenByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readId64GenByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelId64GenObj> readId64GenByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readId64GenByScopeIdx";
@@ -915,14 +917,14 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelId64GenObj> readId64GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readId64GenByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelId64GenObj> readId64GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readId64GenByDefSchemaIdx";
@@ -1008,14 +1010,14 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelId64GenObj> readId64GenByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readId64GenByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelId64GenObj> readId64GenByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readId64GenByPrevIdx";
@@ -1101,14 +1103,14 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelId64GenObj> readId64GenByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readId64GenByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelId64GenObj> readId64GenByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readId64GenByNextIdx";
@@ -1194,8 +1196,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelId64GenObj> readId64GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readId64GenByContPrevIdx( ScopeId,
 			PrevId,
@@ -1203,8 +1205,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelId64GenObj> readId64GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readId64GenByContPrevIdx";
@@ -1292,8 +1294,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelId64GenObj> readId64GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readId64GenByContNextIdx( ScopeId,
 			NextId,
@@ -1301,8 +1303,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelId64GenObj> readId64GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readId64GenByContNextIdx";
@@ -1390,14 +1392,14 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelId64GenObj> readId64GenBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		return( readId64GenBySchemaIdx( SchemaDefId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readId64GenBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelId64GenObj> readId64GenBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readId64GenBySchemaIdx";
@@ -1483,7 +1485,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public IBusModelId64GenObj readCachedId64GenByIdIdx( ICFKeyHash256 Id )
+	public IBusModelId64GenObj readCachedId64GenByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelId64GenObj obj = null;
 		obj = readCachedId64Gen( Id );
@@ -1491,7 +1493,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public IBusModelId64GenObj readCachedId64GenByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelId64GenObj readCachedId64GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelId64GenObj obj = null;
@@ -1529,7 +1531,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readCachedId64GenByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelId64GenObj> readCachedId64GenByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedId64GenByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1606,7 +1608,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readCachedId64GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelId64GenObj> readCachedId64GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedId64GenByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1683,7 +1685,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readCachedId64GenByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelId64GenObj> readCachedId64GenByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedId64GenByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1760,7 +1762,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readCachedId64GenByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelId64GenObj> readCachedId64GenByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedId64GenByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1837,8 +1839,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readCachedId64GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelId64GenObj> readCachedId64GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedId64GenByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1916,8 +1918,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readCachedId64GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelId64GenObj> readCachedId64GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedId64GenByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -1995,7 +1997,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public List<IBusModelId64GenObj> readCachedId64GenBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelId64GenObj> readCachedId64GenBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "readCachedId64GenBySchemaIdx";
 		IBusModelInt64TypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryInt64Type().newBySchemaIdxKey();
@@ -2072,7 +2074,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeId64GenByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelId64GenObj obj = readCachedId64GenByIdIdx( Id );
 		if( obj != null ) {
@@ -2081,7 +2083,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeId64GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelId64GenObj obj = readCachedId64GenByUNameIdx( ScopeId,
@@ -2092,7 +2094,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeId64GenByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeId64GenByScopeIdx";
 		IBusModelId64GenObj obj;
@@ -2109,7 +2111,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeId64GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeId64GenByDefSchemaIdx";
 		IBusModelId64GenObj obj;
@@ -2126,7 +2128,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeId64GenByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeId64GenByPrevIdx";
 		IBusModelId64GenObj obj;
@@ -2143,7 +2145,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeId64GenByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeId64GenByNextIdx";
 		IBusModelId64GenObj obj;
@@ -2160,8 +2162,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeId64GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeId64GenByContPrevIdx";
 		IBusModelId64GenObj obj;
@@ -2179,8 +2181,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeId64GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeId64GenByContNextIdx";
 		IBusModelId64GenObj obj;
@@ -2198,7 +2200,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deepDisposeId64GenBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deepDisposeId64GenBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "deepDisposeId64GenBySchemaIdx";
 		IBusModelId64GenObj obj;
@@ -2243,7 +2245,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByIdIdx( ICFKeyHash256 Id )
+	public void deleteId64GenByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelId64GenObj obj = readId64Gen(Id);
 		if( obj != null ) {
@@ -2273,7 +2275,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteId64GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2301,7 +2303,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteId64GenByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2335,7 +2337,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteId64GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2369,7 +2371,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteId64GenByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2403,7 +2405,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByNextIdx( ICFKeyHash256 NextId )
+	public void deleteId64GenByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2437,8 +2439,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteId64GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2476,8 +2478,8 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteId64GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2515,7 +2517,7 @@ public class BusModelId64GenTableObj
 	}
 
 	@Override
-	public void deleteId64GenBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deleteId64GenBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		IBusModelInt64TypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryInt64Type().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( SchemaDefId );

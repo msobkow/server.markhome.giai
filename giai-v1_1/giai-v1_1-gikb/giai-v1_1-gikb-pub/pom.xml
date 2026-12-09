@@ -4,14 +4,14 @@
   <parent>
     <groupId>server.markhome.giai</groupId>
     <artifactId>server.markhome.giai.v1_1</artifactId>
-    <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+    <version>1.1.1.1.42-alpha21-202612030000</version>
   </parent>
 
   <groupId>server.markhome.giai.v1_1</groupId>
-  <artifactId>server.markhome.giai.v1_1.gikb.gikbpub</artifactId>
-  <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
-  <name>server.markhome.giai.v1_1.gikb.gikbpub</name>
-  <description>giai 1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000 GiKb GiKb - Public package of foundation objects</description>
+  <artifactId>server.markhome.giai.v1_1.fractal.gikbpub</artifactId>
+  <version>1.1.1.1.42-alpha21-202612030000</version>
+  <name>server.markhome.giai.v1_1.fractal.gikbpub</name>
+  <description>giai 1.1.1.1.42-alpha21-202612030000 Fractal GiKb - Public package of foundation objects</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -34,12 +34,12 @@
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf</artifactId>
-      <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+      <version>3.1.1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf.dbutil</artifactId>
-      <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+      <version>3.1.1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
         <groupId>ch.qos.logback</groupId>
@@ -82,6 +82,16 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter</artifactId>
 	  <version>${spring.version}</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.internet.internetpub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
     </dependency>
   </dependencies>
 
@@ -154,7 +164,7 @@
 							<goal>compile-javascript</goal>
 						</goals>
 						<configuration>
-							<mainClass>server.markhome.giai.v1_1.gikb.gikbpub.GiKbPubLibraryEntry</mainClass> 
+							<mainClass>server.markhome.giai.v1_1.fractal.gikbpub.GiKbPubLibraryEntry</mainClass> 
 							<targetDirectory>${project.build.directory}/generated-js</targetDirectory>
 							<targetFileName>gikb-pub-module.js</targetFileName>
 							<jsTargetType>WEBASSEMBLY_GC</jsTargetType>
@@ -163,7 +173,7 @@
 							<optimizationLevel>SIMPLE</optimizationLevel>
 							<sourceMapsGenerated>true</sourceMapsGenerated>
 							<preservedClasses>
-								<string>server.markhome.giai.v1_1.gikb.gikbpub.GiKbPubLibraryEntry</string>
+								<string>server.markhome.giai.v1_1.fractal.gikbpub.GiKbPubLibraryEntry</string>
 							</preservedClasses>
 						</configuration>
 					</execution>

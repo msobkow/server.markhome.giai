@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@param	PopSubDep2Id	The PopSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeletePopSubDep3ByPopSubDep2Idx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPopSubDep2Id );
+		CFDbKeyHash384 argPopSubDep2Id );
 
 	/**
 	 *	Delete the PopSubDep3 instances identified by the key PopSubDep2Idx.
@@ -147,7 +149,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@param	Name	The PopSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeletePopSubDep3ByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPopSubDep2Id,
+		CFDbKeyHash384 argPopSubDep2Id,
 		String argName );
 
 	/**
@@ -167,7 +169,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@param	RelationId	The PopSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeletePopSubDep3ByRelationIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRelationId );
+		CFDbKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the PopSubDep3 instances identified by the key RelationIdx.
@@ -186,7 +188,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@param	DefSchemaId	The PopSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeletePopSubDep3ByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the PopSubDep3 instances identified by the key DefSchemaIdx.
@@ -205,7 +207,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeletePopSubDep3ByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the PopSubDep3 instances identified by the key TenantIdx.
 	 *
@@ -214,7 +216,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@param	TenantId	The PopSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeletePopSubDep3ByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the PopSubDep3 instances identified by the key TenantIdx.
@@ -238,7 +240,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubPopSubDep3 pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived PopSubDep3 record instance by primary key.
@@ -251,7 +253,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubPopSubDep3 publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all PopSubDep3 instances.
@@ -273,7 +275,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubPopSubDep3 pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived PopSubDep3 record instances identified by the duplicate key TenantIdx.
@@ -285,7 +287,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived PopSubDep3 record instances identified by the duplicate key RelationIdx.
@@ -297,7 +299,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadDerivedByRelationIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived PopSubDep3 record instances identified by the duplicate key DefSchemaIdx.
@@ -309,7 +311,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived PopSubDep3 record instances identified by the duplicate key PopSubDep2Idx.
@@ -321,7 +323,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadDerivedByPopSubDep2Idx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PopSubDep2Id );
+		CFDbKeyHash384 PopSubDep2Id );
 
 	/**
 	 *	Read the derived PopSubDep3 record instance identified by the unique key UNameIdx.
@@ -336,7 +338,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubPopSubDep3 pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PopSubDep2Id,
+		CFDbKeyHash384 PopSubDep2Id,
 		String Name );
 
 	/**
@@ -352,7 +354,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3 pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific PopSubDep3 record instance identified by the primary key.
@@ -367,7 +369,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3 publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific PopSubDep3 record instances.
@@ -391,7 +393,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3 pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific PopSubDep3 record instances identified by the duplicate key TenantIdx.
@@ -405,7 +407,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific PopSubDep3 record instances identified by the duplicate key RelationIdx.
@@ -419,7 +421,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadRecByRelationIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific PopSubDep3 record instances identified by the duplicate key DefSchemaIdx.
@@ -433,7 +435,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific PopSubDep3 record instances identified by the duplicate key PopSubDep2Idx.
@@ -447,7 +449,7 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3[] pubreadRecByPopSubDep2Idx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PopSubDep2Id );
+		CFDbKeyHash384 PopSubDep2Id );
 
 	/**
 	 *	Read the specific PopSubDep3 record instance identified by the unique key UNameIdx.
@@ -464,6 +466,6 @@ public interface IBusModelPubPopSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubPopSubDep3 pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PopSubDep2Id,
+		CFDbKeyHash384 PopSubDep2Id,
 		String Name );
 }

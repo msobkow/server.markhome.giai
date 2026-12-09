@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@param	SchemaDefId	The SchemaRole key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRoleBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaDefId );
+		CFDbKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the SchemaRole instances identified by the key SchemaIdx.
@@ -166,7 +168,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@param	RoleScope	The SchemaRole key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRoleBySchRoleScpIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaDefId,
+		CFDbKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum argRoleScope );
 
 	/**
@@ -186,7 +188,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteSchemaRoleByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the SchemaRole instances identified by the key UNameIdx.
 	 *
@@ -197,7 +199,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@param	Name	The SchemaRole key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRoleByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
+		CFDbKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -217,7 +219,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@param	ScopeId	The SchemaRole key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRoleByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId );
+		CFDbKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the SchemaRole instances identified by the key ScopeIdx.
@@ -236,7 +238,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@param	DefSchemaId	The SchemaRole key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRoleByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the SchemaRole instances identified by the key DefSchemaIdx.
@@ -259,8 +261,8 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@param	Name	The SchemaRole key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRoleByUDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argDefSchemaId,
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argDefSchemaId,
 		String argName );
 
 	/**
@@ -285,7 +287,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRole pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived SchemaRole record instance by primary key.
@@ -298,7 +300,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRole publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all SchemaRole instances.
@@ -320,7 +322,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRole pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived SchemaRole record instance identified by the unique key UNameIdx.
@@ -335,7 +337,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRole pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -348,7 +350,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRole[] pubreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived SchemaRole record instances identified by the duplicate key DefSchemaIdx.
@@ -360,7 +362,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRole[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived SchemaRole record instance identified by the unique key UDefIdx.
@@ -377,8 +379,8 @@ public interface IBusModelPubSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRole pubreadDerivedByUDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -391,7 +393,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRole[] pubreadDerivedBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId );
+		CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the derived SchemaRole record instances identified by the duplicate key RoleScopeIdx.
@@ -417,7 +419,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRole[] pubreadDerivedBySchRoleScpIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 
 	/**
@@ -433,7 +435,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific SchemaRole record instance identified by the primary key.
@@ -448,7 +450,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific SchemaRole record instances.
@@ -472,7 +474,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific SchemaRole record instance identified by the unique key UNameIdx.
@@ -489,7 +491,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -504,7 +506,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole[] pubreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific SchemaRole record instances identified by the duplicate key DefSchemaIdx.
@@ -518,7 +520,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific SchemaRole record instance identified by the unique key UDefIdx.
@@ -537,8 +539,8 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole pubreadRecByUDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -553,7 +555,7 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole[] pubreadRecBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId );
+		CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the specific SchemaRole record instances identified by the duplicate key RoleScopeIdx.
@@ -583,6 +585,6 @@ public interface IBusModelPubSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRole[] pubreadRecBySchRoleScpIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 }

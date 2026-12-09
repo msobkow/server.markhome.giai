@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -936,21 +938,21 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash256 Id )
+	public IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readRelationColByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelRelationColObj obj = readRelationCol( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelRelationColObj readRelationColByUNameIdx( ICFKeyHash256 RelationId,
+	public IBusModelRelationColObj readRelationColByUNameIdx( ICFKeyHash384 RelationId,
 		String Name )
 	{
 		return( readRelationColByUNameIdx( RelationId,
@@ -959,7 +961,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public IBusModelRelationColObj readRelationColByUNameIdx( ICFKeyHash256 RelationId,
+	public IBusModelRelationColObj readRelationColByUNameIdx( ICFKeyHash384 RelationId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -988,14 +990,14 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash256 RelationId )
+	public List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		return( readRelationColByRelationIdx( RelationId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash256 RelationId,
+	public List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash384 RelationId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByRelationIdx";
@@ -1081,14 +1083,14 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readRelationColByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByDefSchemaIdx";
@@ -1174,14 +1176,14 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash256 FromColId )
+	public List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash384 FromColId )
 	{
 		return( readRelationColByFromColIdx( FromColId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash256 FromColId,
+	public List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash384 FromColId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByFromColIdx";
@@ -1267,14 +1269,14 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash256 ToColId )
+	public List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash384 ToColId )
 	{
 		return( readRelationColByToColIdx( ToColId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash256 ToColId,
+	public List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash384 ToColId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByToColIdx";
@@ -1360,14 +1362,14 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readRelationColByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByPrevIdx";
@@ -1453,14 +1455,14 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readRelationColByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByNextIdx";
@@ -1546,8 +1548,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readRelationColByRelPrevIdx( RelationId,
 			PrevId,
@@ -1555,8 +1557,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByRelPrevIdx";
@@ -1644,8 +1646,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId )
 	{
 		return( readRelationColByRelNextIdx( RelationId,
 			NextId,
@@ -1653,8 +1655,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readRelationColByRelNextIdx";
@@ -1742,7 +1744,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public IBusModelRelationColObj readCachedRelationColByIdIdx( ICFKeyHash256 Id )
+	public IBusModelRelationColObj readCachedRelationColByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelRelationColObj obj = null;
 		obj = readCachedRelationCol( Id );
@@ -1750,7 +1752,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public IBusModelRelationColObj readCachedRelationColByUNameIdx( ICFKeyHash256 RelationId,
+	public IBusModelRelationColObj readCachedRelationColByUNameIdx( ICFKeyHash384 RelationId,
 		String Name )
 	{
 		IBusModelRelationColObj obj = null;
@@ -1788,7 +1790,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByRelationIdx( ICFKeyHash256 RelationId )
+	public List<IBusModelRelationColObj> readCachedRelationColByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "readCachedRelationColByRelationIdx";
 		IBusModelRelationColByRelationIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByRelationIdxKey();
@@ -1865,7 +1867,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelRelationColObj> readCachedRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedRelationColByDefSchemaIdx";
 		IBusModelRelationColByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByDefSchemaIdxKey();
@@ -1942,7 +1944,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByFromColIdx( ICFKeyHash256 FromColId )
+	public List<IBusModelRelationColObj> readCachedRelationColByFromColIdx( ICFKeyHash384 FromColId )
 	{
 		final String S_ProcName = "readCachedRelationColByFromColIdx";
 		IBusModelRelationColByFromColIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByFromColIdxKey();
@@ -2019,7 +2021,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByToColIdx( ICFKeyHash256 ToColId )
+	public List<IBusModelRelationColObj> readCachedRelationColByToColIdx( ICFKeyHash384 ToColId )
 	{
 		final String S_ProcName = "readCachedRelationColByToColIdx";
 		IBusModelRelationColByToColIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByToColIdxKey();
@@ -2096,7 +2098,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelRelationColObj> readCachedRelationColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedRelationColByPrevIdx";
 		IBusModelRelationColByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByPrevIdxKey();
@@ -2173,7 +2175,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelRelationColObj> readCachedRelationColByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedRelationColByNextIdx";
 		IBusModelRelationColByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByNextIdxKey();
@@ -2250,8 +2252,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelRelationColObj> readCachedRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedRelationColByRelPrevIdx";
 		IBusModelRelationColByRelPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByRelPrevIdxKey();
@@ -2329,8 +2331,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public List<IBusModelRelationColObj> readCachedRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelRelationColObj> readCachedRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedRelationColByRelNextIdx";
 		IBusModelRelationColByRelNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByRelNextIdxKey();
@@ -2408,7 +2410,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeRelationColByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelRelationColObj obj = readCachedRelationColByIdIdx( Id );
 		if( obj != null ) {
@@ -2417,7 +2419,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByUNameIdx( ICFKeyHash256 RelationId,
+	public void deepDisposeRelationColByUNameIdx( ICFKeyHash384 RelationId,
 		String Name )
 	{
 		IBusModelRelationColObj obj = readCachedRelationColByUNameIdx( RelationId,
@@ -2428,7 +2430,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByRelationIdx( ICFKeyHash256 RelationId )
+	public void deepDisposeRelationColByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByRelationIdx";
 		IBusModelRelationColObj obj;
@@ -2445,7 +2447,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByDefSchemaIdx";
 		IBusModelRelationColObj obj;
@@ -2462,7 +2464,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByFromColIdx( ICFKeyHash256 FromColId )
+	public void deepDisposeRelationColByFromColIdx( ICFKeyHash384 FromColId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByFromColIdx";
 		IBusModelRelationColObj obj;
@@ -2479,7 +2481,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByToColIdx( ICFKeyHash256 ToColId )
+	public void deepDisposeRelationColByToColIdx( ICFKeyHash384 ToColId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByToColIdx";
 		IBusModelRelationColObj obj;
@@ -2496,7 +2498,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeRelationColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByPrevIdx";
 		IBusModelRelationColObj obj;
@@ -2513,7 +2515,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeRelationColByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByNextIdx";
 		IBusModelRelationColObj obj;
@@ -2530,8 +2532,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByRelPrevIdx";
 		IBusModelRelationColObj obj;
@@ -2549,8 +2551,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deepDisposeRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeRelationColByRelNextIdx";
 		IBusModelRelationColObj obj;
@@ -2594,7 +2596,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByIdIdx( ICFKeyHash256 Id )
+	public void deleteRelationColByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelRelationColObj obj = readRelationCol(Id);
 		if( obj != null ) {
@@ -2624,7 +2626,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByUNameIdx( ICFKeyHash256 RelationId,
+	public void deleteRelationColByUNameIdx( ICFKeyHash384 RelationId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2652,7 +2654,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByRelationIdx( ICFKeyHash256 RelationId )
+	public void deleteRelationColByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		IBusModelRelationColByRelationIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByRelationIdxKey();
 		key.setRequiredRelationId( RelationId );
@@ -2686,7 +2688,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelRelationColByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2720,7 +2722,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByFromColIdx( ICFKeyHash256 FromColId )
+	public void deleteRelationColByFromColIdx( ICFKeyHash384 FromColId )
 	{
 		IBusModelRelationColByFromColIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByFromColIdxKey();
 		key.setRequiredFromColId( FromColId );
@@ -2754,7 +2756,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByToColIdx( ICFKeyHash256 ToColId )
+	public void deleteRelationColByToColIdx( ICFKeyHash384 ToColId )
 	{
 		IBusModelRelationColByToColIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByToColIdxKey();
 		key.setRequiredToColId( ToColId );
@@ -2788,7 +2790,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteRelationColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelRelationColByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2822,7 +2824,7 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByNextIdx( ICFKeyHash256 NextId )
+	public void deleteRelationColByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelRelationColByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2856,8 +2858,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId )
+	public void deleteRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelRelationColByRelPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByRelPrevIdxKey();
 		key.setRequiredRelationId( RelationId );
@@ -2895,8 +2897,8 @@ public class BusModelRelationColTableObj
 	}
 
 	@Override
-	public void deleteRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId )
+	public void deleteRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelRelationColByRelNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRelationCol().newByRelNextIdxKey();
 		key.setRequiredRelationId( RelationId );

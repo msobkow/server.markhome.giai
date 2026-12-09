@@ -126,7 +126,7 @@ public interface IBusModelServerProcTable
 	 *	@param	Name	The ServerProc key attribute of the instance generating the id.
 	 */
 	void deleteServerProcByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -146,7 +146,7 @@ public interface IBusModelServerProcTable
 	 *	@param	TableId	The ServerProc key attribute of the instance generating the id.
 	 */
 	void deleteServerProcByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the ServerProc instances identified by the key MethTableIdx.
@@ -186,7 +186,7 @@ public interface IBusModelServerProcTable
 	 *	@param	CodeVis	The ServerProc key attribute of the instance generating the id.
 	 */
 	void deleteServerProcByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -206,7 +206,7 @@ public interface IBusModelServerProcTable
 	 *	@param	DefSchemaId	The ServerProc key attribute of the instance generating the id.
 	 */
 	void deleteServerProcByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ServerProc instances identified by the key DefSchemaIdx.
@@ -234,7 +234,7 @@ public interface IBusModelServerProcTable
 	 *	@param	TenantId	The ServerProc key attribute of the instance generating the id.
 	 */
 	void deleteServerProcByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ServerProc instances identified by the key TenantIdx.
@@ -293,7 +293,7 @@ public interface IBusModelServerProcTable
 	 *		no such existing key value.
 	 */
 	IBusModelServerProc readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ServerProc record instances identified by the duplicate key TenantIdx.
@@ -305,7 +305,7 @@ public interface IBusModelServerProcTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerProc[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived ServerProc record instance identified by the unique key UNameIdx.
@@ -320,7 +320,7 @@ public interface IBusModelServerProcTable
 	 *		no such existing key value.
 	 */
 	IBusModelServerProc readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -333,7 +333,7 @@ public interface IBusModelServerProcTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerProc[] readDerivedByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived ServerProc record instances identified by the duplicate key MethCodeVisIdx.
@@ -359,7 +359,7 @@ public interface IBusModelServerProcTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerProc[] readDerivedByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -372,7 +372,7 @@ public interface IBusModelServerProcTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerProc[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific ServerProc record instance identified by the primary key.
@@ -426,7 +426,7 @@ public interface IBusModelServerProcTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerProc readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ServerProc record instances identified by the duplicate key TenantIdx.
@@ -440,7 +440,7 @@ public interface IBusModelServerProcTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerProc[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific ServerProc record instance identified by the unique key UNameIdx.
@@ -457,7 +457,7 @@ public interface IBusModelServerProcTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerProc readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -472,7 +472,7 @@ public interface IBusModelServerProcTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerProc[] readRecByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific ServerProc record instances identified by the duplicate key MethCodeVisIdx.
@@ -502,7 +502,7 @@ public interface IBusModelServerProcTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerProc[] readRecByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -517,5 +517,5 @@ public interface IBusModelServerProcTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerProc[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 }

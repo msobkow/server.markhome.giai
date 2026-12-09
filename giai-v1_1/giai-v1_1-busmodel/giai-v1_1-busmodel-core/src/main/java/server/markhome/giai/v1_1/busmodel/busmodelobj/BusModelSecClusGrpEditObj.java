@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecClusGrpEditObj
@@ -432,12 +434,12 @@ public class BusModelSecClusGrpEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSecClusGrpId() {
+	public ICFKeyHash384 getRequiredSecClusGrpId() {
 		return( getPKey() );
 	}
 
 	@Override
-	public void setRequiredSecClusGrpId(ICFKeyHash256 value) {
+	public void setRequiredSecClusGrpId(ICFKeyHash384 value) {
 		if (getPKey() != value) {
 			setPKey(value);
 			requiredOwnerCluster = null;
@@ -447,7 +449,7 @@ public class BusModelSecClusGrpEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredClusterId() {
+	public ICFKeyHash384 getRequiredClusterId() {
 		return( getSecClusGrpRec().getRequiredClusterId() );
 	}
 

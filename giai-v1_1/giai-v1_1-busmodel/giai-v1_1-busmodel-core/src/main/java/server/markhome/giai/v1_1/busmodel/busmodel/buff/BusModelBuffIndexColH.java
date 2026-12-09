@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -96,32 +98,32 @@ public class BusModelBuffIndexColH
 	protected CFDbKeyHash256 updatedByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_UPDATED_BY);
 	protected CFDbKeyHash256 updatedBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
 	protected LocalDateTime updatedAt = LocalDateTime.now();
-	protected ICFKeyHash256 requiredIndexId;
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 requiredIndexId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	protected String requiredName;
 	protected String optionalShortName;
 	protected String optionalLabel;
 	protected String optionalShortDescription;
 	protected String optionalDescription;
-	protected ICFKeyHash256 requiredColumnId;
+	protected ICFKeyHash384 requiredColumnId;
 	protected boolean requiredIsAscending;
-	protected ICFKeyHash256 optionalPrevId;
-	protected ICFKeyHash256 optionalNextId;
+	protected ICFKeyHash384 optionalPrevId;
+	protected ICFKeyHash384 optionalNextId;
 
     public BusModelBuffIndexColH() {
             // The primary key member attributes are initialized on construction
             pkey = new BusModelBuffIndexColHPKey();
-		requiredIndexId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredIndexId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubIndexCol.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
 		optionalShortDescription = null;
 		optionalDescription = null;
-		requiredColumnId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.COLUMNID_INIT_VALUE.toString() );
+		requiredColumnId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.COLUMNID_INIT_VALUE.toString() );
 		requiredIsAscending = IBusModelPubIndexCol.ISASCENDING_INIT_VALUE;
-		optionalPrevId = CFDbKeyHash256.nullGet();
-		optionalNextId = CFDbKeyHash256.nullGet();
+		optionalPrevId = CFDbKeyHash384.nullGet();
+		optionalNextId = CFDbKeyHash384.nullGet();
     }
 
     @Override
@@ -249,11 +251,11 @@ public class BusModelBuffIndexColH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return(getPKey().getRequiredId());
 	}
 
-	public void setRequiredId( ICFKeyHash256 value ) {
+	public void setRequiredId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredId",
@@ -264,11 +266,11 @@ public class BusModelBuffIndexColH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredIndexId() {
+	public ICFKeyHash384 getRequiredIndexId() {
 		return(requiredIndexId);
 	}
 
-	public void setRequiredIndexId( ICFKeyHash256 value ) {
+	public void setRequiredIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredIndexId",
@@ -279,11 +281,11 @@ public class BusModelBuffIndexColH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -379,11 +381,11 @@ public class BusModelBuffIndexColH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredColumnId() {
+	public ICFKeyHash384 getRequiredColumnId() {
 		return(requiredColumnId);
 	}
 
-	public void setRequiredColumnId( ICFKeyHash256 value ) {
+	public void setRequiredColumnId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredColumnId",
@@ -403,20 +405,20 @@ public class BusModelBuffIndexColH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNextId() {
+	public ICFKeyHash384 getOptionalNextId() {
 		return(optionalNextId);
 	}
 
-	public void setOptionalNextId( ICFKeyHash256 value ) {
+	public void setOptionalNextId( ICFKeyHash384 value ) {
 		optionalNextId = value;
 	}
 

@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaDbKeyHash384TypeH provides history objects matching the BusModelDbKeyHash384Type change history.
@@ -98,13 +100,13 @@ public class BusModelJpaDbKeyHash384TypeH extends BusModelJpaDbKeyHash384DefH
     implements IBusModelDbKeyHash384TypeH
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="SchemaDefId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="SchemaDefId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredSchemaDefId;
+	protected ICFKeyHash384 requiredSchemaDefId;
 
     public BusModelJpaDbKeyHash384TypeH() {
             super();
-		requiredSchemaDefId = CFDbKeyHash256.fromHex( IBusModelPubDbKeyHash384Type.SCHEMADEFID_INIT_VALUE.toString() );
+		requiredSchemaDefId = CFDbKeyHash384.fromHex( IBusModelPubDbKeyHash384Type.SCHEMADEFID_INIT_VALUE.toString() );
     }
 
     @Override
@@ -113,11 +115,11 @@ public class BusModelJpaDbKeyHash384TypeH extends BusModelJpaDbKeyHash384DefH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredSchemaDefId() {
+	public ICFKeyHash384 getRequiredSchemaDefId() {
 		return(requiredSchemaDefId);
 	}
 
-	public void setRequiredSchemaDefId( ICFKeyHash256 value ) {
+	public void setRequiredSchemaDefId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredSchemaDefId",

@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -281,18 +283,18 @@ public interface IBusModelTableEditObj
 	List<IBusModelTweakObj> getOptionalComponentsTweaks();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SchemaDefId.
+	 *	Get the required ICFKeyHash384 attribute SchemaDefId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SchemaDefId.
+	 *	@return	The required ICFKeyHash384 attribute SchemaDefId.
 	 */
-	ICFKeyHash256 getRequiredSchemaDefId();
+	ICFKeyHash384 getRequiredSchemaDefId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute DefSchemaId.
+	 *	Get the optional ICFKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional ICFKeyHash384 attribute DefSchemaId.
 	 */
-	ICFKeyHash256 getOptionalDefSchemaId();
+	ICFKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -393,11 +395,11 @@ public interface IBusModelTableEditObj
 	void setRequiredPageData(boolean value);
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute PrimaryIndexId.
+	 *	Get the optional ICFKeyHash384 attribute PrimaryIndexId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute PrimaryIndexId.
+	 *	@return	The optional ICFKeyHash384 attribute PrimaryIndexId.
 	 */
-	ICFKeyHash256 getOptionalPrimaryIndexId();
+	ICFKeyHash384 getOptionalPrimaryIndexId();
 
 	/**
 	 *	Get the required String attribute TableClassCode.
@@ -414,25 +416,25 @@ public interface IBusModelTableEditObj
 	void setRequiredTableClassCode(String value);
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute LookupIndexId.
+	 *	Get the optional ICFKeyHash384 attribute LookupIndexId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute LookupIndexId.
+	 *	@return	The optional ICFKeyHash384 attribute LookupIndexId.
 	 */
-	ICFKeyHash256 getOptionalLookupIndexId();
+	ICFKeyHash384 getOptionalLookupIndexId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute AltIndexId.
+	 *	Get the optional ICFKeyHash384 attribute AltIndexId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute AltIndexId.
+	 *	@return	The optional ICFKeyHash384 attribute AltIndexId.
 	 */
-	ICFKeyHash256 getOptionalAltIndexId();
+	ICFKeyHash384 getOptionalAltIndexId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute QualifyingTableId.
+	 *	Get the optional ICFKeyHash384 attribute QualifyingTableId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute QualifyingTableId.
+	 *	@return	The optional ICFKeyHash384 attribute QualifyingTableId.
 	 */
-	ICFKeyHash256 getOptionalQualifyingTableId();
+	ICFKeyHash384 getOptionalQualifyingTableId();
 
 	/**
 	 *	Get the required boolean attribute IsInstantiable.

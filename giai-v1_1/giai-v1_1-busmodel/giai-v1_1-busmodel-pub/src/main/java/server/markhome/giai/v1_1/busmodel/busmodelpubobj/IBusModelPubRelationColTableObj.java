@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubRelationColTableObj
 {
@@ -143,7 +145,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	The RelationCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubRelationColObj readRelationCol( ICFKeyHash256 pkey );
+	IBusModelPubRelationColObj readRelationCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a RelationCol-derived instance by it's primary key.
@@ -153,19 +155,19 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	The RelationCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubRelationColObj readRelationCol( ICFKeyHash256 pkey,
+	IBusModelPubRelationColObj readRelationCol( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubRelationColObj readCachedRelationCol( ICFKeyHash256 pkey );
+	IBusModelPubRelationColObj readCachedRelationCol( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeRelationCol( IBusModelPubRelationColObj obj );
 
-	void deepDisposeRelationCol( ICFKeyHash256 pkey );
+	void deepDisposeRelationCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubRelationColObj lockRelationCol( ICFKeyHash256 pkey );
+	IBusModelPubRelationColObj lockRelationCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the RelationCol-derived instances in the database.
@@ -193,7 +195,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	BusModelPubRelationColObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubRelationColObj readRelationColByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubRelationColObj readRelationColByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubRelationColObj instance for the primary key attributes.
@@ -203,7 +205,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	BusModelPubRelationColObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubRelationColObj readRelationColByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubRelationColObj readRelationColByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -216,7 +218,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	BusModelPubRelationColObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubRelationColObj readRelationColByUNameIdx(CFDbKeyHash256 RelationId,
+	IBusModelPubRelationColObj readRelationColByUNameIdx(CFDbKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -229,7 +231,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	BusModelPubRelationColObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubRelationColObj readRelationColByUNameIdx(CFDbKeyHash256 RelationId,
+	IBusModelPubRelationColObj readRelationColByUNameIdx(CFDbKeyHash384 RelationId,
 		String Name,
 		boolean forceRead );
 
@@ -241,7 +243,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByRelationIdx( CFDbKeyHash256 RelationId );
+	List<IBusModelPubRelationColObj> readRelationColByRelationIdx( CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate RelationIdx key.
@@ -251,7 +253,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByRelationIdx( CFDbKeyHash256 RelationId,
+	List<IBusModelPubRelationColObj> readRelationColByRelationIdx( CFDbKeyHash384 RelationId,
 		boolean forceRead );
 
 	/**
@@ -262,7 +264,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubRelationColObj> readRelationColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -272,7 +274,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubRelationColObj> readRelationColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -283,7 +285,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate FromColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByFromColIdx( CFDbKeyHash256 FromColId );
+	List<IBusModelPubRelationColObj> readRelationColByFromColIdx( CFDbKeyHash384 FromColId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate FromColIdx key.
@@ -293,7 +295,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate FromColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByFromColIdx( CFDbKeyHash256 FromColId,
+	List<IBusModelPubRelationColObj> readRelationColByFromColIdx( CFDbKeyHash384 FromColId,
 		boolean forceRead );
 
 	/**
@@ -304,7 +306,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate ToColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByToColIdx( CFDbKeyHash256 ToColId );
+	List<IBusModelPubRelationColObj> readRelationColByToColIdx( CFDbKeyHash384 ToColId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate ToColIdx key.
@@ -314,7 +316,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate ToColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByToColIdx( CFDbKeyHash256 ToColId,
+	List<IBusModelPubRelationColObj> readRelationColByToColIdx( CFDbKeyHash384 ToColId,
 		boolean forceRead );
 
 	/**
@@ -325,7 +327,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubRelationColObj> readRelationColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -335,7 +337,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubRelationColObj> readRelationColByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -346,7 +348,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubRelationColObj> readRelationColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -356,7 +358,7 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubRelationColObj> readRelationColByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -369,8 +371,8 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate RelPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByRelPrevIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubRelationColObj> readRelationColByRelPrevIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate RelPrevIdx key.
@@ -382,8 +384,8 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate RelPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByRelPrevIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubRelationColObj> readRelationColByRelPrevIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -396,8 +398,8 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate RelNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByRelNextIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubRelationColObj> readRelationColByRelNextIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubRelationColObj instances sorted by their primary keys for the duplicate RelNextIdx key.
@@ -409,55 +411,55 @@ public interface IBusModelPubRelationColTableObj
 	 *	@return	List of BusModelPubRelationColObj cached instances sorted by their primary keys for the duplicate RelNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubRelationColObj> readRelationColByRelNextIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubRelationColObj> readRelationColByRelNextIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelPubRelationColObj readCachedRelationColByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubRelationColObj readCachedRelationColByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubRelationColObj readCachedRelationColByUNameIdx( CFDbKeyHash256 RelationId,
+	IBusModelPubRelationColObj readCachedRelationColByUNameIdx( CFDbKeyHash384 RelationId,
 		String Name );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByRelationIdx( CFDbKeyHash256 RelationId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByRelationIdx( CFDbKeyHash384 RelationId );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByFromColIdx( CFDbKeyHash256 FromColId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByFromColIdx( CFDbKeyHash384 FromColId );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByToColIdx( CFDbKeyHash256 ToColId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByToColIdx( CFDbKeyHash384 ToColId );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByRelPrevIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByRelPrevIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubRelationColObj> readCachedRelationColByRelNextIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubRelationColObj> readCachedRelationColByRelNextIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeRelationColByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeRelationColByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeRelationColByUNameIdx( CFDbKeyHash256 RelationId,
+	void deepDisposeRelationColByUNameIdx( CFDbKeyHash384 RelationId,
 		String Name );
 
-	void deepDisposeRelationColByRelationIdx( CFDbKeyHash256 RelationId );
+	void deepDisposeRelationColByRelationIdx( CFDbKeyHash384 RelationId );
 
-	void deepDisposeRelationColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeRelationColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeRelationColByFromColIdx( CFDbKeyHash256 FromColId );
+	void deepDisposeRelationColByFromColIdx( CFDbKeyHash384 FromColId );
 
-	void deepDisposeRelationColByToColIdx( CFDbKeyHash256 ToColId );
+	void deepDisposeRelationColByToColIdx( CFDbKeyHash384 ToColId );
 
-	void deepDisposeRelationColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeRelationColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeRelationColByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeRelationColByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeRelationColByRelPrevIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeRelationColByRelPrevIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeRelationColByRelNextIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeRelationColByRelNextIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -474,7 +476,7 @@ public interface IBusModelPubRelationColTableObj
 	 *
 	 *	@param	Id	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByIdIdx( CFDbKeyHash256 Id );
+	void deleteRelationColByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -483,7 +485,7 @@ public interface IBusModelPubRelationColTableObj
 	 *
 	 *	@param	Name	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByUNameIdx(CFDbKeyHash256 RelationId,
+	void deleteRelationColByUNameIdx(CFDbKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -491,42 +493,42 @@ public interface IBusModelPubRelationColTableObj
 	 *
 	 *	@param	RelationId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByRelationIdx( CFDbKeyHash256 RelationId );
+	void deleteRelationColByRelationIdx( CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteRelationColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	FromColId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByFromColIdx( CFDbKeyHash256 FromColId );
+	void deleteRelationColByFromColIdx( CFDbKeyHash384 FromColId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	ToColId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByToColIdx( CFDbKeyHash256 ToColId );
+	void deleteRelationColByToColIdx( CFDbKeyHash384 ToColId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteRelationColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByNextIdx( CFDbKeyHash256 NextId );
+	void deleteRelationColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -535,8 +537,8 @@ public interface IBusModelPubRelationColTableObj
 	 *
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByRelPrevIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 PrevId );
+	void deleteRelationColByRelPrevIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -545,8 +547,8 @@ public interface IBusModelPubRelationColTableObj
 	 *
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByRelNextIdx( CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 NextId );
+	void deleteRelationColByRelNextIdx( CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelPubRelationColObj instance up in the chain.  The instance is always refreshed.

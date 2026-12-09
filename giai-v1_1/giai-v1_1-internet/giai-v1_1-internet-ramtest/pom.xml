@@ -9,9 +9,9 @@
 
   <groupId>server.markhome.giai.v1_1</groupId>
   <artifactId>server.markhome.giai.v1_1.internet.internetramtest</artifactId>
-  <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+  <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
   <name>server.markhome.giai.v1_1.internet.internetramtest</name>
-  <description>giai 1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000 InterNet InterNet - RAM Test program to make sure buffer memory storage instantiates</description>
+  <description>giai 1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000 InterNet InterNet - RAM Test program to make sure buffer memory storage instantiates</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -34,12 +34,12 @@
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf</artifactId>
-      <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+      <version>3.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf.dbutil</artifactId>
-      <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+      <version>3.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
         <groupId>ch.qos.logback</groupId>
@@ -90,37 +90,37 @@
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetpub</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secureprot</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetprot</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secure</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.secure.secureram</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
         <artifactId>server.markhome.giai.v1_1.internet.internetram</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <version>1.1.42-alpha22-202612120000-1.1.42-alpha22-202612120000</version>
     </dependency>
   </dependencies>
 

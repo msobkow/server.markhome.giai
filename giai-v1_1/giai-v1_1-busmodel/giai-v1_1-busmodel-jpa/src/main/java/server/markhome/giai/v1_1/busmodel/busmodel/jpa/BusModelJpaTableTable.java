@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -315,7 +317,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableBySchemaDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "deleteTableBySchemaDefIdx";
 		boolean permissionGranted = canDeleteTable(S_ProcName, Authorization);
@@ -399,7 +401,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableBySchemaCodeVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis )
 	{
 		final String S_ProcName = "deleteTableBySchemaCodeVisIdx";
@@ -443,7 +445,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteTableByDefSchemaIdx";
 		boolean permissionGranted = canDeleteTable(S_ProcName, Authorization);
@@ -486,7 +488,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argName )
 	{
 		final String S_ProcName = "deleteTableByUNameIdx";
@@ -532,7 +534,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableBySchemaCdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argTableClassCode )
 	{
 		final String S_ProcName = "deleteTableBySchemaCdIdx";
@@ -576,7 +578,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableByPrimaryIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrimaryIndexId )
+		ICFKeyHash384 argPrimaryIndexId )
 	{
 		final String S_ProcName = "deleteTableByPrimaryIndexIdx";
 		boolean permissionGranted = canDeleteTable(S_ProcName, Authorization);
@@ -617,7 +619,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableByLookupIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argLookupIndexId )
+		ICFKeyHash384 argLookupIndexId )
 	{
 		final String S_ProcName = "deleteTableByLookupIndexIdx";
 		boolean permissionGranted = canDeleteTable(S_ProcName, Authorization);
@@ -658,7 +660,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableByAltIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argAltIndexId )
+		ICFKeyHash384 argAltIndexId )
 	{
 		final String S_ProcName = "deleteTableByAltIndexIdx";
 		boolean permissionGranted = canDeleteTable(S_ProcName, Authorization);
@@ -699,7 +701,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableByQualTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argQualifyingTableId )
+		ICFKeyHash384 argQualifyingTableId )
 	{
 		final String S_ProcName = "deleteTableByQualTableIdx";
 		boolean permissionGranted = canDeleteTable(S_ProcName, Authorization);
@@ -760,7 +762,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public void deleteTableByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "deleteTableByTenantIdx";
 		boolean permissionGranted = canDeleteTable(S_ProcName, Authorization);
@@ -877,7 +879,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -911,7 +913,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readDerivedByTenantIdx";
 		boolean permissionGranted = false;
@@ -941,7 +943,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedBySchemaDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readDerivedBySchemaDefIdx";
 		boolean permissionGranted = false;
@@ -1003,7 +1005,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedBySchemaCodeVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis )
 	{
 		final String S_ProcName = "readDerivedBySchemaCodeVisIdx";
@@ -1035,7 +1037,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1068,7 +1070,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -1107,7 +1109,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable readDerivedBySchemaCdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argTableClassCode )
 	{
 		final String S_ProcName = "readDerivedBySchemaCdIdx";
@@ -1143,7 +1145,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedByPrimaryIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrimaryIndexId )
+		ICFKeyHash384 argPrimaryIndexId )
 	{
 		final String S_ProcName = "readDerivedByPrimaryIndexIdx";
 		boolean permissionGranted = false;
@@ -1173,7 +1175,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedByLookupIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argLookupIndexId )
+		ICFKeyHash384 argLookupIndexId )
 	{
 		final String S_ProcName = "readDerivedByLookupIndexIdx";
 		boolean permissionGranted = false;
@@ -1203,7 +1205,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedByAltIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argAltIndexId )
+		ICFKeyHash384 argAltIndexId )
 	{
 		final String S_ProcName = "readDerivedByAltIndexIdx";
 		boolean permissionGranted = false;
@@ -1233,7 +1235,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readDerivedByQualTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argQualifyingTableId )
+		ICFKeyHash384 argQualifyingTableId )
 	{
 		final String S_ProcName = "readDerivedByQualTableIdx";
 		boolean permissionGranted = false;
@@ -1335,7 +1337,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1361,7 +1363,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readRecByTenantIdx";
 		boolean permissionGranted = false;
@@ -1387,7 +1389,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecBySchemaDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readRecBySchemaDefIdx";
 		boolean permissionGranted = false;
@@ -1441,7 +1443,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecBySchemaCodeVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis )
 	{
 		final String S_ProcName = "readRecBySchemaCodeVisIdx";
@@ -1468,7 +1470,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1497,7 +1499,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1527,7 +1529,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable readRecBySchemaCdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argTableClassCode )
 	{
 		final String S_ProcName = "readRecBySchemaCdIdx";
@@ -1554,7 +1556,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecByPrimaryIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrimaryIndexId )
+		ICFKeyHash384 argPrimaryIndexId )
 	{
 		final String S_ProcName = "readRecByPrimaryIndexIdx";
 		boolean permissionGranted = false;
@@ -1580,7 +1582,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecByLookupIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argLookupIndexId )
+		ICFKeyHash384 argLookupIndexId )
 	{
 		final String S_ProcName = "readRecByLookupIndexIdx";
 		boolean permissionGranted = false;
@@ -1606,7 +1608,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecByAltIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argAltIndexId )
+		ICFKeyHash384 argAltIndexId )
 	{
 		final String S_ProcName = "readRecByAltIndexIdx";
 		boolean permissionGranted = false;
@@ -1632,7 +1634,7 @@ public class BusModelJpaTableTable implements IBusModelTableTable
 	 */
 	@Override
 	public IBusModelTable[] readRecByQualTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argQualifyingTableId )
+		ICFKeyHash384 argQualifyingTableId )
 	{
 		final String S_ProcName = "readRecByQualTableIdx";
 		boolean permissionGranted = false;

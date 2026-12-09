@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -79,8 +80,8 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
 public interface IBusModelPubClearSubDep2
 	extends IBusModelPubClearDep
 {
-	public static final String S_CLEARSUBDEP1ID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 CLEARSUBDEP1ID_INIT_VALUE = CFDbKeyHash256.fromHex( S_CLEARSUBDEP1ID_INIT_VALUE );
+	public static final String S_CLEARSUBDEP1ID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 CLEARSUBDEP1ID_INIT_VALUE = CFDbKeyHash384.fromHex( S_CLEARSUBDEP1ID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa816;
 	public final static String S_CLASS_CODE = "a816";
@@ -88,12 +89,12 @@ public interface IBusModelPubClearSubDep2
 	public IBusModelPubClearSubDep1 getRequiredContainerClearSubDep1();
 
 	public void setRequiredContainerClearSubDep1(IBusModelPubClearSubDep1 argObj);
-	public void setRequiredContainerClearSubDep1(ICFKeyHash256 argClearSubDep1Id);
+	public void setRequiredContainerClearSubDep1(ICFKeyHash384 argClearSubDep1Id);
 
 	public List<IBusModelPubClearSubDep3> getOptionalComponentsClearDep();
 
-	public CFDbKeyHash256 getRequiredClearSubDep1Id();
-	public void setRequiredClearSubDep1Id( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredClearSubDep1Id();
+	public void setRequiredClearSubDep1Id( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean equals( Object obj );

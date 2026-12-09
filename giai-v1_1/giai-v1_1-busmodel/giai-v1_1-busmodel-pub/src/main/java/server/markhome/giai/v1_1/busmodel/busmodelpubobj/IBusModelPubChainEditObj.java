@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubChainEditObj
 	extends IBusModelPubChainObj
@@ -229,25 +231,25 @@ public interface IBusModelPubChainEditObj
 	void setRequiredLookupNextRel( IBusModelPubRelationObj value );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
-	 *	Set the required CFDbKeyHash256 attribute Id.
+	 *	Set the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@param value The required CFDbKeyHash256 attribute Id value to be applied.
+	 *	@param value The required CFDbKeyHash384 attribute Id value to be applied.
 	 */
-	void setRequiredId(CFDbKeyHash256 value);
+	void setRequiredId(CFDbKeyHash384 value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -320,11 +322,11 @@ public interface IBusModelPubChainEditObj
 	void setOptionalDescription(String value);
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute TableId.
+	 *	Get the required CFDbKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute TableId.
+	 *	@return	The required CFDbKeyHash384 attribute TableId.
 	 */
-	CFDbKeyHash256 getRequiredTableId();
+	CFDbKeyHash384 getRequiredTableId();
 
 	/**
 	 *	Get the optional String attribute Suffix.
@@ -341,18 +343,18 @@ public interface IBusModelPubChainEditObj
 	void setOptionalSuffix(String value);
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute PrevRelationId.
+	 *	Get the required CFDbKeyHash384 attribute PrevRelationId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute PrevRelationId.
+	 *	@return	The required CFDbKeyHash384 attribute PrevRelationId.
 	 */
-	CFDbKeyHash256 getRequiredPrevRelationId();
+	CFDbKeyHash384 getRequiredPrevRelationId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute NextRelationId.
+	 *	Get the required CFDbKeyHash384 attribute NextRelationId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute NextRelationId.
+	 *	@return	The required CFDbKeyHash384 attribute NextRelationId.
 	 */
-	CFDbKeyHash256 getRequiredNextRelationId();
+	CFDbKeyHash384 getRequiredNextRelationId();
 
 	public void copyRecToOrig();
 	public void copyOrigToRec();

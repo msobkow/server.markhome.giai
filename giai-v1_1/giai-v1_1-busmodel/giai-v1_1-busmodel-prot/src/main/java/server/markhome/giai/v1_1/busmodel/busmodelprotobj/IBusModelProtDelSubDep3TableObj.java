@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtDelSubDep3TableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	The DelSubDep3-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtDelSubDep3Obj readDelSubDep3( CFDbKeyHash256 pkey );
+	IBusModelProtDelSubDep3Obj readDelSubDep3( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a DelSubDep3-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	The DelSubDep3-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtDelSubDep3Obj readDelSubDep3( CFDbKeyHash256 pkey,
+	IBusModelProtDelSubDep3Obj readDelSubDep3( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtDelSubDep3Obj readCachedDelSubDep3( CFDbKeyHash256 pkey );
+	IBusModelProtDelSubDep3Obj readCachedDelSubDep3( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeDelSubDep3( IBusModelProtDelSubDep3Obj obj );
 
-	void deepDisposeDelSubDep3( CFDbKeyHash256 pkey );
+	void deepDisposeDelSubDep3( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtDelSubDep3Obj lockDelSubDep3( CFDbKeyHash256 pkey );
+	IBusModelProtDelSubDep3Obj lockDelSubDep3( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the DelSubDep3-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	IBusModelProtScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtDelSubDep3Obj readDelSubDep3ByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtDelSubDep3Obj readDelSubDep3ByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtScopeObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	IBusModelProtScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtDelSubDep3Obj readDelSubDep3ByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtDelSubDep3Obj readDelSubDep3ByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of IBusModelProtDelSubDep3Obj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of IBusModelProtDelSubDep3Obj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -217,7 +219,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of IBusModelProtDelSubDep3Obj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -228,7 +230,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of IBusModelProtDelSubDep3Obj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtDelSubDep3Obj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -238,7 +240,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of IBusModelProtDelSubDep3Obj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -249,7 +251,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of IBusModelProtDelSubDep3Obj cached instances sorted by their primary keys for the duplicate DelDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelDepIdx( ICFKeyHash256 RelationId );
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelDepIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Get the map of IBusModelProtDelSubDep3Obj instances sorted by their primary keys for the duplicate DelDepIdx key.
@@ -259,7 +261,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of IBusModelProtDelSubDep3Obj cached instances sorted by their primary keys for the duplicate DelDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelDepIdx( ICFKeyHash256 RelationId,
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelDepIdx( ICFKeyHash384 RelationId,
 		boolean forceRead );
 
 	/**
@@ -270,7 +272,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of List<IBusModelProtDelSubDep3Obj> cached instances sorted by their primary keys for the duplicate DelSubDep2Idx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelSubDep2Idx( ICFKeyHash256 DelSubDep2Id );
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelSubDep2Idx( ICFKeyHash384 DelSubDep2Id );
 
 	/**
 	 *	Get the map of List<IBusModelProtDelSubDep3Obj> instances sorted by their primary keys for the duplicate DelSubDep2Idx key.
@@ -280,7 +282,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	List of List<IBusModelProtDelSubDep3Obj> cached instances sorted by their primary keys for the duplicate DelSubDep2Idx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelSubDep2Idx( ICFKeyHash256 DelSubDep2Id,
+	List<IBusModelProtDelSubDep3Obj> readDelSubDep3ByDelSubDep2Idx( ICFKeyHash384 DelSubDep2Id,
 		boolean forceRead );
 
 	/**
@@ -293,7 +295,7 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	IBusModelProtDelSubDep3Obj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtDelSubDep3Obj readDelSubDep3ByUNameIdx(ICFKeyHash256 DelSubDep2Id,
+	IBusModelProtDelSubDep3Obj readDelSubDep3ByUNameIdx(ICFKeyHash384 DelSubDep2Id,
 		String Name );
 
 	/**
@@ -306,34 +308,34 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *	@return	IBusModelProtDelSubDep3Obj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtDelSubDep3Obj readDelSubDep3ByUNameIdx(ICFKeyHash256 DelSubDep2Id,
+	IBusModelProtDelSubDep3Obj readDelSubDep3ByUNameIdx(ICFKeyHash384 DelSubDep2Id,
 		String Name,
 		boolean forceRead );
 
-	IBusModelProtScopeObj readCachedDelSubDep3ByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtScopeObj readCachedDelSubDep3ByIdIdx( ICFKeyHash384 Id );
 
-	List<List<IBusModelProtScopeObj>> readCachedDelSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	List<List<IBusModelProtScopeObj>> readCachedDelSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
-	List<List<IBusModelProtDelDepObj>> readCachedDelSubDep3ByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtDelDepObj>> readCachedDelSubDep3ByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtDelDepObj>> readCachedDelSubDep3ByDelDepIdx( ICFKeyHash256 RelationId );
+	List<List<IBusModelProtDelDepObj>> readCachedDelSubDep3ByDelDepIdx( ICFKeyHash384 RelationId );
 
-	List<List<IBusModelProtDelSubDep3Obj>> readCachedDelSubDep3ByDelSubDep2Idx( ICFKeyHash256 DelSubDep2Id );
+	List<List<IBusModelProtDelSubDep3Obj>> readCachedDelSubDep3ByDelSubDep2Idx( ICFKeyHash384 DelSubDep2Id );
 
-	IBusModelProtDelSubDep3Obj readCachedDelSubDep3ByUNameIdx( ICFKeyHash256 DelSubDep2Id,
+	IBusModelProtDelSubDep3Obj readCachedDelSubDep3ByUNameIdx( ICFKeyHash384 DelSubDep2Id,
 		String Name );
 
-	void deepDisposeDelSubDep3ByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeDelSubDep3ByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeDelSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeDelSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeDelSubDep3ByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeDelSubDep3ByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeDelSubDep3ByDelDepIdx( ICFKeyHash256 RelationId );
+	void deepDisposeDelSubDep3ByDelDepIdx( ICFKeyHash384 RelationId );
 
-	void deepDisposeDelSubDep3ByDelSubDep2Idx( ICFKeyHash256 DelSubDep2Id );
+	void deepDisposeDelSubDep3ByDelSubDep2Idx( ICFKeyHash384 DelSubDep2Id );
 
-	void deepDisposeDelSubDep3ByUNameIdx( ICFKeyHash256 DelSubDep2Id,
+	void deepDisposeDelSubDep3ByUNameIdx( ICFKeyHash384 DelSubDep2Id,
 		String Name );
 
 	/**
@@ -351,35 +353,35 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *
 	 *	@param	Id	The DelSubDep3 key attribute of the instance generating the id.
 	 */
-	void deleteDelSubDep3ByIdIdx( ICFKeyHash256 Id );
+	void deleteDelSubDep3ByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The DelSubDep3 key attribute of the instance generating the id.
 	 */
-	void deleteDelSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteDelSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The DelSubDep3 key attribute of the instance generating the id.
 	 */
-	void deleteDelSubDep3ByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteDelSubDep3ByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	RelationId	The DelSubDep3 key attribute of the instance generating the id.
 	 */
-	void deleteDelSubDep3ByDelDepIdx( ICFKeyHash256 RelationId );
+	void deleteDelSubDep3ByDelDepIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DelSubDep2Id	The DelSubDep3 key attribute of the instance generating the id.
 	 */
-	void deleteDelSubDep3ByDelSubDep2Idx( ICFKeyHash256 DelSubDep2Id );
+	void deleteDelSubDep3ByDelSubDep2Idx( ICFKeyHash384 DelSubDep2Id );
 
 	/**
 	 *	Internal use only.
@@ -388,6 +390,6 @@ public interface IBusModelProtDelSubDep3TableObj
 	 *
 	 *	@param	Name	The DelSubDep3 key attribute of the instance generating the id.
 	 */
-	void deleteDelSubDep3ByUNameIdx(ICFKeyHash256 DelSubDep2Id,
+	void deleteDelSubDep3ByUNameIdx(ICFKeyHash384 DelSubDep2Id,
 		String Name );
 }

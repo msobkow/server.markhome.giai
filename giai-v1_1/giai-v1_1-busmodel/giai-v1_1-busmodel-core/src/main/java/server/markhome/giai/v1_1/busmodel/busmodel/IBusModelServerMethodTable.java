@@ -126,7 +126,7 @@ public interface IBusModelServerMethodTable
 	 *	@param	Name	The ServerMethod key attribute of the instance generating the id.
 	 */
 	void deleteServerMethodByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -146,7 +146,7 @@ public interface IBusModelServerMethodTable
 	 *	@param	TableId	The ServerMethod key attribute of the instance generating the id.
 	 */
 	void deleteServerMethodByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the ServerMethod instances identified by the key MethTableIdx.
@@ -186,7 +186,7 @@ public interface IBusModelServerMethodTable
 	 *	@param	CodeVis	The ServerMethod key attribute of the instance generating the id.
 	 */
 	void deleteServerMethodByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -206,7 +206,7 @@ public interface IBusModelServerMethodTable
 	 *	@param	DefSchemaId	The ServerMethod key attribute of the instance generating the id.
 	 */
 	void deleteServerMethodByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ServerMethod instances identified by the key DefSchemaIdx.
@@ -234,7 +234,7 @@ public interface IBusModelServerMethodTable
 	 *	@param	TenantId	The ServerMethod key attribute of the instance generating the id.
 	 */
 	void deleteServerMethodByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ServerMethod instances identified by the key TenantIdx.
@@ -293,7 +293,7 @@ public interface IBusModelServerMethodTable
 	 *		no such existing key value.
 	 */
 	IBusModelServerMethod readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ServerMethod record instances identified by the duplicate key TenantIdx.
@@ -305,7 +305,7 @@ public interface IBusModelServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerMethod[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived ServerMethod record instance identified by the unique key UNameIdx.
@@ -320,7 +320,7 @@ public interface IBusModelServerMethodTable
 	 *		no such existing key value.
 	 */
 	IBusModelServerMethod readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -333,7 +333,7 @@ public interface IBusModelServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerMethod[] readDerivedByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived ServerMethod record instances identified by the duplicate key MethCodeVisIdx.
@@ -359,7 +359,7 @@ public interface IBusModelServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerMethod[] readDerivedByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -372,7 +372,7 @@ public interface IBusModelServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerMethod[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific ServerMethod record instance identified by the primary key.
@@ -426,7 +426,7 @@ public interface IBusModelServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerMethod readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ServerMethod record instances identified by the duplicate key TenantIdx.
@@ -440,7 +440,7 @@ public interface IBusModelServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerMethod[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific ServerMethod record instance identified by the unique key UNameIdx.
@@ -457,7 +457,7 @@ public interface IBusModelServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerMethod readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -472,7 +472,7 @@ public interface IBusModelServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerMethod[] readRecByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific ServerMethod record instances identified by the duplicate key MethCodeVisIdx.
@@ -502,7 +502,7 @@ public interface IBusModelServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerMethod[] readRecByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -517,5 +517,5 @@ public interface IBusModelServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerMethod[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 }

@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -79,18 +80,18 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
 public interface IBusModelPubNumberType
 	extends IBusModelPubNumberDef
 {
-	public static final String S_SCHEMADEFID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 SCHEMADEFID_INIT_VALUE = CFDbKeyHash256.fromHex( S_SCHEMADEFID_INIT_VALUE );
+	public static final String S_SCHEMADEFID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 SCHEMADEFID_INIT_VALUE = CFDbKeyHash384.fromHex( S_SCHEMADEFID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa832;
 	public final static String S_CLASS_CODE = "a832";
 
 	public IBusModelPubSchemaDef getRequiredContainerSchemaDef();
 
 	public void setRequiredContainerSchemaDef(IBusModelPubSchemaDef argObj);
-	public void setRequiredContainerSchemaDef(ICFKeyHash256 argSchemaDefId);
+	public void setRequiredContainerSchemaDef(ICFKeyHash384 argSchemaDefId);
 
-	public CFDbKeyHash256 getRequiredSchemaDefId();
-	public void setRequiredSchemaDefId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredSchemaDefId();
+	public void setRequiredSchemaDefId( CFDbKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

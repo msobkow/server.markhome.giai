@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 @Entity
 @Table(
@@ -102,15 +104,15 @@ public class BusModelJpaDelSubDep2 extends BusModelJpaDelDep
 	protected Set<BusModelJpaDelSubDep3> optionalComponentsDelDep;
 
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="contdeldep1id", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="contdeldep1id", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredDelSubDep1Id;
+	protected ICFKeyHash384 requiredDelSubDep1Id;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 
 	public BusModelJpaDelSubDep2() {
 		super();
-		requiredDelSubDep1Id = CFDbKeyHash256.fromHex( IBusModelPubDelSubDep2.DELSUBDEP1ID_INIT_VALUE.toString() );
+		requiredDelSubDep1Id = CFDbKeyHash384.fromHex( IBusModelPubDelSubDep2.DELSUBDEP1ID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubDelSubDep2.NAME_INIT_VALUE;
 	}
 
@@ -153,7 +155,7 @@ public class BusModelJpaDelSubDep2 extends BusModelJpaDelDep
 	}
 
 	@Override
-	public void setRequiredContainerDelSubDep1(ICFKeyHash256 argDelSubDep1Id) {
+	public void setRequiredContainerDelSubDep1(ICFKeyHash384 argDelSubDep1Id) {
 		IBusModelSchema targetBackingSchema = IBusModelSchema.getBackingBusModel();
 		if (targetBackingSchema == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerDelSubDep1", 0, "IBusModelSchema.getBackingBusModel()");
@@ -173,11 +175,11 @@ public class BusModelJpaDelSubDep2 extends BusModelJpaDelDep
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredDelSubDep1Id() {
+	public ICFKeyHash384 getRequiredDelSubDep1Id() {
 		return(requiredDelSubDep1Id);
 	}
 
-	public void setRequiredDelSubDep1Id( ICFKeyHash256 value ) {
+	public void setRequiredDelSubDep1Id( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredDelSubDep1Id",

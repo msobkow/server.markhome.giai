@@ -72,14 +72,17 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface IBusModelTableInfoObj
 	extends ISecureTableInfoObj,
-		IInterNetTableInfoObj
+		IInterNetTableInfoObj,
+		IGiKbTableInfoObj
 {
 	/**
 	 *	Initially, the class code for an object is ISecureTableInfo.CLASS_CODE, but the Obj layer relies on class code translation to map those

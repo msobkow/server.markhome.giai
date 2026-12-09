@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 @Entity
 @Table(
@@ -104,23 +106,23 @@ public class BusModelJpaTableCol extends BusModelJpaValue
 	protected BusModelJpaValue requiredParentDataType;
 
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 	@Column( name="DbName", nullable=true, length=32 )
 	protected String optionalDbName;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="DataId", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="DataId", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalDataId;
+	protected ICFKeyHash384 optionalDataId;
 	@Column( name="xml_elt_name", nullable=true, length=192 )
 	protected String optionalXmlElementName;
 
 	public BusModelJpaTableCol() {
 		super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubTableCol.TABLEID_INIT_VALUE.toString() );
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubTableCol.TABLEID_INIT_VALUE.toString() );
 		optionalDbName = null;
-		optionalDataId = CFDbKeyHash256.nullGet();
+		optionalDataId = CFDbKeyHash384.nullGet();
 		optionalXmlElementName = null;
 	}
 
@@ -163,7 +165,7 @@ public class BusModelJpaTableCol extends BusModelJpaValue
 	}
 
 	@Override
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelSchema targetBackingSchema = IBusModelSchema.getBackingBusModel();
 		if (targetBackingSchema == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTable", 0, "IBusModelSchema.getBackingBusModel()");
@@ -211,7 +213,7 @@ public class BusModelJpaTableCol extends BusModelJpaValue
 	}
 
 	@Override
-	public void setRequiredParentDataType(ICFKeyHash256 argDataId) {
+	public void setRequiredParentDataType(ICFKeyHash384 argDataId) {
 		IBusModelSchema targetBackingSchema = IBusModelSchema.getBackingBusModel();
 		if (targetBackingSchema == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredParentDataType", 0, "IBusModelSchema.getBackingBusModel()");
@@ -225,11 +227,11 @@ public class BusModelJpaTableCol extends BusModelJpaValue
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -257,11 +259,11 @@ public class BusModelJpaTableCol extends BusModelJpaValue
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDataId() {
+	public ICFKeyHash384 getOptionalDataId() {
 		return(optionalDataId);
 	}
 
-	public void setOptionalDataId( ICFKeyHash256 value ) {
+	public void setOptionalDataId( ICFKeyHash384 value ) {
 		optionalDataId = value;
 	}
 

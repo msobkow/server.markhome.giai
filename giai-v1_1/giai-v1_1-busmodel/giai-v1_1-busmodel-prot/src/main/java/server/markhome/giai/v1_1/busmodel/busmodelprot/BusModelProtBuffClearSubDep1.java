@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -88,12 +90,12 @@ public class BusModelProtBuffClearSubDep1
 	extends BusModelProtBuffClearDep
 	implements IBusModelClearSubDep1
 {
-	protected ICFKeyHash256 requiredClearTopDepId;
+	protected ICFKeyHash384 requiredClearTopDepId;
 	protected String requiredName;
 
 	public BusModelProtBuffClearSubDep1() {
 		super();
-		requiredClearTopDepId = CFDbKeyHash256.fromHex( IBusModelPubClearSubDep1.CLEARTOPDEPID_INIT_VALUE.toString() );
+		requiredClearTopDepId = CFDbKeyHash384.fromHex( IBusModelPubClearSubDep1.CLEARTOPDEPID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubClearSubDep1.NAME_INIT_VALUE;
 	}
 
@@ -103,7 +105,7 @@ public class BusModelProtBuffClearSubDep1
 	}
 
 	@Override
-	public IBusModelProtClearTopDep getRequiredContainerClearTopDep(ICFKeyHash256 argClearTopDepId) {
+	public IBusModelProtClearTopDep getRequiredContainerClearTopDep(ICFKeyHash384 argClearTopDepId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerClearTopDep", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -116,7 +118,7 @@ public class BusModelProtBuffClearSubDep1
 	}
 
 	@Override
-	public void setRequiredContainerClearTopDep(ICFKeyHash256 argClearTopDepId) {
+	public void setRequiredContainerClearTopDep(ICFKeyHash384 argClearTopDepId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerClearTopDep-args", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -161,7 +163,7 @@ public class BusModelProtBuffClearSubDep1
 	}
 
 	@Override
-	public List<IBusModelProtClearSubDep2> getOptionalComponentsClearDep(ICFKeyHash256 argId) {
+	public List<IBusModelProtClearSubDep2> getOptionalComponentsClearDep(ICFKeyHash384 argId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsClearDep", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -185,11 +187,11 @@ public class BusModelProtBuffClearSubDep1
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredClearTopDepId() {
+	public ICFKeyHash384 getRequiredClearTopDepId() {
 		return(requiredClearTopDepId);
 	}
 
-	public void setRequiredClearTopDepId( ICFKeyHash256 value ) {
+	public void setRequiredClearTopDepId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredClearTopDepId",

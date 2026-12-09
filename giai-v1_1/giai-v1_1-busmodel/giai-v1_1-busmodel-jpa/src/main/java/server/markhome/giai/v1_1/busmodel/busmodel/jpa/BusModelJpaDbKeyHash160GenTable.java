@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -315,7 +317,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenBySchemaIdx";
 		boolean permissionGranted = canDeleteDbKeyHash160Gen(S_ProcName, Authorization);
@@ -378,7 +380,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenByUNameIdx";
@@ -422,7 +424,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenByScopeIdx";
 		boolean permissionGranted = canDeleteDbKeyHash160Gen(S_ProcName, Authorization);
@@ -463,7 +465,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenByDefSchemaIdx";
 		boolean permissionGranted = canDeleteDbKeyHash160Gen(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenByPrevIdx";
 		boolean permissionGranted = canDeleteDbKeyHash160Gen(S_ProcName, Authorization);
@@ -545,7 +547,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenByNextIdx";
 		boolean permissionGranted = canDeleteDbKeyHash160Gen(S_ProcName, Authorization);
@@ -588,8 +590,8 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenByContPrevIdx";
 		boolean permissionGranted = canDeleteDbKeyHash160Gen(S_ProcName, Authorization);
@@ -634,8 +636,8 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public void deleteDbKeyHash160GenByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteDbKeyHash160GenByContNextIdx";
 		boolean permissionGranted = canDeleteDbKeyHash160Gen(S_ProcName, Authorization);
@@ -754,7 +756,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -791,7 +793,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -827,7 +829,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readDerivedByScopeIdx";
 		boolean permissionGranted = false;
@@ -857,7 +859,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -887,7 +889,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByPrevIdx";
 		boolean permissionGranted = false;
@@ -917,7 +919,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByNextIdx";
 		boolean permissionGranted = false;
@@ -949,8 +951,8 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByContPrevIdx";
 		boolean permissionGranted = false;
@@ -983,8 +985,8 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByContNextIdx";
 		boolean permissionGranted = false;
@@ -1015,7 +1017,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readDerivedBySchemaIdx";
 		boolean permissionGranted = false;
@@ -1117,7 +1119,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1146,7 +1148,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1173,7 +1175,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readRecByScopeIdx";
 		boolean permissionGranted = false;
@@ -1199,7 +1201,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1225,7 +1227,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByPrevIdx";
 		boolean permissionGranted = false;
@@ -1251,7 +1253,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByNextIdx";
 		boolean permissionGranted = false;
@@ -1279,8 +1281,8 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByContPrevIdx";
 		boolean permissionGranted = false;
@@ -1308,8 +1310,8 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByContNextIdx";
 		boolean permissionGranted = false;
@@ -1335,7 +1337,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readRecBySchemaIdx";
 		boolean permissionGranted = false;
@@ -1355,7 +1357,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -1374,7 +1376,7 @@ public class BusModelJpaDbKeyHash160GenTable implements IBusModelDbKeyHash160Gen
 	 */
 	@Override
 	public IBusModelDbKeyHash160Gen moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";

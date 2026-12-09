@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -315,7 +317,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public void deleteSchemaTweakBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "deleteSchemaTweakBySchemaIdx";
 		boolean permissionGranted = canDeleteSchemaTweak(S_ProcName, Authorization);
@@ -378,7 +380,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public void deleteSchemaTweakByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "deleteSchemaTweakByUNameIdx";
@@ -422,7 +424,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public void deleteSchemaTweakByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "deleteSchemaTweakByValTentIdx";
 		boolean permissionGranted = canDeleteSchemaTweak(S_ProcName, Authorization);
@@ -463,7 +465,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public void deleteSchemaTweakByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "deleteSchemaTweakByScopeIdx";
 		boolean permissionGranted = canDeleteSchemaTweak(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public void deleteSchemaTweakByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteSchemaTweakByDefSchemaIdx";
 		boolean permissionGranted = canDeleteSchemaTweak(S_ProcName, Authorization);
@@ -553,10 +555,10 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public void deleteSchemaTweakByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaTenantId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argTenantId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaTenantId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		final String S_ProcName = "deleteSchemaTweakByUDefIdx";
@@ -682,7 +684,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -719,7 +721,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -755,7 +757,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readDerivedByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readDerivedByValTentIdx";
 		boolean permissionGranted = false;
@@ -785,7 +787,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readDerivedByScopeIdx";
 		boolean permissionGranted = false;
@@ -815,7 +817,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -854,10 +856,10 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak readDerivedByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaTenantId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argTenantId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaTenantId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUDefIdx";
@@ -896,7 +898,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readDerivedBySchemaIdx";
 		boolean permissionGranted = false;
@@ -998,7 +1000,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1027,7 +1029,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1054,7 +1056,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readRecByValTentIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readRecByValTentIdx";
 		boolean permissionGranted = false;
@@ -1080,7 +1082,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readRecByScopeIdx";
 		boolean permissionGranted = false;
@@ -1106,7 +1108,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1141,10 +1143,10 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak readRecByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaTenantId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argTenantId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaTenantId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUDefIdx";
@@ -1171,7 +1173,7 @@ public class BusModelJpaSchemaTweakTable implements IBusModelSchemaTweakTable
 	 */
 	@Override
 	public IBusModelSchemaTweak[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readRecBySchemaIdx";
 		boolean permissionGranted = false;

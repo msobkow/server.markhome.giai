@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 @Entity
 @Table(
@@ -102,15 +104,15 @@ public class BusModelJpaDelSubDep1 extends BusModelJpaDelDep
 	protected Set<BusModelJpaDelSubDep2> optionalComponentsDelDep;
 
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="contdeldepid", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="contdeldepid", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredDelTopDepId;
+	protected ICFKeyHash384 requiredDelTopDepId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 
 	public BusModelJpaDelSubDep1() {
 		super();
-		requiredDelTopDepId = CFDbKeyHash256.fromHex( IBusModelPubDelSubDep1.DELTOPDEPID_INIT_VALUE.toString() );
+		requiredDelTopDepId = CFDbKeyHash384.fromHex( IBusModelPubDelSubDep1.DELTOPDEPID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubDelSubDep1.NAME_INIT_VALUE;
 	}
 
@@ -153,7 +155,7 @@ public class BusModelJpaDelSubDep1 extends BusModelJpaDelDep
 	}
 
 	@Override
-	public void setRequiredContainerDelTopDep(ICFKeyHash256 argDelTopDepId) {
+	public void setRequiredContainerDelTopDep(ICFKeyHash384 argDelTopDepId) {
 		IBusModelSchema targetBackingSchema = IBusModelSchema.getBackingBusModel();
 		if (targetBackingSchema == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerDelTopDep", 0, "IBusModelSchema.getBackingBusModel()");
@@ -173,11 +175,11 @@ public class BusModelJpaDelSubDep1 extends BusModelJpaDelDep
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredDelTopDepId() {
+	public ICFKeyHash384 getRequiredDelTopDepId() {
 		return(requiredDelTopDepId);
 	}
 
-	public void setRequiredDelTopDepId( ICFKeyHash256 value ) {
+	public void setRequiredDelTopDepId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredDelTopDepId",

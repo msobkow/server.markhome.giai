@@ -86,12 +86,15 @@ import server.markhome.cf.javafx.*;
 import org.apache.commons.codec.binaryCFCore64;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.secure.securejavafx.*;
 import server.markhome.giai.v1_1.internet.internetjavafx.*;
+import server.markhome.giai.v1_1.fractal.gikbjavafx.*;
 
 /**
  *	BusModelJavaFXTweakListPane JavaFX List of Obj Pane implementation
@@ -119,9 +122,9 @@ implements IBusModelJavaFXTweakPaneList
 	protected CFButton buttonDeleteSelected = null;
 	protected TableView<IBusModelTweakObj> dataTable = null;
 	protected TableColumn<IBusModelTweakObj,String> tableColumnObjKind = null;
-	protected TableColumn<IBusModelTweakObj, ICFKeyHash256> tableColumnTenantId = null;
-	protected TableColumn<IBusModelTweakObj, ICFKeyHash256> tableColumnId = null;
-	protected TableColumn<IBusModelTweakObj, ICFKeyHash256> tableColumnDefSchemaTenantId = null;
+	protected TableColumn<IBusModelTweakObj, ICFKeyHash384> tableColumnTenantId = null;
+	protected TableColumn<IBusModelTweakObj, ICFKeyHash384> tableColumnId = null;
+	protected TableColumn<IBusModelTweakObj, ICFKeyHash384> tableColumnDefSchemaTenantId = null;
 	protected TableColumn<IBusModelTweakObj, String> tableColumnName = null;
 	protected TableColumn<IBusModelTweakObj, Boolean> tableColumnReplacesInherited = null;
 	protected TableColumn<IBusModelTweakObj, String> tableColumnTweakGelText = null;
@@ -237,72 +240,72 @@ implements IBusModelJavaFXTweakPaneList
 			}
 		});
 		dataTable.getColumns().add( tableColumnObjKind );
-		tableColumnTenantId = new TableColumn<IBusModelTweakObj,ICFKeyHash256>( "Tenant Id" );
-		tableColumnTenantId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTweakObj,ICFKeyHash256>,ObservableValue<ICFKeyHash256> >() {
-			public ObservableValue<ICFKeyHash256> call( CellDataFeatures<IBusModelTweakObj, ICFKeyHash256> p ) {
+		tableColumnTenantId = new TableColumn<IBusModelTweakObj,ICFKeyHash384>( "Tenant Id" );
+		tableColumnTenantId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTweakObj,ICFKeyHash384>,ObservableValue<ICFKeyHash384> >() {
+			public ObservableValue<ICFKeyHash384> call( CellDataFeatures<IBusModelTweakObj, ICFKeyHash384> p ) {
 				IBusModelTweakObj obj = p.getValue();
 				if( obj == null ) {
 					return( null );
 				}
 				else {
-					ICFKeyHash256 value = obj.getRequiredTenantId();
-					ReadOnlyObjectWrapper<ICFKeyHash256> observable = new ReadOnlyObjectWrapper<ICFKeyHash256>();
+					ICFKeyHash384 value = obj.getRequiredTenantId();
+					ReadOnlyObjectWrapper<ICFKeyHash384> observable = new ReadOnlyObjectWrapper<ICFKeyHash384>();
 					observable.setValue( value );
 					return( observable );
 				}
 			}
 		});
-		tableColumnTenantId.setCellFactory( new Callback<TableColumn<IBusModelTweakObj,ICFKeyHash256>,TableCell<IBusModelTweakObj,ICFKeyHash256>>() {
-			@Override public TableCell<IBusModelTweakObj,ICFKeyHash256> call(
-				TableColumn<IBusModelTweakObj,ICFKeyHash256> arg)
+		tableColumnTenantId.setCellFactory( new Callback<TableColumn<IBusModelTweakObj,ICFKeyHash384>,TableCell<IBusModelTweakObj,ICFKeyHash384>>() {
+			@Override public TableCell<IBusModelTweakObj,ICFKeyHash384> call(
+				TableColumn<IBusModelTweakObj,ICFKeyHash384> arg)
 			{
-				return new CFDbKeyHash256TableCell<IBusModelTweakObj>();
+				return new CFDbKeyHash384TableCell<IBusModelTweakObj>();
 			}
 		});
 		dataTable.getColumns().add( tableColumnTenantId );
-		tableColumnId = new TableColumn<IBusModelTweakObj,ICFKeyHash256>( "Id" );
-		tableColumnId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTweakObj,ICFKeyHash256>,ObservableValue<ICFKeyHash256> >() {
-			public ObservableValue<ICFKeyHash256> call( CellDataFeatures<IBusModelTweakObj, ICFKeyHash256> p ) {
+		tableColumnId = new TableColumn<IBusModelTweakObj,ICFKeyHash384>( "Id" );
+		tableColumnId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTweakObj,ICFKeyHash384>,ObservableValue<ICFKeyHash384> >() {
+			public ObservableValue<ICFKeyHash384> call( CellDataFeatures<IBusModelTweakObj, ICFKeyHash384> p ) {
 				IBusModelTweakObj obj = p.getValue();
 				if( obj == null ) {
 					return( null );
 				}
 				else {
-					ICFKeyHash256 value = obj.getRequiredId();
-					ReadOnlyObjectWrapper<ICFKeyHash256> observable = new ReadOnlyObjectWrapper<ICFKeyHash256>();
+					ICFKeyHash384 value = obj.getRequiredId();
+					ReadOnlyObjectWrapper<ICFKeyHash384> observable = new ReadOnlyObjectWrapper<ICFKeyHash384>();
 					observable.setValue( value );
 					return( observable );
 				}
 			}
 		});
-		tableColumnId.setCellFactory( new Callback<TableColumn<IBusModelTweakObj,ICFKeyHash256>,TableCell<IBusModelTweakObj,ICFKeyHash256>>() {
-			@Override public TableCell<IBusModelTweakObj,ICFKeyHash256> call(
-				TableColumn<IBusModelTweakObj,ICFKeyHash256> arg)
+		tableColumnId.setCellFactory( new Callback<TableColumn<IBusModelTweakObj,ICFKeyHash384>,TableCell<IBusModelTweakObj,ICFKeyHash384>>() {
+			@Override public TableCell<IBusModelTweakObj,ICFKeyHash384> call(
+				TableColumn<IBusModelTweakObj,ICFKeyHash384> arg)
 			{
-				return new CFDbKeyHash256TableCell<IBusModelTweakObj>();
+				return new CFDbKeyHash384TableCell<IBusModelTweakObj>();
 			}
 		});
 		dataTable.getColumns().add( tableColumnId );
-		tableColumnDefSchemaTenantId = new TableColumn<IBusModelTweakObj,ICFKeyHash256>( "Defining Schema Tenant Id" );
-		tableColumnDefSchemaTenantId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTweakObj,ICFKeyHash256>,ObservableValue<ICFKeyHash256> >() {
-			public ObservableValue<ICFKeyHash256> call( CellDataFeatures<IBusModelTweakObj, ICFKeyHash256> p ) {
+		tableColumnDefSchemaTenantId = new TableColumn<IBusModelTweakObj,ICFKeyHash384>( "Defining Schema Tenant Id" );
+		tableColumnDefSchemaTenantId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelTweakObj,ICFKeyHash384>,ObservableValue<ICFKeyHash384> >() {
+			public ObservableValue<ICFKeyHash384> call( CellDataFeatures<IBusModelTweakObj, ICFKeyHash384> p ) {
 				IBusModelTweakObj obj = p.getValue();
 				if( obj == null ) {
 					return( null );
 				}
 				else {
-					ICFKeyHash256 value = obj.getOptionalDefSchemaTenantId();
-					ReadOnlyObjectWrapper<ICFKeyHash256> observable = new ReadOnlyObjectWrapper<ICFKeyHash256>();
+					ICFKeyHash384 value = obj.getOptionalDefSchemaTenantId();
+					ReadOnlyObjectWrapper<ICFKeyHash384> observable = new ReadOnlyObjectWrapper<ICFKeyHash384>();
 					observable.setValue( value );
 					return( observable );
 				}
 			}
 		});
-		tableColumnDefSchemaTenantId.setCellFactory( new Callback<TableColumn<IBusModelTweakObj,ICFKeyHash256>,TableCell<IBusModelTweakObj,ICFKeyHash256>>() {
-			@Override public TableCell<IBusModelTweakObj,ICFKeyHash256> call(
-				TableColumn<IBusModelTweakObj,ICFKeyHash256> arg)
+		tableColumnDefSchemaTenantId.setCellFactory( new Callback<TableColumn<IBusModelTweakObj,ICFKeyHash384>,TableCell<IBusModelTweakObj,ICFKeyHash384>>() {
+			@Override public TableCell<IBusModelTweakObj,ICFKeyHash384> call(
+				TableColumn<IBusModelTweakObj,ICFKeyHash384> arg)
 			{
-				return new CFDbKeyHash256TableCell<IBusModelTweakObj>();
+				return new CFDbKeyHash384TableCell<IBusModelTweakObj>();
 			}
 		});
 		dataTable.getColumns().add( tableColumnDefSchemaTenantId );

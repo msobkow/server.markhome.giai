@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationObj readRelationByIdIdx( ICFKeyHash256 Id );
+	IBusModelRelationObj readRelationByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationObj readRelationByIdIdx( ICFKeyHash256 Id,
+	IBusModelRelationObj readRelationByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelRelationObj> readRelationByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelRelationObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelRelationObj> readRelationByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -232,7 +234,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	BusModelRelationObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationObj readRelationByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelRelationObj readRelationByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -245,7 +247,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	BusModelRelationObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationObj readRelationByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelRelationObj readRelationByUNameIdx(ICFKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -257,7 +259,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate RelTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByRelTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelRelationObj> readRelationByRelTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelRelationObj instances sorted by their primary keys for the duplicate RelTableIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate RelTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByRelTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelRelationObj> readRelationByRelTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -301,7 +303,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate RelTableCodeVisX key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByRelTableCodeVisX( ICFKeyHash256 TableId,
+	List<IBusModelRelationObj> readRelationByRelTableCodeVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -314,7 +316,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate RelTableCodeVisX key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByRelTableCodeVisX( ICFKeyHash256 TableId,
+	List<IBusModelRelationObj> readRelationByRelTableCodeVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis,
 		boolean forceRead );
 
@@ -326,7 +328,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelRelationObj> readRelationByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelRelationObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -336,7 +338,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelRelationObj> readRelationByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -347,7 +349,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate FromKeyIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByFromKeyIdx( ICFKeyHash256 FromIndexId );
+	List<IBusModelRelationObj> readRelationByFromKeyIdx( ICFKeyHash384 FromIndexId );
 
 	/**
 	 *	Get the map of BusModelRelationObj instances sorted by their primary keys for the duplicate FromKeyIdx key.
@@ -357,7 +359,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate FromKeyIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByFromKeyIdx( ICFKeyHash256 FromIndexId,
+	List<IBusModelRelationObj> readRelationByFromKeyIdx( ICFKeyHash384 FromIndexId,
 		boolean forceRead );
 
 	/**
@@ -368,7 +370,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate ToTblIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByToTblIdx( ICFKeyHash256 ToTableId );
+	List<IBusModelRelationObj> readRelationByToTblIdx( ICFKeyHash384 ToTableId );
 
 	/**
 	 *	Get the map of BusModelRelationObj instances sorted by their primary keys for the duplicate ToTblIdx key.
@@ -378,7 +380,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate ToTblIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByToTblIdx( ICFKeyHash256 ToTableId,
+	List<IBusModelRelationObj> readRelationByToTblIdx( ICFKeyHash384 ToTableId,
 		boolean forceRead );
 
 	/**
@@ -389,7 +391,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate ToKeyIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByToKeyIdx( ICFKeyHash256 ToIndexId );
+	List<IBusModelRelationObj> readRelationByToKeyIdx( ICFKeyHash384 ToIndexId );
 
 	/**
 	 *	Get the map of BusModelRelationObj instances sorted by their primary keys for the duplicate ToKeyIdx key.
@@ -399,7 +401,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate ToKeyIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByToKeyIdx( ICFKeyHash256 ToIndexId,
+	List<IBusModelRelationObj> readRelationByToKeyIdx( ICFKeyHash384 ToIndexId,
 		boolean forceRead );
 
 	/**
@@ -410,7 +412,7 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate NarrowedIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByNarrowedIdx( ICFKeyHash256 NarrowedId );
+	List<IBusModelRelationObj> readRelationByNarrowedIdx( ICFKeyHash384 NarrowedId );
 
 	/**
 	 *	Get the map of BusModelRelationObj instances sorted by their primary keys for the duplicate NarrowedIdx key.
@@ -420,56 +422,56 @@ public interface IBusModelRelationTableObj
 	 *	@return	List of BusModelRelationObj cached instances sorted by their primary keys for the duplicate NarrowedIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationObj> readRelationByNarrowedIdx( ICFKeyHash256 NarrowedId,
+	List<IBusModelRelationObj> readRelationByNarrowedIdx( ICFKeyHash384 NarrowedId,
 		boolean forceRead );
 
-	IBusModelRelationObj readCachedRelationByIdIdx( ICFKeyHash256 Id );
+	IBusModelRelationObj readCachedRelationByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelRelationObj> readCachedRelationByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelRelationObj> readCachedRelationByTenantIdx( ICFKeyHash384 TenantId );
 
-	IBusModelRelationObj readCachedRelationByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelRelationObj readCachedRelationByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	List<IBusModelRelationObj> readCachedRelationByRelTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelRelationObj> readCachedRelationByRelTableIdx( ICFKeyHash384 TableId );
 
 	List<IBusModelRelationObj> readCachedRelationByRelCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelRelationObj> readCachedRelationByRelTableCodeVisX( ICFKeyHash256 TableId,
+	List<IBusModelRelationObj> readCachedRelationByRelTableCodeVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelRelationObj> readCachedRelationByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelRelationObj> readCachedRelationByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelRelationObj> readCachedRelationByFromKeyIdx( ICFKeyHash256 FromIndexId );
+	List<IBusModelRelationObj> readCachedRelationByFromKeyIdx( ICFKeyHash384 FromIndexId );
 
-	List<IBusModelRelationObj> readCachedRelationByToTblIdx( ICFKeyHash256 ToTableId );
+	List<IBusModelRelationObj> readCachedRelationByToTblIdx( ICFKeyHash384 ToTableId );
 
-	List<IBusModelRelationObj> readCachedRelationByToKeyIdx( ICFKeyHash256 ToIndexId );
+	List<IBusModelRelationObj> readCachedRelationByToKeyIdx( ICFKeyHash384 ToIndexId );
 
-	List<IBusModelRelationObj> readCachedRelationByNarrowedIdx( ICFKeyHash256 NarrowedId );
+	List<IBusModelRelationObj> readCachedRelationByNarrowedIdx( ICFKeyHash384 NarrowedId );
 
-	void deepDisposeRelationByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeRelationByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeRelationByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeRelationByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeRelationByUNameIdx( ICFKeyHash256 TableId,
+	void deepDisposeRelationByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeRelationByRelTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeRelationByRelTableIdx( ICFKeyHash384 TableId );
 
 	void deepDisposeRelationByRelCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeRelationByRelTableCodeVisX( ICFKeyHash256 TableId,
+	void deepDisposeRelationByRelTableCodeVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeRelationByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeRelationByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeRelationByFromKeyIdx( ICFKeyHash256 FromIndexId );
+	void deepDisposeRelationByFromKeyIdx( ICFKeyHash384 FromIndexId );
 
-	void deepDisposeRelationByToTblIdx( ICFKeyHash256 ToTableId );
+	void deepDisposeRelationByToTblIdx( ICFKeyHash384 ToTableId );
 
-	void deepDisposeRelationByToKeyIdx( ICFKeyHash256 ToIndexId );
+	void deepDisposeRelationByToKeyIdx( ICFKeyHash384 ToIndexId );
 
-	void deepDisposeRelationByNarrowedIdx( ICFKeyHash256 NarrowedId );
+	void deepDisposeRelationByNarrowedIdx( ICFKeyHash384 NarrowedId );
 
 	/**
 	 *	Internal use only.
@@ -486,14 +488,14 @@ public interface IBusModelRelationTableObj
 	 *
 	 *	@param	Id	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByIdIdx( ICFKeyHash256 Id );
+	void deleteRelationByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteRelationByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -502,7 +504,7 @@ public interface IBusModelRelationTableObj
 	 *
 	 *	@param	Name	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByUNameIdx(ICFKeyHash256 TableId,
+	void deleteRelationByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -510,7 +512,7 @@ public interface IBusModelRelationTableObj
 	 *
 	 *	@param	TableId	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByRelTableIdx( ICFKeyHash256 TableId );
+	void deleteRelationByRelTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -526,7 +528,7 @@ public interface IBusModelRelationTableObj
 	 *
 	 *	@param	CodeVis	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByRelTableCodeVisX( ICFKeyHash256 TableId,
+	void deleteRelationByRelTableCodeVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -534,33 +536,33 @@ public interface IBusModelRelationTableObj
 	 *
 	 *	@param	DefSchemaId	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteRelationByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	FromIndexId	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByFromKeyIdx( ICFKeyHash256 FromIndexId );
+	void deleteRelationByFromKeyIdx( ICFKeyHash384 FromIndexId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	ToTableId	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByToTblIdx( ICFKeyHash256 ToTableId );
+	void deleteRelationByToTblIdx( ICFKeyHash384 ToTableId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	ToIndexId	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByToKeyIdx( ICFKeyHash256 ToIndexId );
+	void deleteRelationByToKeyIdx( ICFKeyHash384 ToIndexId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NarrowedId	The Relation key attribute of the instance generating the id.
 	 */
-	void deleteRelationByNarrowedIdx( ICFKeyHash256 NarrowedId );
+	void deleteRelationByNarrowedIdx( ICFKeyHash384 NarrowedId );
 }

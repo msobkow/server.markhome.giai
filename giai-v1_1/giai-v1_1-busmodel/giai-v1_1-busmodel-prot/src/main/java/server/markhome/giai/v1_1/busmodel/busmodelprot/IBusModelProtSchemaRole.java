@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -86,23 +88,23 @@ public interface IBusModelProtSchemaRole
 {
 	public static final IBusModelPubSchema.RoleScopeEnum ROLESCOPE_MIN_VALUE = IBusModelPubSchema.RoleScopeEnum.SysRole;
 	public static final IBusModelPubSchema.RoleScopeEnum ROLESCOPE_MAX_VALUE = IBusModelPubSchema.RoleScopeEnum.TentRole;
-	public static final String S_SCHEMADEFID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 SCHEMADEFID_INIT_VALUE = CFDbKeyHash256.fromHex( S_SCHEMADEFID_INIT_VALUE );
+	public static final String S_SCHEMADEFID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 SCHEMADEFID_INIT_VALUE = CFDbKeyHash384.fromHex( S_SCHEMADEFID_INIT_VALUE );
 	public static final IBusModelPubSchema.RoleScopeEnum ROLESCOPE_INIT_VALUE = IBusModelPubSchema.ordinalToRoleScopeEnum( 0 );
 	public final static int CLASS_CODE = 0xa88f;
 	public final static String S_CLASS_CODE = "a88f";
 
 	public IBusModelProtSchemaDef getRequiredContainerSchemaDef();
 
-	public void setRequiredContainerSchemaDef(ICFKeyHash256 argSchemaDefId);
+	public void setRequiredContainerSchemaDef(ICFKeyHash384 argSchemaDefId);
 
 
 	public void setRequiredContainerSchemaDef(IBusModelProtSchemaDef argObj);
 
 	public void setRequiredContainerSchemaDef(IBusModelPubSchemaDef argObj);
 
-	public ICFKeyHash256 getRequiredSchemaDefId();
-	public void setRequiredSchemaDefId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredSchemaDefId();
+	public void setRequiredSchemaDefId( ICFKeyHash384 value );
 	public IBusModelPubSchema.RoleScopeEnum getRequiredRoleScope();
 	public void setRequiredRoleScope( IBusModelPubSchema.RoleScopeEnum value );
 	public boolean equals( Object obj );

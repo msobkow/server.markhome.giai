@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaSchemaDefByMinorVersionIdxKey
 	implements IBusModelSchemaDefByMinorVersionIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredMinorVersionId;
+	protected ICFKeyHash384 requiredMinorVersionId;
 	public BusModelJpaSchemaDefByMinorVersionIdxKey() {
-		requiredMinorVersionId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
+		requiredMinorVersionId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredMinorVersionId() {
+	public ICFKeyHash384 getRequiredMinorVersionId() {
 		return(requiredMinorVersionId);
 	}
 
-	public void setRequiredMinorVersionId( ICFKeyHash256 value ) {
+	public void setRequiredMinorVersionId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredMinorVersionId",

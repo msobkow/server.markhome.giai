@@ -135,7 +135,7 @@ public interface IBusModelUInt32DefTable
 	 *	@param	Name	The UInt32Def key attribute of the instance generating the id.
 	 */
 	void deleteUInt32DefByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -155,7 +155,7 @@ public interface IBusModelUInt32DefTable
 	 *	@param	ScopeId	The UInt32Def key attribute of the instance generating the id.
 	 */
 	void deleteUInt32DefByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the UInt32Def instances identified by the key ScopeIdx.
@@ -174,7 +174,7 @@ public interface IBusModelUInt32DefTable
 	 *	@param	DefSchemaId	The UInt32Def key attribute of the instance generating the id.
 	 */
 	void deleteUInt32DefByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the UInt32Def instances identified by the key DefSchemaIdx.
@@ -193,7 +193,7 @@ public interface IBusModelUInt32DefTable
 	 *	@param	PrevId	The UInt32Def key attribute of the instance generating the id.
 	 */
 	void deleteUInt32DefByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the UInt32Def instances identified by the key PrevIdx.
@@ -212,7 +212,7 @@ public interface IBusModelUInt32DefTable
 	 *	@param	NextId	The UInt32Def key attribute of the instance generating the id.
 	 */
 	void deleteUInt32DefByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the UInt32Def instances identified by the key NextIdx.
@@ -233,8 +233,8 @@ public interface IBusModelUInt32DefTable
 	 *	@param	PrevId	The UInt32Def key attribute of the instance generating the id.
 	 */
 	void deleteUInt32DefByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the UInt32Def instances identified by the key ContPrevIdx.
@@ -255,8 +255,8 @@ public interface IBusModelUInt32DefTable
 	 *	@param	NextId	The UInt32Def key attribute of the instance generating the id.
 	 */
 	void deleteUInt32DefByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the UInt32Def instances identified by the key ContNextIdx.
@@ -315,7 +315,7 @@ public interface IBusModelUInt32DefTable
 	 *		no such existing key value.
 	 */
 	IBusModelUInt32Def readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived UInt32Def record instance identified by the unique key UNameIdx.
@@ -330,7 +330,7 @@ public interface IBusModelUInt32DefTable
 	 *		no such existing key value.
 	 */
 	IBusModelUInt32Def readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -343,7 +343,7 @@ public interface IBusModelUInt32DefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUInt32Def[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived UInt32Def record instances identified by the duplicate key DefSchemaIdx.
@@ -355,7 +355,7 @@ public interface IBusModelUInt32DefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUInt32Def[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived UInt32Def record instances identified by the duplicate key PrevIdx.
@@ -367,7 +367,7 @@ public interface IBusModelUInt32DefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUInt32Def[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived UInt32Def record instances identified by the duplicate key NextIdx.
@@ -379,7 +379,7 @@ public interface IBusModelUInt32DefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUInt32Def[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived UInt32Def record instances identified by the duplicate key ContPrevIdx.
@@ -393,8 +393,8 @@ public interface IBusModelUInt32DefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUInt32Def[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived UInt32Def record instances identified by the duplicate key ContNextIdx.
@@ -408,8 +408,8 @@ public interface IBusModelUInt32DefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelUInt32Def[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific UInt32Def record instance identified by the primary key.
@@ -463,7 +463,7 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific UInt32Def record instance identified by the unique key UNameIdx.
@@ -480,7 +480,7 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -495,7 +495,7 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific UInt32Def record instances identified by the duplicate key DefSchemaIdx.
@@ -509,7 +509,7 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific UInt32Def record instances identified by the duplicate key PrevIdx.
@@ -523,7 +523,7 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific UInt32Def record instances identified by the duplicate key NextIdx.
@@ -537,7 +537,7 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific UInt32Def record instances identified by the duplicate key ContPrevIdx.
@@ -553,8 +553,8 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific UInt32Def record instances identified by the duplicate key ContNextIdx.
@@ -570,8 +570,8 @@ public interface IBusModelUInt32DefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelUInt32Def[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -579,7 +579,7 @@ public interface IBusModelUInt32DefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelUInt32Def moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -588,6 +588,6 @@ public interface IBusModelUInt32DefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelUInt32Def moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -269,7 +272,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByTenantIdx";
 		IBusModelScope buffList[] = schema.getTableScope().readDerivedByTenantIdx( Authorization,
@@ -292,7 +295,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamDelDep.readDerivedByDefSchemaIdx";
 		IBusModelDelDep buffList[] = schema.getTableDelDep().readDerivedByDefSchemaIdx( Authorization,
@@ -315,7 +318,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readDerivedByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId )
+		ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "BusModelRamDelDep.readDerivedByDelDepIdx";
 		IBusModelDelDep buffList[] = schema.getTableDelDep().readDerivedByDelDepIdx( Authorization,
@@ -338,7 +341,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readDerivedByContDelDep1Idx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelSubDep1Id )
+		ICFKeyHash384 DelSubDep1Id )
 	{
 		final String S_ProcName = "BusModelRamDelSubDep2.readDerivedByContDelDep1Idx";
 		BusModelBuffDelSubDep2ByContDelDep1IdxKey key = (BusModelBuffDelSubDep2ByContDelDep1IdxKey)schema.getBusModelBuffFactory().getFactoryDelSubDep2().newByContDelDep1IdxKey();
@@ -366,7 +369,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2 readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelSubDep1Id,
+		ICFKeyHash384 DelSubDep1Id,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamDelSubDep2.readDerivedByUNameIdx";
@@ -386,7 +389,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2 readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByIdIdx() ";
 		IBusModelDelSubDep2 buff;
@@ -441,7 +444,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2 readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByIdIdx() ";
 		IBusModelDelSubDep2 buff = readDerivedByIdIdx( Authorization,
@@ -456,7 +459,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByTenantIdx() ";
 		IBusModelDelSubDep2 buff;
@@ -474,7 +477,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamDelDep.readRecByDefSchemaIdx() ";
 		IBusModelDelSubDep2 buff;
@@ -492,7 +495,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readRecByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId )
+		ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "BusModelRamDelDep.readRecByDelDepIdx() ";
 		IBusModelDelSubDep2 buff;
@@ -510,7 +513,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2[] readRecByContDelDep1Idx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelSubDep1Id )
+		ICFKeyHash384 DelSubDep1Id )
 	{
 		final String S_ProcName = "BusModelRamDelSubDep2.readRecByContDelDep1Idx() ";
 		IBusModelDelSubDep2 buff;
@@ -528,7 +531,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public IBusModelDelSubDep2 readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelSubDep1Id,
+		ICFKeyHash384 DelSubDep1Id,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamDelSubDep2.readRecByUNameIdx() ";
@@ -701,7 +704,7 @@ public class BusModelRamDelSubDep2Table
 	}
 	@Override
 	public void deleteDelSubDep2ByContDelDep1Idx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDelSubDep1Id )
+		ICFKeyHash384 argDelSubDep1Id )
 	{
 		BusModelBuffDelSubDep2ByContDelDep1IdxKey key = (BusModelBuffDelSubDep2ByContDelDep1IdxKey)schema.getBusModelBuffFactory().getFactoryDelSubDep2().newByContDelDep1IdxKey();
 		key.setRequiredDelSubDep1Id( argDelSubDep1Id );
@@ -737,7 +740,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public void deleteDelSubDep2ByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDelSubDep1Id,
+		ICFKeyHash384 argDelSubDep1Id,
 		String argName )
 	{
 		BusModelBuffDelSubDep2ByUNameIdxKey key = (BusModelBuffDelSubDep2ByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryDelSubDep2().newByUNameIdxKey();
@@ -776,7 +779,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public void deleteDelSubDep2ByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffDelDepByDefSchemaIdxKey key = (BusModelBuffDelDepByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryDelDep().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -814,7 +817,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public void deleteDelSubDep2ByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		BusModelBuffDelDepByDelDepIdxKey key = (BusModelBuffDelDepByDelDepIdxKey)schema.getBusModelBuffFactory().getFactoryDelDep().newByDelDepIdxKey();
 		key.setRequiredRelationId( argRelationId );
@@ -877,7 +880,7 @@ public class BusModelRamDelSubDep2Table
 
 	@Override
 	public void deleteDelSubDep2ByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		BusModelBuffScopeByTenantIdxKey key = (BusModelBuffScopeByTenantIdxKey)schema.getBusModelBuffFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( argTenantId );

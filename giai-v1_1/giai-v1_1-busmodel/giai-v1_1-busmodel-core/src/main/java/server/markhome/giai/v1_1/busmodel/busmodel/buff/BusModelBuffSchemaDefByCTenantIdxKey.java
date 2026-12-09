@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,17 +91,17 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffSchemaDefByCTenantIdxKey
 	implements IBusModelSchemaDefByCTenantIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredCTenantId;
+	protected ICFKeyHash384 requiredCTenantId;
 	public BusModelBuffSchemaDefByCTenantIdxKey() {
-		requiredCTenantId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
+		requiredCTenantId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredCTenantId() {
+	public ICFKeyHash384 getRequiredCTenantId() {
 		return(requiredCTenantId);
 	}
 
-	public void setRequiredCTenantId( ICFKeyHash256 value ) {
+	public void setRequiredCTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredCTenantId",

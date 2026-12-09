@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -341,7 +344,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readDerivedByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId )
+		ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "BusModelRamChain.readDerivedByChainTableIdx";
 		BusModelBuffChainByChainTableIdxKey key = (BusModelBuffChainByChainTableIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByChainTableIdxKey();
@@ -369,7 +372,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamChain.readDerivedByDefSchemaIdx";
 		BusModelBuffChainByDefSchemaIdxKey key = (BusModelBuffChainByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByDefSchemaIdxKey();
@@ -397,7 +400,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamChain.readDerivedByUNameIdx";
@@ -417,7 +420,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readDerivedByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevRelationId )
+		ICFKeyHash384 PrevRelationId )
 	{
 		final String S_ProcName = "BusModelRamChain.readDerivedByPrevRelIdx";
 		BusModelBuffChainByPrevRelIdxKey key = (BusModelBuffChainByPrevRelIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByPrevRelIdxKey();
@@ -445,7 +448,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readDerivedByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextRelationId )
+		ICFKeyHash384 NextRelationId )
 	{
 		final String S_ProcName = "BusModelRamChain.readDerivedByNextRelIdx";
 		BusModelBuffChainByNextRelIdxKey key = (BusModelBuffChainByNextRelIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByNextRelIdxKey();
@@ -473,7 +476,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamChain.readDerivedByIdIdx() ";
 		IBusModelChain buff;
@@ -528,7 +531,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamChain.readRecByIdIdx() ";
 		IBusModelChain buff = readDerivedByIdIdx( Authorization,
@@ -543,7 +546,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readRecByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId )
+		ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "BusModelRamChain.readRecByChainTableIdx() ";
 		IBusModelChain buff;
@@ -561,7 +564,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamChain.readRecByDefSchemaIdx() ";
 		IBusModelChain buff;
@@ -579,7 +582,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamChain.readRecByUNameIdx() ";
@@ -596,7 +599,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readRecByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevRelationId )
+		ICFKeyHash384 PrevRelationId )
 	{
 		final String S_ProcName = "BusModelRamChain.readRecByPrevRelIdx() ";
 		IBusModelChain buff;
@@ -614,7 +617,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public IBusModelChain[] readRecByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextRelationId )
+		ICFKeyHash384 NextRelationId )
 	{
 		final String S_ProcName = "BusModelRamChain.readRecByNextRelIdx() ";
 		IBusModelChain buff;
@@ -907,7 +910,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public void deleteChainByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		BusModelBuffChainByChainTableIdxKey key = (BusModelBuffChainByChainTableIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByChainTableIdxKey();
 		key.setRequiredTableId( argTableId );
@@ -943,7 +946,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public void deleteChainByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffChainByDefSchemaIdxKey key = (BusModelBuffChainByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -981,7 +984,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public void deleteChainByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		BusModelBuffChainByUNameIdxKey key = (BusModelBuffChainByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByUNameIdxKey();
@@ -1020,7 +1023,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public void deleteChainByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevRelationId )
+		ICFKeyHash384 argPrevRelationId )
 	{
 		BusModelBuffChainByPrevRelIdxKey key = (BusModelBuffChainByPrevRelIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByPrevRelIdxKey();
 		key.setRequiredPrevRelationId( argPrevRelationId );
@@ -1056,7 +1059,7 @@ public class BusModelRamChainTable
 
 	@Override
 	public void deleteChainByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextRelationId )
+		ICFKeyHash384 argNextRelationId )
 	{
 		BusModelBuffChainByNextRelIdxKey key = (BusModelBuffChainByNextRelIdxKey)schema.getBusModelBuffFactory().getFactoryChain().newByNextRelIdxKey();
 		key.setRequiredNextRelationId( argNextRelationId );

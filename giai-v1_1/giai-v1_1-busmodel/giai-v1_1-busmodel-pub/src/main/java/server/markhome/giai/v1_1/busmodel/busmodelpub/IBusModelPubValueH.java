@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -102,13 +103,13 @@ public interface IBusModelPubValueH
 	public CFDbKeyHash256 getAuditSessionId();
 	public void setAuditSessionId(CFDbKeyHash256 auditSessionId);
 
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 requiredId );
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 requiredId );
 
-	public CFDbKeyHash256 getRequiredScopeId();
-	public void setRequiredScopeId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredScopeId();
+	public void setRequiredScopeId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -127,10 +128,10 @@ public interface IBusModelPubValueH
 	public void setOptionalGenerateId( Boolean value );
 	public boolean getRequiredImplementsPolymorph();
 	public void setRequiredImplementsPolymorph( boolean value );
-	public CFDbKeyHash256 getOptionalPrevId();
-	public void setOptionalPrevId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalNextId();
-	public void setOptionalNextId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalPrevId();
+	public void setOptionalPrevId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalNextId();
+	public void setOptionalNextId( CFDbKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

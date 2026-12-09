@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -315,7 +317,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public void deleteDelTopDepByDelTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "deleteDelTopDepByDelTopDepTblIdx";
 		boolean permissionGranted = canDeleteDelTopDep(S_ProcName, Authorization);
@@ -358,7 +360,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public void deleteDelTopDepByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "deleteDelTopDepByUNameIdx";
@@ -402,7 +404,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public void deleteDelTopDepByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteDelTopDepByPrevIdx";
 		boolean permissionGranted = canDeleteDelTopDep(S_ProcName, Authorization);
@@ -443,7 +445,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public void deleteDelTopDepByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteDelTopDepByNextIdx";
 		boolean permissionGranted = canDeleteDelTopDep(S_ProcName, Authorization);
@@ -484,7 +486,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public void deleteDelTopDepByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteDelTopDepByDefSchemaIdx";
 		boolean permissionGranted = canDeleteDelTopDep(S_ProcName, Authorization);
@@ -525,7 +527,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public void deleteDelTopDepByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		final String S_ProcName = "deleteDelTopDepByDelDepIdx";
 		boolean permissionGranted = canDeleteDelTopDep(S_ProcName, Authorization);
@@ -586,7 +588,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public void deleteDelTopDepByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "deleteDelTopDepByTenantIdx";
 		boolean permissionGranted = canDeleteDelTopDep(S_ProcName, Authorization);
@@ -703,7 +705,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -737,7 +739,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readDerivedByTenantIdx";
 		boolean permissionGranted = false;
@@ -767,7 +769,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -797,7 +799,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readDerivedByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		final String S_ProcName = "readDerivedByDelDepIdx";
 		boolean permissionGranted = false;
@@ -827,7 +829,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readDerivedByDelTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "readDerivedByDelTopDepTblIdx";
 		boolean permissionGranted = false;
@@ -860,7 +862,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -896,7 +898,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByPrevIdx";
 		boolean permissionGranted = false;
@@ -926,7 +928,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByNextIdx";
 		boolean permissionGranted = false;
@@ -1028,7 +1030,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1054,7 +1056,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readRecByTenantIdx";
 		boolean permissionGranted = false;
@@ -1080,7 +1082,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1106,7 +1108,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readRecByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		final String S_ProcName = "readRecByDelDepIdx";
 		boolean permissionGranted = false;
@@ -1132,7 +1134,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readRecByDelTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "readRecByDelTopDepTblIdx";
 		boolean permissionGranted = false;
@@ -1161,7 +1163,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1188,7 +1190,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByPrevIdx";
 		boolean permissionGranted = false;
@@ -1214,7 +1216,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByNextIdx";
 		boolean permissionGranted = false;
@@ -1234,7 +1236,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -1253,7 +1255,7 @@ public class BusModelJpaDelTopDepTable implements IBusModelDelTopDepTable
 	 */
 	@Override
 	public IBusModelDelTopDep moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";

@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 @Entity
 @Table(
@@ -99,13 +101,13 @@ public class BusModelJpaServerObjFunc extends BusModelJpaServerMethod
 	protected BusModelJpaTable optionalLookupRetTable;
 
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="rettblid", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="rettblid", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalRetTableId;
+	protected ICFKeyHash384 optionalRetTableId;
 
 	public BusModelJpaServerObjFunc() {
 		super();
-		optionalRetTableId = CFDbKeyHash256.nullGet();
+		optionalRetTableId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
@@ -148,7 +150,7 @@ public class BusModelJpaServerObjFunc extends BusModelJpaServerMethod
 	}
 
 	@Override
-	public void setOptionalLookupRetTable(ICFKeyHash256 argRetTableId) {
+	public void setOptionalLookupRetTable(ICFKeyHash384 argRetTableId) {
 		IBusModelSchema targetBackingSchema = IBusModelSchema.getBackingBusModel();
 		if (targetBackingSchema == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupRetTable", 0, "IBusModelSchema.getBackingBusModel()");
@@ -162,11 +164,11 @@ public class BusModelJpaServerObjFunc extends BusModelJpaServerMethod
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalRetTableId() {
+	public ICFKeyHash384 getOptionalRetTableId() {
 		return(optionalRetTableId);
 	}
 
-	public void setOptionalRetTableId( ICFKeyHash256 value ) {
+	public void setOptionalRetTableId( ICFKeyHash384 value ) {
 		optionalRetTableId = value;
 	}
 

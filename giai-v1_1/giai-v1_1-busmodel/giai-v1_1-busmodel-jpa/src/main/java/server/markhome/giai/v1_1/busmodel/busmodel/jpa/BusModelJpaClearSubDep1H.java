@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaClearSubDep1H provides history objects matching the BusModelClearSubDep1 change history.
@@ -99,15 +101,15 @@ public class BusModelJpaClearSubDep1H extends BusModelJpaClearDepH
     implements IBusModelClearSubDep1H
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="contclrdepid", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="contclrdepid", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredClearTopDepId;
+	protected ICFKeyHash384 requiredClearTopDepId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 
     public BusModelJpaClearSubDep1H() {
             super();
-		requiredClearTopDepId = CFDbKeyHash256.fromHex( IBusModelPubClearSubDep1.CLEARTOPDEPID_INIT_VALUE.toString() );
+		requiredClearTopDepId = CFDbKeyHash384.fromHex( IBusModelPubClearSubDep1.CLEARTOPDEPID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubClearSubDep1.NAME_INIT_VALUE;
     }
 
@@ -117,11 +119,11 @@ public class BusModelJpaClearSubDep1H extends BusModelJpaClearDepH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredClearTopDepId() {
+	public ICFKeyHash384 getRequiredClearTopDepId() {
 		return(requiredClearTopDepId);
 	}
 
-	public void setRequiredClearTopDepId( ICFKeyHash256 value ) {
+	public void setRequiredClearTopDepId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredClearTopDepId",

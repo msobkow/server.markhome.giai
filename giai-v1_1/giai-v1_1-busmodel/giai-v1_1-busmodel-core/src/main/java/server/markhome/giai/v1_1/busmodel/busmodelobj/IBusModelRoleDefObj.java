@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -283,25 +285,25 @@ public interface IBusModelRoleDefObj
 	IBusModelSchemaDefObj getOptionalLookupDefSchema( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ScopeId.
+	 *	Get the required ICFKeyHash384 attribute ScopeId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ScopeId.
+	 *	@return	The required ICFKeyHash384 attribute ScopeId.
 	 */
-	ICFKeyHash256 getRequiredScopeId();
+	ICFKeyHash384 getRequiredScopeId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute DefSchemaId.
+	 *	Get the optional ICFKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional ICFKeyHash384 attribute DefSchemaId.
 	 */
-	ICFKeyHash256 getOptionalDefSchemaId();
+	ICFKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.

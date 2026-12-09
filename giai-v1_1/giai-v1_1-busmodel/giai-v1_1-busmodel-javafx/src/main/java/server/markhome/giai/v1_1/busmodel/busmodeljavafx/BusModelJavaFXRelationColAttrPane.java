@@ -85,12 +85,15 @@ import server.markhome.cf.javafx.CFReferenceEditor.ICFReferenceCallback;
 import org.apache.commons.codec.binaryCFCore64;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.secure.securejavafx.*;
 import server.markhome.giai.v1_1.internet.internetjavafx.*;
+import server.markhome.giai.v1_1.fractal.gikbjavafx.*;
 
 /**
  *	BusModelJavaFXRelationColAttrPane JavaFX Attribute Pane implementation
@@ -406,7 +409,7 @@ implements IBusModelJavaFXRelationColPaneCommon
 	}
 
 	protected class IdEditor
-		extends CFDbKeyHash256Editor
+		extends CFDbKeyHash384Editor
 	{
 		public IdEditor() {
 			super();
@@ -966,10 +969,10 @@ implements IBusModelJavaFXRelationColPaneCommon
 		}
 
 		if( popObj == null ) {
-			getJavaFXEditorId().setDbKeyHash256Value( null );
+			getJavaFXEditorId().setDbKeyHash384Value( null );
 		}
 		else {
-			getJavaFXEditorId().setDbKeyHash256Value( popObj.getRequiredId() );
+			getJavaFXEditorId().setDbKeyHash384Value( popObj.getRequiredId() );
 		}
 
 		if( popObj == null ) {

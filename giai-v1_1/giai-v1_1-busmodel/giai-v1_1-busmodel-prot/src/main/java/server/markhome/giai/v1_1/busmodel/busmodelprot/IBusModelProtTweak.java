@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -87,16 +89,16 @@ public interface IBusModelProtTweak
 	public static final CFDbKeyHash256 INIT_CREATED_BY = CFDbKeyHash256.fromHex(S_INIT_CREATED_BY);
 	public static final String S_INIT_UPDATED_BY = "0000000000000000000000000000000000000000000000000000000000000000";
 	public static final CFDbKeyHash256 INIT_UPDATED_BY = CFDbKeyHash256.fromHex(S_INIT_UPDATED_BY);
-	public static final String S_TENANTID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TENANTID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TENANTID_INIT_VALUE );
-	public static final String S_SCOPEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 SCOPEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_SCOPEID_INIT_VALUE );
-	public static final String S_ID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 ID_INIT_VALUE = CFDbKeyHash256.fromHex( S_ID_INIT_VALUE );
-	public static final String S_DEFSCHEMATENANTID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DEFSCHEMATENANTID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DEFSCHEMATENANTID_INIT_VALUE );
-	public static final String S_DEFSCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DEFSCHEMAID_INIT_VALUE );
+	public static final String S_TENANTID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TENANTID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TENANTID_INIT_VALUE );
+	public static final String S_SCOPEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 SCOPEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_SCOPEID_INIT_VALUE );
+	public static final String S_ID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 ID_INIT_VALUE = CFDbKeyHash384.fromHex( S_ID_INIT_VALUE );
+	public static final String S_DEFSCHEMATENANTID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DEFSCHEMATENANTID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DEFSCHEMATENANTID_INIT_VALUE );
+	public static final String S_DEFSCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DEFSCHEMAID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static boolean REPLACESINHERITED_INIT_VALUE = false;
 	public static final String TWEAKGELTEXT_INIT_VALUE = new String( "" );
@@ -121,16 +123,16 @@ public interface IBusModelProtTweak
 
 	public void setUpdatedAt( LocalDateTime value );
 
-	public CFDbKeyHash256 getPKey();
-	public void setPKey(CFDbKeyHash256 requiredId);
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 value );
+	public CFDbKeyHash384 getPKey();
+	public void setPKey(CFDbKeyHash384 requiredId);
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 value );
 	public int getRequiredRevision();
 	public void setRequiredRevision( int value );
 
 	public IBusModelProtScope getRequiredContainerScopeDef();
 
-	public void setRequiredContainerScopeDef(ICFKeyHash256 argScopeId);
+	public void setRequiredContainerScopeDef(ICFKeyHash384 argScopeId);
 
 
 	public void setRequiredContainerScopeDef(IBusModelProtScope argObj);
@@ -139,21 +141,21 @@ public interface IBusModelProtTweak
 
 	public IBusModelProtSchemaDef getOptionalLookupDefSchema();
 
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId);
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId);
 
 
 	public void setOptionalLookupDefSchema(IBusModelProtSchemaDef argObj);
 
 	public void setOptionalLookupDefSchema(IBusModelPubSchemaDef argObj);
 
-	public ICFKeyHash256 getRequiredTenantId();
-	public void setRequiredTenantId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredScopeId();
-	public void setRequiredScopeId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalDefSchemaTenantId();
-	public void setOptionalDefSchemaTenantId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredTenantId();
+	public void setRequiredTenantId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredScopeId();
+	public void setRequiredScopeId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalDefSchemaTenantId();
+	public void setOptionalDefSchemaTenantId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean getRequiredReplacesInherited();

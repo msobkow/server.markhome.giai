@@ -72,21 +72,27 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtSchemaObj
 	extends ISecurePubSchemaObj,
-		IInterNetPubSchemaObj
+		IInterNetPubSchemaObj,
+		IGiKbPubSchemaObj
 {
 	public ISecurePubSchema getSecureProtBackingStore();
 	public void setSecureProtBackingStore(ISecurePubSchema secureprotBackingStore);
 
 	public IInterNetPubSchema getInterNetProtBackingStore();
 	public void setInterNetProtBackingStore(IInterNetPubSchema internetprotBackingStore);
+
+	public IGiKbPubSchema getGiKbProtBackingStore();
+	public void setGiKbProtBackingStore(IGiKbPubSchema gikbprotBackingStore);
 
 	public IBusModelProtSchema getBusModelProtBackingStore();
 	public void setBusModelProtBackingStore(IBusModelProtSchema busmodelprotBackingStore);

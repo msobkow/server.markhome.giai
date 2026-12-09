@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtTweakObj
@@ -223,18 +225,18 @@ public interface IBusModelProtTweakObj
 	/**
 	 *	Get the primary key of this instance.
 	 *
-	 *	@return	CFDbKeyHash256 primary key for this instance.
+	 *	@return	CFDbKeyHash384 primary key for this instance.
 	 */
-	CFDbKeyHash256 getPKey();
+	CFDbKeyHash384 getPKey();
 
 	/**
 	 *	Set the primary key of this instance.
 	 *	<p>
 	 *	This method should only be invoked by implementation internals.
 	 *
-	 *	@param CFDbKeyHash256 primary key value for this instance.
+	 *	@param CFDbKeyHash384 primary key value for this instance.
 	 */
-	void setPKey( CFDbKeyHash256 value );
+	void setPKey( CFDbKeyHash384 value );
 
 	/**
 	 *	Is this a new instance?
@@ -282,39 +284,39 @@ public interface IBusModelProtTweakObj
 	IBusModelProtSchemaDefObj getOptionalLookupDefSchema( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute TenantId.
+	 *	Get the required ICFKeyHash384 attribute TenantId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute TenantId.
+	 *	@return	The required ICFKeyHash384 attribute TenantId.
 	 */
-	ICFKeyHash256 getRequiredTenantId();
+	ICFKeyHash384 getRequiredTenantId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ScopeId.
+	 *	Get the required ICFKeyHash384 attribute ScopeId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ScopeId.
+	 *	@return	The required ICFKeyHash384 attribute ScopeId.
 	 */
-	ICFKeyHash256 getRequiredScopeId();
+	ICFKeyHash384 getRequiredScopeId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaTenantId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaTenantId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaTenantId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaTenantId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaTenantId();
+	CFDbKeyHash384 getOptionalDefSchemaTenantId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.

@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -78,12 +79,12 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
  */
 public interface IBusModelPubTableColH extends IBusModelPubValueH
 {
-	public CFDbKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( CFDbKeyHash384 value );
 	public String getOptionalDbName();
 	public void setOptionalDbName( String value );
-	public CFDbKeyHash256 getOptionalDataId();
-	public void setOptionalDataId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalDataId();
+	public void setOptionalDataId( CFDbKeyHash384 value );
 	public String getOptionalXmlElementName();
 	public void setOptionalXmlElementName( String value );
 	@Override

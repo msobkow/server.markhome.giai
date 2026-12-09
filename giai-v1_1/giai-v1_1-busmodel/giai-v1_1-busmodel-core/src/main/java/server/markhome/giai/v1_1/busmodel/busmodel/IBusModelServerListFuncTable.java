@@ -124,7 +124,7 @@ public interface IBusModelServerListFuncTable
 	 *	@param	RetTableId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	void deleteServerListFuncByRetTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRetTableId );
+		ICFKeyHash384 argRetTableId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key RetTblIdx.
@@ -145,7 +145,7 @@ public interface IBusModelServerListFuncTable
 	 *	@param	Name	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	void deleteServerListFuncByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -165,7 +165,7 @@ public interface IBusModelServerListFuncTable
 	 *	@param	TableId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	void deleteServerListFuncByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key MethTableIdx.
@@ -205,7 +205,7 @@ public interface IBusModelServerListFuncTable
 	 *	@param	CodeVis	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	void deleteServerListFuncByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -225,7 +225,7 @@ public interface IBusModelServerListFuncTable
 	 *	@param	DefSchemaId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	void deleteServerListFuncByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key DefSchemaIdx.
@@ -253,7 +253,7 @@ public interface IBusModelServerListFuncTable
 	 *	@param	TenantId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	void deleteServerListFuncByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key TenantIdx.
@@ -312,7 +312,7 @@ public interface IBusModelServerListFuncTable
 	 *		no such existing key value.
 	 */
 	IBusModelServerListFunc readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ServerListFunc record instances identified by the duplicate key TenantIdx.
@@ -324,7 +324,7 @@ public interface IBusModelServerListFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerListFunc[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived ServerListFunc record instance identified by the unique key UNameIdx.
@@ -339,7 +339,7 @@ public interface IBusModelServerListFuncTable
 	 *		no such existing key value.
 	 */
 	IBusModelServerListFunc readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -352,7 +352,7 @@ public interface IBusModelServerListFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerListFunc[] readDerivedByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived ServerListFunc record instances identified by the duplicate key MethCodeVisIdx.
@@ -378,7 +378,7 @@ public interface IBusModelServerListFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerListFunc[] readDerivedByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -391,7 +391,7 @@ public interface IBusModelServerListFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerListFunc[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived ServerListFunc record instances identified by the duplicate key RetTblIdx.
@@ -403,7 +403,7 @@ public interface IBusModelServerListFuncTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelServerListFunc[] readDerivedByRetTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RetTableId );
+		ICFKeyHash384 RetTableId );
 
 	/**
 	 *	Read the specific ServerListFunc record instance identified by the primary key.
@@ -457,7 +457,7 @@ public interface IBusModelServerListFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerListFunc readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ServerListFunc record instances identified by the duplicate key TenantIdx.
@@ -471,7 +471,7 @@ public interface IBusModelServerListFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerListFunc[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific ServerListFunc record instance identified by the unique key UNameIdx.
@@ -488,7 +488,7 @@ public interface IBusModelServerListFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerListFunc readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -503,7 +503,7 @@ public interface IBusModelServerListFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerListFunc[] readRecByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific ServerListFunc record instances identified by the duplicate key MethCodeVisIdx.
@@ -533,7 +533,7 @@ public interface IBusModelServerListFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerListFunc[] readRecByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -548,7 +548,7 @@ public interface IBusModelServerListFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerListFunc[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific ServerListFunc record instances identified by the duplicate key RetTblIdx.
@@ -562,5 +562,5 @@ public interface IBusModelServerListFuncTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelServerListFunc[] readRecByRetTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RetTableId );
+		ICFKeyHash384 RetTableId );
 }

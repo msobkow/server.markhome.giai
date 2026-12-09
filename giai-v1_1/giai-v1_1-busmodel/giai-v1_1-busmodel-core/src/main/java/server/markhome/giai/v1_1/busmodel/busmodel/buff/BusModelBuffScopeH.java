@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -96,12 +98,12 @@ public class BusModelBuffScopeH
 	protected CFDbKeyHash256 updatedByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_UPDATED_BY);
 	protected CFDbKeyHash256 updatedBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
 	protected LocalDateTime updatedAt = LocalDateTime.now();
-	protected ICFKeyHash256 requiredTenantId;
+	protected ICFKeyHash384 requiredTenantId;
 
     public BusModelBuffScopeH() {
             // The primary key member attributes are initialized on construction
             pkey = new BusModelBuffScopeHPKey();
-		requiredTenantId = CFDbKeyHash256.fromHex( IBusModelPubScope.TENANTID_INIT_VALUE.toString() );
+		requiredTenantId = CFDbKeyHash384.fromHex( IBusModelPubScope.TENANTID_INIT_VALUE.toString() );
     }
 
     @Override
@@ -229,11 +231,11 @@ public class BusModelBuffScopeH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return(getPKey().getRequiredId());
 	}
 
-	public void setRequiredId( ICFKeyHash256 value ) {
+	public void setRequiredId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredId",
@@ -244,11 +246,11 @@ public class BusModelBuffScopeH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTenantId() {
+	public ICFKeyHash384 getRequiredTenantId() {
 		return(requiredTenantId);
 	}
 
-	public void setRequiredTenantId( ICFKeyHash256 value ) {
+	public void setRequiredTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTenantId",

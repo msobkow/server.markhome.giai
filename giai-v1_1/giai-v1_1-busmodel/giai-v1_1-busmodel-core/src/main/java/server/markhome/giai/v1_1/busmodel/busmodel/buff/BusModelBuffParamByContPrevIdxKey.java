@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,19 +91,19 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffParamByContPrevIdxKey
 	implements IBusModelParamByContPrevIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredServerMethodId;
-	protected ICFKeyHash256 optionalPrevId;
+	protected ICFKeyHash384 requiredServerMethodId;
+	protected ICFKeyHash384 optionalPrevId;
 	public BusModelBuffParamByContPrevIdxKey() {
-		requiredServerMethodId = CFDbKeyHash256.fromHex( IBusModelPubParam.SERVERMETHODID_INIT_VALUE.toString() );
-		optionalPrevId = CFDbKeyHash256.nullGet();
+		requiredServerMethodId = CFDbKeyHash384.fromHex( IBusModelPubParam.SERVERMETHODID_INIT_VALUE.toString() );
+		optionalPrevId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredServerMethodId() {
+	public ICFKeyHash384 getRequiredServerMethodId() {
 		return(requiredServerMethodId);
 	}
 
-	public void setRequiredServerMethodId( ICFKeyHash256 value ) {
+	public void setRequiredServerMethodId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredServerMethodId",
@@ -112,11 +114,11 @@ public class BusModelBuffParamByContPrevIdxKey
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 

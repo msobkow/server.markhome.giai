@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubDelTopDepObj
 	extends IBusModelPubDelDepObj
@@ -174,11 +176,11 @@ public interface IBusModelPubDelTopDepObj
 	IBusModelPubDelTopDepObj getOptionalLookupNext( boolean forceRead );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -188,24 +190,24 @@ public interface IBusModelPubDelTopDepObj
 	String getRequiredName();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute TableId.
+	 *	Get the required CFDbKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute TableId.
+	 *	@return	The required CFDbKeyHash384 attribute TableId.
 	 */
-	CFDbKeyHash256 getRequiredTableId();
+	CFDbKeyHash384 getRequiredTableId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrevId.
+	 *	Get the optional CFDbKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrevId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrevId.
 	 */
-	CFDbKeyHash256 getOptionalPrevId();
+	CFDbKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NextId.
+	 *	Get the optional CFDbKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NextId.
+	 *	@return	The optional CFDbKeyHash384 attribute NextId.
 	 */
-	CFDbKeyHash256 getOptionalNextId();
+	CFDbKeyHash384 getOptionalNextId();
 
 }

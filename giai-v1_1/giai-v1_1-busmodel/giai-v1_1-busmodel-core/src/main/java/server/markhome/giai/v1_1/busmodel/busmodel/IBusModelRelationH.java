@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -84,10 +86,10 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
  */
 public interface IBusModelRelationH extends IBusModelScopeH
 {
-	public ICFKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -104,12 +106,12 @@ public interface IBusModelRelationH extends IBusModelScopeH
 	public void setOptionalDbName( String value );
 	public String getOptionalSuffix();
 	public void setOptionalSuffix( String value );
-	public ICFKeyHash256 getRequiredFromIndexId();
-	public void setRequiredFromIndexId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredToTableId();
-	public void setRequiredToTableId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredToIndexId();
-	public void setRequiredToIndexId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredFromIndexId();
+	public void setRequiredFromIndexId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredToTableId();
+	public void setRequiredToTableId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredToIndexId();
+	public void setRequiredToIndexId( ICFKeyHash384 value );
 	public boolean getRequiredIsRequired();
 	public void setRequiredIsRequired( boolean value );
 	public boolean getRequiredIsXsdContainer();
@@ -118,8 +120,8 @@ public interface IBusModelRelationH extends IBusModelScopeH
 	public void setRequiredIsLateResolver( boolean value );
 	public boolean getRequiredAllowAddendum();
 	public void setRequiredAllowAddendum( boolean value );
-	public ICFKeyHash256 getOptionalNarrowedId();
-	public void setOptionalNarrowedId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalNarrowedId();
+	public void setOptionalNarrowedId( ICFKeyHash384 value );
 	public IBusModelPubSchema.CodeVisibilityEnum getRequiredCodeVis();
 	public void setRequiredCodeVis( IBusModelPubSchema.CodeVisibilityEnum value );
 	@Override

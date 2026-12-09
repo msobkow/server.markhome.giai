@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@param	TableId	The TableTweak key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableTweakByTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId );
+		CFDbKeyHash384 argTableId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key TableIdx.
@@ -145,7 +147,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteTableTweakByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the TableTweak instances identified by the key UNameIdx.
 	 *
@@ -156,7 +158,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@param	Name	The TableTweak key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableTweakByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
+		CFDbKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -176,7 +178,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@param	TenantId	The TableTweak key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableTweakByValTentIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key ValTentIdx.
@@ -195,7 +197,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@param	ScopeId	The TableTweak key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableTweakByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId );
+		CFDbKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key ScopeIdx.
@@ -214,7 +216,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@param	DefSchemaId	The TableTweak key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableTweakByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the TableTweak instances identified by the key DefSchemaIdx.
@@ -241,10 +243,10 @@ public interface IBusModelPubTableTweakTable
 	 *	@param	Name	The TableTweak key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableTweakByUDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argDefSchemaTenantId,
-		CFDbKeyHash256 argDefSchemaId,
+		CFDbKeyHash384 argTenantId,
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argDefSchemaTenantId,
+		CFDbKeyHash384 argDefSchemaId,
 		String argName );
 
 	/**
@@ -269,7 +271,7 @@ public interface IBusModelPubTableTweakTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTableTweak pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived TableTweak record instance by primary key.
@@ -282,7 +284,7 @@ public interface IBusModelPubTableTweakTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTableTweak publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all TableTweak instances.
@@ -304,7 +306,7 @@ public interface IBusModelPubTableTweakTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTableTweak pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived TableTweak record instance identified by the unique key UNameIdx.
@@ -319,7 +321,7 @@ public interface IBusModelPubTableTweakTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTableTweak pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -332,7 +334,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTableTweak[] pubreadDerivedByValTentIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived TableTweak record instances identified by the duplicate key ScopeIdx.
@@ -344,7 +346,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTableTweak[] pubreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived TableTweak record instances identified by the duplicate key DefSchemaIdx.
@@ -356,7 +358,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTableTweak[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived TableTweak record instance identified by the unique key UDefIdx.
@@ -377,10 +379,10 @@ public interface IBusModelPubTableTweakTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTableTweak pubreadDerivedByUDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaTenantId,
-		CFDbKeyHash256 DefSchemaId,
+		CFDbKeyHash384 TenantId,
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaTenantId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -393,7 +395,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTableTweak[] pubreadDerivedByTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 
 	/**
 	 *	Read the specific TableTweak record instance identified by the primary key.
@@ -408,7 +410,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific TableTweak record instance identified by the primary key.
@@ -423,7 +425,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific TableTweak record instances.
@@ -447,7 +449,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific TableTweak record instance identified by the unique key UNameIdx.
@@ -464,7 +466,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -479,7 +481,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak[] pubreadRecByValTentIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific TableTweak record instances identified by the duplicate key ScopeIdx.
@@ -493,7 +495,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak[] pubreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific TableTweak record instances identified by the duplicate key DefSchemaIdx.
@@ -507,7 +509,7 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific TableTweak record instance identified by the unique key UDefIdx.
@@ -530,10 +532,10 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak pubreadRecByUDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaTenantId,
-		CFDbKeyHash256 DefSchemaId,
+		CFDbKeyHash384 TenantId,
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaTenantId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -548,5 +550,5 @@ public interface IBusModelPubTableTweakTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTableTweak[] pubreadRecByTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 }

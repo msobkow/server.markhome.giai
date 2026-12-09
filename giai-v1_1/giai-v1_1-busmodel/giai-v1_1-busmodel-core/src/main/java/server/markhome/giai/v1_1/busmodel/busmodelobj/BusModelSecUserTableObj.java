@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecUserTableObj
@@ -558,14 +560,14 @@ public class BusModelSecUserTableObj
 	}
 
 	@Override
-	public ISecureSecUserObj readSecUserByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserObj readSecUserByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		return( readSecUserByIdIdx( SecUserId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecUserObj readSecUserByIdIdx( ICFKeyHash256 SecUserId, boolean forceRead )
+	public ISecureSecUserObj readSecUserByIdIdx( ICFKeyHash384 SecUserId, boolean forceRead )
 	{
 		ISecureSecUserObj obj = readSecUser( SecUserId, forceRead );
 		return( obj );
@@ -698,7 +700,7 @@ public class BusModelSecUserTableObj
 	}
 
 	@Override
-	public ISecureSecUserObj readCachedSecUserByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserObj readCachedSecUserByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserObj obj = null;
 		obj = readCachedSecUser( SecUserId );
@@ -819,7 +821,7 @@ public class BusModelSecUserTableObj
 	}
 
 	@Override
-	public void deepDisposeSecUserByIdIdx( ICFKeyHash256 SecUserId )
+	public void deepDisposeSecUserByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserObj obj = readCachedSecUserByIdIdx( SecUserId );
 		if( obj != null ) {
@@ -872,7 +874,7 @@ public class BusModelSecUserTableObj
 	}
 
 	@Override
-	public void deleteSecUserByIdIdx( ICFKeyHash256 SecUserId )
+	public void deleteSecUserByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserObj obj = readSecUser(SecUserId);
 		if( obj != null ) {

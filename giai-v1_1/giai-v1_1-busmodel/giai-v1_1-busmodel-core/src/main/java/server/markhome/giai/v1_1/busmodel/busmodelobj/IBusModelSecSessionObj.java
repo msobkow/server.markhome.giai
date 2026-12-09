@@ -72,14 +72,17 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface IBusModelSecSessionObj
 	extends ISecureSecSessionObj,
-		IInterNetSecSessionObj
+		IInterNetSecSessionObj,
+		IGiKbSecSessionObj
 {
 	/**
 	 *	Initially, the class code for an object is ISecureSecSession.CLASS_CODE, but the Obj layer relies on class code translation to map those
@@ -238,18 +241,18 @@ public interface IBusModelSecSessionObj
 	ISecureSecUserObj getRequiredParentSecProxy( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SecSessionId.
+	 *	Get the required ICFKeyHash384 attribute SecSessionId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SecSessionId.
+	 *	@return	The required ICFKeyHash384 attribute SecSessionId.
 	 */
-	ICFKeyHash256 getRequiredSecSessionId();
+	ICFKeyHash384 getRequiredSecSessionId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SecUserId.
+	 *	Get the required ICFKeyHash384 attribute SecUserId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SecUserId.
+	 *	@return	The required ICFKeyHash384 attribute SecUserId.
 	 */
-	ICFKeyHash256 getRequiredSecUserId();
+	ICFKeyHash384 getRequiredSecUserId();
 
 	/**
 	 *	Get the required LocalDateTime attribute Start.
@@ -266,11 +269,11 @@ public interface IBusModelSecSessionObj
 	LocalDateTime getOptionalFinish();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute SecProxyId.
+	 *	Get the optional ICFKeyHash384 attribute SecProxyId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute SecProxyId.
+	 *	@return	The optional ICFKeyHash384 attribute SecProxyId.
 	 */
-	ICFKeyHash256 getOptionalSecProxyId();
+	ICFKeyHash384 getOptionalSecProxyId();
 
 	/**
 	 *	Internal use only.

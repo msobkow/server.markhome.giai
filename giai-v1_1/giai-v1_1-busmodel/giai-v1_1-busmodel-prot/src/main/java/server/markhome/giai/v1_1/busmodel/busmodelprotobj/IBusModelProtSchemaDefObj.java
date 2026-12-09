@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtSchemaDefObj
@@ -205,25 +207,25 @@ public interface IBusModelProtSchemaDefObj
 	ISecurePubTenantObj getRequiredOwnerCTenant( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute CTenantId.
+	 *	Get the required ICFKeyHash384 attribute CTenantId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute CTenantId.
+	 *	@return	The required ICFKeyHash384 attribute CTenantId.
 	 */
-	ICFKeyHash256 getRequiredCTenantId();
+	ICFKeyHash384 getRequiredCTenantId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute MinorVersionId.
+	 *	Get the required ICFKeyHash384 attribute MinorVersionId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute MinorVersionId.
+	 *	@return	The required ICFKeyHash384 attribute MinorVersionId.
 	 */
-	ICFKeyHash256 getRequiredMinorVersionId();
+	ICFKeyHash384 getRequiredMinorVersionId();
 
 	/**
 	 *	Get the required String attribute Name.

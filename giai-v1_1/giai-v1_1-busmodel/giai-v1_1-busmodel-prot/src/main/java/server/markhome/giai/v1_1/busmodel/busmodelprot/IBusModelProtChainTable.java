@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -152,7 +154,7 @@ extends IBusModelPubChainTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteChainByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the Chain instances identified by the key ChainTableIdx.
 	 *
@@ -161,7 +163,7 @@ extends IBusModelPubChainTable
 	 *	@param	TableId	The Chain key attribute of the instance generating the id.
 	 */
 	public void protdeleteChainByChainTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the Chain instances identified by the key ChainTableIdx.
@@ -189,7 +191,7 @@ extends IBusModelPubChainTable
 	 *	@param	DefSchemaId	The Chain key attribute of the instance generating the id.
 	 */
 	public void protdeleteChainByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Chain instances identified by the key DefSchemaIdx.
@@ -219,7 +221,7 @@ extends IBusModelPubChainTable
 	 *	@param	Name	The Chain key attribute of the instance generating the id.
 	 */
 	public void protdeleteChainByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -248,7 +250,7 @@ extends IBusModelPubChainTable
 	 *	@param	PrevRelationId	The Chain key attribute of the instance generating the id.
 	 */
 	public void protdeleteChainByPrevRelIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argPrevRelationId );
+		ICFKeyHash384 argPrevRelationId );
 
 	/**
 	 *	Delete the Chain instances identified by the key PrevRelIdx.
@@ -276,7 +278,7 @@ extends IBusModelPubChainTable
 	 *	@param	NextRelationId	The Chain key attribute of the instance generating the id.
 	 */
 	public void protdeleteChainByNextRelIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argNextRelationId );
+		ICFKeyHash384 argNextRelationId );
 
 	/**
 	 *	Delete the Chain instances identified by the key NextRelIdx.
@@ -319,7 +321,7 @@ extends IBusModelPubChainTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtChain protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Chain record instance by protected primary key.
@@ -332,7 +334,7 @@ extends IBusModelPubChainTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtChain protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all Chain instances.
@@ -354,7 +356,7 @@ extends IBusModelPubChainTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtChain protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived Chain record instances identified by the duplicate key ChainTableIdx.
@@ -366,7 +368,7 @@ extends IBusModelPubChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtChain[] protreadDerivedByChainTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived Chain record instances identified by the duplicate key DefSchemaIdx.
@@ -378,7 +380,7 @@ extends IBusModelPubChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtChain[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived Chain record instance identified by the unique key UNameIdx.
@@ -393,7 +395,7 @@ extends IBusModelPubChainTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtChain protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -406,7 +408,7 @@ extends IBusModelPubChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtChain[] protreadDerivedByPrevRelIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PrevRelationId );
+		ICFKeyHash384 PrevRelationId );
 
 	/**
 	 *	Read an array of the derived Chain record instances identified by the duplicate key NextRelIdx.
@@ -418,7 +420,7 @@ extends IBusModelPubChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtChain[] protreadDerivedByNextRelIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 NextRelationId );
+		ICFKeyHash384 NextRelationId );
 
 	/**
 	 *	Read the specific Chain record instance identified by the primary key.
@@ -433,7 +435,7 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Chain record instance identified by the primary key.
@@ -448,7 +450,7 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Chain record instances.
@@ -472,7 +474,7 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific Chain record instances identified by the duplicate key ChainTableIdx.
@@ -486,7 +488,7 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain[] protreadRecByChainTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific Chain record instances identified by the duplicate key DefSchemaIdx.
@@ -500,7 +502,7 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific Chain record instance identified by the unique key UNameIdx.
@@ -517,7 +519,7 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -532,7 +534,7 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain[] protreadRecByPrevRelIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PrevRelationId );
+		ICFKeyHash384 PrevRelationId );
 
 	/**
 	 *	Read an array of the specific Chain record instances identified by the duplicate key NextRelIdx.
@@ -546,5 +548,5 @@ extends IBusModelPubChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtChain[] protreadRecByNextRelIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 NextRelationId );
+		ICFKeyHash384 NextRelationId );
 }

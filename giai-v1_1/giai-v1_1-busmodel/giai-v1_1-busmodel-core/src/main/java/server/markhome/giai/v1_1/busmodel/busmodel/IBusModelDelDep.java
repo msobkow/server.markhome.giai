@@ -79,16 +79,16 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelDelDep
 	extends IBusModelScope
 {
-	public static final String S_DEFSCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DEFSCHEMAID_INIT_VALUE );
-	public static final String S_RELATIONID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 RELATIONID_INIT_VALUE = CFDbKeyHash256.fromHex( S_RELATIONID_INIT_VALUE );
+	public static final String S_DEFSCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DEFSCHEMAID_INIT_VALUE );
+	public static final String S_RELATIONID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 RELATIONID_INIT_VALUE = CFDbKeyHash384.fromHex( S_RELATIONID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa81b;
 	public final static String S_CLASS_CODE = "a81b";
 
 	public IBusModelRelation getRequiredLookupRelation();
 
-	public void setRequiredLookupRelation(ICFKeyHash256 argRelationId);
+	public void setRequiredLookupRelation(ICFKeyHash384 argRelationId);
 
 	public void setRequiredLookupRelation(IBusModelRelation argObj);
 
@@ -98,7 +98,7 @@ public interface IBusModelDelDep
 
 	public IBusModelSchemaDef getOptionalLookupDefSchema();
 
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId);
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId);
 
 	public void setOptionalLookupDefSchema(IBusModelSchemaDef argObj);
 
@@ -106,10 +106,10 @@ public interface IBusModelDelDep
 
 	public void setOptionalLookupDefSchema(IBusModelPubSchemaDef argObj);
 
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredRelationId();
-	public void setRequiredRelationId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredRelationId();
+	public void setRequiredRelationId( ICFKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

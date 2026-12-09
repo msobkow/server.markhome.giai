@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -78,10 +79,10 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
  */
 public interface IBusModelPubServerMethodH extends IBusModelPubScopeH
 {
-	public CFDbKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();

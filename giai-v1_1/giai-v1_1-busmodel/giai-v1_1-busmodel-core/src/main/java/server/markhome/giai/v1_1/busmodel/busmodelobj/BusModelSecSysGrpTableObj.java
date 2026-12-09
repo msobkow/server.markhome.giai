@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecSysGrpTableObj
@@ -553,14 +555,14 @@ public class BusModelSecSysGrpTableObj
 	}
 
 	@Override
-	public ISecureSecSysGrpObj readSecSysGrpByIdIdx( ICFKeyHash256 SecSysGrpId )
+	public ISecureSecSysGrpObj readSecSysGrpByIdIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		return( readSecSysGrpByIdIdx( SecSysGrpId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecSysGrpObj readSecSysGrpByIdIdx( ICFKeyHash256 SecSysGrpId, boolean forceRead )
+	public ISecureSecSysGrpObj readSecSysGrpByIdIdx( ICFKeyHash384 SecSysGrpId, boolean forceRead )
 	{
 		ISecureSecSysGrpObj obj = readSecSysGrp( SecSysGrpId, forceRead );
 		return( obj );
@@ -693,7 +695,7 @@ public class BusModelSecSysGrpTableObj
 	}
 
 	@Override
-	public ISecureSecSysGrpObj readCachedSecSysGrpByIdIdx( ICFKeyHash256 SecSysGrpId )
+	public ISecureSecSysGrpObj readCachedSecSysGrpByIdIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		ISecureSecSysGrpObj obj = null;
 		obj = readCachedSecSysGrp( SecSysGrpId );
@@ -814,7 +816,7 @@ public class BusModelSecSysGrpTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSysGrpByIdIdx( ICFKeyHash256 SecSysGrpId )
+	public void deepDisposeSecSysGrpByIdIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		ISecureSecSysGrpObj obj = readCachedSecSysGrpByIdIdx( SecSysGrpId );
 		if( obj != null ) {
@@ -867,7 +869,7 @@ public class BusModelSecSysGrpTableObj
 	}
 
 	@Override
-	public void deleteSecSysGrpByIdIdx( ICFKeyHash256 SecSysGrpId )
+	public void deleteSecSysGrpByIdIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		ISecureSecSysGrpObj obj = readSecSysGrp(SecSysGrpId);
 		if( obj != null ) {

@@ -124,7 +124,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@param	ClearSubDep1Id	The ClearSubDep2 key attribute of the instance generating the id.
 	 */
 	void deleteClearSubDep2ByClearSubDep1Idx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argClearSubDep1Id );
+		ICFKeyHash384 argClearSubDep1Id );
 
 	/**
 	 *	Delete the ClearSubDep2 instances identified by the key ClearSubDep1Idx.
@@ -145,7 +145,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@param	Name	The ClearSubDep2 key attribute of the instance generating the id.
 	 */
 	void deleteClearSubDep2ByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argClearSubDep1Id,
+		ICFKeyHash384 argClearSubDep1Id,
 		String argName );
 
 	/**
@@ -165,7 +165,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@param	RelationId	The ClearSubDep2 key attribute of the instance generating the id.
 	 */
 	void deleteClearSubDep2ByClearDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId );
+		ICFKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the ClearSubDep2 instances identified by the key ClearDepIdx.
@@ -184,7 +184,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@param	DefSchemaId	The ClearSubDep2 key attribute of the instance generating the id.
 	 */
 	void deleteClearSubDep2ByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ClearSubDep2 instances identified by the key DefSchemaIdx.
@@ -212,7 +212,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@param	TenantId	The ClearSubDep2 key attribute of the instance generating the id.
 	 */
 	void deleteClearSubDep2ByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ClearSubDep2 instances identified by the key TenantIdx.
@@ -271,7 +271,7 @@ public interface IBusModelClearSubDep2Table
 	 *		no such existing key value.
 	 */
 	IBusModelClearSubDep2 readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ClearSubDep2 record instances identified by the duplicate key TenantIdx.
@@ -283,7 +283,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelClearSubDep2[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived ClearSubDep2 record instances identified by the duplicate key ClearDepIdx.
@@ -295,7 +295,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelClearSubDep2[] readDerivedByClearDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived ClearSubDep2 record instances identified by the duplicate key DefSchemaIdx.
@@ -307,7 +307,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelClearSubDep2[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived ClearSubDep2 record instances identified by the duplicate key ClearSubDep1Idx.
@@ -319,7 +319,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelClearSubDep2[] readDerivedByClearSubDep1Idx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ClearSubDep1Id );
+		ICFKeyHash384 ClearSubDep1Id );
 
 	/**
 	 *	Read the derived ClearSubDep2 record instance identified by the unique key UNameIdx.
@@ -334,7 +334,7 @@ public interface IBusModelClearSubDep2Table
 	 *		no such existing key value.
 	 */
 	IBusModelClearSubDep2 readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ClearSubDep1Id,
+		ICFKeyHash384 ClearSubDep1Id,
 		String Name );
 
 	/**
@@ -389,7 +389,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelClearSubDep2 readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ClearSubDep2 record instances identified by the duplicate key TenantIdx.
@@ -403,7 +403,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelClearSubDep2[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific ClearSubDep2 record instances identified by the duplicate key ClearDepIdx.
@@ -417,7 +417,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelClearSubDep2[] readRecByClearDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific ClearSubDep2 record instances identified by the duplicate key DefSchemaIdx.
@@ -431,7 +431,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelClearSubDep2[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific ClearSubDep2 record instances identified by the duplicate key ClearSubDep1Idx.
@@ -445,7 +445,7 @@ public interface IBusModelClearSubDep2Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelClearSubDep2[] readRecByClearSubDep1Idx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ClearSubDep1Id );
+		ICFKeyHash384 ClearSubDep1Id );
 
 	/**
 	 *	Read the specific ClearSubDep2 record instance identified by the unique key UNameIdx.
@@ -462,6 +462,6 @@ public interface IBusModelClearSubDep2Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelClearSubDep2 readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ClearSubDep1Id,
+		ICFKeyHash384 ClearSubDep1Id,
 		String Name );
 }

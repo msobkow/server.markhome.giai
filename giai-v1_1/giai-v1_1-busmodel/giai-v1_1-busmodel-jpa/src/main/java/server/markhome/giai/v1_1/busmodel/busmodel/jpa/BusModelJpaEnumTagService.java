@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaEnumTagService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredContainerEnumDef() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -158,7 +159,7 @@ public class BusModelJpaEnumTagService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -266,7 +267,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumTag find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaEnumTag find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11EnumTagRepository.get(requiredId));
 	}
 
@@ -290,7 +291,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> findByEnumIdx(@Param("enumId") ICFKeyHash256 requiredEnumId) {
+	public List<BusModelJpaEnumTag> findByEnumIdx(@Param("enumId") ICFKeyHash384 requiredEnumId) {
 		return( busmodel11EnumTagRepository.findByEnumIdx(requiredEnumId));
 	}
 
@@ -314,7 +315,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaEnumTag> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11EnumTagRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -339,7 +340,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumTag findByEnumNameIdx(@Param("enumId") ICFKeyHash256 requiredEnumId,
+	public BusModelJpaEnumTag findByEnumNameIdx(@Param("enumId") ICFKeyHash384 requiredEnumId,
 		@Param("name") String requiredName) {
 		return( busmodel11EnumTagRepository.findByEnumNameIdx(requiredEnumId,
 			requiredName));
@@ -365,7 +366,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> findByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaEnumTag> findByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11EnumTagRepository.findByPrevIdx(optionalPrevId));
 	}
 
@@ -389,7 +390,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> findByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaEnumTag> findByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11EnumTagRepository.findByNextIdx(optionalNextId));
 	}
 
@@ -415,7 +416,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumTag lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaEnumTag lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11EnumTagRepository.lockByIdIdx(requiredId));
 	}
 
@@ -427,7 +428,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> lockByEnumIdx(@Param("enumId") ICFKeyHash256 requiredEnumId) {
+	public List<BusModelJpaEnumTag> lockByEnumIdx(@Param("enumId") ICFKeyHash384 requiredEnumId) {
 		return( busmodel11EnumTagRepository.lockByEnumIdx(requiredEnumId));
 	}
 
@@ -451,7 +452,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaEnumTag> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11EnumTagRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -476,7 +477,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaEnumTag lockByEnumNameIdx(@Param("enumId") ICFKeyHash256 requiredEnumId,
+	public BusModelJpaEnumTag lockByEnumNameIdx(@Param("enumId") ICFKeyHash384 requiredEnumId,
 		@Param("name") String requiredName) {
 		return( busmodel11EnumTagRepository.lockByEnumNameIdx(requiredEnumId,
 			requiredName));
@@ -502,7 +503,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> lockByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public List<BusModelJpaEnumTag> lockByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		return( busmodel11EnumTagRepository.lockByPrevIdx(optionalPrevId));
 	}
 
@@ -526,7 +527,7 @@ public class BusModelJpaEnumTagService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaEnumTag> lockByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public List<BusModelJpaEnumTag> lockByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		return( busmodel11EnumTagRepository.lockByNextIdx(optionalNextId));
 	}
 
@@ -550,7 +551,7 @@ public class BusModelJpaEnumTagService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11EnumTagRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -560,7 +561,7 @@ public class BusModelJpaEnumTagService {
 	 *		@param requiredEnumId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByEnumIdx(@Param("enumId") ICFKeyHash256 requiredEnumId) {
+	public void deleteByEnumIdx(@Param("enumId") ICFKeyHash384 requiredEnumId) {
 		busmodel11EnumTagRepository.deleteByEnumIdx(requiredEnumId);
 	}
 
@@ -580,7 +581,7 @@ public class BusModelJpaEnumTagService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11EnumTagRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -601,7 +602,7 @@ public class BusModelJpaEnumTagService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByEnumNameIdx(@Param("enumId") ICFKeyHash256 requiredEnumId,
+	public void deleteByEnumNameIdx(@Param("enumId") ICFKeyHash384 requiredEnumId,
 		@Param("name") String requiredName) {
 		busmodel11EnumTagRepository.deleteByEnumNameIdx(requiredEnumId,
 			requiredName);
@@ -623,7 +624,7 @@ public class BusModelJpaEnumTagService {
 	 *		@param optionalPrevId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId) {
+	public void deleteByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId) {
 		busmodel11EnumTagRepository.deleteByPrevIdx(optionalPrevId);
 	}
 
@@ -643,7 +644,7 @@ public class BusModelJpaEnumTagService {
 	 *		@param optionalNextId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId) {
+	public void deleteByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId) {
 		busmodel11EnumTagRepository.deleteByNextIdx(optionalNextId);
 	}
 

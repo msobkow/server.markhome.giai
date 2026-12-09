@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecClusRoleTableObj
@@ -606,28 +608,28 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		return( readSecClusRoleByIdIdx( SecClusRoleId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId, boolean forceRead )
+	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId, boolean forceRead )
 	{
 		ISecureSecClusRoleObj obj = readSecClusRole( SecClusRoleId, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		return( readSecClusRoleByClusterIdx( ClusterId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId,
+	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecClusRoleByClusterIdx";
@@ -806,7 +808,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		return( readSecClusRoleByUNameIdx( ClusterId,
@@ -815,7 +817,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -844,7 +846,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readCachedSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public ISecureSecClusRoleObj readCachedSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		ISecureSecClusRoleObj obj = null;
 		obj = readCachedSecClusRole( SecClusRoleId );
@@ -852,7 +854,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public List<ISecureSecClusRoleObj> readCachedSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSecClusRoleObj> readCachedSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "readCachedSecClusRoleByClusterIdx";
 		ISecureSecClusRoleByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusRole().newByClusterIdxKey();
@@ -1006,7 +1008,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readCachedSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusRoleObj readCachedSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		ISecureSecClusRoleObj obj = null;
@@ -1044,7 +1046,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public void deepDisposeSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		ISecureSecClusRoleObj obj = readCachedSecClusRoleByIdIdx( SecClusRoleId );
 		if( obj != null ) {
@@ -1053,7 +1055,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deepDisposeSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "deepDisposeSecClusRoleByClusterIdx";
 		ISecureSecClusRoleObj obj;
@@ -1087,7 +1089,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deepDisposeSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		ISecureSecClusRoleObj obj = readCachedSecClusRoleByUNameIdx( ClusterId,
@@ -1116,7 +1118,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public void deleteSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		ISecureSecClusRoleObj obj = readSecClusRole(SecClusRoleId);
 		if( obj != null ) {
@@ -1146,7 +1148,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deleteSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		ISecureSecClusRoleByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusRole().newByClusterIdxKey();
 		key.setRequiredClusterId( ClusterId );
@@ -1214,7 +1216,7 @@ public class BusModelSecClusRoleTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deleteSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {

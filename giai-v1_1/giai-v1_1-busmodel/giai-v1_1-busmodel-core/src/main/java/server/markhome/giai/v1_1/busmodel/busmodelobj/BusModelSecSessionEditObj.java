@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecSessionEditObj
@@ -114,7 +116,7 @@ public class BusModelSecSessionEditObj
 	@Override
 	public String getObjName() {
 		String objName;
-		CFDbKeyHash256 val = rec.getRequiredSecSessionId();
+		CFDbKeyHash384 val = rec.getRequiredSecSessionId();
 		if (val != null) {
 			objName = val.toString();
 		}
@@ -381,19 +383,19 @@ public class BusModelSecSessionEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSecSessionId() {
+	public ICFKeyHash384 getRequiredSecSessionId() {
 		return( getPKey() );
 	}
 
 	@Override
-	public void setRequiredSecSessionId(ICFKeyHash256 value) {
+	public void setRequiredSecSessionId(ICFKeyHash384 value) {
 		if (getPKey() != value) {
 			setPKey(value);
 		}
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSecUserId() {
+	public ICFKeyHash384 getRequiredSecUserId() {
 		return( getSecSessionRec().getRequiredSecUserId() );
 	}
 
@@ -422,7 +424,7 @@ public class BusModelSecSessionEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalSecProxyId() {
+	public ICFKeyHash384 getOptionalSecProxyId() {
 		return( getSecSessionRec().getOptionalSecProxyId() );
 	}
 

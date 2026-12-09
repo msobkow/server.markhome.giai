@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaPopSubDep2Service {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredOwnerTenant() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -176,7 +177,7 @@ public class BusModelJpaPopSubDep2Service {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -305,7 +306,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaPopSubDep2 find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaPopSubDep2 find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11PopSubDep2Repository.get(requiredId));
 	}
 
@@ -329,7 +330,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return List&lt;BusModelJpaPopSubDep2&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> findByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaPopSubDep2> findByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11PopSubDep2Repository.findByTenantIdx(requiredTenantId));
 	}
 
@@ -355,7 +356,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return List&lt;BusModelJpaPopSubDep2&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> findByRelationIdx(@Param("relationId") ICFKeyHash256 requiredRelationId) {
+	public List<BusModelJpaPopSubDep2> findByRelationIdx(@Param("relationId") ICFKeyHash384 requiredRelationId) {
 		return( busmodel11PopSubDep2Repository.findByRelationIdx(requiredRelationId));
 	}
 
@@ -379,7 +380,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return List&lt;BusModelJpaPopSubDep2&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaPopSubDep2> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11PopSubDep2Repository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -405,7 +406,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return List&lt;BusModelJpaPopSubDep2&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> findByPopSubDep1Idx(@Param("popSubDep1Id") ICFKeyHash256 requiredPopSubDep1Id) {
+	public List<BusModelJpaPopSubDep2> findByPopSubDep1Idx(@Param("popSubDep1Id") ICFKeyHash384 requiredPopSubDep1Id) {
 		return( busmodel11PopSubDep2Repository.findByPopSubDep1Idx(requiredPopSubDep1Id));
 	}
 
@@ -430,7 +431,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaPopSubDep2 findByUNameIdx(@Param("popSubDep1Id") ICFKeyHash256 requiredPopSubDep1Id,
+	public BusModelJpaPopSubDep2 findByUNameIdx(@Param("popSubDep1Id") ICFKeyHash384 requiredPopSubDep1Id,
 		@Param("name") String requiredName) {
 		return( busmodel11PopSubDep2Repository.findByUNameIdx(requiredPopSubDep1Id,
 			requiredName));
@@ -458,7 +459,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaPopSubDep2 lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaPopSubDep2 lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11PopSubDep2Repository.lockByIdIdx(requiredId));
 	}
 
@@ -470,7 +471,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> lockByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaPopSubDep2> lockByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11PopSubDep2Repository.lockByTenantIdx(requiredTenantId));
 	}
 
@@ -496,7 +497,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> lockByRelationIdx(@Param("relationId") ICFKeyHash256 requiredRelationId) {
+	public List<BusModelJpaPopSubDep2> lockByRelationIdx(@Param("relationId") ICFKeyHash384 requiredRelationId) {
 		return( busmodel11PopSubDep2Repository.lockByRelationIdx(requiredRelationId));
 	}
 
@@ -520,7 +521,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaPopSubDep2> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11PopSubDep2Repository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -546,7 +547,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaPopSubDep2> lockByPopSubDep1Idx(@Param("popSubDep1Id") ICFKeyHash256 requiredPopSubDep1Id) {
+	public List<BusModelJpaPopSubDep2> lockByPopSubDep1Idx(@Param("popSubDep1Id") ICFKeyHash384 requiredPopSubDep1Id) {
 		return( busmodel11PopSubDep2Repository.lockByPopSubDep1Idx(requiredPopSubDep1Id));
 	}
 
@@ -571,7 +572,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaPopSubDep2 lockByUNameIdx(@Param("popSubDep1Id") ICFKeyHash256 requiredPopSubDep1Id,
+	public BusModelJpaPopSubDep2 lockByUNameIdx(@Param("popSubDep1Id") ICFKeyHash384 requiredPopSubDep1Id,
 		@Param("name") String requiredName) {
 		return( busmodel11PopSubDep2Repository.lockByUNameIdx(requiredPopSubDep1Id,
 			requiredName));
@@ -597,7 +598,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11PopSubDep2Repository.deleteByIdIdx(requiredId);
 	}
 
@@ -607,7 +608,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@param requiredTenantId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		busmodel11PopSubDep2Repository.deleteByTenantIdx(requiredTenantId);
 	}
 
@@ -629,7 +630,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@param requiredRelationId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByRelationIdx(@Param("relationId") ICFKeyHash256 requiredRelationId) {
+	public void deleteByRelationIdx(@Param("relationId") ICFKeyHash384 requiredRelationId) {
 		busmodel11PopSubDep2Repository.deleteByRelationIdx(requiredRelationId);
 	}
 
@@ -649,7 +650,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11PopSubDep2Repository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -671,7 +672,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@param requiredPopSubDep1Id
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByPopSubDep1Idx(@Param("popSubDep1Id") ICFKeyHash256 requiredPopSubDep1Id) {
+	public void deleteByPopSubDep1Idx(@Param("popSubDep1Id") ICFKeyHash384 requiredPopSubDep1Id) {
 		busmodel11PopSubDep2Repository.deleteByPopSubDep1Idx(requiredPopSubDep1Id);
 	}
 
@@ -692,7 +693,7 @@ public class BusModelJpaPopSubDep2Service {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUNameIdx(@Param("popSubDep1Id") ICFKeyHash256 requiredPopSubDep1Id,
+	public void deleteByUNameIdx(@Param("popSubDep1Id") ICFKeyHash384 requiredPopSubDep1Id,
 		@Param("name") String requiredName) {
 		busmodel11PopSubDep2Repository.deleteByUNameIdx(requiredPopSubDep1Id,
 			requiredName);

@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public class BusModelLicenseEditObj
@@ -378,24 +380,24 @@ public class BusModelLicenseEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return( getPKey() );
 	}
 
 	@Override
-	public void setRequiredId(ICFKeyHash256 value) {
+	public void setRequiredId(ICFKeyHash384 value) {
 		if (getPKey() != value) {
 			setPKey(value);
 		}
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTenantId() {
+	public ICFKeyHash384 getRequiredTenantId() {
 		return( getLicenseRec().getRequiredTenantId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTopDomainId() {
+	public ICFKeyHash384 getRequiredTopDomainId() {
 		return( getLicenseRec().getRequiredTopDomainId() );
 	}
 

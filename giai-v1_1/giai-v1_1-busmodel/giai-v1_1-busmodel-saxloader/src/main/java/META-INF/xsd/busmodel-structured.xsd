@@ -57,7 +57,7 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="ClusterIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="ISO6391LangCodeType">
@@ -137,35 +137,35 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="SecSessionIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecUserIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="TenantIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecSysGrpIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecClusGrpIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecClusRoleIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecTentGrpIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecTentRoleIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="DomNameTypeType">
@@ -183,7 +183,7 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="MajorVersionIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="MimeTypeIdGenType">
@@ -191,23 +191,23 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="MinorVersionIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SubProjectIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="TldIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="TopDomainIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="TopProjectIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="URLProtocolIdGenType">
@@ -215,11 +215,11 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="LicenseIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="ChainIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="DescriptionTypeType">
@@ -230,11 +230,11 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="EnumTagIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="IndexColIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="LoaderBehaviourEnumType">
@@ -256,15 +256,15 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="ParamIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="RelationColIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="TweakIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="RelationTypeEnumType">
@@ -295,7 +295,7 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="ScopeIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecScopeEnumType">
@@ -325,11 +325,11 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="ValueIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="RoleIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <!-- ************************************************************************

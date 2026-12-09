@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -78,8 +79,8 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
  */
 public interface IBusModelPubTZDateTypeH extends IBusModelPubTZDateDefH
 {
-	public CFDbKeyHash256 getRequiredSchemaDefId();
-	public void setRequiredSchemaDefId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredSchemaDefId();
+	public void setRequiredSchemaDefId( CFDbKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

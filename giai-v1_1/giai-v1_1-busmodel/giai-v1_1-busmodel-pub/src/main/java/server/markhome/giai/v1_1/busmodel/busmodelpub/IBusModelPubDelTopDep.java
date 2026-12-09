@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -80,40 +81,40 @@ public interface IBusModelPubDelTopDep
 	extends IBusModelPubDelDep
 {
 	public static final String NAME_INIT_VALUE = new String( "" );
-	public static final String S_TABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TABLEID_INIT_VALUE );
-	public static final String S_PREVID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 PREVID_INIT_VALUE = CFDbKeyHash256.fromHex( S_PREVID_INIT_VALUE );
-	public static final String S_NEXTID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 NEXTID_INIT_VALUE = CFDbKeyHash256.fromHex( S_NEXTID_INIT_VALUE );
+	public static final String S_TABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TABLEID_INIT_VALUE );
+	public static final String S_PREVID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 PREVID_INIT_VALUE = CFDbKeyHash384.fromHex( S_PREVID_INIT_VALUE );
+	public static final String S_NEXTID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 NEXTID_INIT_VALUE = CFDbKeyHash384.fromHex( S_NEXTID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa81f;
 	public final static String S_CLASS_CODE = "a81f";
 
 	public IBusModelPubTable getRequiredContainerTable();
 
 	public void setRequiredContainerTable(IBusModelPubTable argObj);
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId);
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId);
 
 	public IBusModelPubDelTopDep getOptionalLookupPrev();
 
 	public void setOptionalLookupPrev(IBusModelPubDelTopDep argObj);
-	public void setOptionalLookupPrev(ICFKeyHash256 argPrevId);
+	public void setOptionalLookupPrev(ICFKeyHash384 argPrevId);
 
 	public IBusModelPubDelTopDep getOptionalLookupNext();
 
 	public void setOptionalLookupNext(IBusModelPubDelTopDep argObj);
-	public void setOptionalLookupNext(ICFKeyHash256 argNextId);
+	public void setOptionalLookupNext(ICFKeyHash384 argNextId);
 
 	public List<IBusModelPubDelSubDep1> getOptionalComponentsDelDep();
 
 	public String getRequiredName();
 	public void setRequiredName( String value );
-	public CFDbKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalPrevId();
-	public void setOptionalPrevId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalNextId();
-	public void setOptionalNextId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalPrevId();
+	public void setOptionalPrevId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalNextId();
+	public void setOptionalNextId( CFDbKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

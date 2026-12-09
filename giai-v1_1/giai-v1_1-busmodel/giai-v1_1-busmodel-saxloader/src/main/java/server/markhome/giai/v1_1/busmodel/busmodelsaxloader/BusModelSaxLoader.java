@@ -80,9 +80,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 public class BusModelSaxLoader
@@ -103,6 +105,10 @@ public class BusModelSaxLoader
 	public final static String INTERNET_XMLNS = "http://giai.markhome.server/giai/v1_1/xsd/internet-structured.xsd";
 	public final static String INTERNET_URI = "http://giai.markhome.server/giai/v1_1/xsd/internet-structured.xsd";
 	public final static String INTERNET_ROOT_URI = "http://giai.markhome.server/giai/v1_1/xsd/internet-structured.xsd";
+
+	public final static String GIKB_XMLNS = "http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd";
+	public final static String GIKB_URI = "http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd";
+	public final static String GIKB_ROOT_URI = "http://giai.markhome.server/giai/v1_1/xsd/gikb-structured.xsd";
 
 
 	// The schema instance to load in to
@@ -1759,6 +1765,7 @@ public class BusModelSaxLoader
 			saxRootHandler.addElementHandler( "BusModel", getSaxDocHandler() );
 			saxRootHandler.addElementHandler( "Secure", getSaxDocHandler() );
 			saxRootHandler.addElementHandler( "InterNet", getSaxDocHandler() );
+			saxRootHandler.addElementHandler( "GiKb", getSaxDocHandler() );
 		}
 		return( saxRootHandler );
 	}

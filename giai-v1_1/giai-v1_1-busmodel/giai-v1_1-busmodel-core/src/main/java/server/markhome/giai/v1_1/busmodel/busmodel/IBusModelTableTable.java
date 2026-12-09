@@ -124,7 +124,7 @@ public interface IBusModelTableTable
 	 *	@param	SchemaDefId	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableBySchemaDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the Table instances identified by the key SchemaDefIdx.
@@ -164,7 +164,7 @@ public interface IBusModelTableTable
 	 *	@param	CodeVis	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableBySchemaCodeVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -184,7 +184,7 @@ public interface IBusModelTableTable
 	 *	@param	DefSchemaId	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Table instances identified by the key DefSchemaIdx.
@@ -205,7 +205,7 @@ public interface IBusModelTableTable
 	 *	@param	Name	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argName );
 
 	/**
@@ -227,7 +227,7 @@ public interface IBusModelTableTable
 	 *	@param	TableClassCode	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableBySchemaCdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argTableClassCode );
 
 	/**
@@ -247,7 +247,7 @@ public interface IBusModelTableTable
 	 *	@param	PrimaryIndexId	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableByPrimaryIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrimaryIndexId );
+		ICFKeyHash384 argPrimaryIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key PrimaryIndexIdx.
@@ -266,7 +266,7 @@ public interface IBusModelTableTable
 	 *	@param	LookupIndexId	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableByLookupIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argLookupIndexId );
+		ICFKeyHash384 argLookupIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key LookupIndexIdx.
@@ -285,7 +285,7 @@ public interface IBusModelTableTable
 	 *	@param	AltIndexId	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableByAltIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argAltIndexId );
+		ICFKeyHash384 argAltIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key AltIndexIdx.
@@ -304,7 +304,7 @@ public interface IBusModelTableTable
 	 *	@param	QualifyingTableId	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableByQualTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argQualifyingTableId );
+		ICFKeyHash384 argQualifyingTableId );
 
 	/**
 	 *	Delete the Table instances identified by the key QualTableIdx.
@@ -332,7 +332,7 @@ public interface IBusModelTableTable
 	 *	@param	TenantId	The Table key attribute of the instance generating the id.
 	 */
 	void deleteTableByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the Table instances identified by the key TenantIdx.
@@ -391,7 +391,7 @@ public interface IBusModelTableTable
 	 *		no such existing key value.
 	 */
 	IBusModelTable readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key TenantIdx.
@@ -403,7 +403,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key SchemaDefIdx.
@@ -415,7 +415,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedBySchemaDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key CodeVisIdx.
@@ -441,7 +441,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedBySchemaCodeVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -454,7 +454,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived Table record instance identified by the unique key UNameIdx.
@@ -469,7 +469,7 @@ public interface IBusModelTableTable
 	 *		no such existing key value.
 	 */
 	IBusModelTable readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String Name );
 
 	/**
@@ -485,7 +485,7 @@ public interface IBusModelTableTable
 	 *		no such existing key value.
 	 */
 	IBusModelTable readDerivedBySchemaCdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String TableClassCode );
 
 	/**
@@ -498,7 +498,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedByPrimaryIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrimaryIndexId );
+		ICFKeyHash384 PrimaryIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key LookupIndexIdx.
@@ -510,7 +510,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedByLookupIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 LookupIndexId );
+		ICFKeyHash384 LookupIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key AltIndexIdx.
@@ -522,7 +522,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedByAltIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 AltIndexId );
+		ICFKeyHash384 AltIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key QualTableIdx.
@@ -534,7 +534,7 @@ public interface IBusModelTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelTable[] readDerivedByQualTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 QualifyingTableId );
+		ICFKeyHash384 QualifyingTableId );
 
 	/**
 	 *	Read the specific Table record instance identified by the primary key.
@@ -588,7 +588,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key TenantIdx.
@@ -602,7 +602,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key SchemaDefIdx.
@@ -616,7 +616,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecBySchemaDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key CodeVisIdx.
@@ -646,7 +646,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecBySchemaCodeVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -661,7 +661,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific Table record instance identified by the unique key UNameIdx.
@@ -678,7 +678,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String Name );
 
 	/**
@@ -696,7 +696,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable readRecBySchemaCdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String TableClassCode );
 
 	/**
@@ -711,7 +711,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecByPrimaryIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrimaryIndexId );
+		ICFKeyHash384 PrimaryIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key LookupIndexIdx.
@@ -725,7 +725,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecByLookupIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 LookupIndexId );
+		ICFKeyHash384 LookupIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key AltIndexIdx.
@@ -739,7 +739,7 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecByAltIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 AltIndexId );
+		ICFKeyHash384 AltIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key QualTableIdx.
@@ -753,5 +753,5 @@ public interface IBusModelTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelTable[] readRecByQualTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 QualifyingTableId );
+		ICFKeyHash384 QualifyingTableId );
 }

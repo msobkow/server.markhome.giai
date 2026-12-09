@@ -79,6 +79,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.transaction.annotation.Transactional;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -100,7 +101,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	 *		@return The retrieved entity, usually from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaScope r where r.requiredId = :id")
-	BusModelJpaDelSubDep2 get(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaDelSubDep2 get(@Param("id") ICFKeyHash384 requiredId);
 
 	// BusModelJpaScope specified index readers
 
@@ -112,7 +113,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	 *		@return List&lt;BusModelJpaDelSubDep2&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaScope r where r.requiredTenantId = :tenantId")
-	List<BusModelJpaDelSubDep2> findByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId);
+	List<BusModelJpaDelSubDep2> findByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId);
 
 	/**
 	 *	BusModelScopeByTenantIdxKey entity list reader convenience method for object-cored access.
@@ -135,7 +136,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	 *		@return List&lt;BusModelJpaDelSubDep2&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaDelDep r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaDelSubDep2> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaDelSubDep2> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelDelDepByDefSchemaIdxKey entity list reader convenience method for object-cored access.
@@ -156,7 +157,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	 *		@return List&lt;BusModelJpaDelSubDep2&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaDelDep r where r.requiredLookupRelation.requiredId = :relationId")
-	List<BusModelJpaDelSubDep2> findByDelDepIdx(@Param("relationId") ICFKeyHash256 requiredRelationId);
+	List<BusModelJpaDelSubDep2> findByDelDepIdx(@Param("relationId") ICFKeyHash384 requiredRelationId);
 
 	/**
 	 *	BusModelDelDepByDelDepIdxKey entity list reader convenience method for object-cored access.
@@ -179,7 +180,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	 *		@return List&lt;BusModelJpaDelSubDep2&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaDelSubDep2 r where r.requiredContainerDelSubDep1.requiredId = :delSubDep1Id")
-	List<BusModelJpaDelSubDep2> findByContDelDep1Idx(@Param("delSubDep1Id") ICFKeyHash256 requiredDelSubDep1Id);
+	List<BusModelJpaDelSubDep2> findByContDelDep1Idx(@Param("delSubDep1Id") ICFKeyHash384 requiredDelSubDep1Id);
 
 	/**
 	 *	BusModelDelSubDep2ByContDelDep1IdxKey entity list reader convenience method for object-cored access.
@@ -201,7 +202,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	 *		@return The found entity, typically from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaDelSubDep2 r where r.requiredContainerDelSubDep1.requiredId = :delSubDep1Id and r.requiredName = :name")
-	BusModelJpaDelSubDep2 findByUNameIdx(@Param("delSubDep1Id") ICFKeyHash256 requiredDelSubDep1Id,
+	BusModelJpaDelSubDep2 findByUNameIdx(@Param("delSubDep1Id") ICFKeyHash384 requiredDelSubDep1Id,
 		@Param("name") String requiredName);
 
 	/**
@@ -227,7 +228,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaScope r where r.requiredId = :id")
-	BusModelJpaDelSubDep2 lockByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaDelSubDep2 lockByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored lock database instance for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity locks, which may or may not imply an actual database lock during the transaction.
@@ -239,7 +240,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaScope r where r.requiredTenantId = :tenantId")
-	List<BusModelJpaDelSubDep2> lockByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId);
+	List<BusModelJpaDelSubDep2> lockByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId);
 
 	/**
 	 *	BusModelScopeByTenantIdxKey based lock method for object-cored access.
@@ -264,7 +265,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaDelDep r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaDelSubDep2> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaDelSubDep2> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelDelDepByDefSchemaIdxKey based lock method for object-cored access.
@@ -287,7 +288,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaDelDep r where r.requiredLookupRelation.requiredId = :relationId")
-	List<BusModelJpaDelSubDep2> lockByDelDepIdx(@Param("relationId") ICFKeyHash256 requiredRelationId);
+	List<BusModelJpaDelSubDep2> lockByDelDepIdx(@Param("relationId") ICFKeyHash384 requiredRelationId);
 
 	/**
 	 *	BusModelDelDepByDelDepIdxKey based lock method for object-cored access.
@@ -312,7 +313,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaDelSubDep2 r where r.requiredContainerDelSubDep1.requiredId = :delSubDep1Id")
-	List<BusModelJpaDelSubDep2> lockByContDelDep1Idx(@Param("delSubDep1Id") ICFKeyHash256 requiredDelSubDep1Id);
+	List<BusModelJpaDelSubDep2> lockByContDelDep1Idx(@Param("delSubDep1Id") ICFKeyHash384 requiredDelSubDep1Id);
 
 	/**
 	 *	BusModelDelSubDep2ByContDelDep1IdxKey based lock method for object-cored access.
@@ -336,7 +337,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaDelSubDep2 r where r.requiredContainerDelSubDep1.requiredId = :delSubDep1Id and r.requiredName = :name")
-	BusModelJpaDelSubDep2 lockByUNameIdx(@Param("delSubDep1Id") ICFKeyHash256 requiredDelSubDep1Id,
+	BusModelJpaDelSubDep2 lockByUNameIdx(@Param("delSubDep1Id") ICFKeyHash384 requiredDelSubDep1Id,
 		@Param("name") String requiredName);
 
 	/**
@@ -360,7 +361,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaScope r where r.requiredId = :id")
-	void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored delete entity for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity lock, which may or may not imply an actual database lock during the transaction.
@@ -370,7 +371,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaScope r where r.requiredTenantId = :tenantId")
-	void deleteByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId);
+	void deleteByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId);
 
 	/**
 	 *	BusModelScopeByTenantIdxKey based lock method for object-cored access.
@@ -391,7 +392,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaDelDep r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelDelDepByDefSchemaIdxKey based lock method for object-cored access.
@@ -410,7 +411,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaDelDep r where r.requiredLookupRelation.requiredId = :relationId")
-	void deleteByDelDepIdx(@Param("relationId") ICFKeyHash256 requiredRelationId);
+	void deleteByDelDepIdx(@Param("relationId") ICFKeyHash384 requiredRelationId);
 
 	/**
 	 *	BusModelDelDepByDelDepIdxKey based lock method for object-cored access.
@@ -431,7 +432,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaDelSubDep2 r where r.requiredContainerDelSubDep1.requiredId = :delSubDep1Id")
-	void deleteByContDelDep1Idx(@Param("delSubDep1Id") ICFKeyHash256 requiredDelSubDep1Id);
+	void deleteByContDelDep1Idx(@Param("delSubDep1Id") ICFKeyHash384 requiredDelSubDep1Id);
 
 	/**
 	 *	BusModelDelSubDep2ByContDelDep1IdxKey based lock method for object-cored access.
@@ -451,7 +452,7 @@ public interface BusModelJpaDelSubDep2Repository extends JpaRepository<BusModelJ
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaDelSubDep2 r where r.requiredContainerDelSubDep1.requiredId = :delSubDep1Id and r.requiredName = :name")
-	void deleteByUNameIdx(@Param("delSubDep1Id") ICFKeyHash256 requiredDelSubDep1Id,
+	void deleteByUNameIdx(@Param("delSubDep1Id") ICFKeyHash384 requiredDelSubDep1Id,
 		@Param("name") String requiredName);
 
 	/**

@@ -124,7 +124,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	TableId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key TableIdx.
@@ -154,7 +154,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	Name	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -174,7 +174,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	ScopeId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key ScopeIdx.
@@ -193,7 +193,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	DefSchemaId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key DefSchemaIdx.
@@ -212,7 +212,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	PrevId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key PrevIdx.
@@ -231,7 +231,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	NextId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key NextIdx.
@@ -252,8 +252,8 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	PrevId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key ContPrevIdx.
@@ -274,8 +274,8 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@param	NextId	The DbKeyHash384Col key attribute of the instance generating the id.
 	 */
 	void deleteDbKeyHash384ColByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the DbKeyHash384Col instances identified by the key ContNextIdx.
@@ -334,7 +334,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *		no such existing key value.
 	 */
 	IBusModelDbKeyHash384Col readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived DbKeyHash384Col record instance identified by the unique key UNameIdx.
@@ -349,7 +349,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *		no such existing key value.
 	 */
 	IBusModelDbKeyHash384Col readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -362,7 +362,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDbKeyHash384Col[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key DefSchemaIdx.
@@ -374,7 +374,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDbKeyHash384Col[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key PrevIdx.
@@ -386,7 +386,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDbKeyHash384Col[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key NextIdx.
@@ -398,7 +398,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDbKeyHash384Col[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key ContPrevIdx.
@@ -412,8 +412,8 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDbKeyHash384Col[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key ContNextIdx.
@@ -427,8 +427,8 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDbKeyHash384Col[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived DbKeyHash384Col record instances identified by the duplicate key TableIdx.
@@ -440,7 +440,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDbKeyHash384Col[] readDerivedByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read the specific DbKeyHash384Col record instance identified by the primary key.
@@ -494,7 +494,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific DbKeyHash384Col record instance identified by the unique key UNameIdx.
@@ -511,7 +511,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -526,7 +526,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key DefSchemaIdx.
@@ -540,7 +540,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key PrevIdx.
@@ -554,7 +554,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key NextIdx.
@@ -568,7 +568,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key ContPrevIdx.
@@ -584,8 +584,8 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key ContNextIdx.
@@ -601,8 +601,8 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific DbKeyHash384Col record instances identified by the duplicate key TableIdx.
@@ -616,7 +616,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDbKeyHash384Col[] readRecByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -624,7 +624,7 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelDbKeyHash384Col moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -633,6 +633,6 @@ public interface IBusModelDbKeyHash384ColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelDbKeyHash384Col moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

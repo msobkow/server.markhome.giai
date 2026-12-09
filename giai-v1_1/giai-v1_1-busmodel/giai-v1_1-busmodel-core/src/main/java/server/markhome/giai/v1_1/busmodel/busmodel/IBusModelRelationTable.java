@@ -126,7 +126,7 @@ public interface IBusModelRelationTable
 	 *	@param	Name	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -146,7 +146,7 @@ public interface IBusModelRelationTable
 	 *	@param	TableId	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByRelTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the Relation instances identified by the key RelTableIdx.
@@ -186,7 +186,7 @@ public interface IBusModelRelationTable
 	 *	@param	CodeVis	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByRelTableCodeVisX( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -206,7 +206,7 @@ public interface IBusModelRelationTable
 	 *	@param	DefSchemaId	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Relation instances identified by the key DefSchemaIdx.
@@ -225,7 +225,7 @@ public interface IBusModelRelationTable
 	 *	@param	FromIndexId	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByFromKeyIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argFromIndexId );
+		ICFKeyHash384 argFromIndexId );
 
 	/**
 	 *	Delete the Relation instances identified by the key FromKeyIdx.
@@ -244,7 +244,7 @@ public interface IBusModelRelationTable
 	 *	@param	ToTableId	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByToTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argToTableId );
+		ICFKeyHash384 argToTableId );
 
 	/**
 	 *	Delete the Relation instances identified by the key ToTblIdx.
@@ -263,7 +263,7 @@ public interface IBusModelRelationTable
 	 *	@param	ToIndexId	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByToKeyIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argToIndexId );
+		ICFKeyHash384 argToIndexId );
 
 	/**
 	 *	Delete the Relation instances identified by the key ToKeyIdx.
@@ -282,7 +282,7 @@ public interface IBusModelRelationTable
 	 *	@param	NarrowedId	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByNarrowedIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNarrowedId );
+		ICFKeyHash384 argNarrowedId );
 
 	/**
 	 *	Delete the Relation instances identified by the key NarrowedIdx.
@@ -310,7 +310,7 @@ public interface IBusModelRelationTable
 	 *	@param	TenantId	The Relation key attribute of the instance generating the id.
 	 */
 	void deleteRelationByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the Relation instances identified by the key TenantIdx.
@@ -369,7 +369,7 @@ public interface IBusModelRelationTable
 	 *		no such existing key value.
 	 */
 	IBusModelRelation readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key TenantIdx.
@@ -381,7 +381,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived Relation record instance identified by the unique key UNameIdx.
@@ -396,7 +396,7 @@ public interface IBusModelRelationTable
 	 *		no such existing key value.
 	 */
 	IBusModelRelation readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -409,7 +409,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByRelTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key RelCodeVisIdx.
@@ -435,7 +435,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByRelTableCodeVisX( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -448,7 +448,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key FromKeyIdx.
@@ -460,7 +460,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByFromKeyIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 FromIndexId );
+		ICFKeyHash384 FromIndexId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key ToTblIdx.
@@ -472,7 +472,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByToTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ToTableId );
+		ICFKeyHash384 ToTableId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key ToKeyIdx.
@@ -484,7 +484,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByToKeyIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ToIndexId );
+		ICFKeyHash384 ToIndexId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key NarrowedIdx.
@@ -496,7 +496,7 @@ public interface IBusModelRelationTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelRelation[] readDerivedByNarrowedIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NarrowedId );
+		ICFKeyHash384 NarrowedId );
 
 	/**
 	 *	Read the specific Relation record instance identified by the primary key.
@@ -550,7 +550,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key TenantIdx.
@@ -564,7 +564,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific Relation record instance identified by the unique key UNameIdx.
@@ -581,7 +581,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -596,7 +596,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByRelTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key RelCodeVisIdx.
@@ -626,7 +626,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByRelTableCodeVisX( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -641,7 +641,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key FromKeyIdx.
@@ -655,7 +655,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByFromKeyIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 FromIndexId );
+		ICFKeyHash384 FromIndexId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key ToTblIdx.
@@ -669,7 +669,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByToTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ToTableId );
+		ICFKeyHash384 ToTableId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key ToKeyIdx.
@@ -683,7 +683,7 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByToKeyIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ToIndexId );
+		ICFKeyHash384 ToIndexId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key NarrowedIdx.
@@ -697,5 +697,5 @@ public interface IBusModelRelationTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelRelation[] readRecByNarrowedIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NarrowedId );
+		ICFKeyHash384 NarrowedId );
 }

@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -107,11 +109,11 @@ public interface IBusModelProtChainH
 	public CFDbKeyHash256 getAuditSessionId();
 	public void setAuditSessionId(CFDbKeyHash256 auditSessionId);
 
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 requiredId );
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 requiredId );
 
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -122,14 +124,14 @@ public interface IBusModelProtChainH
 	public void setOptionalShortDescription( String value );
 	public String getOptionalDescription();
 	public void setOptionalDescription( String value );
-	public ICFKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( ICFKeyHash384 value );
 	public String getOptionalSuffix();
 	public void setOptionalSuffix( String value );
-	public ICFKeyHash256 getRequiredPrevRelationId();
-	public void setRequiredPrevRelationId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredNextRelationId();
-	public void setRequiredNextRelationId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredPrevRelationId();
+	public void setRequiredPrevRelationId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredNextRelationId();
+	public void setRequiredNextRelationId( ICFKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

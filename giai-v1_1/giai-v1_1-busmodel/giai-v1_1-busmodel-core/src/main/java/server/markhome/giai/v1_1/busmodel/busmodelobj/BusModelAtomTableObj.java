@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -735,21 +737,21 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public IBusModelAtomObj readAtomByIdIdx( ICFKeyHash256 Id )
+	public IBusModelAtomObj readAtomByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readAtomByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelAtomObj readAtomByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelAtomObj readAtomByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelAtomObj obj = readAtom( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelAtomObj readAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelAtomObj readAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readAtomByUNameIdx( ScopeId,
@@ -758,7 +760,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public IBusModelAtomObj readAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelAtomObj readAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -787,14 +789,14 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelAtomObj> readAtomByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readAtomByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelAtomObj> readAtomByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readAtomByScopeIdx";
@@ -880,14 +882,14 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelAtomObj> readAtomByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readAtomByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelAtomObj> readAtomByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readAtomByDefSchemaIdx";
@@ -973,14 +975,14 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelAtomObj> readAtomByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readAtomByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelAtomObj> readAtomByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readAtomByPrevIdx";
@@ -1066,14 +1068,14 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelAtomObj> readAtomByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readAtomByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelAtomObj> readAtomByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readAtomByNextIdx";
@@ -1159,8 +1161,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelAtomObj> readAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readAtomByContPrevIdx( ScopeId,
 			PrevId,
@@ -1168,8 +1170,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelAtomObj> readAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readAtomByContPrevIdx";
@@ -1257,8 +1259,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelAtomObj> readAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readAtomByContNextIdx( ScopeId,
 			NextId,
@@ -1266,8 +1268,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelAtomObj> readAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readAtomByContNextIdx";
@@ -1355,7 +1357,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public IBusModelAtomObj readCachedAtomByIdIdx( ICFKeyHash256 Id )
+	public IBusModelAtomObj readCachedAtomByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelAtomObj obj = null;
 		obj = readCachedAtom( Id );
@@ -1363,7 +1365,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public IBusModelAtomObj readCachedAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelAtomObj readCachedAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelAtomObj obj = null;
@@ -1401,7 +1403,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readCachedAtomByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelAtomObj> readCachedAtomByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedAtomByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1478,7 +1480,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readCachedAtomByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelAtomObj> readCachedAtomByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedAtomByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1555,7 +1557,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readCachedAtomByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelAtomObj> readCachedAtomByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedAtomByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1632,7 +1634,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readCachedAtomByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelAtomObj> readCachedAtomByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedAtomByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1709,8 +1711,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readCachedAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelAtomObj> readCachedAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedAtomByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1788,8 +1790,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public List<IBusModelAtomObj> readCachedAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelAtomObj> readCachedAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedAtomByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -1867,7 +1869,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeAtomByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelAtomObj obj = readCachedAtomByIdIdx( Id );
 		if( obj != null ) {
@@ -1876,7 +1878,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelAtomObj obj = readCachedAtomByUNameIdx( ScopeId,
@@ -1887,7 +1889,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeAtomByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeAtomByScopeIdx";
 		IBusModelAtomObj obj;
@@ -1904,7 +1906,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeAtomByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeAtomByDefSchemaIdx";
 		IBusModelAtomObj obj;
@@ -1921,7 +1923,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeAtomByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeAtomByPrevIdx";
 		IBusModelAtomObj obj;
@@ -1938,7 +1940,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeAtomByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeAtomByNextIdx";
 		IBusModelAtomObj obj;
@@ -1955,8 +1957,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeAtomByContPrevIdx";
 		IBusModelAtomObj obj;
@@ -1974,8 +1976,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deepDisposeAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeAtomByContNextIdx";
 		IBusModelAtomObj obj;
@@ -2021,7 +2023,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByIdIdx( ICFKeyHash256 Id )
+	public void deleteAtomByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelAtomObj obj = readAtom(Id);
 		if( obj != null ) {
@@ -2051,7 +2053,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteAtomByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2079,7 +2081,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteAtomByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2113,7 +2115,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteAtomByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2147,7 +2149,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteAtomByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2181,7 +2183,7 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByNextIdx( ICFKeyHash256 NextId )
+	public void deleteAtomByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2215,8 +2217,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteAtomByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2254,8 +2256,8 @@ public class BusModelAtomTableObj
 	}
 
 	@Override
-	public void deleteAtomByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteAtomByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );

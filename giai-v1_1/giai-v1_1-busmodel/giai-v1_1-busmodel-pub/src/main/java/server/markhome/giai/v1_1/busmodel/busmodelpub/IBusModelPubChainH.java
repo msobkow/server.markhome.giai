@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -102,11 +103,11 @@ public interface IBusModelPubChainH
 	public CFDbKeyHash256 getAuditSessionId();
 	public void setAuditSessionId(CFDbKeyHash256 auditSessionId);
 
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 requiredId );
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 requiredId );
 
-	public CFDbKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -117,14 +118,14 @@ public interface IBusModelPubChainH
 	public void setOptionalShortDescription( String value );
 	public String getOptionalDescription();
 	public void setOptionalDescription( String value );
-	public CFDbKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( CFDbKeyHash384 value );
 	public String getOptionalSuffix();
 	public void setOptionalSuffix( String value );
-	public CFDbKeyHash256 getRequiredPrevRelationId();
-	public void setRequiredPrevRelationId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getRequiredNextRelationId();
-	public void setRequiredNextRelationId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredPrevRelationId();
+	public void setRequiredPrevRelationId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getRequiredNextRelationId();
+	public void setRequiredNextRelationId( CFDbKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -151,7 +154,7 @@ public class BusModelRamClearTopDepTable
 				Buff.setOptionalLookupPrev(tail.getRequiredId());
 			}
 			else {
-				Buff.setOptionalLookupPrev((ICFKeyHash256)null);
+				Buff.setOptionalLookupPrev((ICFKeyHash384)null);
 			}
 		}
 		$implCommaIJavaOptAtomType$ pkey;
@@ -336,7 +339,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByTenantIdx";
 		IBusModelScope buffList[] = schema.getTableScope().readDerivedByTenantIdx( Authorization,
@@ -359,7 +362,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readDerivedByClearDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId )
+		ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "BusModelRamClearDep.readDerivedByClearDepIdx";
 		IBusModelClearDep buffList[] = schema.getTableClearDep().readDerivedByClearDepIdx( Authorization,
@@ -382,7 +385,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamClearDep.readDerivedByDefSchemaIdx";
 		IBusModelClearDep buffList[] = schema.getTableClearDep().readDerivedByDefSchemaIdx( Authorization,
@@ -405,7 +408,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readDerivedByClrTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId )
+		ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readDerivedByClrTopDepTblIdx";
 		BusModelBuffClearTopDepByClrTopDepTblIdxKey key = (BusModelBuffClearTopDepByClrTopDepTblIdxKey)schema.getBusModelBuffFactory().getFactoryClearTopDep().newByClrTopDepTblIdxKey();
@@ -433,7 +436,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readDerivedByUNameIdx";
@@ -453,7 +456,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readDerivedByPrevIdx";
 		BusModelBuffClearTopDepByPrevIdxKey key = (BusModelBuffClearTopDepByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryClearTopDep().newByPrevIdxKey();
@@ -481,7 +484,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readDerivedByNextIdx";
 		BusModelBuffClearTopDepByNextIdxKey key = (BusModelBuffClearTopDepByNextIdxKey)schema.getBusModelBuffFactory().getFactoryClearTopDep().newByNextIdxKey();
@@ -509,7 +512,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByIdIdx() ";
 		IBusModelClearTopDep buff;
@@ -564,7 +567,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByIdIdx() ";
 		IBusModelClearTopDep buff = readDerivedByIdIdx( Authorization,
@@ -579,7 +582,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByTenantIdx() ";
 		IBusModelClearTopDep buff;
@@ -597,7 +600,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readRecByClearDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId )
+		ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "BusModelRamClearDep.readRecByClearDepIdx() ";
 		IBusModelClearTopDep buff;
@@ -615,7 +618,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamClearDep.readRecByDefSchemaIdx() ";
 		IBusModelClearTopDep buff;
@@ -633,7 +636,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readRecByClrTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId )
+		ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readRecByClrTopDepTblIdx() ";
 		IBusModelClearTopDep buff;
@@ -651,7 +654,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readRecByUNameIdx() ";
@@ -668,7 +671,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readRecByPrevIdx() ";
 		IBusModelClearTopDep buff;
@@ -686,7 +689,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public IBusModelClearTopDep[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamClearTopDep.readRecByNextIdx() ";
 		IBusModelClearTopDep buff;
@@ -709,7 +712,7 @@ public class BusModelRamClearTopDepTable
 	 */
 	@Override
 	public IBusModelClearTopDep moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -802,7 +805,7 @@ public class BusModelRamClearTopDepTable
 			editCur.setOptionalLookupPrev(grandprev.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupPrev((ICFKeyHash256)null);
+			editCur.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editPrev.setOptionalLookupPrev(cur.getRequiredId());
@@ -814,7 +817,7 @@ public class BusModelRamClearTopDepTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editPrev.setOptionalLookupNext((ICFKeyHash256)null);
+			editPrev.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editGrandprev != null ) {
@@ -863,7 +866,7 @@ public class BusModelRamClearTopDepTable
 	 */
 	@Override
 	public IBusModelClearTopDep moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";
@@ -956,7 +959,7 @@ public class BusModelRamClearTopDepTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editNext.setOptionalLookupPrev((ICFKeyHash256)null);
+			editNext.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editCur.setOptionalLookupPrev(next.getRequiredId());
@@ -968,7 +971,7 @@ public class BusModelRamClearTopDepTable
 			editGrandnext.setOptionalLookupPrev(cur.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupNext((ICFKeyHash256)null);
+			editCur.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editPrev != null ) {
@@ -1175,7 +1178,7 @@ public class BusModelRamClearTopDepTable
 				"deleteClearTopDep",
 				pkey );
 		}
-		ICFKeyHash256 varTableId = existing.getRequiredTableId();
+		ICFKeyHash384 varTableId = existing.getRequiredTableId();
 		BusModelBuffTable container = (BusModelBuffTable)(schema.getTableTable().readDerivedByIdIdx( Authorization,
 			varTableId ));
 		if( container == null ) {
@@ -1185,8 +1188,8 @@ public class BusModelRamClearTopDepTable
 				"container" );
 		}
 
-		ICFKeyHash256 prevId = existing.getOptionalPrevId();
-		ICFKeyHash256 nextId = existing.getOptionalNextId();
+		ICFKeyHash384 prevId = existing.getOptionalPrevId();
+		ICFKeyHash384 nextId = existing.getOptionalNextId();
 
 		BusModelBuffClearTopDep prev = null;
 		if( ( prevId != null ) )
@@ -1289,7 +1292,7 @@ public class BusModelRamClearTopDepTable
 	}
 	@Override
 	public void deleteClearTopDepByClrTopDepTblIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		BusModelBuffClearTopDepByClrTopDepTblIdxKey key = (BusModelBuffClearTopDepByClrTopDepTblIdxKey)schema.getBusModelBuffFactory().getFactoryClearTopDep().newByClrTopDepTblIdxKey();
 		key.setRequiredTableId( argTableId );
@@ -1325,7 +1328,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public void deleteClearTopDepByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		BusModelBuffClearTopDepByUNameIdxKey key = (BusModelBuffClearTopDepByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryClearTopDep().newByUNameIdxKey();
@@ -1364,7 +1367,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public void deleteClearTopDepByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffClearTopDepByPrevIdxKey key = (BusModelBuffClearTopDepByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryClearTopDep().newByPrevIdxKey();
 		key.setOptionalPrevId( argPrevId );
@@ -1402,7 +1405,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public void deleteClearTopDepByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffClearTopDepByNextIdxKey key = (BusModelBuffClearTopDepByNextIdxKey)schema.getBusModelBuffFactory().getFactoryClearTopDep().newByNextIdxKey();
 		key.setOptionalNextId( argNextId );
@@ -1440,7 +1443,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public void deleteClearTopDepByClearDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		BusModelBuffClearDepByClearDepIdxKey key = (BusModelBuffClearDepByClearDepIdxKey)schema.getBusModelBuffFactory().getFactoryClearDep().newByClearDepIdxKey();
 		key.setRequiredRelationId( argRelationId );
@@ -1476,7 +1479,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public void deleteClearTopDepByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffClearDepByDefSchemaIdxKey key = (BusModelBuffClearDepByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryClearDep().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -1541,7 +1544,7 @@ public class BusModelRamClearTopDepTable
 
 	@Override
 	public void deleteClearTopDepByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		BusModelBuffScopeByTenantIdxKey key = (BusModelBuffScopeByTenantIdxKey)schema.getBusModelBuffFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( argTenantId );

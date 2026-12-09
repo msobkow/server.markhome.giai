@@ -79,6 +79,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.transaction.annotation.Transactional;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -100,7 +101,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	 *		@return The retrieved entity, usually from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaEnumTag r where r.requiredId = :id")
-	BusModelJpaEnumTag get(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaEnumTag get(@Param("id") ICFKeyHash384 requiredId);
 
 	// BusModelJpaEnumTag specified index readers
 
@@ -112,7 +113,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaEnumTag r where r.requiredContainerEnumDef.requiredId = :enumId")
-	List<BusModelJpaEnumTag> findByEnumIdx(@Param("enumId") ICFKeyHash256 requiredEnumId);
+	List<BusModelJpaEnumTag> findByEnumIdx(@Param("enumId") ICFKeyHash384 requiredEnumId);
 
 	/**
 	 *	BusModelEnumTagByEnumIdxKey entity list reader convenience method for object-cored access.
@@ -133,7 +134,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaEnumTag r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaEnumTag> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaEnumTag> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelEnumTagByDefSchemaIdxKey entity list reader convenience method for object-cored access.
@@ -155,7 +156,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	 *		@return The found entity, typically from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaEnumTag r where r.requiredContainerEnumDef.requiredId = :enumId and r.requiredName = :name")
-	BusModelJpaEnumTag findByEnumNameIdx(@Param("enumId") ICFKeyHash256 requiredEnumId,
+	BusModelJpaEnumTag findByEnumNameIdx(@Param("enumId") ICFKeyHash384 requiredEnumId,
 		@Param("name") String requiredName);
 
 	/**
@@ -177,7 +178,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaEnumTag r where r.optionalLookupPrev.requiredId = :prevId")
-	List<BusModelJpaEnumTag> findByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId);
+	List<BusModelJpaEnumTag> findByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelEnumTagByPrevIdxKey entity list reader convenience method for object-cored access.
@@ -198,7 +199,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	 *		@return List&lt;BusModelJpaEnumTag&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaEnumTag r where r.optionalLookupNext.requiredId = :nextId")
-	List<BusModelJpaEnumTag> findByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId);
+	List<BusModelJpaEnumTag> findByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelEnumTagByNextIdxKey entity list reader convenience method for object-cored access.
@@ -223,7 +224,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaEnumTag r where r.requiredId = :id")
-	BusModelJpaEnumTag lockByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaEnumTag lockByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored lock database instance for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity locks, which may or may not imply an actual database lock during the transaction.
@@ -235,7 +236,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaEnumTag r where r.requiredContainerEnumDef.requiredId = :enumId")
-	List<BusModelJpaEnumTag> lockByEnumIdx(@Param("enumId") ICFKeyHash256 requiredEnumId);
+	List<BusModelJpaEnumTag> lockByEnumIdx(@Param("enumId") ICFKeyHash384 requiredEnumId);
 
 	/**
 	 *	BusModelEnumTagByEnumIdxKey based lock method for object-cored access.
@@ -258,7 +259,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaEnumTag r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaEnumTag> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaEnumTag> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelEnumTagByDefSchemaIdxKey based lock method for object-cored access.
@@ -282,7 +283,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaEnumTag r where r.requiredContainerEnumDef.requiredId = :enumId and r.requiredName = :name")
-	BusModelJpaEnumTag lockByEnumNameIdx(@Param("enumId") ICFKeyHash256 requiredEnumId,
+	BusModelJpaEnumTag lockByEnumNameIdx(@Param("enumId") ICFKeyHash384 requiredEnumId,
 		@Param("name") String requiredName);
 
 	/**
@@ -306,7 +307,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaEnumTag r where r.optionalLookupPrev.requiredId = :prevId")
-	List<BusModelJpaEnumTag> lockByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId);
+	List<BusModelJpaEnumTag> lockByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelEnumTagByPrevIdxKey based lock method for object-cored access.
@@ -329,7 +330,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaEnumTag r where r.optionalLookupNext.requiredId = :nextId")
-	List<BusModelJpaEnumTag> lockByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId);
+	List<BusModelJpaEnumTag> lockByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelEnumTagByNextIdxKey based lock method for object-cored access.
@@ -352,7 +353,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaEnumTag r where r.requiredId = :id")
-	void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored delete entity for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity lock, which may or may not imply an actual database lock during the transaction.
@@ -362,7 +363,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaEnumTag r where r.requiredContainerEnumDef.requiredId = :enumId")
-	void deleteByEnumIdx(@Param("enumId") ICFKeyHash256 requiredEnumId);
+	void deleteByEnumIdx(@Param("enumId") ICFKeyHash384 requiredEnumId);
 
 	/**
 	 *	BusModelEnumTagByEnumIdxKey based lock method for object-cored access.
@@ -381,7 +382,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaEnumTag r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelEnumTagByDefSchemaIdxKey based lock method for object-cored access.
@@ -401,7 +402,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaEnumTag r where r.requiredContainerEnumDef.requiredId = :enumId and r.requiredName = :name")
-	void deleteByEnumNameIdx(@Param("enumId") ICFKeyHash256 requiredEnumId,
+	void deleteByEnumNameIdx(@Param("enumId") ICFKeyHash384 requiredEnumId,
 		@Param("name") String requiredName);
 
 	/**
@@ -421,7 +422,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaEnumTag r where r.optionalLookupPrev.requiredId = :prevId")
-	void deleteByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId);
+	void deleteByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelEnumTagByPrevIdxKey based lock method for object-cored access.
@@ -440,7 +441,7 @@ public interface BusModelJpaEnumTagRepository extends JpaRepository<BusModelJpaE
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaEnumTag r where r.optionalLookupNext.requiredId = :nextId")
-	void deleteByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId);
+	void deleteByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelEnumTagByNextIdxKey based lock method for object-cored access.

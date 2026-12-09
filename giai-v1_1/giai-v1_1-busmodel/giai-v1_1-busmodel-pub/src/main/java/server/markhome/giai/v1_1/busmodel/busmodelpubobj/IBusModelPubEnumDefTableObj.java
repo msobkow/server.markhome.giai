@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubEnumDefTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	The EnumDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubEnumDefObj readEnumDef( ICFKeyHash256 pkey );
+	IBusModelPubEnumDefObj readEnumDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a EnumDef-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	The EnumDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubEnumDefObj readEnumDef( ICFKeyHash256 pkey,
+	IBusModelPubEnumDefObj readEnumDef( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubEnumDefObj readCachedEnumDef( ICFKeyHash256 pkey );
+	IBusModelPubEnumDefObj readCachedEnumDef( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeEnumDef( IBusModelPubEnumDefObj obj );
 
-	void deepDisposeEnumDef( ICFKeyHash256 pkey );
+	void deepDisposeEnumDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubEnumDefObj lockEnumDef( ICFKeyHash256 pkey );
+	IBusModelPubEnumDefObj lockEnumDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the EnumDef-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubEnumDefObj readEnumDefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubEnumDefObj readEnumDefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubEnumDefObj readEnumDefByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubEnumDefObj readEnumDefByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubEnumDefObj readEnumDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubEnumDefObj readEnumDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubEnumDefObj readEnumDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubEnumDefObj readEnumDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubEnumDefObj> readEnumDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubEnumDefObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubEnumDefObj> readEnumDefByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubEnumDefObj> readEnumDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubEnumDefObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubEnumDefObj> readEnumDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubEnumDefObj> readEnumDefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubEnumDefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubEnumDefObj> readEnumDefByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubEnumDefObj> readEnumDefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubEnumDefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubEnumDefObj> readEnumDefByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubEnumDefObj> readEnumDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubEnumDefObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubEnumDefObj> readEnumDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubEnumDefObj> readEnumDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubEnumDefObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,47 +360,47 @@ public interface IBusModelPubEnumDefTableObj
 	 *	@return	List of BusModelPubEnumDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubEnumDefObj> readEnumDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubEnumDefObj> readEnumDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelPubEnumDefObj readCachedEnumDefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubEnumDefObj readCachedEnumDefByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubEnumDefObj readCachedEnumDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubEnumDefObj readCachedEnumDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubEnumDefObj> readCachedEnumDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubEnumDefObj> readCachedEnumDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubEnumDefObj> readCachedEnumDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubEnumDefObj> readCachedEnumDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubEnumDefObj> readCachedEnumDefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubEnumDefObj> readCachedEnumDefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubEnumDefObj> readCachedEnumDefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubEnumDefObj> readCachedEnumDefByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubEnumDefObj> readCachedEnumDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubEnumDefObj> readCachedEnumDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubEnumDefObj> readCachedEnumDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubEnumDefObj> readCachedEnumDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeEnumDefByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeEnumDefByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeEnumDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeEnumDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeEnumDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeEnumDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeEnumDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeEnumDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeEnumDefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeEnumDefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeEnumDefByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeEnumDefByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeEnumDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeEnumDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeEnumDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeEnumDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -415,7 +417,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *
 	 *	@param	Id	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByIdIdx( CFDbKeyHash256 Id );
+	void deleteEnumDefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -424,7 +426,7 @@ public interface IBusModelPubEnumDefTableObj
 	 *
 	 *	@param	Name	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteEnumDefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -432,28 +434,28 @@ public interface IBusModelPubEnumDefTableObj
 	 *
 	 *	@param	ScopeId	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteEnumDefByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteEnumDefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteEnumDefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByNextIdx( CFDbKeyHash256 NextId );
+	void deleteEnumDefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -462,8 +464,8 @@ public interface IBusModelPubEnumDefTableObj
 	 *
 	 *	@param	PrevId	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteEnumDefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -472,8 +474,8 @@ public interface IBusModelPubEnumDefTableObj
 	 *
 	 *	@param	NextId	The EnumDef key attribute of the instance generating the id.
 	 */
-	void deleteEnumDefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteEnumDefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelPubEnumDefObj instance up in the chain.  The instance is always refreshed.

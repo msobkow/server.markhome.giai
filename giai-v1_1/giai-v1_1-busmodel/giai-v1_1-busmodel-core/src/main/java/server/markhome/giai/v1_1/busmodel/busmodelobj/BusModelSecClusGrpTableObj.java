@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecClusGrpTableObj
@@ -606,28 +608,28 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public ISecureSecClusGrpObj readSecClusGrpByIdIdx( ICFKeyHash256 SecClusGrpId )
+	public ISecureSecClusGrpObj readSecClusGrpByIdIdx( ICFKeyHash384 SecClusGrpId )
 	{
 		return( readSecClusGrpByIdIdx( SecClusGrpId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecClusGrpObj readSecClusGrpByIdIdx( ICFKeyHash256 SecClusGrpId, boolean forceRead )
+	public ISecureSecClusGrpObj readSecClusGrpByIdIdx( ICFKeyHash384 SecClusGrpId, boolean forceRead )
 	{
 		ISecureSecClusGrpObj obj = readSecClusGrp( SecClusGrpId, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<ISecureSecClusGrpObj> readSecClusGrpByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSecClusGrpObj> readSecClusGrpByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		return( readSecClusGrpByClusterIdx( ClusterId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecClusGrpObj> readSecClusGrpByClusterIdx( ICFKeyHash256 ClusterId,
+	public List<ISecureSecClusGrpObj> readSecClusGrpByClusterIdx( ICFKeyHash384 ClusterId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecClusGrpByClusterIdx";
@@ -806,7 +808,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public ISecureSecClusGrpObj readSecClusGrpByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusGrpObj readSecClusGrpByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		return( readSecClusGrpByUNameIdx( ClusterId,
@@ -815,7 +817,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public ISecureSecClusGrpObj readSecClusGrpByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusGrpObj readSecClusGrpByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -844,7 +846,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public ISecureSecClusGrpObj readCachedSecClusGrpByIdIdx( ICFKeyHash256 SecClusGrpId )
+	public ISecureSecClusGrpObj readCachedSecClusGrpByIdIdx( ICFKeyHash384 SecClusGrpId )
 	{
 		ISecureSecClusGrpObj obj = null;
 		obj = readCachedSecClusGrp( SecClusGrpId );
@@ -852,7 +854,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public List<ISecureSecClusGrpObj> readCachedSecClusGrpByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSecClusGrpObj> readCachedSecClusGrpByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "readCachedSecClusGrpByClusterIdx";
 		ISecureSecClusGrpByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusGrp().newByClusterIdxKey();
@@ -1006,7 +1008,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public ISecureSecClusGrpObj readCachedSecClusGrpByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusGrpObj readCachedSecClusGrpByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		ISecureSecClusGrpObj obj = null;
@@ -1044,7 +1046,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusGrpByIdIdx( ICFKeyHash256 SecClusGrpId )
+	public void deepDisposeSecClusGrpByIdIdx( ICFKeyHash384 SecClusGrpId )
 	{
 		ISecureSecClusGrpObj obj = readCachedSecClusGrpByIdIdx( SecClusGrpId );
 		if( obj != null ) {
@@ -1053,7 +1055,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusGrpByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deepDisposeSecClusGrpByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "deepDisposeSecClusGrpByClusterIdx";
 		ISecureSecClusGrpObj obj;
@@ -1087,7 +1089,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusGrpByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deepDisposeSecClusGrpByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		ISecureSecClusGrpObj obj = readCachedSecClusGrpByUNameIdx( ClusterId,
@@ -1116,7 +1118,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public void deleteSecClusGrpByIdIdx( ICFKeyHash256 SecClusGrpId )
+	public void deleteSecClusGrpByIdIdx( ICFKeyHash384 SecClusGrpId )
 	{
 		ISecureSecClusGrpObj obj = readSecClusGrp(SecClusGrpId);
 		if( obj != null ) {
@@ -1146,7 +1148,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public void deleteSecClusGrpByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deleteSecClusGrpByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		ISecureSecClusGrpByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusGrp().newByClusterIdxKey();
 		key.setRequiredClusterId( ClusterId );
@@ -1214,7 +1216,7 @@ public class BusModelSecClusGrpTableObj
 	}
 
 	@Override
-	public void deleteSecClusGrpByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deleteSecClusGrpByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {

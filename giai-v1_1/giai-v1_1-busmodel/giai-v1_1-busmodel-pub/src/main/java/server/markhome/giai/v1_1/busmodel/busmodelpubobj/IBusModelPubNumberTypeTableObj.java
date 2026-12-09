@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubNumberTypeTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	The NumberType-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubNumberTypeObj readNumberType( ICFKeyHash256 pkey );
+	IBusModelPubNumberTypeObj readNumberType( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a NumberType-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	The NumberType-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubNumberTypeObj readNumberType( ICFKeyHash256 pkey,
+	IBusModelPubNumberTypeObj readNumberType( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubNumberTypeObj readCachedNumberType( ICFKeyHash256 pkey );
+	IBusModelPubNumberTypeObj readCachedNumberType( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeNumberType( IBusModelPubNumberTypeObj obj );
 
-	void deepDisposeNumberType( ICFKeyHash256 pkey );
+	void deepDisposeNumberType( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubNumberTypeObj lockNumberType( ICFKeyHash256 pkey );
+	IBusModelPubNumberTypeObj lockNumberType( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the NumberType-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNumberTypeObj readNumberTypeByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubNumberTypeObj readNumberTypeByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNumberTypeObj readNumberTypeByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubNumberTypeObj readNumberTypeByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNumberTypeObj readNumberTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubNumberTypeObj readNumberTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNumberTypeObj readNumberTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubNumberTypeObj readNumberTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubNumberTypeObj> readNumberTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubNumberTypeObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubNumberTypeObj> readNumberTypeByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubNumberTypeObj> readNumberTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubNumberTypeObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubNumberTypeObj> readNumberTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubNumberTypeObj> readNumberTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubNumberTypeObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubNumberTypeObj> readNumberTypeByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubNumberTypeObj> readNumberTypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubNumberTypeObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubNumberTypeObj> readNumberTypeByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubNumberTypeObj> readNumberTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubNumberTypeObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubNumberTypeObj> readNumberTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubNumberTypeObj> readNumberTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubNumberTypeObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,8 +360,8 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubNumberTypeObj> readNumberTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -370,7 +372,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubNumberTypeObj> readNumberTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelPubNumberTypeObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -380,50 +382,50 @@ public interface IBusModelPubNumberTypeTableObj
 	 *	@return	List of BusModelPubNumberTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNumberTypeObj> readNumberTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId,
+	List<IBusModelPubNumberTypeObj> readNumberTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelPubNumberTypeObj readCachedNumberTypeByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubNumberTypeObj readCachedNumberTypeByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubNumberTypeObj readCachedNumberTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubNumberTypeObj readCachedNumberTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubNumberTypeObj> readCachedNumberTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<IBusModelPubNumberTypeObj> readCachedNumberTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubNumberTypeObj> readCachedNumberTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
-	void deepDisposeNumberTypeByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeNumberTypeByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeNumberTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeNumberTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeNumberTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeNumberTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeNumberTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeNumberTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeNumberTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeNumberTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeNumberTypeByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeNumberTypeByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeNumberTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeNumberTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeNumberTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeNumberTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeNumberTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deepDisposeNumberTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -440,7 +442,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *
 	 *	@param	Id	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByIdIdx( CFDbKeyHash256 Id );
+	void deleteNumberTypeByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -449,7 +451,7 @@ public interface IBusModelPubNumberTypeTableObj
 	 *
 	 *	@param	Name	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteNumberTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -457,28 +459,28 @@ public interface IBusModelPubNumberTypeTableObj
 	 *
 	 *	@param	ScopeId	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteNumberTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteNumberTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteNumberTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByNextIdx( CFDbKeyHash256 NextId );
+	void deleteNumberTypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -487,8 +489,8 @@ public interface IBusModelPubNumberTypeTableObj
 	 *
 	 *	@param	PrevId	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteNumberTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -497,15 +499,15 @@ public interface IBusModelPubNumberTypeTableObj
 	 *
 	 *	@param	NextId	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteNumberTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The NumberType key attribute of the instance generating the id.
 	 */
-	void deleteNumberTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deleteNumberTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the BusModelPubNumberTypeObj instance up in the chain.  The instance is always refreshed.

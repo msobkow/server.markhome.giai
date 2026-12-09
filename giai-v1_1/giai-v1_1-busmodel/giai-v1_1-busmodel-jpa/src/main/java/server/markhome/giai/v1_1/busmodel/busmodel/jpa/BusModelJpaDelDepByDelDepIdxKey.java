@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaDelDepByDelDepIdxKey
 	implements IBusModelDelDepByDelDepIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredRelationId;
+	protected ICFKeyHash384 requiredRelationId;
 	public BusModelJpaDelDepByDelDepIdxKey() {
-		requiredRelationId = CFDbKeyHash256.fromHex( IBusModelPubDelDep.RELATIONID_INIT_VALUE.toString() );
+		requiredRelationId = CFDbKeyHash384.fromHex( IBusModelPubDelDep.RELATIONID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredRelationId() {
+	public ICFKeyHash384 getRequiredRelationId() {
 		return(requiredRelationId);
 	}
 
-	public void setRequiredRelationId( ICFKeyHash256 value ) {
+	public void setRequiredRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredRelationId",

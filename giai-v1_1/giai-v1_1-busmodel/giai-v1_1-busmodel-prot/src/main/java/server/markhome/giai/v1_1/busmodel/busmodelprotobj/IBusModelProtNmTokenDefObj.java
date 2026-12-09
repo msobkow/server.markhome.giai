@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtNmTokenDefObj
@@ -107,11 +109,11 @@ public interface IBusModelProtNmTokenDefObj
 	IBusModelProtNmTokenDef getNmTokenDefRec();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
 	 *	Get the required int attribute MaxLen.

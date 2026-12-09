@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,17 +91,17 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffTableByQualTableIdxKey
 	implements IBusModelTableByQualTableIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalQualifyingTableId;
+	protected ICFKeyHash384 optionalQualifyingTableId;
 	public BusModelBuffTableByQualTableIdxKey() {
-		optionalQualifyingTableId = CFDbKeyHash256.nullGet();
+		optionalQualifyingTableId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalQualifyingTableId() {
+	public ICFKeyHash384 getOptionalQualifyingTableId() {
 		return(optionalQualifyingTableId);
 	}
 
-	public void setOptionalQualifyingTableId( ICFKeyHash256 value ) {
+	public void setOptionalQualifyingTableId( ICFKeyHash384 value ) {
 		optionalQualifyingTableId = value;
 	}
 

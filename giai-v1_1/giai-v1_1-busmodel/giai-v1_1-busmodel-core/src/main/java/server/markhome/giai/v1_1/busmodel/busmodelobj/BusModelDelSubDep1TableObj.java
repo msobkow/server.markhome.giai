@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -677,28 +679,28 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public IBusModelDelSubDep1Obj readDelSubDep1ByIdIdx( ICFKeyHash256 Id )
+	public IBusModelDelSubDep1Obj readDelSubDep1ByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readDelSubDep1ByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelDelSubDep1Obj readDelSubDep1ByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelDelSubDep1Obj readDelSubDep1ByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelDelSubDep1Obj obj = readDelSubDep1( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readDelSubDep1ByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDelSubDep1ByTenantIdx";
@@ -784,14 +786,14 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readDelSubDep1ByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDelSubDep1ByDefSchemaIdx";
@@ -877,14 +879,14 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelDepIdx( ICFKeyHash256 RelationId )
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelDepIdx( ICFKeyHash384 RelationId )
 	{
 		return( readDelSubDep1ByDelDepIdx( RelationId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelDepIdx( ICFKeyHash256 RelationId,
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelDepIdx( ICFKeyHash384 RelationId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDelSubDep1ByDelDepIdx";
@@ -970,14 +972,14 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelTopDepIdx( ICFKeyHash256 DelTopDepId )
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelTopDepIdx( ICFKeyHash384 DelTopDepId )
 	{
 		return( readDelSubDep1ByDelTopDepIdx( DelTopDepId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelTopDepIdx( ICFKeyHash256 DelTopDepId,
+	public List<IBusModelDelSubDep1Obj> readDelSubDep1ByDelTopDepIdx( ICFKeyHash384 DelTopDepId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDelSubDep1ByDelTopDepIdx";
@@ -1063,7 +1065,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public IBusModelDelSubDep1Obj readDelSubDep1ByUNameIdx( ICFKeyHash256 DelTopDepId,
+	public IBusModelDelSubDep1Obj readDelSubDep1ByUNameIdx( ICFKeyHash384 DelTopDepId,
 		String Name )
 	{
 		return( readDelSubDep1ByUNameIdx( DelTopDepId,
@@ -1072,7 +1074,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public IBusModelDelSubDep1Obj readDelSubDep1ByUNameIdx( ICFKeyHash256 DelTopDepId,
+	public IBusModelDelSubDep1Obj readDelSubDep1ByUNameIdx( ICFKeyHash384 DelTopDepId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -1101,7 +1103,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public IBusModelDelSubDep1Obj readCachedDelSubDep1ByIdIdx( ICFKeyHash256 Id )
+	public IBusModelDelSubDep1Obj readCachedDelSubDep1ByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelDelSubDep1Obj obj = null;
 		obj = readCachedDelSubDep1( Id );
@@ -1109,7 +1111,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedDelSubDep1ByTenantIdx";
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
@@ -1186,7 +1188,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedDelSubDep1ByDefSchemaIdx";
 		IBusModelDelDepByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDelDep().newByDefSchemaIdxKey();
@@ -1263,7 +1265,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByDelDepIdx( ICFKeyHash256 RelationId )
+	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByDelDepIdx( ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "readCachedDelSubDep1ByDelDepIdx";
 		IBusModelDelDepByDelDepIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDelDep().newByDelDepIdxKey();
@@ -1340,7 +1342,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByDelTopDepIdx( ICFKeyHash256 DelTopDepId )
+	public List<IBusModelDelSubDep1Obj> readCachedDelSubDep1ByDelTopDepIdx( ICFKeyHash384 DelTopDepId )
 	{
 		final String S_ProcName = "readCachedDelSubDep1ByDelTopDepIdx";
 		IBusModelDelSubDep1ByDelTopDepIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDelSubDep1().newByDelTopDepIdxKey();
@@ -1417,7 +1419,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public IBusModelDelSubDep1Obj readCachedDelSubDep1ByUNameIdx( ICFKeyHash256 DelTopDepId,
+	public IBusModelDelSubDep1Obj readCachedDelSubDep1ByUNameIdx( ICFKeyHash384 DelTopDepId,
 		String Name )
 	{
 		IBusModelDelSubDep1Obj obj = null;
@@ -1455,7 +1457,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deepDisposeDelSubDep1ByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeDelSubDep1ByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelDelSubDep1Obj obj = readCachedDelSubDep1ByIdIdx( Id );
 		if( obj != null ) {
@@ -1464,7 +1466,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deepDisposeDelSubDep1ByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeDelSubDep1ByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeDelSubDep1ByTenantIdx";
 		IBusModelDelSubDep1Obj obj;
@@ -1481,7 +1483,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deepDisposeDelSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeDelSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeDelSubDep1ByDefSchemaIdx";
 		IBusModelDelSubDep1Obj obj;
@@ -1498,7 +1500,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deepDisposeDelSubDep1ByDelDepIdx( ICFKeyHash256 RelationId )
+	public void deepDisposeDelSubDep1ByDelDepIdx( ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "deepDisposeDelSubDep1ByDelDepIdx";
 		IBusModelDelSubDep1Obj obj;
@@ -1515,7 +1517,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deepDisposeDelSubDep1ByDelTopDepIdx( ICFKeyHash256 DelTopDepId )
+	public void deepDisposeDelSubDep1ByDelTopDepIdx( ICFKeyHash384 DelTopDepId )
 	{
 		final String S_ProcName = "deepDisposeDelSubDep1ByDelTopDepIdx";
 		IBusModelDelSubDep1Obj obj;
@@ -1532,7 +1534,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deepDisposeDelSubDep1ByUNameIdx( ICFKeyHash256 DelTopDepId,
+	public void deepDisposeDelSubDep1ByUNameIdx( ICFKeyHash384 DelTopDepId,
 		String Name )
 	{
 		IBusModelDelSubDep1Obj obj = readCachedDelSubDep1ByUNameIdx( DelTopDepId,
@@ -1563,7 +1565,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deleteDelSubDep1ByIdIdx( ICFKeyHash256 Id )
+	public void deleteDelSubDep1ByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelDelSubDep1Obj obj = readDelSubDep1(Id);
 		if( obj != null ) {
@@ -1593,7 +1595,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deleteDelSubDep1ByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteDelSubDep1ByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1627,7 +1629,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deleteDelSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteDelSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelDelDepByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDelDep().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -1661,7 +1663,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deleteDelSubDep1ByDelDepIdx( ICFKeyHash256 RelationId )
+	public void deleteDelSubDep1ByDelDepIdx( ICFKeyHash384 RelationId )
 	{
 		IBusModelDelDepByDelDepIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDelDep().newByDelDepIdxKey();
 		key.setRequiredRelationId( RelationId );
@@ -1695,7 +1697,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deleteDelSubDep1ByDelTopDepIdx( ICFKeyHash256 DelTopDepId )
+	public void deleteDelSubDep1ByDelTopDepIdx( ICFKeyHash384 DelTopDepId )
 	{
 		IBusModelDelSubDep1ByDelTopDepIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDelSubDep1().newByDelTopDepIdxKey();
 		key.setRequiredDelTopDepId( DelTopDepId );
@@ -1729,7 +1731,7 @@ public class BusModelDelSubDep1TableObj
 	}
 
 	@Override
-	public void deleteDelSubDep1ByUNameIdx( ICFKeyHash256 DelTopDepId,
+	public void deleteDelSubDep1ByUNameIdx( ICFKeyHash384 DelTopDepId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {

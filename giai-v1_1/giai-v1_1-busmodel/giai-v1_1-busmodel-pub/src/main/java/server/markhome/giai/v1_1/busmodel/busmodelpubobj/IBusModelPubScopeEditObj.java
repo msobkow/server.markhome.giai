@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubScopeEditObj
 	extends IBusModelPubScopeObj
@@ -166,25 +168,25 @@ public interface IBusModelPubScopeEditObj
 	void setRequiredOwnerTenant( ISecurePubTenantObj value );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
-	 *	Set the required CFDbKeyHash256 attribute Id.
+	 *	Set the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@param value The required CFDbKeyHash256 attribute Id value to be applied.
+	 *	@param value The required CFDbKeyHash384 attribute Id value to be applied.
 	 */
-	void setRequiredId(CFDbKeyHash256 value);
+	void setRequiredId(CFDbKeyHash384 value);
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute TenantId.
+	 *	Get the required CFDbKeyHash384 attribute TenantId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute TenantId.
+	 *	@return	The required CFDbKeyHash384 attribute TenantId.
 	 */
-	CFDbKeyHash256 getRequiredTenantId();
+	CFDbKeyHash384 getRequiredTenantId();
 
 	public void copyRecToOrig();
 	public void copyOrigToRec();

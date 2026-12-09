@@ -124,7 +124,7 @@ public interface IBusModelSchemaDefTable
 	 *	@param	CTenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaDefByCTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId );
+		ICFKeyHash384 argCTenantId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key CTenantIdx.
@@ -143,7 +143,7 @@ public interface IBusModelSchemaDefTable
 	 *	@param	MinorVersionId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaDefByMinorVersionIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argMinorVersionId );
+		ICFKeyHash384 argMinorVersionId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key MinorVersionIdx.
@@ -164,7 +164,7 @@ public interface IBusModelSchemaDefTable
 	 *	@param	Name	The SchemaDef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaDefByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argMinorVersionId,
+		ICFKeyHash384 argMinorVersionId,
 		String argName );
 
 	/**
@@ -186,7 +186,7 @@ public interface IBusModelSchemaDefTable
 	 *	@param	AuthorEMail	The SchemaDef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaDefByAuthEMailIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argAuthorEMail );
 
 	/**
@@ -208,7 +208,7 @@ public interface IBusModelSchemaDefTable
 	 *	@param	ProjectURL	The SchemaDef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaDefByProjectURLIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argProjectURL );
 
 	/**
@@ -230,7 +230,7 @@ public interface IBusModelSchemaDefTable
 	 *	@param	PublishURI	The SchemaDef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaDefByPubURIIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argPublishURI );
 
 	/**
@@ -259,7 +259,7 @@ public interface IBusModelSchemaDefTable
 	 *	@param	TenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	void deleteSchemaDefByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key TenantIdx.
@@ -318,7 +318,7 @@ public interface IBusModelSchemaDefTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaDef readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key TenantIdx.
@@ -330,7 +330,7 @@ public interface IBusModelSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaDef[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key CTenantIdx.
@@ -342,7 +342,7 @@ public interface IBusModelSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaDef[] readDerivedByCTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId );
+		ICFKeyHash384 CTenantId );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key MinorVersionIdx.
@@ -354,7 +354,7 @@ public interface IBusModelSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaDef[] readDerivedByMinorVersionIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId );
+		ICFKeyHash384 MinorVersionId );
 
 	/**
 	 *	Read the derived SchemaDef record instance identified by the unique key UNameIdx.
@@ -369,7 +369,7 @@ public interface IBusModelSchemaDefTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaDef readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId,
+		ICFKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -384,7 +384,7 @@ public interface IBusModelSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaDef[] readDerivedByAuthEMailIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -399,7 +399,7 @@ public interface IBusModelSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaDef[] readDerivedByProjectURLIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -415,7 +415,7 @@ public interface IBusModelSchemaDefTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaDef readDerivedByPubURIIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String PublishURI );
 
 	/**
@@ -470,7 +470,7 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key TenantIdx.
@@ -484,7 +484,7 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key CTenantIdx.
@@ -498,7 +498,7 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef[] readRecByCTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId );
+		ICFKeyHash384 CTenantId );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key MinorVersionIdx.
@@ -512,7 +512,7 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef[] readRecByMinorVersionIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId );
+		ICFKeyHash384 MinorVersionId );
 
 	/**
 	 *	Read the specific SchemaDef record instance identified by the unique key UNameIdx.
@@ -529,7 +529,7 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId,
+		ICFKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -546,7 +546,7 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef[] readRecByAuthEMailIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -563,7 +563,7 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef[] readRecByProjectURLIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -581,6 +581,6 @@ public interface IBusModelSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaDef readRecByPubURIIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String PublishURI );
 }

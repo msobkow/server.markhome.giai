@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	SchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaRefBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaId );
+		ICFKeyHash384 argSchemaId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key SchemaIdx.
@@ -183,7 +185,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	Name	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaRefByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaId,
+		ICFKeyHash384 argSchemaId,
 		String argName );
 
 	/**
@@ -212,7 +214,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	RefSchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaRefByRefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRefSchemaId );
+		CFDbKeyHash384 argRefSchemaId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key RefSchemaIdx.
@@ -240,7 +242,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	PrevId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaRefByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key PrevIdx.
@@ -268,7 +270,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	NextId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaRefByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key NextIdx.
@@ -296,7 +298,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteSchemaRefByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the SchemaRef instances identified by the key TenantIdx.
 	 *
@@ -305,7 +307,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	TenantId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaRefByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key TenantIdx.
@@ -348,7 +350,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaRef protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived SchemaRef record instance by protected primary key.
@@ -361,7 +363,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaRef protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all SchemaRef instances.
@@ -383,7 +385,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaRef protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key TenantIdx.
@@ -395,7 +397,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaRef[] protreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key SchemaIdx.
@@ -407,7 +409,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaRef[] protreadDerivedBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaId );
+		ICFKeyHash384 SchemaId );
 
 	/**
 	 *	Read the derived SchemaRef record instance identified by the unique key UNameIdx.
@@ -422,7 +424,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaRef protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaId,
+		ICFKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -435,7 +437,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaRef[] protreadDerivedByRefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RefSchemaId );
+		CFDbKeyHash384 RefSchemaId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key PrevIdx.
@@ -447,7 +449,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaRef[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key NextIdx.
@@ -459,7 +461,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaRef[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific SchemaRef record instance identified by the primary key.
@@ -474,7 +476,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific SchemaRef record instance identified by the primary key.
@@ -489,7 +491,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific SchemaRef record instances.
@@ -513,7 +515,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key TenantIdx.
@@ -527,7 +529,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef[] protreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key SchemaIdx.
@@ -541,7 +543,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef[] protreadRecBySchemaIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaId );
+		ICFKeyHash384 SchemaId );
 
 	/**
 	 *	Read the specific SchemaRef record instance identified by the unique key UNameIdx.
@@ -558,7 +560,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaId,
+		ICFKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -573,7 +575,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef[] protreadRecByRefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RefSchemaId );
+		CFDbKeyHash384 RefSchemaId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key PrevIdx.
@@ -587,7 +589,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key NextIdx.
@@ -601,7 +603,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaRef[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -609,7 +611,7 @@ extends IBusModelProtScopeTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtSchemaRef protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -618,6 +620,6 @@ extends IBusModelProtScopeTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtSchemaRef protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

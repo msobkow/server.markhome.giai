@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -317,7 +319,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public void deleteServerMethodByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "deleteServerMethodByUNameIdx";
@@ -361,7 +363,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public void deleteServerMethodByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "deleteServerMethodByMethTableIdx";
 		boolean permissionGranted = canDeleteServerMethod(S_ProcName, Authorization);
@@ -445,7 +447,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public void deleteServerMethodByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis )
 	{
 		final String S_ProcName = "deleteServerMethodByMethTableVisIdx";
@@ -489,7 +491,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public void deleteServerMethodByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteServerMethodByDefSchemaIdx";
 		boolean permissionGranted = canDeleteServerMethod(S_ProcName, Authorization);
@@ -550,7 +552,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public void deleteServerMethodByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "deleteServerMethodByTenantIdx";
 		boolean permissionGranted = canDeleteServerMethod(S_ProcName, Authorization);
@@ -667,7 +669,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -701,7 +703,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readDerivedByTenantIdx";
 		boolean permissionGranted = false;
@@ -734,7 +736,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -770,7 +772,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readDerivedByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "readDerivedByMethTableIdx";
 		boolean permissionGranted = false;
@@ -832,7 +834,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readDerivedByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis )
 	{
 		final String S_ProcName = "readDerivedByMethTableVisIdx";
@@ -864,7 +866,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -966,7 +968,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -992,7 +994,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readRecByTenantIdx";
 		boolean permissionGranted = false;
@@ -1021,7 +1023,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1048,7 +1050,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readRecByMethTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId )
+		ICFKeyHash384 argTableId )
 	{
 		final String S_ProcName = "readRecByMethTableIdx";
 		boolean permissionGranted = false;
@@ -1102,7 +1104,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readRecByMethTableVisIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis )
 	{
 		final String S_ProcName = "readRecByMethTableVisIdx";
@@ -1129,7 +1131,7 @@ public class BusModelJpaServerMethodTable implements IBusModelServerMethodTable
 	 */
 	@Override
 	public IBusModelServerMethod[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;

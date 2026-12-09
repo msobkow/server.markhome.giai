@@ -124,7 +124,7 @@ public interface IBusModelNmTokenColTable
 	 *	@param	TableId	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the NmTokenCol instances identified by the key TableIdx.
@@ -154,7 +154,7 @@ public interface IBusModelNmTokenColTable
 	 *	@param	Name	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -174,7 +174,7 @@ public interface IBusModelNmTokenColTable
 	 *	@param	ScopeId	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the NmTokenCol instances identified by the key ScopeIdx.
@@ -193,7 +193,7 @@ public interface IBusModelNmTokenColTable
 	 *	@param	DefSchemaId	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the NmTokenCol instances identified by the key DefSchemaIdx.
@@ -212,7 +212,7 @@ public interface IBusModelNmTokenColTable
 	 *	@param	PrevId	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the NmTokenCol instances identified by the key PrevIdx.
@@ -231,7 +231,7 @@ public interface IBusModelNmTokenColTable
 	 *	@param	NextId	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the NmTokenCol instances identified by the key NextIdx.
@@ -252,8 +252,8 @@ public interface IBusModelNmTokenColTable
 	 *	@param	PrevId	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the NmTokenCol instances identified by the key ContPrevIdx.
@@ -274,8 +274,8 @@ public interface IBusModelNmTokenColTable
 	 *	@param	NextId	The NmTokenCol key attribute of the instance generating the id.
 	 */
 	void deleteNmTokenColByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the NmTokenCol instances identified by the key ContNextIdx.
@@ -334,7 +334,7 @@ public interface IBusModelNmTokenColTable
 	 *		no such existing key value.
 	 */
 	IBusModelNmTokenCol readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived NmTokenCol record instance identified by the unique key UNameIdx.
@@ -349,7 +349,7 @@ public interface IBusModelNmTokenColTable
 	 *		no such existing key value.
 	 */
 	IBusModelNmTokenCol readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -362,7 +362,7 @@ public interface IBusModelNmTokenColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelNmTokenCol[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived NmTokenCol record instances identified by the duplicate key DefSchemaIdx.
@@ -374,7 +374,7 @@ public interface IBusModelNmTokenColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelNmTokenCol[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived NmTokenCol record instances identified by the duplicate key PrevIdx.
@@ -386,7 +386,7 @@ public interface IBusModelNmTokenColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelNmTokenCol[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived NmTokenCol record instances identified by the duplicate key NextIdx.
@@ -398,7 +398,7 @@ public interface IBusModelNmTokenColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelNmTokenCol[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived NmTokenCol record instances identified by the duplicate key ContPrevIdx.
@@ -412,8 +412,8 @@ public interface IBusModelNmTokenColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelNmTokenCol[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived NmTokenCol record instances identified by the duplicate key ContNextIdx.
@@ -427,8 +427,8 @@ public interface IBusModelNmTokenColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelNmTokenCol[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived NmTokenCol record instances identified by the duplicate key TableIdx.
@@ -440,7 +440,7 @@ public interface IBusModelNmTokenColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelNmTokenCol[] readDerivedByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read the specific NmTokenCol record instance identified by the primary key.
@@ -494,7 +494,7 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific NmTokenCol record instance identified by the unique key UNameIdx.
@@ -511,7 +511,7 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -526,7 +526,7 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific NmTokenCol record instances identified by the duplicate key DefSchemaIdx.
@@ -540,7 +540,7 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific NmTokenCol record instances identified by the duplicate key PrevIdx.
@@ -554,7 +554,7 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific NmTokenCol record instances identified by the duplicate key NextIdx.
@@ -568,7 +568,7 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific NmTokenCol record instances identified by the duplicate key ContPrevIdx.
@@ -584,8 +584,8 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific NmTokenCol record instances identified by the duplicate key ContNextIdx.
@@ -601,8 +601,8 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific NmTokenCol record instances identified by the duplicate key TableIdx.
@@ -616,7 +616,7 @@ public interface IBusModelNmTokenColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelNmTokenCol[] readRecByTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -624,7 +624,7 @@ public interface IBusModelNmTokenColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelNmTokenCol moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -633,6 +633,6 @@ public interface IBusModelNmTokenColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelNmTokenCol moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

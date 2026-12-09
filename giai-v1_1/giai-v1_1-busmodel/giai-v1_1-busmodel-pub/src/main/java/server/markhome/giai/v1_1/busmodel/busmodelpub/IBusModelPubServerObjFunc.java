@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -79,18 +80,18 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
 public interface IBusModelPubServerObjFunc
 	extends IBusModelPubServerMethod
 {
-	public static final String S_RETTABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 RETTABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_RETTABLEID_INIT_VALUE );
+	public static final String S_RETTABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 RETTABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_RETTABLEID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa805;
 	public final static String S_CLASS_CODE = "a805";
 
 	public IBusModelPubTable getOptionalLookupRetTable();
 
 	public void setOptionalLookupRetTable(IBusModelPubTable argObj);
-	public void setOptionalLookupRetTable(ICFKeyHash256 argRetTableId);
+	public void setOptionalLookupRetTable(ICFKeyHash384 argRetTableId);
 
-	public CFDbKeyHash256 getOptionalRetTableId();
-	public void setOptionalRetTableId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalRetTableId();
+	public void setOptionalRetTableId( CFDbKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

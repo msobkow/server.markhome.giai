@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtEnumTagTableObj
@@ -145,7 +147,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	The EnumTag-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtEnumTagObj readEnumTag( CFDbKeyHash256 pkey );
+	IBusModelProtEnumTagObj readEnumTag( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a EnumTag-derived instance by it's primary key.
@@ -155,19 +157,19 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	The EnumTag-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtEnumTagObj readEnumTag( CFDbKeyHash256 pkey,
+	IBusModelProtEnumTagObj readEnumTag( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtEnumTagObj readCachedEnumTag( CFDbKeyHash256 pkey );
+	IBusModelProtEnumTagObj readCachedEnumTag( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeEnumTag( IBusModelProtEnumTagObj obj );
 
-	void deepDisposeEnumTag( CFDbKeyHash256 pkey );
+	void deepDisposeEnumTag( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtEnumTagObj lockEnumTag( CFDbKeyHash256 pkey );
+	IBusModelProtEnumTagObj lockEnumTag( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the EnumTag-derived instances in the database.
@@ -195,7 +197,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	IBusModelProtEnumTagObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtEnumTagObj readEnumTagByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtEnumTagObj readEnumTagByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtEnumTagObj instance for the primary key attributes.
@@ -205,7 +207,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	IBusModelProtEnumTagObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtEnumTagObj readEnumTagByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtEnumTagObj readEnumTagByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -216,7 +218,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate EnumIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash256 EnumId );
+	List<IBusModelProtEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash384 EnumId );
 
 	/**
 	 *	Get the map of List<IBusModelProtEnumTagObj> instances sorted by their primary keys for the duplicate EnumIdx key.
@@ -226,7 +228,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate EnumIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash256 EnumId,
+	List<IBusModelProtEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash384 EnumId,
 		boolean forceRead );
 
 	/**
@@ -237,7 +239,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtEnumTagObj> readEnumTagByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of List<IBusModelProtEnumTagObj> instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -247,7 +249,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtEnumTagObj> readEnumTagByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -260,7 +262,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	IBusModelProtEnumTagObj cached instance for the unique EnumNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtEnumTagObj readEnumTagByEnumNameIdx(ICFKeyHash256 EnumId,
+	IBusModelProtEnumTagObj readEnumTagByEnumNameIdx(ICFKeyHash384 EnumId,
 		String Name );
 
 	/**
@@ -273,7 +275,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	IBusModelProtEnumTagObj refreshed instance for the unique EnumNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtEnumTagObj readEnumTagByEnumNameIdx(ICFKeyHash256 EnumId,
+	IBusModelProtEnumTagObj readEnumTagByEnumNameIdx(ICFKeyHash384 EnumId,
 		String Name,
 		boolean forceRead );
 
@@ -285,7 +287,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtEnumTagObj> readEnumTagByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of List<IBusModelProtEnumTagObj> instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -295,7 +297,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtEnumTagObj> readEnumTagByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -306,7 +308,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtEnumTagObj> readEnumTagByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of List<IBusModelProtEnumTagObj> instances sorted by their primary keys for the duplicate NextIdx key.
@@ -316,34 +318,34 @@ public interface IBusModelProtEnumTagTableObj
 	 *	@return	List of List<IBusModelProtEnumTagObj> cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtEnumTagObj> readEnumTagByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtEnumTagObj> readEnumTagByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelProtEnumTagObj readCachedEnumTagByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtEnumTagObj readCachedEnumTagByIdIdx( ICFKeyHash384 Id );
 
-	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByEnumIdx( ICFKeyHash256 EnumId );
+	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByEnumIdx( ICFKeyHash384 EnumId );
 
-	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	IBusModelProtEnumTagObj readCachedEnumTagByEnumNameIdx( ICFKeyHash256 EnumId,
+	IBusModelProtEnumTagObj readCachedEnumTagByEnumNameIdx( ICFKeyHash384 EnumId,
 		String Name );
 
-	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtEnumTagObj>> readCachedEnumTagByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeEnumTagByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeEnumTagByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeEnumTagByEnumIdx( ICFKeyHash256 EnumId );
+	void deepDisposeEnumTagByEnumIdx( ICFKeyHash384 EnumId );
 
-	void deepDisposeEnumTagByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeEnumTagByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeEnumTagByEnumNameIdx( ICFKeyHash256 EnumId,
+	void deepDisposeEnumTagByEnumNameIdx( ICFKeyHash384 EnumId,
 		String Name );
 
-	void deepDisposeEnumTagByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeEnumTagByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeEnumTagByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeEnumTagByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -360,21 +362,21 @@ public interface IBusModelProtEnumTagTableObj
 	 *
 	 *	@param	Id	The EnumTag key attribute of the instance generating the id.
 	 */
-	void deleteEnumTagByIdIdx( ICFKeyHash256 Id );
+	void deleteEnumTagByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	EnumId	The EnumTag key attribute of the instance generating the id.
 	 */
-	void deleteEnumTagByEnumIdx( ICFKeyHash256 EnumId );
+	void deleteEnumTagByEnumIdx( ICFKeyHash384 EnumId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The EnumTag key attribute of the instance generating the id.
 	 */
-	void deleteEnumTagByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteEnumTagByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -383,7 +385,7 @@ public interface IBusModelProtEnumTagTableObj
 	 *
 	 *	@param	Name	The EnumTag key attribute of the instance generating the id.
 	 */
-	void deleteEnumTagByEnumNameIdx(ICFKeyHash256 EnumId,
+	void deleteEnumTagByEnumNameIdx(ICFKeyHash384 EnumId,
 		String Name );
 
 	/**
@@ -391,14 +393,14 @@ public interface IBusModelProtEnumTagTableObj
 	 *
 	 *	@param	PrevId	The EnumTag key attribute of the instance generating the id.
 	 */
-	void deleteEnumTagByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteEnumTagByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The EnumTag key attribute of the instance generating the id.
 	 */
-	void deleteEnumTagByNextIdx( CFDbKeyHash256 NextId );
+	void deleteEnumTagByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the IBusModelProtEnumTagObj instance up in the chain.  The instance is always refreshed.

@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -337,7 +339,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
+		ICFKeyHash384 argServerMethodId,
 		String argName )
 	{
 		final String S_ProcName = "deleteParamByUNameIdx";
@@ -381,7 +383,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId )
+		ICFKeyHash384 argServerMethodId )
 	{
 		final String S_ProcName = "deleteParamByServerMethodIdx";
 		boolean permissionGranted = canDeleteParam(S_ProcName, Authorization);
@@ -422,7 +424,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteParamByDefSchemaIdx";
 		boolean permissionGranted = canDeleteParam(S_ProcName, Authorization);
@@ -463,7 +465,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTypeId )
+		ICFKeyHash384 argTypeId )
 	{
 		final String S_ProcName = "deleteParamByServerTypeIdx";
 		boolean permissionGranted = canDeleteParam(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteParamByPrevIdx";
 		boolean permissionGranted = canDeleteParam(S_ProcName, Authorization);
@@ -545,7 +547,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteParamByNextIdx";
 		boolean permissionGranted = canDeleteParam(S_ProcName, Authorization);
@@ -588,8 +590,8 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteParamByContPrevIdx";
 		boolean permissionGranted = canDeleteParam(S_ProcName, Authorization);
@@ -634,8 +636,8 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public void deleteParamByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteParamByContNextIdx";
 		boolean permissionGranted = canDeleteParam(S_ProcName, Authorization);
@@ -754,7 +756,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -791,7 +793,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
+		ICFKeyHash384 argServerMethodId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -827,7 +829,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readDerivedByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId )
+		ICFKeyHash384 argServerMethodId )
 	{
 		final String S_ProcName = "readDerivedByServerMethodIdx";
 		boolean permissionGranted = false;
@@ -857,7 +859,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -887,7 +889,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readDerivedByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTypeId )
+		ICFKeyHash384 argTypeId )
 	{
 		final String S_ProcName = "readDerivedByServerTypeIdx";
 		boolean permissionGranted = false;
@@ -917,7 +919,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByPrevIdx";
 		boolean permissionGranted = false;
@@ -947,7 +949,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByNextIdx";
 		boolean permissionGranted = false;
@@ -979,8 +981,8 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByContPrevIdx";
 		boolean permissionGranted = false;
@@ -1013,8 +1015,8 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByContNextIdx";
 		boolean permissionGranted = false;
@@ -1117,7 +1119,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1146,7 +1148,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
+		ICFKeyHash384 argServerMethodId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1173,7 +1175,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readRecByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId )
+		ICFKeyHash384 argServerMethodId )
 	{
 		final String S_ProcName = "readRecByServerMethodIdx";
 		boolean permissionGranted = false;
@@ -1199,7 +1201,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1225,7 +1227,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readRecByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTypeId )
+		ICFKeyHash384 argTypeId )
 	{
 		final String S_ProcName = "readRecByServerTypeIdx";
 		boolean permissionGranted = false;
@@ -1251,7 +1253,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByPrevIdx";
 		boolean permissionGranted = false;
@@ -1277,7 +1279,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByNextIdx";
 		boolean permissionGranted = false;
@@ -1305,8 +1307,8 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByContPrevIdx";
 		boolean permissionGranted = false;
@@ -1334,8 +1336,8 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByContNextIdx";
 		boolean permissionGranted = false;
@@ -1355,7 +1357,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -1374,7 +1376,7 @@ public class BusModelJpaParamTable implements IBusModelParamTable
 	 */
 	@Override
 	public IBusModelParam moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";

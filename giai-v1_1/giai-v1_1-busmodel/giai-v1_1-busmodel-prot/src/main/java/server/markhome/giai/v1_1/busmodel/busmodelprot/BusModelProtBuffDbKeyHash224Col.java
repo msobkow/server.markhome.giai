@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -88,11 +90,11 @@ public class BusModelProtBuffDbKeyHash224Col
 	extends BusModelProtBuffDbKeyHash224Def
 	implements IBusModelDbKeyHash224Col
 {
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 
 	public BusModelProtBuffDbKeyHash224Col() {
 		super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubDbKeyHash224Col.TABLEID_INIT_VALUE.toString() );
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubDbKeyHash224Col.TABLEID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -101,7 +103,7 @@ public class BusModelProtBuffDbKeyHash224Col
 	}
 
 	@Override
-	public IBusModelProtTable getRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public IBusModelProtTable getRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerTable", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -114,7 +116,7 @@ public class BusModelProtBuffDbKeyHash224Col
 	}
 
 	@Override
-	public void setRequiredContainerScope(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerScope(ICFKeyHash384 argTableId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTable-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -137,7 +139,7 @@ public class BusModelProtBuffDbKeyHash224Col
 	}
 $reimplJustProtSchemaProtBuffTableNarrowedPubRelationSetter$
 	@Override
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTable-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -182,11 +184,11 @@ $reimplJustProtSchemaProtBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",

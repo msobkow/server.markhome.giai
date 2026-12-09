@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaRelationColByDefSchemaIdxKey
 	implements IBusModelRelationColByDefSchemaIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	public BusModelJpaRelationColByDefSchemaIdxKey() {
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 

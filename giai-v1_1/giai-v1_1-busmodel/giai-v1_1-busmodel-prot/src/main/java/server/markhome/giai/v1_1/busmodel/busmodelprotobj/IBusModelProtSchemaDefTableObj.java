@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtSchemaDefTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	The SchemaDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDef( CFDbKeyHash256 pkey );
+	IBusModelProtSchemaDefObj readSchemaDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a SchemaDef-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	The SchemaDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDef( CFDbKeyHash256 pkey,
+	IBusModelProtSchemaDefObj readSchemaDef( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtSchemaDefObj readCachedSchemaDef( CFDbKeyHash256 pkey );
+	IBusModelProtSchemaDefObj readCachedSchemaDef( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeSchemaDef( IBusModelProtSchemaDefObj obj );
 
-	void deepDisposeSchemaDef( CFDbKeyHash256 pkey );
+	void deepDisposeSchemaDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtSchemaDefObj lockSchemaDef( CFDbKeyHash256 pkey );
+	IBusModelProtSchemaDefObj lockSchemaDef( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the SchemaDef-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	IBusModelProtScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtScopeObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	IBusModelProtScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of IBusModelProtSchemaDefObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelProtSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of IBusModelProtSchemaDefObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -217,7 +219,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of IBusModelProtSchemaDefObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelProtSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -228,7 +230,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate CTenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId );
+	List<IBusModelProtSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId );
 
 	/**
 	 *	Get the map of List<IBusModelProtSchemaDefObj> instances sorted by their primary keys for the duplicate CTenantIdx key.
@@ -238,7 +240,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate CTenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId,
+	List<IBusModelProtSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId,
 		boolean forceRead );
 
 	/**
@@ -249,7 +251,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate MinorVersionIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId );
+	List<IBusModelProtSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId );
 
 	/**
 	 *	Get the map of List<IBusModelProtSchemaDefObj> instances sorted by their primary keys for the duplicate MinorVersionIdx key.
@@ -259,7 +261,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate MinorVersionIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId,
+	List<IBusModelProtSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId,
 		boolean forceRead );
 
 	/**
@@ -272,7 +274,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	IBusModelProtSchemaDefObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDefByUNameIdx(ICFKeyHash256 MinorVersionId,
+	IBusModelProtSchemaDefObj readSchemaDefByUNameIdx(ICFKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -285,7 +287,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	IBusModelProtSchemaDefObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDefByUNameIdx(ICFKeyHash256 MinorVersionId,
+	IBusModelProtSchemaDefObj readSchemaDefByUNameIdx(ICFKeyHash384 MinorVersionId,
 		String Name,
 		boolean forceRead );
 
@@ -299,7 +301,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate AuthEMailIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	List<IBusModelProtSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -312,7 +314,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate AuthEMailIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	List<IBusModelProtSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail,
 		boolean forceRead );
 
@@ -326,7 +328,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate ProjectURLIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	List<IBusModelProtSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -339,7 +341,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	List of List<IBusModelProtSchemaDefObj> cached instances sorted by their primary keys for the duplicate ProjectURLIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	List<IBusModelProtSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL,
 		boolean forceRead );
 
@@ -353,7 +355,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	IBusModelProtSchemaDefObj cached instance for the unique PubURIIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDefByPubURIIdx(ICFKeyHash256 CTenantId,
+	IBusModelProtSchemaDefObj readSchemaDefByPubURIIdx(ICFKeyHash384 CTenantId,
 		String PublishURI );
 
 	/**
@@ -366,48 +368,48 @@ public interface IBusModelProtSchemaDefTableObj
 	 *	@return	IBusModelProtSchemaDefObj refreshed instance for the unique PubURIIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtSchemaDefObj readSchemaDefByPubURIIdx(ICFKeyHash256 CTenantId,
+	IBusModelProtSchemaDefObj readSchemaDefByPubURIIdx(ICFKeyHash384 CTenantId,
 		String PublishURI,
 		boolean forceRead );
 
-	IBusModelProtScopeObj readCachedSchemaDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtScopeObj readCachedSchemaDefByIdIdx( ICFKeyHash384 Id );
 
-	List<List<IBusModelProtScopeObj>> readCachedSchemaDefByTenantIdx( ICFKeyHash256 TenantId );
+	List<List<IBusModelProtScopeObj>> readCachedSchemaDefByTenantIdx( ICFKeyHash384 TenantId );
 
-	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId );
+	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId );
 
-	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId );
+	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId );
 
-	IBusModelProtSchemaDefObj readCachedSchemaDefByUNameIdx( ICFKeyHash256 MinorVersionId,
+	IBusModelProtSchemaDefObj readCachedSchemaDefByUNameIdx( ICFKeyHash384 MinorVersionId,
 		String Name );
 
-	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
-	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	List<List<IBusModelProtSchemaDefObj>> readCachedSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
-	IBusModelProtSchemaDefObj readCachedSchemaDefByPubURIIdx( ICFKeyHash256 CTenantId,
+	IBusModelProtSchemaDefObj readCachedSchemaDefByPubURIIdx( ICFKeyHash384 CTenantId,
 		String PublishURI );
 
-	void deepDisposeSchemaDefByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeSchemaDefByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeSchemaDefByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeSchemaDefByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId );
+	void deepDisposeSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId );
 
-	void deepDisposeSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId );
+	void deepDisposeSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId );
 
-	void deepDisposeSchemaDefByUNameIdx( ICFKeyHash256 MinorVersionId,
+	void deepDisposeSchemaDefByUNameIdx( ICFKeyHash384 MinorVersionId,
 		String Name );
 
-	void deepDisposeSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	void deepDisposeSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
-	void deepDisposeSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	void deepDisposeSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
-	void deepDisposeSchemaDefByPubURIIdx( ICFKeyHash256 CTenantId,
+	void deepDisposeSchemaDefByPubURIIdx( ICFKeyHash384 CTenantId,
 		String PublishURI );
 
 	/**
@@ -425,28 +427,28 @@ public interface IBusModelProtSchemaDefTableObj
 	 *
 	 *	@param	Id	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByIdIdx( ICFKeyHash256 Id );
+	void deleteSchemaDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteSchemaDefByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	CTenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId );
+	void deleteSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	MinorVersionId	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId );
+	void deleteSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId );
 
 	/**
 	 *	Internal use only.
@@ -455,7 +457,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *
 	 *	@param	Name	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByUNameIdx(ICFKeyHash256 MinorVersionId,
+	void deleteSchemaDefByUNameIdx(ICFKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -465,7 +467,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *
 	 *	@param	AuthorEMail	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	void deleteSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -475,7 +477,7 @@ public interface IBusModelProtSchemaDefTableObj
 	 *
 	 *	@param	ProjectURL	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	void deleteSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -485,6 +487,6 @@ public interface IBusModelProtSchemaDefTableObj
 	 *
 	 *	@param	PublishURI	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByPubURIIdx(ICFKeyHash256 CTenantId,
+	void deleteSchemaDefByPubURIIdx(ICFKeyHash384 CTenantId,
 		String PublishURI );
 }

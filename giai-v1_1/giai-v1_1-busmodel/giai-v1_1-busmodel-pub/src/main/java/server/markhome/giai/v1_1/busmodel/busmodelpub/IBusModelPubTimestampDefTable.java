@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteTimestampDefByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the TimestampDef instances identified by the key UNameIdx.
 	 *
@@ -137,7 +139,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	Name	The TimestampDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTimestampDefByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
+		CFDbKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -157,7 +159,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	ScopeId	The TimestampDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTimestampDefByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId );
+		CFDbKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the TimestampDef instances identified by the key ScopeIdx.
@@ -176,7 +178,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	DefSchemaId	The TimestampDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTimestampDefByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the TimestampDef instances identified by the key DefSchemaIdx.
@@ -195,7 +197,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	PrevId	The TimestampDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTimestampDefByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the TimestampDef instances identified by the key PrevIdx.
@@ -214,7 +216,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	NextId	The TimestampDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTimestampDefByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the TimestampDef instances identified by the key NextIdx.
@@ -235,8 +237,8 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	PrevId	The TimestampDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTimestampDefByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the TimestampDef instances identified by the key ContPrevIdx.
@@ -257,8 +259,8 @@ public interface IBusModelPubTimestampDefTable
 	 *	@param	NextId	The TimestampDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTimestampDefByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the TimestampDef instances identified by the key ContNextIdx.
@@ -282,7 +284,7 @@ public interface IBusModelPubTimestampDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTimestampDef pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived TimestampDef record instance by primary key.
@@ -295,7 +297,7 @@ public interface IBusModelPubTimestampDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTimestampDef publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all TimestampDef instances.
@@ -317,7 +319,7 @@ public interface IBusModelPubTimestampDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTimestampDef pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived TimestampDef record instance identified by the unique key UNameIdx.
@@ -332,7 +334,7 @@ public interface IBusModelPubTimestampDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTimestampDef pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -345,7 +347,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTimestampDef[] pubreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived TimestampDef record instances identified by the duplicate key DefSchemaIdx.
@@ -357,7 +359,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTimestampDef[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived TimestampDef record instances identified by the duplicate key PrevIdx.
@@ -369,7 +371,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTimestampDef[] pubreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived TimestampDef record instances identified by the duplicate key NextIdx.
@@ -381,7 +383,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTimestampDef[] pubreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived TimestampDef record instances identified by the duplicate key ContPrevIdx.
@@ -395,8 +397,8 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTimestampDef[] pubreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived TimestampDef record instances identified by the duplicate key ContNextIdx.
@@ -410,8 +412,8 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTimestampDef[] pubreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific TimestampDef record instance identified by the primary key.
@@ -426,7 +428,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific TimestampDef record instance identified by the primary key.
@@ -441,7 +443,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific TimestampDef record instances.
@@ -465,7 +467,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific TimestampDef record instance identified by the unique key UNameIdx.
@@ -482,7 +484,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -497,7 +499,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef[] pubreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific TimestampDef record instances identified by the duplicate key DefSchemaIdx.
@@ -511,7 +513,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific TimestampDef record instances identified by the duplicate key PrevIdx.
@@ -525,7 +527,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef[] pubreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific TimestampDef record instances identified by the duplicate key NextIdx.
@@ -539,7 +541,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef[] pubreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific TimestampDef record instances identified by the duplicate key ContPrevIdx.
@@ -555,8 +557,8 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef[] pubreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific TimestampDef record instances identified by the duplicate key ContNextIdx.
@@ -572,8 +574,8 @@ public interface IBusModelPubTimestampDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTimestampDef[] pubreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -581,7 +583,7 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubTimestampDef pubmoveRecUp( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id,
+		CFDbKeyHash384 Id,
 		int revision );
 
 	/**
@@ -590,6 +592,6 @@ public interface IBusModelPubTimestampDefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubTimestampDef pubmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

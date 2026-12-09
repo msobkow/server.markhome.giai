@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZDateTypeObj readTZDateTypeByIdIdx( ICFKeyHash256 Id );
+	IBusModelTZDateTypeObj readTZDateTypeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZDateTypeObj readTZDateTypeByIdIdx( ICFKeyHash256 Id,
+	IBusModelTZDateTypeObj readTZDateTypeByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZDateTypeObj readTZDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTZDateTypeObj readTZDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZDateTypeObj readTZDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTZDateTypeObj readTZDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTZDateTypeObj> readTZDateTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelTZDateTypeObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelTZDateTypeObj> readTZDateTypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTZDateTypeObj> readTZDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelTZDateTypeObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelTZDateTypeObj> readTZDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTZDateTypeObj> readTZDateTypeByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTZDateTypeObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelTZDateTypeObj> readTZDateTypeByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTZDateTypeObj> readTZDateTypeByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTZDateTypeObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelTZDateTypeObj> readTZDateTypeByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTZDateTypeObj> readTZDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTZDateTypeObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelTZDateTypeObj> readTZDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTZDateTypeObj> readTZDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTZDateTypeObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,8 +364,8 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelTZDateTypeObj> readTZDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -374,7 +376,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelTZDateTypeObj> readTZDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelTZDateTypeObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -384,50 +386,50 @@ public interface IBusModelTZDateTypeTableObj
 	 *	@return	List of BusModelTZDateTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZDateTypeObj> readTZDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	List<IBusModelTZDateTypeObj> readTZDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelTZDateTypeObj readCachedTZDateTypeByIdIdx( ICFKeyHash256 Id );
+	IBusModelTZDateTypeObj readCachedTZDateTypeByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelTZDateTypeObj readCachedTZDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTZDateTypeObj readCachedTZDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTZDateTypeObj> readCachedTZDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	List<IBusModelTZDateTypeObj> readCachedTZDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelTZDateTypeObj> readCachedTZDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
-	void deepDisposeTZDateTypeByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeTZDateTypeByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeTZDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeTZDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTZDateTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeTZDateTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeTZDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeTZDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeTZDateTypeByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeTZDateTypeByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeTZDateTypeByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeTZDateTypeByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeTZDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeTZDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeTZDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeTZDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeTZDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deepDisposeTZDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -444,7 +446,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *
 	 *	@param	Id	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByIdIdx( ICFKeyHash256 Id );
+	void deleteTZDateTypeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -453,7 +455,7 @@ public interface IBusModelTZDateTypeTableObj
 	 *
 	 *	@param	Name	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteTZDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -461,28 +463,28 @@ public interface IBusModelTZDateTypeTableObj
 	 *
 	 *	@param	ScopeId	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteTZDateTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteTZDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteTZDateTypeByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByNextIdx( ICFKeyHash256 NextId );
+	void deleteTZDateTypeByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -491,8 +493,8 @@ public interface IBusModelTZDateTypeTableObj
 	 *
 	 *	@param	PrevId	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteTZDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -501,15 +503,15 @@ public interface IBusModelTZDateTypeTableObj
 	 *
 	 *	@param	NextId	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteTZDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The TZDateType key attribute of the instance generating the id.
 	 */
-	void deleteTZDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deleteTZDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the BusModelTZDateTypeObj instance up in the chain.  The instance is always refreshed.

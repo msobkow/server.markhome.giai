@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -87,17 +89,17 @@ public interface IBusModelProtChain
 	public static final CFDbKeyHash256 INIT_CREATED_BY = CFDbKeyHash256.fromHex(S_INIT_CREATED_BY);
 	public static final String S_INIT_UPDATED_BY = "0000000000000000000000000000000000000000000000000000000000000000";
 	public static final CFDbKeyHash256 INIT_UPDATED_BY = CFDbKeyHash256.fromHex(S_INIT_UPDATED_BY);
-	public static final String S_ID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 ID_INIT_VALUE = CFDbKeyHash256.fromHex( S_ID_INIT_VALUE );
-	public static final String S_DEFSCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DEFSCHEMAID_INIT_VALUE );
+	public static final String S_ID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 ID_INIT_VALUE = CFDbKeyHash384.fromHex( S_ID_INIT_VALUE );
+	public static final String S_DEFSCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DEFSCHEMAID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
-	public static final String S_TABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TABLEID_INIT_VALUE );
-	public static final String S_PREVRELATIONID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 PREVRELATIONID_INIT_VALUE = CFDbKeyHash256.fromHex( S_PREVRELATIONID_INIT_VALUE );
-	public static final String S_NEXTRELATIONID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 NEXTRELATIONID_INIT_VALUE = CFDbKeyHash256.fromHex( S_NEXTRELATIONID_INIT_VALUE );
+	public static final String S_TABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TABLEID_INIT_VALUE );
+	public static final String S_PREVRELATIONID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 PREVRELATIONID_INIT_VALUE = CFDbKeyHash384.fromHex( S_PREVRELATIONID_INIT_VALUE );
+	public static final String S_NEXTRELATIONID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 NEXTRELATIONID_INIT_VALUE = CFDbKeyHash384.fromHex( S_NEXTRELATIONID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa813;
 	public final static String S_CLASS_CODE = "a813";
 
@@ -119,16 +121,16 @@ public interface IBusModelProtChain
 
 	public void setUpdatedAt( LocalDateTime value );
 
-	public CFDbKeyHash256 getPKey();
-	public void setPKey(CFDbKeyHash256 requiredId);
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 value );
+	public CFDbKeyHash384 getPKey();
+	public void setPKey(CFDbKeyHash384 requiredId);
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 value );
 	public int getRequiredRevision();
 	public void setRequiredRevision( int value );
 
 	public IBusModelProtTable getRequiredContainerTable();
 
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId);
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId);
 
 
 	public void setRequiredContainerTable(IBusModelProtTable argObj);
@@ -137,7 +139,7 @@ public interface IBusModelProtChain
 
 	public IBusModelProtSchemaDef getOptionalLookupDefSchema();
 
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId);
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId);
 
 
 	public void setOptionalLookupDefSchema(IBusModelProtSchemaDef argObj);
@@ -146,7 +148,7 @@ public interface IBusModelProtChain
 
 	public IBusModelProtRelation getRequiredLookupPrevRel();
 
-	public void setRequiredLookupPrevRel(ICFKeyHash256 argPrevRelationId);
+	public void setRequiredLookupPrevRel(ICFKeyHash384 argPrevRelationId);
 
 
 	public void setRequiredLookupPrevRel(IBusModelProtRelation argObj);
@@ -155,15 +157,15 @@ public interface IBusModelProtChain
 
 	public IBusModelProtRelation getRequiredLookupNextRel();
 
-	public void setRequiredLookupNextRel(ICFKeyHash256 argNextRelationId);
+	public void setRequiredLookupNextRel(ICFKeyHash384 argNextRelationId);
 
 
 	public void setRequiredLookupNextRel(IBusModelProtRelation argObj);
 
 	public void setRequiredLookupNextRel(IBusModelPubRelation argObj);
 
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -174,14 +176,14 @@ public interface IBusModelProtChain
 	public void setOptionalShortDescription( String value );
 	public String getOptionalDescription();
 	public void setOptionalDescription( String value );
-	public ICFKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( ICFKeyHash384 value );
 	public String getOptionalSuffix();
 	public void setOptionalSuffix( String value );
-	public ICFKeyHash256 getRequiredPrevRelationId();
-	public void setRequiredPrevRelationId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredNextRelationId();
-	public void setRequiredNextRelationId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredPrevRelationId();
+	public void setRequiredPrevRelationId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredNextRelationId();
+	public void setRequiredNextRelationId( ICFKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

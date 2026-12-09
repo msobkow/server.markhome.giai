@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaRoleDefService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredContainerScopeDef() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -154,7 +155,7 @@ public class BusModelJpaRoleDefService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -255,7 +256,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaRoleDef find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaRoleDef find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11RoleDefRepository.get(requiredId));
 	}
 
@@ -280,7 +281,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaRoleDef findByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaRoleDef findByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11RoleDefRepository.findByUNameIdx(requiredScopeId,
 			requiredName));
@@ -306,7 +307,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return List&lt;BusModelJpaRoleDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaRoleDef> findByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaRoleDef> findByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11RoleDefRepository.findByScopeIdx(requiredScopeId));
 	}
 
@@ -330,7 +331,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return List&lt;BusModelJpaRoleDef&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaRoleDef> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaRoleDef> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11RoleDefRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -356,8 +357,8 @@ public class BusModelJpaRoleDefService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaRoleDef findByUDefIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	public BusModelJpaRoleDef findByUDefIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName) {
 		return( busmodel11RoleDefRepository.findByUDefIdx(requiredScopeId,
 			optionalDefSchemaId,
@@ -386,7 +387,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaRoleDef lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaRoleDef lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11RoleDefRepository.lockByIdIdx(requiredId));
 	}
 
@@ -399,7 +400,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaRoleDef lockByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaRoleDef lockByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11RoleDefRepository.lockByUNameIdx(requiredScopeId,
 			requiredName));
@@ -425,7 +426,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaRoleDef> lockByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaRoleDef> lockByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11RoleDefRepository.lockByScopeIdx(requiredScopeId));
 	}
 
@@ -449,7 +450,7 @@ public class BusModelJpaRoleDefService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaRoleDef> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaRoleDef> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11RoleDefRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -475,8 +476,8 @@ public class BusModelJpaRoleDefService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaRoleDef lockByUDefIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	public BusModelJpaRoleDef lockByUDefIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName) {
 		return( busmodel11RoleDefRepository.lockByUDefIdx(requiredScopeId,
 			optionalDefSchemaId,
@@ -503,7 +504,7 @@ public class BusModelJpaRoleDefService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11RoleDefRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -514,7 +515,7 @@ public class BusModelJpaRoleDefService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		busmodel11RoleDefRepository.deleteByUNameIdx(requiredScopeId,
 			requiredName);
@@ -536,7 +537,7 @@ public class BusModelJpaRoleDefService {
 	 *		@param requiredScopeId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		busmodel11RoleDefRepository.deleteByScopeIdx(requiredScopeId);
 	}
 
@@ -556,7 +557,7 @@ public class BusModelJpaRoleDefService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11RoleDefRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -578,8 +579,8 @@ public class BusModelJpaRoleDefService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUDefIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	public void deleteByUDefIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName) {
 		busmodel11RoleDefRepository.deleteByUDefIdx(requiredScopeId,
 			optionalDefSchemaId,

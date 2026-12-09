@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -94,8 +95,8 @@ public interface IBusModelPubTweakHPKey
 	public CFDbKeyHash256 getAuditSessionId();
 	public void setAuditSessionId( CFDbKeyHash256 value );
 
-	public CFDbKeyHash256 getRequiredId();
-	public void setRequiredId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredId();
+	public void setRequiredId( CFDbKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

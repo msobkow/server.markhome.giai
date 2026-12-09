@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -335,7 +337,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public void deleteEnumTagByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId )
+		ICFKeyHash384 argEnumId )
 	{
 		final String S_ProcName = "deleteEnumTagByEnumIdx";
 		boolean permissionGranted = canDeleteEnumTag(S_ProcName, Authorization);
@@ -376,7 +378,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public void deleteEnumTagByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteEnumTagByDefSchemaIdx";
 		boolean permissionGranted = canDeleteEnumTag(S_ProcName, Authorization);
@@ -419,7 +421,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public void deleteEnumTagByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId,
+		ICFKeyHash384 argEnumId,
 		String argName )
 	{
 		final String S_ProcName = "deleteEnumTagByEnumNameIdx";
@@ -463,7 +465,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public void deleteEnumTagByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteEnumTagByPrevIdx";
 		boolean permissionGranted = canDeleteEnumTag(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public void deleteEnumTagByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteEnumTagByNextIdx";
 		boolean permissionGranted = canDeleteEnumTag(S_ProcName, Authorization);
@@ -621,7 +623,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -655,7 +657,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readDerivedByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId )
+		ICFKeyHash384 argEnumId )
 	{
 		final String S_ProcName = "readDerivedByEnumIdx";
 		boolean permissionGranted = false;
@@ -685,7 +687,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -718,7 +720,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag readDerivedByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId,
+		ICFKeyHash384 argEnumId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByEnumNameIdx";
@@ -754,7 +756,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByPrevIdx";
 		boolean permissionGranted = false;
@@ -784,7 +786,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByNextIdx";
 		boolean permissionGranted = false;
@@ -886,7 +888,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -912,7 +914,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readRecByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId )
+		ICFKeyHash384 argEnumId )
 	{
 		final String S_ProcName = "readRecByEnumIdx";
 		boolean permissionGranted = false;
@@ -938,7 +940,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -967,7 +969,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag readRecByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId,
+		ICFKeyHash384 argEnumId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByEnumNameIdx";
@@ -994,7 +996,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByPrevIdx";
 		boolean permissionGranted = false;
@@ -1020,7 +1022,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByNextIdx";
 		boolean permissionGranted = false;
@@ -1040,7 +1042,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -1059,7 +1061,7 @@ public class BusModelJpaEnumTagTable implements IBusModelEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";

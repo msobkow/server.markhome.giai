@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtInt16TypeTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	The Int16Type-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtInt16TypeObj readInt16Type( CFDbKeyHash256 pkey );
+	IBusModelProtInt16TypeObj readInt16Type( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a Int16Type-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	The Int16Type-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtInt16TypeObj readInt16Type( CFDbKeyHash256 pkey,
+	IBusModelProtInt16TypeObj readInt16Type( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtInt16TypeObj readCachedInt16Type( CFDbKeyHash256 pkey );
+	IBusModelProtInt16TypeObj readCachedInt16Type( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeInt16Type( IBusModelProtInt16TypeObj obj );
 
-	void deepDisposeInt16Type( CFDbKeyHash256 pkey );
+	void deepDisposeInt16Type( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtInt16TypeObj lockInt16Type( CFDbKeyHash256 pkey );
+	IBusModelProtInt16TypeObj lockInt16Type( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the Int16Type-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtValueObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtInt16TypeObj readInt16TypeByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -222,7 +224,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtInt16TypeObj readInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -234,7 +236,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelProtInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of IBusModelProtInt16TypeObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -244,7 +246,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelProtInt16TypeObj> readInt16TypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -255,7 +257,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtInt16TypeObj> readInt16TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtInt16TypeObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -265,7 +267,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtInt16TypeObj> readInt16TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -276,7 +278,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtInt16TypeObj> readInt16TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtInt16TypeObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -286,7 +288,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtInt16TypeObj> readInt16TypeByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -297,7 +299,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtInt16TypeObj> readInt16TypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtInt16TypeObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -307,7 +309,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtInt16TypeObj> readInt16TypeByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -320,8 +322,8 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelProtInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtInt16TypeObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -333,8 +335,8 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelProtInt16TypeObj> readInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -347,8 +349,8 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelProtInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtInt16TypeObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -360,8 +362,8 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of IBusModelProtInt16TypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelProtInt16TypeObj> readInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -372,7 +374,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of List<IBusModelProtInt16TypeObj> cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelProtInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of List<IBusModelProtInt16TypeObj> instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -382,50 +384,50 @@ public interface IBusModelProtInt16TypeTableObj
 	 *	@return	List of List<IBusModelProtInt16TypeObj> cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	List<IBusModelProtInt16TypeObj> readInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelProtValueObj readCachedInt16TypeByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtValueObj readCachedInt16TypeByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtValueObj readCachedInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtValueObj readCachedInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<List<IBusModelProtValueObj>> readCachedInt16TypeByScopeIdx( ICFKeyHash256 ScopeId );
+	List<List<IBusModelProtValueObj>> readCachedInt16TypeByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<List<IBusModelProtValueObj>> readCachedInt16TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtValueObj>> readCachedInt16TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtValueObj>> readCachedInt16TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedInt16TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedInt16TypeByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedInt16TypeByNextIdx( CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtValueObj>> readCachedInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtInt16TypeObj>> readCachedInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<List<IBusModelProtInt16TypeObj>> readCachedInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
-	void deepDisposeInt16TypeByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeInt16TypeByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeInt16TypeByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeInt16TypeByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeInt16TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeInt16TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeInt16TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeInt16TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeInt16TypeByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeInt16TypeByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deepDisposeInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -442,7 +444,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *
 	 *	@param	Id	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByIdIdx( ICFKeyHash256 Id );
+	void deleteInt16TypeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -451,7 +453,7 @@ public interface IBusModelProtInt16TypeTableObj
 	 *
 	 *	@param	Name	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteInt16TypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -459,28 +461,28 @@ public interface IBusModelProtInt16TypeTableObj
 	 *
 	 *	@param	ScopeId	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteInt16TypeByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteInt16TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteInt16TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByNextIdx( CFDbKeyHash256 NextId );
+	void deleteInt16TypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -489,8 +491,8 @@ public interface IBusModelProtInt16TypeTableObj
 	 *
 	 *	@param	PrevId	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteInt16TypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -499,15 +501,15 @@ public interface IBusModelProtInt16TypeTableObj
 	 *
 	 *	@param	NextId	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteInt16TypeByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The Int16Type key attribute of the instance generating the id.
 	 */
-	void deleteInt16TypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deleteInt16TypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the IBusModelProtInt16TypeObj instance up in the chain.  The instance is always refreshed.

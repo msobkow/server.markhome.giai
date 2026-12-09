@@ -133,7 +133,7 @@ public interface IBusModelChainTable
 	 *	@param	TableId	The Chain key attribute of the instance generating the id.
 	 */
 	void deleteChainByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the Chain instances identified by the key ChainTableIdx.
@@ -152,7 +152,7 @@ public interface IBusModelChainTable
 	 *	@param	DefSchemaId	The Chain key attribute of the instance generating the id.
 	 */
 	void deleteChainByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Chain instances identified by the key DefSchemaIdx.
@@ -173,7 +173,7 @@ public interface IBusModelChainTable
 	 *	@param	Name	The Chain key attribute of the instance generating the id.
 	 */
 	void deleteChainByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -193,7 +193,7 @@ public interface IBusModelChainTable
 	 *	@param	PrevRelationId	The Chain key attribute of the instance generating the id.
 	 */
 	void deleteChainByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevRelationId );
+		ICFKeyHash384 argPrevRelationId );
 
 	/**
 	 *	Delete the Chain instances identified by the key PrevRelIdx.
@@ -212,7 +212,7 @@ public interface IBusModelChainTable
 	 *	@param	NextRelationId	The Chain key attribute of the instance generating the id.
 	 */
 	void deleteChainByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextRelationId );
+		ICFKeyHash384 argNextRelationId );
 
 	/**
 	 *	Delete the Chain instances identified by the key NextRelIdx.
@@ -271,7 +271,7 @@ public interface IBusModelChainTable
 	 *		no such existing key value.
 	 */
 	IBusModelChain readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived Chain record instances identified by the duplicate key ChainTableIdx.
@@ -283,7 +283,7 @@ public interface IBusModelChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelChain[] readDerivedByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived Chain record instances identified by the duplicate key DefSchemaIdx.
@@ -295,7 +295,7 @@ public interface IBusModelChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelChain[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived Chain record instance identified by the unique key UNameIdx.
@@ -310,7 +310,7 @@ public interface IBusModelChainTable
 	 *		no such existing key value.
 	 */
 	IBusModelChain readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -323,7 +323,7 @@ public interface IBusModelChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelChain[] readDerivedByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevRelationId );
+		ICFKeyHash384 PrevRelationId );
 
 	/**
 	 *	Read an array of the derived Chain record instances identified by the duplicate key NextRelIdx.
@@ -335,7 +335,7 @@ public interface IBusModelChainTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelChain[] readDerivedByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextRelationId );
+		ICFKeyHash384 NextRelationId );
 
 	/**
 	 *	Read the specific Chain record instance identified by the primary key.
@@ -389,7 +389,7 @@ public interface IBusModelChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelChain readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific Chain record instances identified by the duplicate key ChainTableIdx.
@@ -403,7 +403,7 @@ public interface IBusModelChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelChain[] readRecByChainTableIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific Chain record instances identified by the duplicate key DefSchemaIdx.
@@ -417,7 +417,7 @@ public interface IBusModelChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelChain[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific Chain record instance identified by the unique key UNameIdx.
@@ -434,7 +434,7 @@ public interface IBusModelChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelChain readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -449,7 +449,7 @@ public interface IBusModelChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelChain[] readRecByPrevRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevRelationId );
+		ICFKeyHash384 PrevRelationId );
 
 	/**
 	 *	Read an array of the specific Chain record instances identified by the duplicate key NextRelIdx.
@@ -463,5 +463,5 @@ public interface IBusModelChainTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelChain[] readRecByNextRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextRelationId );
+		ICFKeyHash384 NextRelationId );
 }

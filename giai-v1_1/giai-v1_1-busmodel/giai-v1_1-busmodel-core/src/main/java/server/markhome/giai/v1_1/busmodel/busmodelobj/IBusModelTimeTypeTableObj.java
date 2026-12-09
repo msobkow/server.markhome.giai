@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash256 Id );
+	IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash256 Id,
+	IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelTimeTypeObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelTimeTypeObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTimeTypeObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTimeTypeObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTimeTypeObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTimeTypeObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,8 +364,8 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -374,7 +376,7 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelTimeTypeObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -384,50 +386,50 @@ public interface IBusModelTimeTypeTableObj
 	 *	@return	List of BusModelTimeTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelTimeTypeObj readCachedTimeTypeByIdIdx( ICFKeyHash256 Id );
+	IBusModelTimeTypeObj readCachedTimeTypeByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelTimeTypeObj readCachedTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTimeTypeObj readCachedTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelTimeTypeObj> readCachedTimeTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTimeTypeObj> readCachedTimeTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelTimeTypeObj> readCachedTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTimeTypeObj> readCachedTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelTimeTypeObj> readCachedTimeTypeByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTimeTypeObj> readCachedTimeTypeByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelTimeTypeObj> readCachedTimeTypeByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTimeTypeObj> readCachedTimeTypeByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelTimeTypeObj> readCachedTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTimeTypeObj> readCachedTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelTimeTypeObj> readCachedTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTimeTypeObj> readCachedTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	List<IBusModelTimeTypeObj> readCachedTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelTimeTypeObj> readCachedTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
-	void deepDisposeTimeTypeByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeTimeTypeByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTimeTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeTimeTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeTimeTypeByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeTimeTypeByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeTimeTypeByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeTimeTypeByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deepDisposeTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -444,7 +446,7 @@ public interface IBusModelTimeTypeTableObj
 	 *
 	 *	@param	Id	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByIdIdx( ICFKeyHash256 Id );
+	void deleteTimeTypeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -453,7 +455,7 @@ public interface IBusModelTimeTypeTableObj
 	 *
 	 *	@param	Name	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -461,28 +463,28 @@ public interface IBusModelTimeTypeTableObj
 	 *
 	 *	@param	ScopeId	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteTimeTypeByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteTimeTypeByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByNextIdx( ICFKeyHash256 NextId );
+	void deleteTimeTypeByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -491,8 +493,8 @@ public interface IBusModelTimeTypeTableObj
 	 *
 	 *	@param	PrevId	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -501,15 +503,15 @@ public interface IBusModelTimeTypeTableObj
 	 *
 	 *	@param	NextId	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The TimeType key attribute of the instance generating the id.
 	 */
-	void deleteTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deleteTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the BusModelTimeTypeObj instance up in the chain.  The instance is always refreshed.

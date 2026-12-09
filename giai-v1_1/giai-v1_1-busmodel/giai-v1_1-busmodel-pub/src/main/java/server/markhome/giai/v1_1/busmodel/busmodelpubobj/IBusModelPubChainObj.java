@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubChainObj
 	extends ICFAnyObj
@@ -220,18 +222,18 @@ public interface IBusModelPubChainObj
 	/**
 	 *	Get the primary key of this instance.
 	 *
-	 *	@return	ICFKeyHash256 primary key for this instance.
+	 *	@return	ICFKeyHash384 primary key for this instance.
 	 */
-	ICFKeyHash256 getPKey();
+	ICFKeyHash384 getPKey();
 
 	/**
 	 *	Set the primary key of this instance.
 	 *	<p>
 	 *	This method should only be invoked by implementation internals.
 	 *
-	 *	@param ICFKeyHash256 primary key value for this instance.
+	 *	@param ICFKeyHash384 primary key value for this instance.
 	 */
-	void setPKey( ICFKeyHash256 value );
+	void setPKey( ICFKeyHash384 value );
 
 	/**
 	 *	Is this a new instance?
@@ -307,18 +309,18 @@ public interface IBusModelPubChainObj
 	IBusModelPubRelationObj getRequiredLookupNextRel( boolean forceRead );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -356,11 +358,11 @@ public interface IBusModelPubChainObj
 	String getOptionalDescription();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute TableId.
+	 *	Get the required CFDbKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute TableId.
+	 *	@return	The required CFDbKeyHash384 attribute TableId.
 	 */
-	CFDbKeyHash256 getRequiredTableId();
+	CFDbKeyHash384 getRequiredTableId();
 
 	/**
 	 *	Get the optional String attribute Suffix.
@@ -370,18 +372,18 @@ public interface IBusModelPubChainObj
 	String getOptionalSuffix();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute PrevRelationId.
+	 *	Get the required CFDbKeyHash384 attribute PrevRelationId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute PrevRelationId.
+	 *	@return	The required CFDbKeyHash384 attribute PrevRelationId.
 	 */
-	CFDbKeyHash256 getRequiredPrevRelationId();
+	CFDbKeyHash384 getRequiredPrevRelationId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute NextRelationId.
+	 *	Get the required CFDbKeyHash384 attribute NextRelationId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute NextRelationId.
+	 *	@return	The required CFDbKeyHash384 attribute NextRelationId.
 	 */
-	CFDbKeyHash256 getRequiredNextRelationId();
+	CFDbKeyHash384 getRequiredNextRelationId();
 
 	/**
 	 *	Internal use only.

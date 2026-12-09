@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -151,7 +154,7 @@ public class BusModelRamEnumTagTable
 				Buff.setOptionalLookupPrev(tail.getRequiredId());
 			}
 			else {
-				Buff.setOptionalLookupPrev((ICFKeyHash256)null);
+				Buff.setOptionalLookupPrev((ICFKeyHash384)null);
 			}
 		
 		$implCommaIJavaOptAtomType$ pkey;
@@ -324,7 +327,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readDerivedByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId )
+		ICFKeyHash384 EnumId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readDerivedByEnumIdx";
 		BusModelBuffEnumTagByEnumIdxKey key = (BusModelBuffEnumTagByEnumIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByEnumIdxKey();
@@ -352,7 +355,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readDerivedByDefSchemaIdx";
 		BusModelBuffEnumTagByDefSchemaIdxKey key = (BusModelBuffEnumTagByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByDefSchemaIdxKey();
@@ -380,7 +383,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag readDerivedByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId,
+		ICFKeyHash384 EnumId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readDerivedByEnumNameIdx";
@@ -400,7 +403,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readDerivedByPrevIdx";
 		BusModelBuffEnumTagByPrevIdxKey key = (BusModelBuffEnumTagByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByPrevIdxKey();
@@ -428,7 +431,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readDerivedByNextIdx";
 		BusModelBuffEnumTagByNextIdxKey key = (BusModelBuffEnumTagByNextIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByNextIdxKey();
@@ -456,7 +459,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readDerivedByIdIdx() ";
 		IBusModelEnumTag buff;
@@ -511,7 +514,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readRecByIdIdx() ";
 		IBusModelEnumTag buff = readDerivedByIdIdx( Authorization,
@@ -526,7 +529,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readRecByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId )
+		ICFKeyHash384 EnumId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readRecByEnumIdx() ";
 		IBusModelEnumTag buff;
@@ -544,7 +547,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readRecByDefSchemaIdx() ";
 		IBusModelEnumTag buff;
@@ -562,7 +565,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag readRecByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId,
+		ICFKeyHash384 EnumId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readRecByEnumNameIdx() ";
@@ -579,7 +582,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readRecByPrevIdx() ";
 		IBusModelEnumTag buff;
@@ -597,7 +600,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public IBusModelEnumTag[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamEnumTag.readRecByNextIdx() ";
 		IBusModelEnumTag buff;
@@ -620,7 +623,7 @@ public class BusModelRamEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -713,7 +716,7 @@ public class BusModelRamEnumTagTable
 			editCur.setOptionalLookupPrev(grandprev.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupPrev((ICFKeyHash256)null);
+			editCur.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editPrev.setOptionalLookupPrev(cur.getRequiredId());
@@ -725,7 +728,7 @@ public class BusModelRamEnumTagTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editPrev.setOptionalLookupNext((ICFKeyHash256)null);
+			editPrev.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editGrandprev != null ) {
@@ -774,7 +777,7 @@ public class BusModelRamEnumTagTable
 	 */
 	@Override
 	public IBusModelEnumTag moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";
@@ -867,7 +870,7 @@ public class BusModelRamEnumTagTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editNext.setOptionalLookupPrev((ICFKeyHash256)null);
+			editNext.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editCur.setOptionalLookupPrev(next.getRequiredId());
@@ -879,7 +882,7 @@ public class BusModelRamEnumTagTable
 			editGrandnext.setOptionalLookupPrev(cur.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupNext((ICFKeyHash256)null);
+			editCur.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editPrev != null ) {
@@ -1091,7 +1094,7 @@ public class BusModelRamEnumTagTable
 				"deleteEnumTag",
 				pkey );
 		}
-		ICFKeyHash256 varEnumId = existing.getRequiredEnumId();
+		ICFKeyHash384 varEnumId = existing.getRequiredEnumId();
 		BusModelBuffEnumDef container = (BusModelBuffEnumDef)(schema.getTableEnumDef().readDerivedByIdIdx( Authorization,
 			varEnumId ));
 		if( container == null ) {
@@ -1101,8 +1104,8 @@ public class BusModelRamEnumTagTable
 				"container" );
 		}
 
-		ICFKeyHash256 prevId = existing.getOptionalPrevId();
-		ICFKeyHash256 nextId = existing.getOptionalNextId();
+		ICFKeyHash384 prevId = existing.getOptionalPrevId();
+		ICFKeyHash384 nextId = existing.getOptionalNextId();
 
 		BusModelBuffEnumTag prev = null;
 		if( ( prevId != null ) )
@@ -1229,7 +1232,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public void deleteEnumTagByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId )
+		ICFKeyHash384 argEnumId )
 	{
 		BusModelBuffEnumTagByEnumIdxKey key = (BusModelBuffEnumTagByEnumIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByEnumIdxKey();
 		key.setRequiredEnumId( argEnumId );
@@ -1265,7 +1268,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public void deleteEnumTagByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffEnumTagByDefSchemaIdxKey key = (BusModelBuffEnumTagByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -1303,7 +1306,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public void deleteEnumTagByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId,
+		ICFKeyHash384 argEnumId,
 		String argName )
 	{
 		BusModelBuffEnumTagByEnumNameIdxKey key = (BusModelBuffEnumTagByEnumNameIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByEnumNameIdxKey();
@@ -1342,7 +1345,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public void deleteEnumTagByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffEnumTagByPrevIdxKey key = (BusModelBuffEnumTagByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByPrevIdxKey();
 		key.setOptionalPrevId( argPrevId );
@@ -1380,7 +1383,7 @@ public class BusModelRamEnumTagTable
 
 	@Override
 	public void deleteEnumTagByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffEnumTagByNextIdxKey key = (BusModelBuffEnumTagByNextIdxKey)schema.getBusModelBuffFactory().getFactoryEnumTag().newByNextIdxKey();
 		key.setOptionalNextId( argNextId );

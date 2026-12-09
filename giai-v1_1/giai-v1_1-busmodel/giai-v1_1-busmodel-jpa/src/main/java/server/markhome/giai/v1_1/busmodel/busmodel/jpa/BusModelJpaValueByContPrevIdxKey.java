@@ -74,26 +74,28 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaValueByContPrevIdxKey
 	implements IBusModelValueByContPrevIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredScopeId;
-	protected ICFKeyHash256 optionalPrevId;
+	protected ICFKeyHash384 requiredScopeId;
+	protected ICFKeyHash384 optionalPrevId;
 	public BusModelJpaValueByContPrevIdxKey() {
-		requiredScopeId = CFDbKeyHash256.fromHex( IBusModelPubValue.SCOPEID_INIT_VALUE.toString() );
-		optionalPrevId = CFDbKeyHash256.nullGet();
+		requiredScopeId = CFDbKeyHash384.fromHex( IBusModelPubValue.SCOPEID_INIT_VALUE.toString() );
+		optionalPrevId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredScopeId() {
+	public ICFKeyHash384 getRequiredScopeId() {
 		return(requiredScopeId);
 	}
 
-	public void setRequiredScopeId( ICFKeyHash256 value ) {
+	public void setRequiredScopeId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredScopeId",
@@ -104,11 +106,11 @@ public class BusModelJpaValueByContPrevIdxKey
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 

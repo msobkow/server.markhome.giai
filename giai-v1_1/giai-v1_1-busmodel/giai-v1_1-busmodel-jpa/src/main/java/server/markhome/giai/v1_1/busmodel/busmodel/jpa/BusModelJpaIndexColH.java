@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaIndexColH provides history objects matching the BusModelIndexCol change history.
@@ -108,7 +110,7 @@ public class BusModelJpaIndexColH
 		@AttributeOverride(name="auditAction", column = @Column( name="auditAction", nullable=false ) ),
 		@AttributeOverride(name="requiredRevision", column = @Column( name="requiredRevision", nullable=false ) ),
 		@AttributeOverride(name="auditSessionId", column = @Column( name="auditSessionId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) ),
-		@AttributeOverride(name="Id", column = @Column( name="Id", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="Id", column = @Column( name="Id", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
     @EmbeddedId
     protected BusModelJpaIndexColHPKey pkey;
@@ -138,13 +140,13 @@ public class BusModelJpaIndexColH
 	@Column(name="UpdatedAt", nullable=false)
 	protected LocalDateTime updatedAt = LocalDateTime.now();
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="IndexId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="IndexId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredIndexId;
+	protected ICFKeyHash384 requiredIndexId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 	@Column( name="short_name", nullable=true, length=16 )
@@ -156,34 +158,34 @@ public class BusModelJpaIndexColH
 	@Column( name="descr", nullable=true, length=1023 )
 	protected String optionalDescription;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="ColumnId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="ColumnId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredColumnId;
+	protected ICFKeyHash384 requiredColumnId;
 	@Column( name="IsAscending", nullable=false )
 	protected boolean requiredIsAscending;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="PrevId", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="PrevId", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalPrevId;
+	protected ICFKeyHash384 optionalPrevId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="NextId", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="NextId", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalNextId;
+	protected ICFKeyHash384 optionalNextId;
 
     public BusModelJpaIndexColH() {
             // The primary key member attributes are initialized on construction
             pkey = new BusModelJpaIndexColHPKey();
-		requiredIndexId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredIndexId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubIndexCol.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
 		optionalShortDescription = null;
 		optionalDescription = null;
-		requiredColumnId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.COLUMNID_INIT_VALUE.toString() );
+		requiredColumnId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.COLUMNID_INIT_VALUE.toString() );
 		requiredIsAscending = IBusModelPubIndexCol.ISASCENDING_INIT_VALUE;
-		optionalPrevId = CFDbKeyHash256.nullGet();
-		optionalNextId = CFDbKeyHash256.nullGet();
+		optionalPrevId = CFDbKeyHash384.nullGet();
+		optionalNextId = CFDbKeyHash384.nullGet();
     }
 
     @Override
@@ -311,21 +313,21 @@ public class BusModelJpaIndexColH
     }
 
     @Override
-    public ICFKeyHash256 getRequiredId() {
+    public ICFKeyHash384 getRequiredId() {
         return( pkey.getRequiredId() );
     }
 
     @Override
-    public void setRequiredId( ICFKeyHash256 requiredId ) {
+    public void setRequiredId( ICFKeyHash384 requiredId ) {
         pkey.setRequiredId( requiredId );
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredIndexId() {
+	public ICFKeyHash384 getRequiredIndexId() {
 		return(requiredIndexId);
 	}
 
-	public void setRequiredIndexId( ICFKeyHash256 value ) {
+	public void setRequiredIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredIndexId",
@@ -336,11 +338,11 @@ public class BusModelJpaIndexColH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -436,11 +438,11 @@ public class BusModelJpaIndexColH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredColumnId() {
+	public ICFKeyHash384 getRequiredColumnId() {
 		return(requiredColumnId);
 	}
 
-	public void setRequiredColumnId( ICFKeyHash256 value ) {
+	public void setRequiredColumnId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredColumnId",
@@ -460,20 +462,20 @@ public class BusModelJpaIndexColH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNextId() {
+	public ICFKeyHash384 getOptionalNextId() {
 		return(optionalNextId);
 	}
 
-	public void setOptionalNextId( ICFKeyHash256 value ) {
+	public void setOptionalNextId( ICFKeyHash384 value ) {
 		optionalNextId = value;
 	}
 

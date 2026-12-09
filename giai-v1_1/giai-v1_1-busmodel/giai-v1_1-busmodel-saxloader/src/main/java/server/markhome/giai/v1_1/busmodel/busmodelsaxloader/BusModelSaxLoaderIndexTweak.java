@@ -75,9 +75,11 @@ import server.markhome.cf.Inz;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -268,9 +270,9 @@ public class BusModelSaxLoaderIndexTweak
 			else {
 				natId = null;
 			}
-			CFLibDbKeyHash256 natTenantId;
+			CFLibDbKeyHash384 natTenantId;
 			try {
-				natTenantId = CFLibDbKeyHash256.fromHex( attrTenantId );
+				natTenantId = CFLibDbKeyHash384.fromHex( attrTenantId );
 			}
 			catch( RuntimeException e ) {
 				throw IYCFInvalidArgumentException.getService().getInstance( getClass(),
@@ -281,13 +283,13 @@ public class BusModelSaxLoaderIndexTweak
 			}
 			editBuff.setRequiredTenantId( natTenantId );
 
-			CFLibDbKeyHash256 natDefSchemaTenantId;
+			CFLibDbKeyHash128 natDefSchemaTenantId;
 			if( ( attrDefSchemaTenantId == null ) || ( attrDefSchemaTenantId.length() <= 0 ) ) {
 				natDefSchemaTenantId = null;
 			}
 			else {
 				try {
-					natDefSchemaTenantId = CFLibDbKeyHash256.fromHex( attrDefSchemaTenantId );
+					natDefSchemaTenantId = CFLibDbKeyHash384.fromHex( attrDefSchemaTenantId );
 				}
 				catch( RuntimeException e ) {
 					throw IYCFInvalidArgumentException.getService().getInstance( getClass(),

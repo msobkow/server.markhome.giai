@@ -54,6 +54,21 @@
 			<TSecGroup Name="InterNetDeleter" IsVisible="true" >
 				<TSecGroupInclude SubGroup="InterNetAdmin" />
 			</TSecGroup>
+			<TSecGroup Name="GiKbAdmin" IsVisible="true" >
+				<TSecGroupInclude SubGroup="TenantAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbReader" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbCreator" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbUpdater" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
+			<TSecGroup Name="GiKbDeleter" IsVisible="true" >
+				<TSecGroupInclude SubGroup="GiKbAdmin" />
+			</TSecGroup>
 			<TSecGroup Name="ReadAtom" IsVisible="false" >
 				<TSecGroupInclude SubGroup="BusModelReader" />
 			</TSecGroup>

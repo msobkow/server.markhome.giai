@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -366,7 +369,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByTenantIdx";
 		IBusModelScope buffList[] = schema.getTableScope().readDerivedByTenantIdx( Authorization,
@@ -389,7 +392,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readDerivedByCTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId )
+		ICFKeyHash384 CTenantId )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readDerivedByCTenantIdx";
 		BusModelBuffSchemaDefByCTenantIdxKey key = (BusModelBuffSchemaDefByCTenantIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByCTenantIdxKey();
@@ -417,7 +420,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readDerivedByMinorVersionIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId )
+		ICFKeyHash384 MinorVersionId )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readDerivedByMinorVersionIdx";
 		BusModelBuffSchemaDefByMinorVersionIdxKey key = (BusModelBuffSchemaDefByMinorVersionIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByMinorVersionIdxKey();
@@ -445,7 +448,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId,
+		ICFKeyHash384 MinorVersionId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readDerivedByUNameIdx";
@@ -465,7 +468,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readDerivedByAuthEMailIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String AuthorEMail )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readDerivedByAuthEMailIdx";
@@ -495,7 +498,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readDerivedByProjectURLIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String ProjectURL )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readDerivedByProjectURLIdx";
@@ -525,7 +528,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef readDerivedByPubURIIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String PublishURI )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readDerivedByPubURIIdx";
@@ -545,7 +548,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readDerivedByIdIdx() ";
 		IBusModelSchemaDef buff;
@@ -600,7 +603,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByIdIdx() ";
 		IBusModelSchemaDef buff = readDerivedByIdIdx( Authorization,
@@ -615,7 +618,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId )
+		ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "BusModelRamScope.readRecByTenantIdx() ";
 		IBusModelSchemaDef buff;
@@ -633,7 +636,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readRecByCTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId )
+		ICFKeyHash384 CTenantId )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readRecByCTenantIdx() ";
 		IBusModelSchemaDef buff;
@@ -651,7 +654,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readRecByMinorVersionIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId )
+		ICFKeyHash384 MinorVersionId )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readRecByMinorVersionIdx() ";
 		IBusModelSchemaDef buff;
@@ -669,7 +672,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId,
+		ICFKeyHash384 MinorVersionId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readRecByUNameIdx() ";
@@ -686,7 +689,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readRecByAuthEMailIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String AuthorEMail )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readRecByAuthEMailIdx() ";
@@ -706,7 +709,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef[] readRecByProjectURLIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String ProjectURL )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readRecByProjectURLIdx() ";
@@ -726,7 +729,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public IBusModelSchemaDef readRecByPubURIIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String PublishURI )
 	{
 		final String S_ProcName = "BusModelRamSchemaDef.readRecByPubURIIdx() ";
@@ -983,7 +986,7 @@ public class BusModelRamSchemaDefTable
 					{
 						BusModelBuffTableCol editBuff = (BusModelBuffTableCol)(schema.getTableTableCol().readDerivedByIdIdx( Authorization,
 							buffReferencingTableCols.getRequiredId() ));
-						editBuff.setRequiredParentDataType((ICFKeyHash256)null);
+						editBuff.setRequiredParentDataType((ICFKeyHash384)null);
 						classCode = editBuff.getClassCode();
 						if( classCode == IBusModelTableCol.CLASS_CODE ) {
 							schema.getTableTableCol().updateTableCol( Authorization, editBuff );
@@ -1007,7 +1010,7 @@ public class BusModelRamSchemaDefTable
 					{
 						BusModelBuffRelation editBuff = (BusModelBuffRelation)(schema.getTableRelation().readDerivedByIdIdx( Authorization,
 							buffTableRelation.getRequiredId() ));
-						editBuff.setOptionalLookupNarrowed((ICFKeyHash256)null);
+						editBuff.setOptionalLookupNarrowed((ICFKeyHash384)null);
 						classCode = editBuff.getClassCode();
 						if( classCode == IBusModelRelation.CLASS_CODE ) {
 							schema.getTableRelation().updateRelation( Authorization, editBuff );
@@ -1232,7 +1235,7 @@ public class BusModelRamSchemaDefTable
 	}
 	@Override
 	public void deleteSchemaDefByCTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId )
+		ICFKeyHash384 argCTenantId )
 	{
 		BusModelBuffSchemaDefByCTenantIdxKey key = (BusModelBuffSchemaDefByCTenantIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByCTenantIdxKey();
 		key.setRequiredCTenantId( argCTenantId );
@@ -1268,7 +1271,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public void deleteSchemaDefByMinorVersionIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argMinorVersionId )
+		ICFKeyHash384 argMinorVersionId )
 	{
 		BusModelBuffSchemaDefByMinorVersionIdxKey key = (BusModelBuffSchemaDefByMinorVersionIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByMinorVersionIdxKey();
 		key.setRequiredMinorVersionId( argMinorVersionId );
@@ -1304,7 +1307,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public void deleteSchemaDefByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argMinorVersionId,
+		ICFKeyHash384 argMinorVersionId,
 		String argName )
 	{
 		BusModelBuffSchemaDefByUNameIdxKey key = (BusModelBuffSchemaDefByUNameIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByUNameIdxKey();
@@ -1343,7 +1346,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public void deleteSchemaDefByAuthEMailIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argAuthorEMail )
 	{
 		BusModelBuffSchemaDefByAuthEMailIdxKey key = (BusModelBuffSchemaDefByAuthEMailIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByAuthEMailIdxKey();
@@ -1382,7 +1385,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public void deleteSchemaDefByProjectURLIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argProjectURL )
 	{
 		BusModelBuffSchemaDefByProjectURLIdxKey key = (BusModelBuffSchemaDefByProjectURLIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByProjectURLIdxKey();
@@ -1421,7 +1424,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public void deleteSchemaDefByPubURIIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argPublishURI )
 	{
 		BusModelBuffSchemaDefByPubURIIdxKey key = (BusModelBuffSchemaDefByPubURIIdxKey)schema.getBusModelBuffFactory().getFactorySchemaDef().newByPubURIIdxKey();
@@ -1487,7 +1490,7 @@ public class BusModelRamSchemaDefTable
 
 	@Override
 	public void deleteSchemaDefByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		BusModelBuffScopeByTenantIdxKey key = (BusModelBuffScopeByTenantIdxKey)schema.getBusModelBuffFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( argTenantId );

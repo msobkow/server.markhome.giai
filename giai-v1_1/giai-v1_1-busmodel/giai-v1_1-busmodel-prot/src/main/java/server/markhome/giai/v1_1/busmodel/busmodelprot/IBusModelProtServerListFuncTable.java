@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@param	RetTableId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	public void protdeleteServerListFuncByRetTblIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRetTableId );
+		CFDbKeyHash384 argRetTableId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key RetTblIdx.
@@ -183,7 +185,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@param	Name	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	public void protdeleteServerListFuncByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -212,7 +214,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@param	TableId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	public void protdeleteServerListFuncByMethTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key MethTableIdx.
@@ -270,7 +272,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@param	CodeVis	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	public void protdeleteServerListFuncByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -299,7 +301,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@param	DefSchemaId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	public void protdeleteServerListFuncByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key DefSchemaIdx.
@@ -327,7 +329,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteServerListFuncByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the ServerListFunc instances identified by the key TenantIdx.
 	 *
@@ -336,7 +338,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@param	TenantId	The ServerListFunc key attribute of the instance generating the id.
 	 */
 	public void protdeleteServerListFuncByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ServerListFunc instances identified by the key TenantIdx.
@@ -379,7 +381,7 @@ extends IBusModelProtServerMethodTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtServerListFunc protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived ServerListFunc record instance by protected primary key.
@@ -392,7 +394,7 @@ extends IBusModelProtServerMethodTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtServerListFunc protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all ServerListFunc instances.
@@ -414,7 +416,7 @@ extends IBusModelProtServerMethodTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtServerListFunc protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ServerListFunc record instances identified by the duplicate key TenantIdx.
@@ -426,7 +428,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtServerListFunc[] protreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived ServerListFunc record instance identified by the unique key UNameIdx.
@@ -441,7 +443,7 @@ extends IBusModelProtServerMethodTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtServerListFunc protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -454,7 +456,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtServerListFunc[] protreadDerivedByMethTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived ServerListFunc record instances identified by the duplicate key MethCodeVisIdx.
@@ -480,7 +482,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtServerListFunc[] protreadDerivedByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -493,7 +495,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtServerListFunc[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived ServerListFunc record instances identified by the duplicate key RetTblIdx.
@@ -505,7 +507,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtServerListFunc[] protreadDerivedByRetTblIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RetTableId );
+		CFDbKeyHash384 RetTableId );
 
 	/**
 	 *	Read the specific ServerListFunc record instance identified by the primary key.
@@ -520,7 +522,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific ServerListFunc record instance identified by the primary key.
@@ -535,7 +537,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific ServerListFunc record instances.
@@ -559,7 +561,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ServerListFunc record instances identified by the duplicate key TenantIdx.
@@ -573,7 +575,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc[] protreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific ServerListFunc record instance identified by the unique key UNameIdx.
@@ -590,7 +592,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -605,7 +607,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc[] protreadRecByMethTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific ServerListFunc record instances identified by the duplicate key MethCodeVisIdx.
@@ -635,7 +637,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc[] protreadRecByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -650,7 +652,7 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific ServerListFunc record instances identified by the duplicate key RetTblIdx.
@@ -664,5 +666,5 @@ extends IBusModelProtServerMethodTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtServerListFunc[] protreadRecByRetTblIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RetTableId );
+		CFDbKeyHash384 RetTableId );
 }

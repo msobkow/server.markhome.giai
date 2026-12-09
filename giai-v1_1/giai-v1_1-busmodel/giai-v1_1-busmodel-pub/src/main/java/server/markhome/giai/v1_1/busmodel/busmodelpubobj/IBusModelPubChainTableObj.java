@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubChainTableObj
 {
@@ -143,7 +145,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	The Chain-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubChainObj readChain( ICFKeyHash256 pkey );
+	IBusModelPubChainObj readChain( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a Chain-derived instance by it's primary key.
@@ -153,19 +155,19 @@ public interface IBusModelPubChainTableObj
 	 *	@return	The Chain-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubChainObj readChain( ICFKeyHash256 pkey,
+	IBusModelPubChainObj readChain( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubChainObj readCachedChain( ICFKeyHash256 pkey );
+	IBusModelPubChainObj readCachedChain( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeChain( IBusModelPubChainObj obj );
 
-	void deepDisposeChain( ICFKeyHash256 pkey );
+	void deepDisposeChain( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubChainObj lockChain( ICFKeyHash256 pkey );
+	IBusModelPubChainObj lockChain( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the Chain-derived instances in the database.
@@ -193,7 +195,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	BusModelPubChainObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubChainObj readChainByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubChainObj readChainByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubChainObj instance for the primary key attributes.
@@ -203,7 +205,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	BusModelPubChainObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubChainObj readChainByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubChainObj readChainByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -214,7 +216,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate ChainTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByChainTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubChainObj> readChainByChainTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelPubChainObj instances sorted by their primary keys for the duplicate ChainTableIdx key.
@@ -224,7 +226,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate ChainTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByChainTableIdx( CFDbKeyHash256 TableId,
+	List<IBusModelPubChainObj> readChainByChainTableIdx( CFDbKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -235,7 +237,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubChainObj> readChainByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubChainObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -245,7 +247,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubChainObj> readChainByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -258,7 +260,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	BusModelPubChainObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubChainObj readChainByUNameIdx(CFDbKeyHash256 TableId,
+	IBusModelPubChainObj readChainByUNameIdx(CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -271,7 +273,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	BusModelPubChainObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubChainObj readChainByUNameIdx(CFDbKeyHash256 TableId,
+	IBusModelPubChainObj readChainByUNameIdx(CFDbKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -283,7 +285,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate PrevRelIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByPrevRelIdx( CFDbKeyHash256 PrevRelationId );
+	List<IBusModelPubChainObj> readChainByPrevRelIdx( CFDbKeyHash384 PrevRelationId );
 
 	/**
 	 *	Get the map of BusModelPubChainObj instances sorted by their primary keys for the duplicate PrevRelIdx key.
@@ -293,7 +295,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate PrevRelIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByPrevRelIdx( CFDbKeyHash256 PrevRelationId,
+	List<IBusModelPubChainObj> readChainByPrevRelIdx( CFDbKeyHash384 PrevRelationId,
 		boolean forceRead );
 
 	/**
@@ -304,7 +306,7 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate NextRelIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByNextRelIdx( CFDbKeyHash256 NextRelationId );
+	List<IBusModelPubChainObj> readChainByNextRelIdx( CFDbKeyHash384 NextRelationId );
 
 	/**
 	 *	Get the map of BusModelPubChainObj instances sorted by their primary keys for the duplicate NextRelIdx key.
@@ -314,34 +316,34 @@ public interface IBusModelPubChainTableObj
 	 *	@return	List of BusModelPubChainObj cached instances sorted by their primary keys for the duplicate NextRelIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubChainObj> readChainByNextRelIdx( CFDbKeyHash256 NextRelationId,
+	List<IBusModelPubChainObj> readChainByNextRelIdx( CFDbKeyHash384 NextRelationId,
 		boolean forceRead );
 
-	IBusModelPubChainObj readCachedChainByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubChainObj readCachedChainByIdIdx( CFDbKeyHash384 Id );
 
-	List<IBusModelPubChainObj> readCachedChainByChainTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubChainObj> readCachedChainByChainTableIdx( CFDbKeyHash384 TableId );
 
-	List<IBusModelPubChainObj> readCachedChainByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubChainObj> readCachedChainByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	IBusModelPubChainObj readCachedChainByUNameIdx( CFDbKeyHash256 TableId,
+	IBusModelPubChainObj readCachedChainByUNameIdx( CFDbKeyHash384 TableId,
 		String Name );
 
-	List<IBusModelPubChainObj> readCachedChainByPrevRelIdx( CFDbKeyHash256 PrevRelationId );
+	List<IBusModelPubChainObj> readCachedChainByPrevRelIdx( CFDbKeyHash384 PrevRelationId );
 
-	List<IBusModelPubChainObj> readCachedChainByNextRelIdx( CFDbKeyHash256 NextRelationId );
+	List<IBusModelPubChainObj> readCachedChainByNextRelIdx( CFDbKeyHash384 NextRelationId );
 
-	void deepDisposeChainByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeChainByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeChainByChainTableIdx( CFDbKeyHash256 TableId );
+	void deepDisposeChainByChainTableIdx( CFDbKeyHash384 TableId );
 
-	void deepDisposeChainByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeChainByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeChainByUNameIdx( CFDbKeyHash256 TableId,
+	void deepDisposeChainByUNameIdx( CFDbKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeChainByPrevRelIdx( CFDbKeyHash256 PrevRelationId );
+	void deepDisposeChainByPrevRelIdx( CFDbKeyHash384 PrevRelationId );
 
-	void deepDisposeChainByNextRelIdx( CFDbKeyHash256 NextRelationId );
+	void deepDisposeChainByNextRelIdx( CFDbKeyHash384 NextRelationId );
 
 	/**
 	 *	Internal use only.
@@ -358,21 +360,21 @@ public interface IBusModelPubChainTableObj
 	 *
 	 *	@param	Id	The Chain key attribute of the instance generating the id.
 	 */
-	void deleteChainByIdIdx( CFDbKeyHash256 Id );
+	void deleteChainByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The Chain key attribute of the instance generating the id.
 	 */
-	void deleteChainByChainTableIdx( CFDbKeyHash256 TableId );
+	void deleteChainByChainTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Chain key attribute of the instance generating the id.
 	 */
-	void deleteChainByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteChainByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -381,7 +383,7 @@ public interface IBusModelPubChainTableObj
 	 *
 	 *	@param	Name	The Chain key attribute of the instance generating the id.
 	 */
-	void deleteChainByUNameIdx(CFDbKeyHash256 TableId,
+	void deleteChainByUNameIdx(CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -389,12 +391,12 @@ public interface IBusModelPubChainTableObj
 	 *
 	 *	@param	PrevRelationId	The Chain key attribute of the instance generating the id.
 	 */
-	void deleteChainByPrevRelIdx( CFDbKeyHash256 PrevRelationId );
+	void deleteChainByPrevRelIdx( CFDbKeyHash384 PrevRelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextRelationId	The Chain key attribute of the instance generating the id.
 	 */
-	void deleteChainByNextRelIdx( CFDbKeyHash256 NextRelationId );
+	void deleteChainByNextRelIdx( CFDbKeyHash384 NextRelationId );
 }

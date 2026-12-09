@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -290,7 +293,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readDerivedByUNameIdx";
@@ -310,7 +313,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId )
+		ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readDerivedByScopeIdx";
 		IBusModelRoleDef buffList[] = schema.getTableRoleDef().readDerivedByScopeIdx( Authorization,
@@ -333,7 +336,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readDerivedByDefSchemaIdx";
 		IBusModelRoleDef buffList[] = schema.getTableRoleDef().readDerivedByDefSchemaIdx( Authorization,
@@ -356,8 +359,8 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole readDerivedByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readDerivedByUDefIdx";
@@ -378,7 +381,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId )
+		ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "BusModelRamSchemaRole.readDerivedBySchemaIdx";
 		BusModelBuffSchemaRoleBySchemaIdxKey key = (BusModelBuffSchemaRoleBySchemaIdxKey)schema.getBusModelBuffFactory().getFactorySchemaRole().newBySchemaIdxKey();
@@ -434,7 +437,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readDerivedBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope )
 	{
 		final String S_ProcName = "BusModelRamSchemaRole.readDerivedBySchRoleScpIdx";
@@ -464,7 +467,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readDerivedByIdIdx() ";
 		IBusModelSchemaRole buff;
@@ -519,7 +522,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readRecByIdIdx() ";
 		IBusModelSchemaRole buff = readDerivedByIdIdx( Authorization,
@@ -534,7 +537,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readRecByUNameIdx() ";
@@ -551,7 +554,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId )
+		ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readRecByScopeIdx() ";
 		IBusModelSchemaRole buff;
@@ -569,7 +572,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readRecByDefSchemaIdx() ";
 		IBusModelSchemaRole buff;
@@ -587,8 +590,8 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole readRecByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamRoleDef.readRecByUDefIdx() ";
@@ -606,7 +609,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId )
+		ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "BusModelRamSchemaRole.readRecBySchemaIdx() ";
 		IBusModelSchemaRole buff;
@@ -642,7 +645,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public IBusModelSchemaRole[] readRecBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope )
 	{
 		final String S_ProcName = "BusModelRamSchemaRole.readRecBySchRoleScpIdx() ";
@@ -837,7 +840,7 @@ public class BusModelRamSchemaRoleTable
 	}
 	@Override
 	public void deleteSchemaRoleBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		BusModelBuffSchemaRoleBySchemaIdxKey key = (BusModelBuffSchemaRoleBySchemaIdxKey)schema.getBusModelBuffFactory().getFactorySchemaRole().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( argSchemaDefId );
@@ -909,7 +912,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public void deleteSchemaRoleBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum argRoleScope )
 	{
 		BusModelBuffSchemaRoleBySchRoleScpIdxKey key = (BusModelBuffSchemaRoleBySchRoleScpIdxKey)schema.getBusModelBuffFactory().getFactorySchemaRole().newBySchRoleScpIdxKey();
@@ -975,7 +978,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public void deleteSchemaRoleByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		BusModelBuffRoleDefByUNameIdxKey key = (BusModelBuffRoleDefByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryRoleDef().newByUNameIdxKey();
@@ -1014,7 +1017,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public void deleteSchemaRoleByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		BusModelBuffRoleDefByScopeIdxKey key = (BusModelBuffRoleDefByScopeIdxKey)schema.getBusModelBuffFactory().getFactoryRoleDef().newByScopeIdxKey();
 		key.setRequiredScopeId( argScopeId );
@@ -1050,7 +1053,7 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public void deleteSchemaRoleByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffRoleDefByDefSchemaIdxKey key = (BusModelBuffRoleDefByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryRoleDef().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -1088,8 +1091,8 @@ public class BusModelRamSchemaRoleTable
 
 	@Override
 	public void deleteSchemaRoleByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		BusModelBuffRoleDefByUDefIdxKey key = (BusModelBuffRoleDefByUDefIdxKey)schema.getBusModelBuffFactory().getFactoryRoleDef().newByUDefIdxKey();

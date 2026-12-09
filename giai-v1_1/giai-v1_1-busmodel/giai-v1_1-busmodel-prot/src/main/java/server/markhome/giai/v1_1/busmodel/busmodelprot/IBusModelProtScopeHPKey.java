@@ -72,6 +72,7 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secureprot.*;
 import server.markhome.giai.v1_1.internet.internetprot.*;
+import server.markhome.giai.v1_1.fractal.gikbprot.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 
 /**
@@ -95,8 +96,8 @@ public interface IBusModelProtScopeHPKey
 	public CFDbKeyHash256 getAuditSessionId();
 	public void setAuditSessionId( CFDbKeyHash256 value );
 
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

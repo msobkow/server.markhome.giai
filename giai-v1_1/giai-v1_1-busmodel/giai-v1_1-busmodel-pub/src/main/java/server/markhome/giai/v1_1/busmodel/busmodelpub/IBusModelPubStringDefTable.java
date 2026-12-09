@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubStringDefTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteStringDefByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the StringDef instances identified by the key UNameIdx.
 	 *
@@ -137,7 +139,7 @@ public interface IBusModelPubStringDefTable
 	 *	@param	Name	The StringDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteStringDefByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
+		CFDbKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -157,7 +159,7 @@ public interface IBusModelPubStringDefTable
 	 *	@param	ScopeId	The StringDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteStringDefByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId );
+		CFDbKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key ScopeIdx.
@@ -176,7 +178,7 @@ public interface IBusModelPubStringDefTable
 	 *	@param	DefSchemaId	The StringDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteStringDefByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key DefSchemaIdx.
@@ -195,7 +197,7 @@ public interface IBusModelPubStringDefTable
 	 *	@param	PrevId	The StringDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteStringDefByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key PrevIdx.
@@ -214,7 +216,7 @@ public interface IBusModelPubStringDefTable
 	 *	@param	NextId	The StringDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteStringDefByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key NextIdx.
@@ -235,8 +237,8 @@ public interface IBusModelPubStringDefTable
 	 *	@param	PrevId	The StringDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteStringDefByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key ContPrevIdx.
@@ -257,8 +259,8 @@ public interface IBusModelPubStringDefTable
 	 *	@param	NextId	The StringDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteStringDefByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the StringDef instances identified by the key ContNextIdx.
@@ -282,7 +284,7 @@ public interface IBusModelPubStringDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubStringDef pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived StringDef record instance by primary key.
@@ -295,7 +297,7 @@ public interface IBusModelPubStringDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubStringDef publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all StringDef instances.
@@ -317,7 +319,7 @@ public interface IBusModelPubStringDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubStringDef pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived StringDef record instance identified by the unique key UNameIdx.
@@ -332,7 +334,7 @@ public interface IBusModelPubStringDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubStringDef pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -345,7 +347,7 @@ public interface IBusModelPubStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubStringDef[] pubreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key DefSchemaIdx.
@@ -357,7 +359,7 @@ public interface IBusModelPubStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubStringDef[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key PrevIdx.
@@ -369,7 +371,7 @@ public interface IBusModelPubStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubStringDef[] pubreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key NextIdx.
@@ -381,7 +383,7 @@ public interface IBusModelPubStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubStringDef[] pubreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key ContPrevIdx.
@@ -395,8 +397,8 @@ public interface IBusModelPubStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubStringDef[] pubreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived StringDef record instances identified by the duplicate key ContNextIdx.
@@ -410,8 +412,8 @@ public interface IBusModelPubStringDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubStringDef[] pubreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific StringDef record instance identified by the primary key.
@@ -426,7 +428,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific StringDef record instance identified by the primary key.
@@ -441,7 +443,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific StringDef record instances.
@@ -465,7 +467,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific StringDef record instance identified by the unique key UNameIdx.
@@ -482,7 +484,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
+		CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -497,7 +499,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef[] pubreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId );
+		CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key DefSchemaIdx.
@@ -511,7 +513,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key PrevIdx.
@@ -525,7 +527,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef[] pubreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key NextIdx.
@@ -539,7 +541,7 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef[] pubreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key ContPrevIdx.
@@ -555,8 +557,8 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef[] pubreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific StringDef record instances identified by the duplicate key ContNextIdx.
@@ -572,8 +574,8 @@ public interface IBusModelPubStringDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubStringDef[] pubreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -581,7 +583,7 @@ public interface IBusModelPubStringDefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubStringDef pubmoveRecUp( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id,
+		CFDbKeyHash384 Id,
 		int revision );
 
 	/**
@@ -590,6 +592,6 @@ public interface IBusModelPubStringDefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubStringDef pubmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

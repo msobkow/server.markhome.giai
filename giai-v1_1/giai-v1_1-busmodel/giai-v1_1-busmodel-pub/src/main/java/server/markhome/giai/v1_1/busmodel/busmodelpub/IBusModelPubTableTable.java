@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubTableTable
 	 *	@param	SchemaDefId	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableBySchemaDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaDefId );
+		CFDbKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the Table instances identified by the key SchemaDefIdx.
@@ -166,7 +168,7 @@ public interface IBusModelPubTableTable
 	 *	@param	CodeVis	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableBySchemaCodeVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaDefId,
+		CFDbKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -186,7 +188,7 @@ public interface IBusModelPubTableTable
 	 *	@param	DefSchemaId	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Table instances identified by the key DefSchemaIdx.
@@ -207,7 +209,7 @@ public interface IBusModelPubTableTable
 	 *	@param	Name	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaDefId,
+		CFDbKeyHash384 argSchemaDefId,
 		String argName );
 
 	/**
@@ -229,7 +231,7 @@ public interface IBusModelPubTableTable
 	 *	@param	TableClassCode	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableBySchemaCdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaDefId,
+		CFDbKeyHash384 argSchemaDefId,
 		String argTableClassCode );
 
 	/**
@@ -249,7 +251,7 @@ public interface IBusModelPubTableTable
 	 *	@param	PrimaryIndexId	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableByPrimaryIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrimaryIndexId );
+		CFDbKeyHash384 argPrimaryIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key PrimaryIndexIdx.
@@ -268,7 +270,7 @@ public interface IBusModelPubTableTable
 	 *	@param	LookupIndexId	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableByLookupIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argLookupIndexId );
+		CFDbKeyHash384 argLookupIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key LookupIndexIdx.
@@ -287,7 +289,7 @@ public interface IBusModelPubTableTable
 	 *	@param	AltIndexId	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableByAltIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argAltIndexId );
+		CFDbKeyHash384 argAltIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key AltIndexIdx.
@@ -306,7 +308,7 @@ public interface IBusModelPubTableTable
 	 *	@param	QualifyingTableId	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableByQualTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argQualifyingTableId );
+		CFDbKeyHash384 argQualifyingTableId );
 
 	/**
 	 *	Delete the Table instances identified by the key QualTableIdx.
@@ -325,7 +327,7 @@ public interface IBusModelPubTableTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteTableByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the Table instances identified by the key TenantIdx.
 	 *
@@ -334,7 +336,7 @@ public interface IBusModelPubTableTable
 	 *	@param	TenantId	The Table key attribute of the instance generating the id.
 	 */
 	public void pubdeleteTableByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the Table instances identified by the key TenantIdx.
@@ -358,7 +360,7 @@ public interface IBusModelPubTableTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTable pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Table record instance by primary key.
@@ -371,7 +373,7 @@ public interface IBusModelPubTableTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTable publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all Table instances.
@@ -393,7 +395,7 @@ public interface IBusModelPubTableTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTable pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key TenantIdx.
@@ -405,7 +407,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key SchemaDefIdx.
@@ -417,7 +419,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedBySchemaDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId );
+		CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key CodeVisIdx.
@@ -443,7 +445,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedBySchemaCodeVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -456,7 +458,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived Table record instance identified by the unique key UNameIdx.
@@ -471,7 +473,7 @@ public interface IBusModelPubTableTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTable pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		String Name );
 
 	/**
@@ -487,7 +489,7 @@ public interface IBusModelPubTableTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubTable pubreadDerivedBySchemaCdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		String TableClassCode );
 
 	/**
@@ -500,7 +502,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedByPrimaryIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrimaryIndexId );
+		CFDbKeyHash384 PrimaryIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key LookupIndexIdx.
@@ -512,7 +514,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedByLookupIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 LookupIndexId );
+		CFDbKeyHash384 LookupIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key AltIndexIdx.
@@ -524,7 +526,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedByAltIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 AltIndexId );
+		CFDbKeyHash384 AltIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key QualTableIdx.
@@ -536,7 +538,7 @@ public interface IBusModelPubTableTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubTable[] pubreadDerivedByQualTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 QualifyingTableId );
+		CFDbKeyHash384 QualifyingTableId );
 
 	/**
 	 *	Read the specific Table record instance identified by the primary key.
@@ -551,7 +553,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Table record instance identified by the primary key.
@@ -566,7 +568,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Table record instances.
@@ -590,7 +592,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key TenantIdx.
@@ -604,7 +606,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key SchemaDefIdx.
@@ -618,7 +620,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecBySchemaDefIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId );
+		CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key CodeVisIdx.
@@ -648,7 +650,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecBySchemaCodeVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -663,7 +665,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific Table record instance identified by the unique key UNameIdx.
@@ -680,7 +682,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		String Name );
 
 	/**
@@ -698,7 +700,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable pubreadRecBySchemaCdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaDefId,
+		CFDbKeyHash384 SchemaDefId,
 		String TableClassCode );
 
 	/**
@@ -713,7 +715,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecByPrimaryIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrimaryIndexId );
+		CFDbKeyHash384 PrimaryIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key LookupIndexIdx.
@@ -727,7 +729,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecByLookupIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 LookupIndexId );
+		CFDbKeyHash384 LookupIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key AltIndexIdx.
@@ -741,7 +743,7 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecByAltIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 AltIndexId );
+		CFDbKeyHash384 AltIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key QualTableIdx.
@@ -755,5 +757,5 @@ public interface IBusModelPubTableTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubTable[] pubreadRecByQualTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 QualifyingTableId );
+		CFDbKeyHash384 QualifyingTableId );
 }

@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZTimeDefObj readTZTimeDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelTZTimeDefObj readTZTimeDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZTimeDefObj readTZTimeDefByIdIdx( ICFKeyHash256 Id,
+	IBusModelTZTimeDefObj readTZTimeDefByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZTimeDefObj readTZTimeDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTZTimeDefObj readTZTimeDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTZTimeDefObj readTZTimeDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTZTimeDefObj readTZTimeDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTZTimeDefObj> readTZTimeDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelTZTimeDefObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelTZTimeDefObj> readTZTimeDefByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTZTimeDefObj> readTZTimeDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelTZTimeDefObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelTZTimeDefObj> readTZTimeDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTZTimeDefObj> readTZTimeDefByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTZTimeDefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelTZTimeDefObj> readTZTimeDefByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTZTimeDefObj> readTZTimeDefByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTZTimeDefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelTZTimeDefObj> readTZTimeDefByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTZTimeDefObj> readTZTimeDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTZTimeDefObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelTZTimeDefObj> readTZTimeDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTZTimeDefObj> readTZTimeDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTZTimeDefObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,47 +364,47 @@ public interface IBusModelTZTimeDefTableObj
 	 *	@return	List of BusModelTZTimeDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTZTimeDefObj> readTZTimeDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelTZTimeDefObj> readTZTimeDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelTZTimeDefObj readCachedTZTimeDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelTZTimeDefObj readCachedTZTimeDefByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelTZTimeDefObj readCachedTZTimeDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTZTimeDefObj readCachedTZTimeDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTZTimeDefObj> readCachedTZTimeDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeTZTimeDefByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeTZTimeDefByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeTZTimeDefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeTZTimeDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTZTimeDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeTZTimeDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeTZTimeDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeTZTimeDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeTZTimeDefByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeTZTimeDefByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeTZTimeDefByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeTZTimeDefByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeTZTimeDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeTZTimeDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeTZTimeDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeTZTimeDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -419,7 +421,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *
 	 *	@param	Id	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByIdIdx( ICFKeyHash256 Id );
+	void deleteTZTimeDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -428,7 +430,7 @@ public interface IBusModelTZTimeDefTableObj
 	 *
 	 *	@param	Name	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteTZTimeDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -436,28 +438,28 @@ public interface IBusModelTZTimeDefTableObj
 	 *
 	 *	@param	ScopeId	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteTZTimeDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteTZTimeDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteTZTimeDefByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByNextIdx( ICFKeyHash256 NextId );
+	void deleteTZTimeDefByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -466,8 +468,8 @@ public interface IBusModelTZTimeDefTableObj
 	 *
 	 *	@param	PrevId	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteTZTimeDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -476,8 +478,8 @@ public interface IBusModelTZTimeDefTableObj
 	 *
 	 *	@param	NextId	The TZTimeDef key attribute of the instance generating the id.
 	 */
-	void deleteTZTimeDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteTZTimeDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelTZTimeDefObj instance up in the chain.  The instance is always refreshed.

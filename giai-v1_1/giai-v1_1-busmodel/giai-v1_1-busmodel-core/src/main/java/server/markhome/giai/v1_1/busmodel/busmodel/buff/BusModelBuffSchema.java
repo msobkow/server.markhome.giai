@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -87,7 +89,8 @@ import server.markhome.giai.v1_1.busmodel.busmodel.buff.BusModelBuffHooksSchema;
 public class BusModelBuffSchema
 	implements IBusModelSchema,
 		ISecureSchema,
-		IInterNetSchema
+		IInterNetSchema,
+		IGiKbSchema
 {
 	private static BusModelBuffHooksSchema busmodelBuffHooksSchema = null;
 
@@ -2300,6 +2303,17 @@ public class BusModelBuffSchema
 	}
 
 	@Override		
+	public IGiKbSchema getGiKbSchema() {
+		return( IGiKbSchema.getBackingGiKb() );
+	}
+
+	@Override
+	public void setGiKbSchema(IGiKbSchema schema) {
+		IGiKbSchema.setBackingGiKb(schema);
+		schema.wireRecConstructors();
+	}
+
+	@Override		
 	public IBusModelSchema getBusModelSchema() {
 		return( IBusModelSchema.getBackingBusModel() );
 	}
@@ -2359,6 +2373,28 @@ public class BusModelBuffSchema
 		}
 		else {
 			return((InterNetBuffFactoryService)(sch.getInterNetBuffFactory()));
+		}
+	}
+
+	@Override
+	public IGiKbFactory getGiKbFactory() {
+		IGiKbSchema sch = IGiKbSchema.getBackingGiKb();
+		if (sch == null) {
+			return null;
+		}
+		else {
+			return(sch.getGiKbFactory());
+		}
+	}
+	
+	@Override
+	public GiKbBuffFactoryService getGiKbBuffFactory() {
+		IGiKbSchema sch = IGiKbSchema.getBackingGiKb();
+		if (sch == null) {
+			return null;
+		}
+		else {
+			return((GiKbBuffFactoryService)(sch.getGiKbBuffFactory()));
 		}
 	}
 
@@ -2606,8 +2642,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextClusterIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextClusterIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2617,8 +2653,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecSessionIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecSessionIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2628,8 +2664,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecUserIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecUserIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2639,8 +2675,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTenantIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTenantIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2650,8 +2686,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecSysGrpIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecSysGrpIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2661,8 +2697,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecClusGrpIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecClusGrpIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2672,8 +2708,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecClusRoleIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecClusRoleIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2683,8 +2719,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecTentGrpIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecTentGrpIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2694,8 +2730,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecTentRoleIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecTentRoleIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2705,8 +2741,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextMajorVersionIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextMajorVersionIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2716,8 +2752,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextMinorVersionIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextMinorVersionIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2727,8 +2763,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSubProjectIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSubProjectIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2738,8 +2774,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTldIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTldIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2749,8 +2785,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTopDomainIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTopDomainIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2760,8 +2796,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTopProjectIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTopProjectIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2771,8 +2807,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextLicenseIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextLicenseIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2782,8 +2818,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextChainIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextChainIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2793,8 +2829,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextEnumTagIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextEnumTagIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2804,8 +2840,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextIndexColIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextIndexColIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2815,8 +2851,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextParamIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextParamIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2826,8 +2862,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextRelationColIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextRelationColIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2837,8 +2873,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTweakIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTweakIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2848,8 +2884,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextScopeIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextScopeIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2859,8 +2895,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextValueIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextValueIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -2870,8 +2906,8 @@ public class BusModelBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextRoleIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextRoleIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	public IBusModelAtomTable getTableAtom() {

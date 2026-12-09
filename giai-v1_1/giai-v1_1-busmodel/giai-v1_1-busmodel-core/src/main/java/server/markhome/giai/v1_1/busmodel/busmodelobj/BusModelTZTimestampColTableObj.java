@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -785,21 +787,21 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public IBusModelTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash256 Id )
+	public IBusModelTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readTZTimestampColByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelTZTimestampColObj obj = readTZTimestampCol( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readTZTimestampColByUNameIdx( ScopeId,
@@ -808,7 +810,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public IBusModelTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -837,14 +839,14 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readTZTimestampColByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTZTimestampColByScopeIdx";
@@ -930,14 +932,14 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readTZTimestampColByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTZTimestampColByDefSchemaIdx";
@@ -1023,14 +1025,14 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readTZTimestampColByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTZTimestampColByPrevIdx";
@@ -1116,14 +1118,14 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readTZTimestampColByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTZTimestampColByNextIdx";
@@ -1209,8 +1211,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readTZTimestampColByContPrevIdx( ScopeId,
 			PrevId,
@@ -1218,8 +1220,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTZTimestampColByContPrevIdx";
@@ -1307,8 +1309,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readTZTimestampColByContNextIdx( ScopeId,
 			NextId,
@@ -1316,8 +1318,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTZTimestampColByContNextIdx";
@@ -1405,14 +1407,14 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash256 TableId )
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash384 TableId )
 	{
 		return( readTZTimestampColByTableIdx( TableId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash256 TableId,
+	public List<IBusModelTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTZTimestampColByTableIdx";
@@ -1498,7 +1500,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public IBusModelTZTimestampColObj readCachedTZTimestampColByIdIdx( ICFKeyHash256 Id )
+	public IBusModelTZTimestampColObj readCachedTZTimestampColByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTZTimestampColObj obj = null;
 		obj = readCachedTZTimestampCol( Id );
@@ -1506,7 +1508,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public IBusModelTZTimestampColObj readCachedTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTZTimestampColObj readCachedTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelTZTimestampColObj obj = null;
@@ -1544,7 +1546,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedTZTimestampColByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1621,7 +1623,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedTZTimestampColByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1698,7 +1700,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedTZTimestampColByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1775,7 +1777,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedTZTimestampColByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1852,8 +1854,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedTZTimestampColByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1931,8 +1933,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedTZTimestampColByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -2010,7 +2012,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByTableIdx( ICFKeyHash256 TableId )
+	public List<IBusModelTZTimestampColObj> readCachedTZTimestampColByTableIdx( ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "readCachedTZTimestampColByTableIdx";
 		IBusModelTZTimestampColByTableIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTZTimestampCol().newByTableIdxKey();
@@ -2087,7 +2089,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeTZTimestampColByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTZTimestampColObj obj = readCachedTZTimestampColByIdIdx( Id );
 		if( obj != null ) {
@@ -2096,7 +2098,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelTZTimestampColObj obj = readCachedTZTimestampColByUNameIdx( ScopeId,
@@ -2107,7 +2109,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeTZTimestampColByScopeIdx";
 		IBusModelTZTimestampColObj obj;
@@ -2124,7 +2126,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeTZTimestampColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeTZTimestampColByDefSchemaIdx";
 		IBusModelTZTimestampColObj obj;
@@ -2141,7 +2143,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeTZTimestampColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeTZTimestampColByPrevIdx";
 		IBusModelTZTimestampColObj obj;
@@ -2158,7 +2160,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeTZTimestampColByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeTZTimestampColByNextIdx";
 		IBusModelTZTimestampColObj obj;
@@ -2175,8 +2177,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeTZTimestampColByContPrevIdx";
 		IBusModelTZTimestampColObj obj;
@@ -2194,8 +2196,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeTZTimestampColByContNextIdx";
 		IBusModelTZTimestampColObj obj;
@@ -2213,7 +2215,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deepDisposeTZTimestampColByTableIdx( ICFKeyHash256 TableId )
+	public void deepDisposeTZTimestampColByTableIdx( ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "deepDisposeTZTimestampColByTableIdx";
 		IBusModelTZTimestampColObj obj;
@@ -2258,7 +2260,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByIdIdx( ICFKeyHash256 Id )
+	public void deleteTZTimestampColByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTZTimestampColObj obj = readTZTimestampCol(Id);
 		if( obj != null ) {
@@ -2288,7 +2290,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2316,7 +2318,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2350,7 +2352,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteTZTimestampColByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2384,7 +2386,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteTZTimestampColByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2418,7 +2420,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByNextIdx( ICFKeyHash256 NextId )
+	public void deleteTZTimestampColByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2452,8 +2454,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2491,8 +2493,8 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2530,7 +2532,7 @@ public class BusModelTZTimestampColTableObj
 	}
 
 	@Override
-	public void deleteTZTimestampColByTableIdx( ICFKeyHash256 TableId )
+	public void deleteTZTimestampColByTableIdx( ICFKeyHash384 TableId )
 	{
 		IBusModelTZTimestampColByTableIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTZTimestampCol().newByTableIdxKey();
 		key.setRequiredTableId( TableId );

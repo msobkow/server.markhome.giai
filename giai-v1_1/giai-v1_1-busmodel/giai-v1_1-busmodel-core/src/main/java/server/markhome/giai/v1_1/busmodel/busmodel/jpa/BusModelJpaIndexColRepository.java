@@ -79,6 +79,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.transaction.annotation.Transactional;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -100,7 +101,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return The retrieved entity, usually from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.requiredId = :id")
-	BusModelJpaIndexCol get(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaIndexCol get(@Param("id") ICFKeyHash384 requiredId);
 
 	// BusModelJpaIndexCol specified index readers
 
@@ -113,7 +114,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return The found entity, typically from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.requiredName = :name")
-	BusModelJpaIndexCol findByUNameIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
+	BusModelJpaIndexCol findByUNameIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
 		@Param("name") String requiredName);
 
 	/**
@@ -135,7 +136,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return List&lt;BusModelJpaIndexCol&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId")
-	List<BusModelJpaIndexCol> findByIndexIdx(@Param("indexId") ICFKeyHash256 requiredIndexId);
+	List<BusModelJpaIndexCol> findByIndexIdx(@Param("indexId") ICFKeyHash384 requiredIndexId);
 
 	/**
 	 *	BusModelIndexColByIndexIdxKey entity list reader convenience method for object-cored access.
@@ -156,7 +157,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return List&lt;BusModelJpaIndexCol&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaIndexCol> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaIndexCol> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelIndexColByDefSchemaIdxKey entity list reader convenience method for object-cored access.
@@ -177,7 +178,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return List&lt;BusModelJpaIndexCol&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.requiredLookupColumn.requiredId = :columnId")
-	List<BusModelJpaIndexCol> findByColIdx(@Param("columnId") ICFKeyHash256 requiredColumnId);
+	List<BusModelJpaIndexCol> findByColIdx(@Param("columnId") ICFKeyHash384 requiredColumnId);
 
 	/**
 	 *	BusModelIndexColByColIdxKey entity list reader convenience method for object-cored access.
@@ -198,7 +199,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return List&lt;BusModelJpaIndexCol&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.optionalLookupPrev.requiredId = :prevId")
-	List<BusModelJpaIndexCol> findByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId);
+	List<BusModelJpaIndexCol> findByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelIndexColByPrevIdxKey entity list reader convenience method for object-cored access.
@@ -219,7 +220,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return List&lt;BusModelJpaIndexCol&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.optionalLookupNext.requiredId = :nextId")
-	List<BusModelJpaIndexCol> findByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId);
+	List<BusModelJpaIndexCol> findByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelIndexColByNextIdxKey entity list reader convenience method for object-cored access.
@@ -241,8 +242,8 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return List&lt;BusModelJpaIndexCol&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.optionalLookupPrev.requiredId = :prevId")
-	List<BusModelJpaIndexCol> findByIdxPrevIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId);
+	List<BusModelJpaIndexCol> findByIdxPrevIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelIndexColByIdxPrevIdxKey entity list reader convenience method for object-cored access.
@@ -264,8 +265,8 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	 *		@return List&lt;BusModelJpaIndexCol&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.optionalLookupNext.requiredId = :nextId")
-	List<BusModelJpaIndexCol> findByIdxNextIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
-		@Param("nextId") ICFKeyHash256 optionalNextId);
+	List<BusModelJpaIndexCol> findByIdxNextIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
+		@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelIndexColByIdxNextIdxKey entity list reader convenience method for object-cored access.
@@ -290,7 +291,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.requiredId = :id")
-	BusModelJpaIndexCol lockByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaIndexCol lockByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored lock database entity for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity locks, which may or may not imply an actual database lock during the transaction.
@@ -303,7 +304,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.requiredName = :name")
-	BusModelJpaIndexCol lockByUNameIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
+	BusModelJpaIndexCol lockByUNameIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
 		@Param("name") String requiredName);
 
 	/**
@@ -327,7 +328,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId")
-	List<BusModelJpaIndexCol> lockByIndexIdx(@Param("indexId") ICFKeyHash256 requiredIndexId);
+	List<BusModelJpaIndexCol> lockByIndexIdx(@Param("indexId") ICFKeyHash384 requiredIndexId);
 
 	/**
 	 *	BusModelIndexColByIndexIdxKey based lock method for object-cored access.
@@ -350,7 +351,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaIndexCol> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaIndexCol> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelIndexColByDefSchemaIdxKey based lock method for object-cored access.
@@ -373,7 +374,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.requiredLookupColumn.requiredId = :columnId")
-	List<BusModelJpaIndexCol> lockByColIdx(@Param("columnId") ICFKeyHash256 requiredColumnId);
+	List<BusModelJpaIndexCol> lockByColIdx(@Param("columnId") ICFKeyHash384 requiredColumnId);
 
 	/**
 	 *	BusModelIndexColByColIdxKey based lock method for object-cored access.
@@ -396,7 +397,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.optionalLookupPrev.requiredId = :prevId")
-	List<BusModelJpaIndexCol> lockByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId);
+	List<BusModelJpaIndexCol> lockByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelIndexColByPrevIdxKey based lock method for object-cored access.
@@ -419,7 +420,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.optionalLookupNext.requiredId = :nextId")
-	List<BusModelJpaIndexCol> lockByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId);
+	List<BusModelJpaIndexCol> lockByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelIndexColByNextIdxKey based lock method for object-cored access.
@@ -443,8 +444,8 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.optionalLookupPrev.requiredId = :prevId")
-	List<BusModelJpaIndexCol> lockByIdxPrevIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId);
+	List<BusModelJpaIndexCol> lockByIdxPrevIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelIndexColByIdxPrevIdxKey based lock method for object-cored access.
@@ -468,8 +469,8 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.optionalLookupNext.requiredId = :nextId")
-	List<BusModelJpaIndexCol> lockByIdxNextIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
-		@Param("nextId") ICFKeyHash256 optionalNextId);
+	List<BusModelJpaIndexCol> lockByIdxNextIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
+		@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelIndexColByIdxNextIdxKey based lock method for object-cored access.
@@ -492,7 +493,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.requiredId = :id")
-	void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored delete entity for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity lock, which may or may not imply an actual database lock during the transaction.
@@ -503,7 +504,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.requiredName = :name")
-	void deleteByUNameIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
+	void deleteByUNameIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
 		@Param("name") String requiredName);
 
 	/**
@@ -523,7 +524,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId")
-	void deleteByIndexIdx(@Param("indexId") ICFKeyHash256 requiredIndexId);
+	void deleteByIndexIdx(@Param("indexId") ICFKeyHash384 requiredIndexId);
 
 	/**
 	 *	BusModelIndexColByIndexIdxKey based lock method for object-cored access.
@@ -542,7 +543,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelIndexColByDefSchemaIdxKey based lock method for object-cored access.
@@ -561,7 +562,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.requiredLookupColumn.requiredId = :columnId")
-	void deleteByColIdx(@Param("columnId") ICFKeyHash256 requiredColumnId);
+	void deleteByColIdx(@Param("columnId") ICFKeyHash384 requiredColumnId);
 
 	/**
 	 *	BusModelIndexColByColIdxKey based lock method for object-cored access.
@@ -580,7 +581,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.optionalLookupPrev.requiredId = :prevId")
-	void deleteByPrevIdx(@Param("prevId") ICFKeyHash256 optionalPrevId);
+	void deleteByPrevIdx(@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelIndexColByPrevIdxKey based lock method for object-cored access.
@@ -599,7 +600,7 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.optionalLookupNext.requiredId = :nextId")
-	void deleteByNextIdx(@Param("nextId") ICFKeyHash256 optionalNextId);
+	void deleteByNextIdx(@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelIndexColByNextIdxKey based lock method for object-cored access.
@@ -619,8 +620,8 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.optionalLookupPrev.requiredId = :prevId")
-	void deleteByIdxPrevIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
-		@Param("prevId") ICFKeyHash256 optionalPrevId);
+	void deleteByIdxPrevIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
+		@Param("prevId") ICFKeyHash384 optionalPrevId);
 
 	/**
 	 *	BusModelIndexColByIdxPrevIdxKey based lock method for object-cored access.
@@ -640,8 +641,8 @@ public interface BusModelJpaIndexColRepository extends JpaRepository<BusModelJpa
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaIndexCol r where r.requiredContainerIndex.requiredId = :indexId and r.optionalLookupNext.requiredId = :nextId")
-	void deleteByIdxNextIdx(@Param("indexId") ICFKeyHash256 requiredIndexId,
-		@Param("nextId") ICFKeyHash256 optionalNextId);
+	void deleteByIdxNextIdx(@Param("indexId") ICFKeyHash384 requiredIndexId,
+		@Param("nextId") ICFKeyHash384 optionalNextId);
 
 	/**
 	 *	BusModelIndexColByIdxNextIdxKey based lock method for object-cored access.

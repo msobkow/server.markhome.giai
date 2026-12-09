@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -90,11 +92,11 @@ public class BusModelBuffTableTweak
 	extends BusModelBuffTweak
 	implements IBusModelTableTweak
 {
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 
 	public BusModelBuffTableTweak() {
 		super();
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubTableTweak.TABLEID_INIT_VALUE.toString() );
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubTableTweak.TABLEID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -103,7 +105,7 @@ public class BusModelBuffTableTweak
 	}
 
 	@Override
-	public void setRequiredContainerScopeDef(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerScopeDef(ICFKeyHash384 argTableId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTableDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -208,7 +210,7 @@ public class BusModelBuffTableTweak
 	}
 
 	@Override
-	public void setRequiredContainerScopeDef(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerScopeDef(ICFKeyHash384 argTableId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTableDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -231,7 +233,7 @@ public class BusModelBuffTableTweak
 	}
 
 	@Override
-	public void setRequiredContainerTableDef(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerTableDef(ICFKeyHash384 argTableId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTableDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -264,11 +266,11 @@ public class BusModelBuffTableTweak
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",

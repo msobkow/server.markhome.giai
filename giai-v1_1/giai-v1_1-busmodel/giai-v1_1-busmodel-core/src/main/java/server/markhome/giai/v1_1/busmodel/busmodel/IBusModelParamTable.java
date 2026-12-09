@@ -135,7 +135,7 @@ public interface IBusModelParamTable
 	 *	@param	Name	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
+		ICFKeyHash384 argServerMethodId,
 		String argName );
 
 	/**
@@ -155,7 +155,7 @@ public interface IBusModelParamTable
 	 *	@param	ServerMethodId	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId );
+		ICFKeyHash384 argServerMethodId );
 
 	/**
 	 *	Delete the Param instances identified by the key ServerMethodIdx.
@@ -174,7 +174,7 @@ public interface IBusModelParamTable
 	 *	@param	DefSchemaId	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Param instances identified by the key DefSchemaIdx.
@@ -193,7 +193,7 @@ public interface IBusModelParamTable
 	 *	@param	TypeId	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTypeId );
+		ICFKeyHash384 argTypeId );
 
 	/**
 	 *	Delete the Param instances identified by the key ServerTypeIdx.
@@ -212,7 +212,7 @@ public interface IBusModelParamTable
 	 *	@param	PrevId	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Param instances identified by the key PrevIdx.
@@ -231,7 +231,7 @@ public interface IBusModelParamTable
 	 *	@param	NextId	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Param instances identified by the key NextIdx.
@@ -252,8 +252,8 @@ public interface IBusModelParamTable
 	 *	@param	PrevId	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Param instances identified by the key ContPrevIdx.
@@ -274,8 +274,8 @@ public interface IBusModelParamTable
 	 *	@param	NextId	The Param key attribute of the instance generating the id.
 	 */
 	void deleteParamByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Param instances identified by the key ContNextIdx.
@@ -334,7 +334,7 @@ public interface IBusModelParamTable
 	 *		no such existing key value.
 	 */
 	IBusModelParam readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived Param record instance identified by the unique key UNameIdx.
@@ -349,7 +349,7 @@ public interface IBusModelParamTable
 	 *		no such existing key value.
 	 */
 	IBusModelParam readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
+		ICFKeyHash384 ServerMethodId,
 		String Name );
 
 	/**
@@ -362,7 +362,7 @@ public interface IBusModelParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelParam[] readDerivedByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId );
+		ICFKeyHash384 ServerMethodId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key DefSchemaIdx.
@@ -374,7 +374,7 @@ public interface IBusModelParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelParam[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key ServerTypeIdx.
@@ -386,7 +386,7 @@ public interface IBusModelParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelParam[] readDerivedByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TypeId );
+		ICFKeyHash384 TypeId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key PrevIdx.
@@ -398,7 +398,7 @@ public interface IBusModelParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelParam[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key NextIdx.
@@ -410,7 +410,7 @@ public interface IBusModelParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelParam[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key ContPrevIdx.
@@ -424,8 +424,8 @@ public interface IBusModelParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelParam[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key ContNextIdx.
@@ -439,8 +439,8 @@ public interface IBusModelParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelParam[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific Param record instance identified by the primary key.
@@ -494,7 +494,7 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific Param record instance identified by the unique key UNameIdx.
@@ -511,7 +511,7 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
+		ICFKeyHash384 ServerMethodId,
 		String Name );
 
 	/**
@@ -526,7 +526,7 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam[] readRecByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId );
+		ICFKeyHash384 ServerMethodId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key DefSchemaIdx.
@@ -540,7 +540,7 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key ServerTypeIdx.
@@ -554,7 +554,7 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam[] readRecByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TypeId );
+		ICFKeyHash384 TypeId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key PrevIdx.
@@ -568,7 +568,7 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key NextIdx.
@@ -582,7 +582,7 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key ContPrevIdx.
@@ -598,8 +598,8 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key ContNextIdx.
@@ -615,8 +615,8 @@ public interface IBusModelParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelParam[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -624,7 +624,7 @@ public interface IBusModelParamTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelParam moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -633,6 +633,6 @@ public interface IBusModelParamTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelParam moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

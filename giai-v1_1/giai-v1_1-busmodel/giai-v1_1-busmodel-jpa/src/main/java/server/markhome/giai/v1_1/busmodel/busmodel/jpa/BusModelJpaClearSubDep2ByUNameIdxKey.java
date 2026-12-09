@@ -74,26 +74,28 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaClearSubDep2ByUNameIdxKey
 	implements IBusModelClearSubDep2ByUNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredClearSubDep1Id;
+	protected ICFKeyHash384 requiredClearSubDep1Id;
 	protected String requiredName;
 	public BusModelJpaClearSubDep2ByUNameIdxKey() {
-		requiredClearSubDep1Id = CFDbKeyHash256.fromHex( IBusModelPubClearSubDep2.CLEARSUBDEP1ID_INIT_VALUE.toString() );
+		requiredClearSubDep1Id = CFDbKeyHash384.fromHex( IBusModelPubClearSubDep2.CLEARSUBDEP1ID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubClearSubDep2.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredClearSubDep1Id() {
+	public ICFKeyHash384 getRequiredClearSubDep1Id() {
 		return(requiredClearSubDep1Id);
 	}
 
-	public void setRequiredClearSubDep1Id( ICFKeyHash256 value ) {
+	public void setRequiredClearSubDep1Id( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredClearSubDep1Id",

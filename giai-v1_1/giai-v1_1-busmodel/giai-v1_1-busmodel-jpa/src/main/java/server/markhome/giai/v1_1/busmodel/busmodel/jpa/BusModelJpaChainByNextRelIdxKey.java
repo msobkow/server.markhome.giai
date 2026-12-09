@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaChainByNextRelIdxKey
 	implements IBusModelChainByNextRelIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredNextRelationId;
+	protected ICFKeyHash384 requiredNextRelationId;
 	public BusModelJpaChainByNextRelIdxKey() {
-		requiredNextRelationId = CFDbKeyHash256.fromHex( IBusModelPubChain.NEXTRELATIONID_INIT_VALUE.toString() );
+		requiredNextRelationId = CFDbKeyHash384.fromHex( IBusModelPubChain.NEXTRELATIONID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredNextRelationId() {
+	public ICFKeyHash384 getRequiredNextRelationId() {
 		return(requiredNextRelationId);
 	}
 
-	public void setRequiredNextRelationId( ICFKeyHash256 value ) {
+	public void setRequiredNextRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredNextRelationId",

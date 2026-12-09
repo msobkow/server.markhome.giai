@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPopSubDep3Obj readPopSubDep3ByIdIdx( ICFKeyHash256 Id );
+	IBusModelPopSubDep3Obj readPopSubDep3ByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPopSubDep3Obj readPopSubDep3ByIdIdx( ICFKeyHash256 Id,
+	IBusModelPopSubDep3Obj readPopSubDep3ByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelPopSubDep3Obj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -230,7 +232,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByRelationIdx( ICFKeyHash256 RelationId );
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByRelationIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Get the map of BusModelPopSubDep3Obj instances sorted by their primary keys for the duplicate RelationIdx key.
@@ -240,7 +242,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByRelationIdx( ICFKeyHash256 RelationId,
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByRelationIdx( ICFKeyHash384 RelationId,
 		boolean forceRead );
 
 	/**
@@ -251,7 +253,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPopSubDep3Obj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -261,7 +263,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -272,7 +274,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate PopSubDep2Idx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByPopSubDep2Idx( ICFKeyHash256 PopSubDep2Id );
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByPopSubDep2Idx( ICFKeyHash384 PopSubDep2Id );
 
 	/**
 	 *	Get the map of BusModelPopSubDep3Obj instances sorted by their primary keys for the duplicate PopSubDep2Idx key.
@@ -282,7 +284,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	List of BusModelPopSubDep3Obj cached instances sorted by their primary keys for the duplicate PopSubDep2Idx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPopSubDep3Obj> readPopSubDep3ByPopSubDep2Idx( ICFKeyHash256 PopSubDep2Id,
+	List<IBusModelPopSubDep3Obj> readPopSubDep3ByPopSubDep2Idx( ICFKeyHash384 PopSubDep2Id,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	BusModelPopSubDep3Obj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPopSubDep3Obj readPopSubDep3ByUNameIdx(ICFKeyHash256 PopSubDep2Id,
+	IBusModelPopSubDep3Obj readPopSubDep3ByUNameIdx(ICFKeyHash384 PopSubDep2Id,
 		String Name );
 
 	/**
@@ -308,34 +310,34 @@ public interface IBusModelPopSubDep3TableObj
 	 *	@return	BusModelPopSubDep3Obj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPopSubDep3Obj readPopSubDep3ByUNameIdx(ICFKeyHash256 PopSubDep2Id,
+	IBusModelPopSubDep3Obj readPopSubDep3ByUNameIdx(ICFKeyHash384 PopSubDep2Id,
 		String Name,
 		boolean forceRead );
 
-	IBusModelPopSubDep3Obj readCachedPopSubDep3ByIdIdx( ICFKeyHash256 Id );
+	IBusModelPopSubDep3Obj readCachedPopSubDep3ByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
-	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByRelationIdx( ICFKeyHash256 RelationId );
+	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByRelationIdx( ICFKeyHash384 RelationId );
 
-	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByPopSubDep2Idx( ICFKeyHash256 PopSubDep2Id );
+	List<IBusModelPopSubDep3Obj> readCachedPopSubDep3ByPopSubDep2Idx( ICFKeyHash384 PopSubDep2Id );
 
-	IBusModelPopSubDep3Obj readCachedPopSubDep3ByUNameIdx( ICFKeyHash256 PopSubDep2Id,
+	IBusModelPopSubDep3Obj readCachedPopSubDep3ByUNameIdx( ICFKeyHash384 PopSubDep2Id,
 		String Name );
 
-	void deepDisposePopSubDep3ByIdIdx( ICFKeyHash256 Id );
+	void deepDisposePopSubDep3ByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposePopSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposePopSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposePopSubDep3ByRelationIdx( ICFKeyHash256 RelationId );
+	void deepDisposePopSubDep3ByRelationIdx( ICFKeyHash384 RelationId );
 
-	void deepDisposePopSubDep3ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposePopSubDep3ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposePopSubDep3ByPopSubDep2Idx( ICFKeyHash256 PopSubDep2Id );
+	void deepDisposePopSubDep3ByPopSubDep2Idx( ICFKeyHash384 PopSubDep2Id );
 
-	void deepDisposePopSubDep3ByUNameIdx( ICFKeyHash256 PopSubDep2Id,
+	void deepDisposePopSubDep3ByUNameIdx( ICFKeyHash384 PopSubDep2Id,
 		String Name );
 
 	/**
@@ -353,35 +355,35 @@ public interface IBusModelPopSubDep3TableObj
 	 *
 	 *	@param	Id	The PopSubDep3 key attribute of the instance generating the id.
 	 */
-	void deletePopSubDep3ByIdIdx( ICFKeyHash256 Id );
+	void deletePopSubDep3ByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The PopSubDep3 key attribute of the instance generating the id.
 	 */
-	void deletePopSubDep3ByTenantIdx( ICFKeyHash256 TenantId );
+	void deletePopSubDep3ByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	RelationId	The PopSubDep3 key attribute of the instance generating the id.
 	 */
-	void deletePopSubDep3ByRelationIdx( ICFKeyHash256 RelationId );
+	void deletePopSubDep3ByRelationIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The PopSubDep3 key attribute of the instance generating the id.
 	 */
-	void deletePopSubDep3ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deletePopSubDep3ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PopSubDep2Id	The PopSubDep3 key attribute of the instance generating the id.
 	 */
-	void deletePopSubDep3ByPopSubDep2Idx( ICFKeyHash256 PopSubDep2Id );
+	void deletePopSubDep3ByPopSubDep2Idx( ICFKeyHash384 PopSubDep2Id );
 
 	/**
 	 *	Internal use only.
@@ -390,6 +392,6 @@ public interface IBusModelPopSubDep3TableObj
 	 *
 	 *	@param	Name	The PopSubDep3 key attribute of the instance generating the id.
 	 */
-	void deletePopSubDep3ByUNameIdx(ICFKeyHash256 PopSubDep2Id,
+	void deletePopSubDep3ByUNameIdx(ICFKeyHash384 PopSubDep2Id,
 		String Name );
 }

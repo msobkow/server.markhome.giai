@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -79,8 +80,8 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
 public interface IBusModelPubPopTopDep
 	extends IBusModelPubPopDep
 {
-	public static final String S_CONTRELATIONID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 CONTRELATIONID_INIT_VALUE = CFDbKeyHash256.fromHex( S_CONTRELATIONID_INIT_VALUE );
+	public static final String S_CONTRELATIONID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 CONTRELATIONID_INIT_VALUE = CFDbKeyHash384.fromHex( S_CONTRELATIONID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa838;
 	public final static String S_CLASS_CODE = "a838";
@@ -88,12 +89,12 @@ public interface IBusModelPubPopTopDep
 	public IBusModelPubRelation getRequiredContainerContRelation();
 
 	public void setRequiredContainerContRelation(IBusModelPubRelation argObj);
-	public void setRequiredContainerContRelation(ICFKeyHash256 argContRelationId);
+	public void setRequiredContainerContRelation(ICFKeyHash384 argContRelationId);
 
 	public List<IBusModelPubPopSubDep1> getOptionalComponentsPopDep();
 
-	public CFDbKeyHash256 getRequiredContRelationId();
-	public void setRequiredContRelationId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredContRelationId();
+	public void setRequiredContRelationId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean equals( Object obj );

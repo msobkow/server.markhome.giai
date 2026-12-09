@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -152,7 +154,7 @@ extends IBusModelPubEnumTagTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteEnumTagByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the EnumTag instances identified by the key EnumIdx.
 	 *
@@ -161,7 +163,7 @@ extends IBusModelPubEnumTagTable
 	 *	@param	EnumId	The EnumTag key attribute of the instance generating the id.
 	 */
 	public void protdeleteEnumTagByEnumIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argEnumId );
+		ICFKeyHash384 argEnumId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key EnumIdx.
@@ -189,7 +191,7 @@ extends IBusModelPubEnumTagTable
 	 *	@param	DefSchemaId	The EnumTag key attribute of the instance generating the id.
 	 */
 	public void protdeleteEnumTagByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key DefSchemaIdx.
@@ -219,7 +221,7 @@ extends IBusModelPubEnumTagTable
 	 *	@param	Name	The EnumTag key attribute of the instance generating the id.
 	 */
 	public void protdeleteEnumTagByEnumNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argEnumId,
+		ICFKeyHash384 argEnumId,
 		String argName );
 
 	/**
@@ -248,7 +250,7 @@ extends IBusModelPubEnumTagTable
 	 *	@param	PrevId	The EnumTag key attribute of the instance generating the id.
 	 */
 	public void protdeleteEnumTagByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key PrevIdx.
@@ -276,7 +278,7 @@ extends IBusModelPubEnumTagTable
 	 *	@param	NextId	The EnumTag key attribute of the instance generating the id.
 	 */
 	public void protdeleteEnumTagByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key NextIdx.
@@ -319,7 +321,7 @@ extends IBusModelPubEnumTagTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtEnumTag protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived EnumTag record instance by protected primary key.
@@ -332,7 +334,7 @@ extends IBusModelPubEnumTagTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtEnumTag protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all EnumTag instances.
@@ -354,7 +356,7 @@ extends IBusModelPubEnumTagTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtEnumTag protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived EnumTag record instances identified by the duplicate key EnumIdx.
@@ -366,7 +368,7 @@ extends IBusModelPubEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtEnumTag[] protreadDerivedByEnumIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 EnumId );
+		ICFKeyHash384 EnumId );
 
 	/**
 	 *	Read an array of the derived EnumTag record instances identified by the duplicate key DefSchemaIdx.
@@ -378,7 +380,7 @@ extends IBusModelPubEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtEnumTag[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived EnumTag record instance identified by the unique key EnumNameIdx.
@@ -393,7 +395,7 @@ extends IBusModelPubEnumTagTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtEnumTag protreadDerivedByEnumNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 EnumId,
+		ICFKeyHash384 EnumId,
 		String Name );
 
 	/**
@@ -406,7 +408,7 @@ extends IBusModelPubEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtEnumTag[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived EnumTag record instances identified by the duplicate key NextIdx.
@@ -418,7 +420,7 @@ extends IBusModelPubEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtEnumTag[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific EnumTag record instance identified by the primary key.
@@ -433,7 +435,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific EnumTag record instance identified by the primary key.
@@ -448,7 +450,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific EnumTag record instances.
@@ -472,7 +474,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific EnumTag record instances identified by the duplicate key EnumIdx.
@@ -486,7 +488,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag[] protreadRecByEnumIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 EnumId );
+		ICFKeyHash384 EnumId );
 
 	/**
 	 *	Read an array of the specific EnumTag record instances identified by the duplicate key DefSchemaIdx.
@@ -500,7 +502,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific EnumTag record instance identified by the unique key EnumNameIdx.
@@ -517,7 +519,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag protreadRecByEnumNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 EnumId,
+		ICFKeyHash384 EnumId,
 		String Name );
 
 	/**
@@ -532,7 +534,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific EnumTag record instances identified by the duplicate key NextIdx.
@@ -546,7 +548,7 @@ extends IBusModelPubEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtEnumTag[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -554,7 +556,7 @@ extends IBusModelPubEnumTagTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtEnumTag protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -563,6 +565,6 @@ extends IBusModelPubEnumTagTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtEnumTag protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

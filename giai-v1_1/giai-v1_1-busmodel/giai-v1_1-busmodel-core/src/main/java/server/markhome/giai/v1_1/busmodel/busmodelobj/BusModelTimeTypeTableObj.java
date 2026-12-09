@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -785,21 +787,21 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readTimeTypeByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelTimeTypeObj readTimeTypeByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelTimeTypeObj obj = readTimeType( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readTimeTypeByUNameIdx( ScopeId,
@@ -808,7 +810,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTimeTypeObj readTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -837,14 +839,14 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readTimeTypeByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelTimeTypeObj> readTimeTypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTimeTypeByScopeIdx";
@@ -930,14 +932,14 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readTimeTypeByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelTimeTypeObj> readTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTimeTypeByDefSchemaIdx";
@@ -1023,14 +1025,14 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readTimeTypeByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelTimeTypeObj> readTimeTypeByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTimeTypeByPrevIdx";
@@ -1116,14 +1118,14 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readTimeTypeByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelTimeTypeObj> readTimeTypeByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTimeTypeByNextIdx";
@@ -1209,8 +1211,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readTimeTypeByContPrevIdx( ScopeId,
 			PrevId,
@@ -1218,8 +1220,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelTimeTypeObj> readTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTimeTypeByContPrevIdx";
@@ -1307,8 +1309,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readTimeTypeByContNextIdx( ScopeId,
 			NextId,
@@ -1316,8 +1318,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelTimeTypeObj> readTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTimeTypeByContNextIdx";
@@ -1405,14 +1407,14 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		return( readTimeTypeBySchemaIdx( SchemaDefId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelTimeTypeObj> readTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTimeTypeBySchemaIdx";
@@ -1498,7 +1500,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public IBusModelTimeTypeObj readCachedTimeTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelTimeTypeObj readCachedTimeTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTimeTypeObj obj = null;
 		obj = readCachedTimeType( Id );
@@ -1506,7 +1508,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public IBusModelTimeTypeObj readCachedTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelTimeTypeObj readCachedTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelTimeTypeObj obj = null;
@@ -1544,7 +1546,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readCachedTimeTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelTimeTypeObj> readCachedTimeTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedTimeTypeByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1621,7 +1623,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readCachedTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelTimeTypeObj> readCachedTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedTimeTypeByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1698,7 +1700,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readCachedTimeTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelTimeTypeObj> readCachedTimeTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedTimeTypeByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1775,7 +1777,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readCachedTimeTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelTimeTypeObj> readCachedTimeTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedTimeTypeByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1852,8 +1854,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readCachedTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelTimeTypeObj> readCachedTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedTimeTypeByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1931,8 +1933,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readCachedTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelTimeTypeObj> readCachedTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedTimeTypeByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -2010,7 +2012,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelTimeTypeObj> readCachedTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelTimeTypeObj> readCachedTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "readCachedTimeTypeBySchemaIdx";
 		IBusModelTimeTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTimeType().newBySchemaIdxKey();
@@ -2087,7 +2089,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeTimeTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTimeTypeObj obj = readCachedTimeTypeByIdIdx( Id );
 		if( obj != null ) {
@@ -2096,7 +2098,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelTimeTypeObj obj = readCachedTimeTypeByUNameIdx( ScopeId,
@@ -2107,7 +2109,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeTimeTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeTimeTypeByScopeIdx";
 		IBusModelTimeTypeObj obj;
@@ -2124,7 +2126,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeTimeTypeByDefSchemaIdx";
 		IBusModelTimeTypeObj obj;
@@ -2141,7 +2143,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeTimeTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeTimeTypeByPrevIdx";
 		IBusModelTimeTypeObj obj;
@@ -2158,7 +2160,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeTimeTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeTimeTypeByNextIdx";
 		IBusModelTimeTypeObj obj;
@@ -2175,8 +2177,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeTimeTypeByContPrevIdx";
 		IBusModelTimeTypeObj obj;
@@ -2194,8 +2196,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeTimeTypeByContNextIdx";
 		IBusModelTimeTypeObj obj;
@@ -2213,7 +2215,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deepDisposeTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "deepDisposeTimeTypeBySchemaIdx";
 		IBusModelTimeTypeObj obj;
@@ -2258,7 +2260,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByIdIdx( ICFKeyHash256 Id )
+	public void deleteTimeTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelTimeTypeObj obj = readTimeType(Id);
 		if( obj != null ) {
@@ -2288,7 +2290,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteTimeTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2316,7 +2318,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteTimeTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2350,7 +2352,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteTimeTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2384,7 +2386,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteTimeTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2418,7 +2420,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deleteTimeTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2452,8 +2454,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteTimeTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2491,8 +2493,8 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteTimeTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2530,7 +2532,7 @@ public class BusModelTimeTypeTableObj
 	}
 
 	@Override
-	public void deleteTimeTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deleteTimeTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		IBusModelTimeTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryTimeType().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( SchemaDefId );

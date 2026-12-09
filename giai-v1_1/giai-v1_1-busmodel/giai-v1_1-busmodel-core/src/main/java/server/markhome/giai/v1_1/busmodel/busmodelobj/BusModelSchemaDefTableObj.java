@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -977,28 +979,28 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash256 Id )
+	public IBusModelSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readSchemaDefByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelSchemaDefObj readSchemaDefByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelSchemaDefObj obj = readSchemaDef( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readSchemaDefByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IBusModelSchemaDefObj> readSchemaDefByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaDefByTenantIdx";
@@ -1084,14 +1086,14 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId )
+	public List<IBusModelSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId )
 	{
 		return( readSchemaDefByCTenantIdx( CTenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId,
+	public List<IBusModelSchemaDefObj> readSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaDefByCTenantIdx";
@@ -1177,14 +1179,14 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId )
+	public List<IBusModelSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId )
 	{
 		return( readSchemaDefByMinorVersionIdx( MinorVersionId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId,
+	public List<IBusModelSchemaDefObj> readSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaDefByMinorVersionIdx";
@@ -1270,7 +1272,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readSchemaDefByUNameIdx( ICFKeyHash256 MinorVersionId,
+	public IBusModelSchemaDefObj readSchemaDefByUNameIdx( ICFKeyHash384 MinorVersionId,
 		String Name )
 	{
 		return( readSchemaDefByUNameIdx( MinorVersionId,
@@ -1279,7 +1281,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readSchemaDefByUNameIdx( ICFKeyHash256 MinorVersionId,
+	public IBusModelSchemaDefObj readSchemaDefByUNameIdx( ICFKeyHash384 MinorVersionId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -1308,7 +1310,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	public List<IBusModelSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail )
 	{
 		return( readSchemaDefByAuthEMailIdx( CTenantId,
@@ -1317,7 +1319,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	public List<IBusModelSchemaDefObj> readSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail,
 		boolean forceRead )
 	{
@@ -1406,7 +1408,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	public List<IBusModelSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL )
 	{
 		return( readSchemaDefByProjectURLIdx( CTenantId,
@@ -1415,7 +1417,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	public List<IBusModelSchemaDefObj> readSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL,
 		boolean forceRead )
 	{
@@ -1504,7 +1506,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readSchemaDefByPubURIIdx( ICFKeyHash256 CTenantId,
+	public IBusModelSchemaDefObj readSchemaDefByPubURIIdx( ICFKeyHash384 CTenantId,
 		String PublishURI )
 	{
 		return( readSchemaDefByPubURIIdx( CTenantId,
@@ -1513,7 +1515,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readSchemaDefByPubURIIdx( ICFKeyHash256 CTenantId,
+	public IBusModelSchemaDefObj readSchemaDefByPubURIIdx( ICFKeyHash384 CTenantId,
 		String PublishURI, boolean forceRead )
 	{
 		if( indexByPubURIIdx == null ) {
@@ -1542,7 +1544,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readCachedSchemaDefByIdIdx( ICFKeyHash256 Id )
+	public IBusModelSchemaDefObj readCachedSchemaDefByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaDefObj obj = null;
 		obj = readCachedSchemaDef( Id );
@@ -1550,7 +1552,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readCachedSchemaDefByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelSchemaDefObj> readCachedSchemaDefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedSchemaDefByTenantIdx";
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
@@ -1627,7 +1629,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readCachedSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId )
+	public List<IBusModelSchemaDefObj> readCachedSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId )
 	{
 		final String S_ProcName = "readCachedSchemaDefByCTenantIdx";
 		IBusModelSchemaDefByCTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaDef().newByCTenantIdxKey();
@@ -1704,7 +1706,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readCachedSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId )
+	public List<IBusModelSchemaDefObj> readCachedSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId )
 	{
 		final String S_ProcName = "readCachedSchemaDefByMinorVersionIdx";
 		IBusModelSchemaDefByMinorVersionIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaDef().newByMinorVersionIdxKey();
@@ -1781,7 +1783,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readCachedSchemaDefByUNameIdx( ICFKeyHash256 MinorVersionId,
+	public IBusModelSchemaDefObj readCachedSchemaDefByUNameIdx( ICFKeyHash384 MinorVersionId,
 		String Name )
 	{
 		IBusModelSchemaDefObj obj = null;
@@ -1819,7 +1821,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readCachedSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	public List<IBusModelSchemaDefObj> readCachedSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail )
 	{
 		final String S_ProcName = "readCachedSchemaDefByAuthEMailIdx";
@@ -1898,7 +1900,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaDefObj> readCachedSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	public List<IBusModelSchemaDefObj> readCachedSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL )
 	{
 		final String S_ProcName = "readCachedSchemaDefByProjectURLIdx";
@@ -1977,7 +1979,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaDefObj readCachedSchemaDefByPubURIIdx( ICFKeyHash256 CTenantId,
+	public IBusModelSchemaDefObj readCachedSchemaDefByPubURIIdx( ICFKeyHash384 CTenantId,
 		String PublishURI )
 	{
 		IBusModelSchemaDefObj obj = null;
@@ -2015,7 +2017,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeSchemaDefByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaDefObj obj = readCachedSchemaDefByIdIdx( Id );
 		if( obj != null ) {
@@ -2024,7 +2026,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeSchemaDefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeSchemaDefByTenantIdx";
 		IBusModelSchemaDefObj obj;
@@ -2041,7 +2043,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId )
+	public void deepDisposeSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId )
 	{
 		final String S_ProcName = "deepDisposeSchemaDefByCTenantIdx";
 		IBusModelSchemaDefObj obj;
@@ -2058,7 +2060,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId )
+	public void deepDisposeSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId )
 	{
 		final String S_ProcName = "deepDisposeSchemaDefByMinorVersionIdx";
 		IBusModelSchemaDefObj obj;
@@ -2075,7 +2077,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByUNameIdx( ICFKeyHash256 MinorVersionId,
+	public void deepDisposeSchemaDefByUNameIdx( ICFKeyHash384 MinorVersionId,
 		String Name )
 	{
 		IBusModelSchemaDefObj obj = readCachedSchemaDefByUNameIdx( MinorVersionId,
@@ -2086,7 +2088,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	public void deepDisposeSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail )
 	{
 		final String S_ProcName = "deepDisposeSchemaDefByAuthEMailIdx";
@@ -2105,7 +2107,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	public void deepDisposeSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL )
 	{
 		final String S_ProcName = "deepDisposeSchemaDefByProjectURLIdx";
@@ -2124,7 +2126,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaDefByPubURIIdx( ICFKeyHash256 CTenantId,
+	public void deepDisposeSchemaDefByPubURIIdx( ICFKeyHash384 CTenantId,
 		String PublishURI )
 	{
 		IBusModelSchemaDefObj obj = readCachedSchemaDefByPubURIIdx( CTenantId,
@@ -2155,7 +2157,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByIdIdx( ICFKeyHash256 Id )
+	public void deleteSchemaDefByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaDefObj obj = readSchemaDef(Id);
 		if( obj != null ) {
@@ -2185,7 +2187,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteSchemaDefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -2219,7 +2221,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByCTenantIdx( ICFKeyHash256 CTenantId )
+	public void deleteSchemaDefByCTenantIdx( ICFKeyHash384 CTenantId )
 	{
 		IBusModelSchemaDefByCTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaDef().newByCTenantIdxKey();
 		key.setRequiredCTenantId( CTenantId );
@@ -2253,7 +2255,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByMinorVersionIdx( ICFKeyHash256 MinorVersionId )
+	public void deleteSchemaDefByMinorVersionIdx( ICFKeyHash384 MinorVersionId )
 	{
 		IBusModelSchemaDefByMinorVersionIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaDef().newByMinorVersionIdxKey();
 		key.setRequiredMinorVersionId( MinorVersionId );
@@ -2287,7 +2289,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByUNameIdx( ICFKeyHash256 MinorVersionId,
+	public void deleteSchemaDefByUNameIdx( ICFKeyHash384 MinorVersionId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2315,7 +2317,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByAuthEMailIdx( ICFKeyHash256 CTenantId,
+	public void deleteSchemaDefByAuthEMailIdx( ICFKeyHash384 CTenantId,
 		String AuthorEMail )
 	{
 		IBusModelSchemaDefByAuthEMailIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaDef().newByAuthEMailIdxKey();
@@ -2354,7 +2356,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByProjectURLIdx( ICFKeyHash256 CTenantId,
+	public void deleteSchemaDefByProjectURLIdx( ICFKeyHash384 CTenantId,
 		String ProjectURL )
 	{
 		IBusModelSchemaDefByProjectURLIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaDef().newByProjectURLIdxKey();
@@ -2393,7 +2395,7 @@ public class BusModelSchemaDefTableObj
 	}
 
 	@Override
-	public void deleteSchemaDefByPubURIIdx( ICFKeyHash256 CTenantId,
+	public void deleteSchemaDefByPubURIIdx( ICFKeyHash384 CTenantId,
 		String PublishURI )
 	{
 		if( indexByPubURIIdx == null ) {

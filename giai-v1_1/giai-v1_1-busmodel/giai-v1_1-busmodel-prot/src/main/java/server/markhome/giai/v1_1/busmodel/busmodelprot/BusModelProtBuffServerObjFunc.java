@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -88,11 +90,11 @@ public class BusModelProtBuffServerObjFunc
 	extends BusModelProtBuffServerMethod
 	implements IBusModelServerObjFunc
 {
-	protected ICFKeyHash256 optionalRetTableId;
+	protected ICFKeyHash384 optionalRetTableId;
 
 	public BusModelProtBuffServerObjFunc() {
 		super();
-		optionalRetTableId = CFDbKeyHash256.nullGet();
+		optionalRetTableId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
@@ -101,7 +103,7 @@ public class BusModelProtBuffServerObjFunc
 	}
 
 	@Override
-	public IBusModelProtTable getOptionalLookupRetTable(ICFKeyHash256 argRetTableId) {
+	public IBusModelProtTable getOptionalLookupRetTable(ICFKeyHash384 argRetTableId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupRetTable", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -114,7 +116,7 @@ public class BusModelProtBuffServerObjFunc
 	}
 
 	@Override
-	public void setOptionalLookupRetTable(ICFKeyHash256 argRetTableId) {
+	public void setOptionalLookupRetTable(ICFKeyHash384 argRetTableId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupRetTable-args", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -156,11 +158,11 @@ public class BusModelProtBuffServerObjFunc
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalRetTableId() {
+	public ICFKeyHash384 getOptionalRetTableId() {
 		return(optionalRetTableId);
 	}
 
-	public void setOptionalRetTableId( ICFKeyHash256 value ) {
+	public void setOptionalRetTableId( ICFKeyHash384 value ) {
 		optionalRetTableId = value;
 	}
 

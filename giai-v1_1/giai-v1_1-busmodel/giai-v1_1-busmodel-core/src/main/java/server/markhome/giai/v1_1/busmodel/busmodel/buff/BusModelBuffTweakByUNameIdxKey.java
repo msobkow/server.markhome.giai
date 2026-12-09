@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,19 +91,19 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffTweakByUNameIdxKey
 	implements IBusModelTweakByUNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredScopeId;
+	protected ICFKeyHash384 requiredScopeId;
 	protected String requiredName;
 	public BusModelBuffTweakByUNameIdxKey() {
-		requiredScopeId = CFDbKeyHash256.fromHex( IBusModelPubTweak.SCOPEID_INIT_VALUE.toString() );
+		requiredScopeId = CFDbKeyHash384.fromHex( IBusModelPubTweak.SCOPEID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubTweak.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredScopeId() {
+	public ICFKeyHash384 getRequiredScopeId() {
 		return(requiredScopeId);
 	}
 
-	public void setRequiredScopeId( ICFKeyHash256 value ) {
+	public void setRequiredScopeId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredScopeId",

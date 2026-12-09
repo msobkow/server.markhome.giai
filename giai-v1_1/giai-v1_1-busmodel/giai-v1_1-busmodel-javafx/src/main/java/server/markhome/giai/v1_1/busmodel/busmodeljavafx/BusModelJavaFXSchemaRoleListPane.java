@@ -86,12 +86,15 @@ import server.markhome.cf.javafx.*;
 import org.apache.commons.codec.binaryCFCore64;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.secure.securejavafx.*;
 import server.markhome.giai.v1_1.internet.internetjavafx.*;
+import server.markhome.giai.v1_1.fractal.gikbjavafx.*;
 
 /**
  *	BusModelJavaFXSchemaRoleListPane JavaFX List of Obj Pane implementation
@@ -112,7 +115,7 @@ implements IBusModelJavaFXSchemaRolePaneList
 	protected CFButton buttonEditSelected = null;
 	protected CFButton buttonDeleteSelected = null;
 	protected TableView<IBusModelSchemaRoleObj> dataTable = null;
-	protected TableColumn<IBusModelSchemaRoleObj, ICFKeyHash256> tableColumnId = null;
+	protected TableColumn<IBusModelSchemaRoleObj, ICFKeyHash384> tableColumnId = null;
 	protected TableColumn<IBusModelSchemaRoleObj, String> tableColumnName = null;
 	protected TableColumn<IBusModelSchemaRoleObj, String> tableColumnEnables = null;
 	protected TableColumn<IBusModelSchemaRoleObj, String> tableColumnIncludes = null;
@@ -206,26 +209,26 @@ implements IBusModelJavaFXSchemaRolePaneList
 		javafxSortByChain = sortByChain;
 		setJavaFXDataCollection( argDataCollection );
 		dataTable = new TableView<IBusModelSchemaRoleObj>();
-		tableColumnId = new TableColumn<IBusModelSchemaRoleObj,ICFKeyHash256>( "Id" );
-		tableColumnId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelSchemaRoleObj,ICFKeyHash256>,ObservableValue<ICFKeyHash256> >() {
-			public ObservableValue<ICFKeyHash256> call( CellDataFeatures<IBusModelSchemaRoleObj, ICFKeyHash256> p ) {
+		tableColumnId = new TableColumn<IBusModelSchemaRoleObj,ICFKeyHash384>( "Id" );
+		tableColumnId.setCellValueFactory( new Callback<CellDataFeatures<IBusModelSchemaRoleObj,ICFKeyHash384>,ObservableValue<ICFKeyHash384> >() {
+			public ObservableValue<ICFKeyHash384> call( CellDataFeatures<IBusModelSchemaRoleObj, ICFKeyHash384> p ) {
 				IBusModelRoleDefObj obj = p.getValue();
 				if( obj == null ) {
 					return( null );
 				}
 				else {
-					ICFKeyHash256 value = obj.getRequiredId();
-					ReadOnlyObjectWrapper<ICFKeyHash256> observable = new ReadOnlyObjectWrapper<ICFKeyHash256>();
+					ICFKeyHash384 value = obj.getRequiredId();
+					ReadOnlyObjectWrapper<ICFKeyHash384> observable = new ReadOnlyObjectWrapper<ICFKeyHash384>();
 					observable.setValue( value );
 					return( observable );
 				}
 			}
 		});
-		tableColumnId.setCellFactory( new Callback<TableColumn<IBusModelSchemaRoleObj,ICFKeyHash256>,TableCell<IBusModelSchemaRoleObj,ICFKeyHash256>>() {
-			@Override public TableCell<IBusModelSchemaRoleObj,ICFKeyHash256> call(
-				TableColumn<IBusModelSchemaRoleObj,ICFKeyHash256> arg)
+		tableColumnId.setCellFactory( new Callback<TableColumn<IBusModelSchemaRoleObj,ICFKeyHash384>,TableCell<IBusModelSchemaRoleObj,ICFKeyHash384>>() {
+			@Override public TableCell<IBusModelSchemaRoleObj,ICFKeyHash384> call(
+				TableColumn<IBusModelSchemaRoleObj,ICFKeyHash384> arg)
 			{
-				return new CFDbKeyHash256TableCell<IBusModelSchemaRoleObj>();
+				return new CFDbKeyHash384TableCell<IBusModelSchemaRoleObj>();
 			}
 		});
 		dataTable.getColumns().add( tableColumnId );

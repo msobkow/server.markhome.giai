@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -78,10 +79,10 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
  */
 public interface IBusModelPubTableH extends IBusModelPubScopeH
 {
-	public CFDbKeyHash256 getRequiredSchemaDefId();
-	public void setRequiredSchemaDefId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredSchemaDefId();
+	public void setRequiredSchemaDefId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalDbName();
@@ -96,16 +97,16 @@ public interface IBusModelPubTableH extends IBusModelPubScopeH
 	public void setOptionalDescription( String value );
 	public boolean getRequiredPageData();
 	public void setRequiredPageData( boolean value );
-	public CFDbKeyHash256 getOptionalPrimaryIndexId();
-	public void setOptionalPrimaryIndexId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalPrimaryIndexId();
+	public void setOptionalPrimaryIndexId( CFDbKeyHash384 value );
 	public String getRequiredTableClassCode();
 	public void setRequiredTableClassCode( String value );
-	public CFDbKeyHash256 getOptionalLookupIndexId();
-	public void setOptionalLookupIndexId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalAltIndexId();
-	public void setOptionalAltIndexId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalQualifyingTableId();
-	public void setOptionalQualifyingTableId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalLookupIndexId();
+	public void setOptionalLookupIndexId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalAltIndexId();
+	public void setOptionalAltIndexId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalQualifyingTableId();
+	public void setOptionalQualifyingTableId( CFDbKeyHash384 value );
 	public boolean getRequiredIsInstantiable();
 	public void setRequiredIsInstantiable( boolean value );
 	public boolean getRequiredHasHistory();

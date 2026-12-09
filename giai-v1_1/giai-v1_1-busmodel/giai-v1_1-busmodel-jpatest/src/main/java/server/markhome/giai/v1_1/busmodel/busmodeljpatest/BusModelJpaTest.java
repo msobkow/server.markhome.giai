@@ -90,17 +90,22 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.*;
 
@@ -108,6 +113,7 @@ import server.markhome.giai.v1_1.busmodel.busmodel.jpa.*;
 @ComponentScan(basePackages = {
     "server.markhome.giai.v1_1.secure.secure.jpa",
     "server.markhome.giai.v1_1.internet.internet.jpa",
+    "server.markhome.giai.v1_1.fractal.gikb.jpa",
     "server.markhome.giai.v1_1.busmodel.busmodel.jpa",
     "server.markhome.giai.v1_1.busmodel.busmodeljpatest.spring"   // if you have service beans here
 })
@@ -253,6 +259,9 @@ public class BusModelJpaTest
 		InterNetJpaSchema jsInterNet = new InterNetJpaSchema();
 		finalvalue = jsInterNet.initClassMapEntries(finalvalue);
 		jsInterNet.setInterNetSchema(jsInterNet);
+		GiKbJpaSchema jsGiKb = new GiKbJpaSchema();
+		finalvalue = jsGiKb.initClassMapEntries(finalvalue);
+		jsGiKb.setGiKbSchema(jsGiKb);
 		BusModelJpaSchema jsBusModel = new BusModelJpaSchema();
 		finalvalue = jsBusModel.initClassMapEntries(finalvalue);
 		jsBusModel.setBusModelSchema(jsBusModel);

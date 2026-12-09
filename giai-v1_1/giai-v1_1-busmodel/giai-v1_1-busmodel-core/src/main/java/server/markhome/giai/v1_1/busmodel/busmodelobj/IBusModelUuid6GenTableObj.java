@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelUuid6GenObj readUuid6GenByIdIdx( ICFKeyHash256 Id );
+	IBusModelUuid6GenObj readUuid6GenByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelUuid6GenObj readUuid6GenByIdIdx( ICFKeyHash256 Id,
+	IBusModelUuid6GenObj readUuid6GenByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelUuid6GenObj readUuid6GenByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelUuid6GenObj readUuid6GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelUuid6GenObj readUuid6GenByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelUuid6GenObj readUuid6GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelUuid6GenObj> readUuid6GenByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelUuid6GenObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelUuid6GenObj> readUuid6GenByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelUuid6GenObj> readUuid6GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelUuid6GenObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelUuid6GenObj> readUuid6GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelUuid6GenObj> readUuid6GenByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelUuid6GenObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelUuid6GenObj> readUuid6GenByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelUuid6GenObj> readUuid6GenByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelUuid6GenObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelUuid6GenObj> readUuid6GenByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelUuid6GenObj> readUuid6GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelUuid6GenObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelUuid6GenObj> readUuid6GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelUuid6GenObj> readUuid6GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelUuid6GenObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,8 +364,8 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelUuid6GenObj> readUuid6GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -374,7 +376,7 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelUuid6GenObj> readUuid6GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelUuid6GenObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -384,50 +386,50 @@ public interface IBusModelUuid6GenTableObj
 	 *	@return	List of BusModelUuid6GenObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelUuid6GenObj> readUuid6GenBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	List<IBusModelUuid6GenObj> readUuid6GenBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelUuid6GenObj readCachedUuid6GenByIdIdx( ICFKeyHash256 Id );
+	IBusModelUuid6GenObj readCachedUuid6GenByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelUuid6GenObj readCachedUuid6GenByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelUuid6GenObj readCachedUuid6GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelUuid6GenObj> readCachedUuid6GenByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelUuid6GenObj> readCachedUuid6GenByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelUuid6GenObj> readCachedUuid6GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelUuid6GenObj> readCachedUuid6GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelUuid6GenObj> readCachedUuid6GenByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelUuid6GenObj> readCachedUuid6GenByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelUuid6GenObj> readCachedUuid6GenByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelUuid6GenObj> readCachedUuid6GenByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelUuid6GenObj> readCachedUuid6GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelUuid6GenObj> readCachedUuid6GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelUuid6GenObj> readCachedUuid6GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelUuid6GenObj> readCachedUuid6GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	List<IBusModelUuid6GenObj> readCachedUuid6GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelUuid6GenObj> readCachedUuid6GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
-	void deepDisposeUuid6GenByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeUuid6GenByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeUuid6GenByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeUuid6GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeUuid6GenByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeUuid6GenByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeUuid6GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeUuid6GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeUuid6GenByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeUuid6GenByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeUuid6GenByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeUuid6GenByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeUuid6GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeUuid6GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeUuid6GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeUuid6GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeUuid6GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deepDisposeUuid6GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -444,7 +446,7 @@ public interface IBusModelUuid6GenTableObj
 	 *
 	 *	@param	Id	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByIdIdx( ICFKeyHash256 Id );
+	void deleteUuid6GenByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -453,7 +455,7 @@ public interface IBusModelUuid6GenTableObj
 	 *
 	 *	@param	Name	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteUuid6GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -461,28 +463,28 @@ public interface IBusModelUuid6GenTableObj
 	 *
 	 *	@param	ScopeId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteUuid6GenByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteUuid6GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteUuid6GenByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByNextIdx( ICFKeyHash256 NextId );
+	void deleteUuid6GenByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -491,8 +493,8 @@ public interface IBusModelUuid6GenTableObj
 	 *
 	 *	@param	PrevId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteUuid6GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -501,15 +503,15 @@ public interface IBusModelUuid6GenTableObj
 	 *
 	 *	@param	NextId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteUuid6GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The Uuid6Gen key attribute of the instance generating the id.
 	 */
-	void deleteUuid6GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deleteUuid6GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the BusModelUuid6GenObj instance up in the chain.  The instance is always refreshed.

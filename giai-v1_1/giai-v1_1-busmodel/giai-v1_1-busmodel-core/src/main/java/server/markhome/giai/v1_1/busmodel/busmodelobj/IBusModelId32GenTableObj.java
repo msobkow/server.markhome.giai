@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelId32GenObj readId32GenByIdIdx( ICFKeyHash256 Id );
+	IBusModelId32GenObj readId32GenByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelId32GenObj readId32GenByIdIdx( ICFKeyHash256 Id,
+	IBusModelId32GenObj readId32GenByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelId32GenObj readId32GenByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelId32GenObj readId32GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelId32GenObj readId32GenByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelId32GenObj readId32GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelId32GenObj> readId32GenByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelId32GenObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelId32GenObj> readId32GenByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelId32GenObj> readId32GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelId32GenObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelId32GenObj> readId32GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelId32GenObj> readId32GenByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelId32GenObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelId32GenObj> readId32GenByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelId32GenObj> readId32GenByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelId32GenObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelId32GenObj> readId32GenByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelId32GenObj> readId32GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelId32GenObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelId32GenObj> readId32GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelId32GenObj> readId32GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelId32GenObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,8 +364,8 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelId32GenObj> readId32GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -374,7 +376,7 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelId32GenObj> readId32GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelId32GenObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -384,50 +386,50 @@ public interface IBusModelId32GenTableObj
 	 *	@return	List of BusModelId32GenObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelId32GenObj> readId32GenBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	List<IBusModelId32GenObj> readId32GenBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelId32GenObj readCachedId32GenByIdIdx( ICFKeyHash256 Id );
+	IBusModelId32GenObj readCachedId32GenByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelId32GenObj readCachedId32GenByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelId32GenObj readCachedId32GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelId32GenObj> readCachedId32GenByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelId32GenObj> readCachedId32GenByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelId32GenObj> readCachedId32GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelId32GenObj> readCachedId32GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelId32GenObj> readCachedId32GenByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelId32GenObj> readCachedId32GenByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelId32GenObj> readCachedId32GenByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelId32GenObj> readCachedId32GenByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelId32GenObj> readCachedId32GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelId32GenObj> readCachedId32GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelId32GenObj> readCachedId32GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelId32GenObj> readCachedId32GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	List<IBusModelId32GenObj> readCachedId32GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	List<IBusModelId32GenObj> readCachedId32GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
-	void deepDisposeId32GenByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeId32GenByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeId32GenByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeId32GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeId32GenByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeId32GenByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeId32GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeId32GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeId32GenByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeId32GenByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeId32GenByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeId32GenByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeId32GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeId32GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeId32GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeId32GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeId32GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deepDisposeId32GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -444,7 +446,7 @@ public interface IBusModelId32GenTableObj
 	 *
 	 *	@param	Id	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByIdIdx( ICFKeyHash256 Id );
+	void deleteId32GenByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -453,7 +455,7 @@ public interface IBusModelId32GenTableObj
 	 *
 	 *	@param	Name	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteId32GenByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -461,28 +463,28 @@ public interface IBusModelId32GenTableObj
 	 *
 	 *	@param	ScopeId	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteId32GenByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteId32GenByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteId32GenByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByNextIdx( ICFKeyHash256 NextId );
+	void deleteId32GenByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -491,8 +493,8 @@ public interface IBusModelId32GenTableObj
 	 *
 	 *	@param	PrevId	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteId32GenByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -501,15 +503,15 @@ public interface IBusModelId32GenTableObj
 	 *
 	 *	@param	NextId	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteId32GenByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The Id32Gen key attribute of the instance generating the id.
 	 */
-	void deleteId32GenBySchemaIdx( ICFKeyHash256 SchemaDefId );
+	void deleteId32GenBySchemaIdx( ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the BusModelId32GenObj instance up in the chain.  The instance is always refreshed.

@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecUserPWResetTableObj
@@ -601,14 +603,14 @@ public class BusModelSecUserPWResetTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWResetObj readSecUserPWResetByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserPWResetObj readSecUserPWResetByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		return( readSecUserPWResetByIdIdx( SecUserId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecUserPWResetObj readSecUserPWResetByIdIdx( ICFKeyHash256 SecUserId, boolean forceRead )
+	public ISecureSecUserPWResetObj readSecUserPWResetByIdIdx( ICFKeyHash384 SecUserId, boolean forceRead )
 	{
 		ISecureSecUserPWResetObj obj = readSecUserPWReset( SecUserId, forceRead );
 		return( obj );
@@ -834,7 +836,7 @@ public class BusModelSecUserPWResetTableObj
 	}
 
 	@Override
-	public ISecureSecUserPWResetObj readCachedSecUserPWResetByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserPWResetObj readCachedSecUserPWResetByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPWResetObj obj = null;
 		obj = readCachedSecUserPWReset( SecUserId );
@@ -1032,7 +1034,7 @@ public class BusModelSecUserPWResetTableObj
 	}
 
 	@Override
-	public void deepDisposeSecUserPWResetByIdIdx( ICFKeyHash256 SecUserId )
+	public void deepDisposeSecUserPWResetByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPWResetObj obj = readCachedSecUserPWResetByIdIdx( SecUserId );
 		if( obj != null ) {
@@ -1102,7 +1104,7 @@ public class BusModelSecUserPWResetTableObj
 	}
 
 	@Override
-	public void deleteSecUserPWResetByIdIdx( ICFKeyHash256 SecUserId )
+	public void deleteSecUserPWResetByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPWResetObj obj = readSecUserPWReset(SecUserId);
 		if( obj != null ) {

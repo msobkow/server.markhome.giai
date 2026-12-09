@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecSysRoleTableObj
@@ -503,14 +505,14 @@ public class BusModelSecSysRoleTableObj
 	}
 
 	@Override
-	public ISecureSecSysRoleObj readSecSysRoleByIdIdx( ICFKeyHash256 SecSysRoleId )
+	public ISecureSecSysRoleObj readSecSysRoleByIdIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		return( readSecSysRoleByIdIdx( SecSysRoleId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecSysRoleObj readSecSysRoleByIdIdx( ICFKeyHash256 SecSysRoleId, boolean forceRead )
+	public ISecureSecSysRoleObj readSecSysRoleByIdIdx( ICFKeyHash384 SecSysRoleId, boolean forceRead )
 	{
 		ISecureSecSysRoleObj obj = readSecSysRole( SecSysRoleId, forceRead );
 		return( obj );
@@ -550,7 +552,7 @@ public class BusModelSecSysRoleTableObj
 	}
 
 	@Override
-	public ISecureSecSysRoleObj readCachedSecSysRoleByIdIdx( ICFKeyHash256 SecSysRoleId )
+	public ISecureSecSysRoleObj readCachedSecSysRoleByIdIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		ISecureSecSysRoleObj obj = null;
 		obj = readCachedSecSysRole( SecSysRoleId );
@@ -594,7 +596,7 @@ public class BusModelSecSysRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSysRoleByIdIdx( ICFKeyHash256 SecSysRoleId )
+	public void deepDisposeSecSysRoleByIdIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		ISecureSecSysRoleObj obj = readCachedSecSysRoleByIdIdx( SecSysRoleId );
 		if( obj != null ) {
@@ -630,7 +632,7 @@ public class BusModelSecSysRoleTableObj
 	}
 
 	@Override
-	public void deleteSecSysRoleByIdIdx( ICFKeyHash256 SecSysRoleId )
+	public void deleteSecSysRoleByIdIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		ISecureSecSysRoleObj obj = readSecSysRole(SecSysRoleId);
 		if( obj != null ) {

@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -315,7 +317,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public void deleteSchemaRoleBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "deleteSchemaRoleBySchemaIdx";
 		boolean permissionGranted = canDeleteSchemaRole(S_ProcName, Authorization);
@@ -399,7 +401,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public void deleteSchemaRoleBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum argRoleScope )
 	{
 		final String S_ProcName = "deleteSchemaRoleBySchRoleScpIdx";
@@ -465,7 +467,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public void deleteSchemaRoleByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "deleteSchemaRoleByUNameIdx";
@@ -509,7 +511,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public void deleteSchemaRoleByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "deleteSchemaRoleByScopeIdx";
 		boolean permissionGranted = canDeleteSchemaRole(S_ProcName, Authorization);
@@ -550,7 +552,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public void deleteSchemaRoleByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteSchemaRoleByDefSchemaIdx";
 		boolean permissionGranted = canDeleteSchemaRole(S_ProcName, Authorization);
@@ -595,8 +597,8 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public void deleteSchemaRoleByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		final String S_ProcName = "deleteSchemaRoleByUDefIdx";
@@ -718,7 +720,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -755,7 +757,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -791,7 +793,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readDerivedByScopeIdx";
 		boolean permissionGranted = false;
@@ -821,7 +823,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -856,8 +858,8 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole readDerivedByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUDefIdx";
@@ -894,7 +896,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readDerivedBySchemaIdx";
 		boolean permissionGranted = false;
@@ -956,7 +958,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readDerivedBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum argRoleScope )
 	{
 		final String S_ProcName = "readDerivedBySchRoleScpIdx";
@@ -1060,7 +1062,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1089,7 +1091,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1116,7 +1118,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readRecByScopeIdx";
 		boolean permissionGranted = false;
@@ -1142,7 +1144,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1173,8 +1175,8 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole readRecByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUDefIdx";
@@ -1201,7 +1203,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		final String S_ProcName = "readRecBySchemaIdx";
 		boolean permissionGranted = false;
@@ -1255,7 +1257,7 @@ public class BusModelJpaSchemaRoleTable implements IBusModelSchemaRoleTable
 	 */
 	@Override
 	public IBusModelSchemaRole[] readRecBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum argRoleScope )
 	{
 		final String S_ProcName = "readRecBySchRoleScpIdx";

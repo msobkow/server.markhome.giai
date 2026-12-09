@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -87,7 +89,7 @@ import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 public class BusModelPubBuffIndexCol
 	implements IBusModelPubIndexCol, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredId;
+	protected ICFKeyHash384 requiredId;
 	protected int requiredRevision;
 	protected CFDbKeyHash256 createdByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_CREATED_BY);
 	protected CFDbKeyHash256 createdBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
@@ -95,51 +97,51 @@ public class BusModelPubBuffIndexCol
 	protected CFDbKeyHash256 updatedByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_UPDATED_BY);
 	protected CFDbKeyHash256 updatedBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
 	protected LocalDateTime updatedAt = LocalDateTime.now();
-	protected ICFKeyHash256 requiredIndexId;
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 requiredIndexId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	protected String requiredName;
 	protected String optionalShortName;
 	protected String optionalLabel;
 	protected String optionalShortDescription;
 	protected String optionalDescription;
-	protected ICFKeyHash256 requiredColumnId;
+	protected ICFKeyHash384 requiredColumnId;
 	protected boolean requiredIsAscending;
-	protected ICFKeyHash256 optionalPrevId;
-	protected ICFKeyHash256 optionalNextId;
+	protected ICFKeyHash384 optionalPrevId;
+	protected ICFKeyHash384 optionalNextId;
 
 	public BusModelPubBuffIndexCol() {
-		requiredId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.ID_INIT_VALUE.toString() );
-		requiredIndexId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.ID_INIT_VALUE.toString() );
+		requiredIndexId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubIndexCol.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
 		optionalShortDescription = null;
 		optionalDescription = null;
-		requiredColumnId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.COLUMNID_INIT_VALUE.toString() );
+		requiredColumnId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.COLUMNID_INIT_VALUE.toString() );
 		requiredIsAscending = IBusModelPubIndexCol.ISASCENDING_INIT_VALUE;
-		optionalPrevId = CFDbKeyHash256.nullGet();
-		optionalNextId = CFDbKeyHash256.nullGet();
+		optionalPrevId = CFDbKeyHash384.nullGet();
+		optionalNextId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getPKey() {
+	public ICFKeyHash384 getPKey() {
 		return (requiredId);
 	}
 
 	@Override
-	public void setPKey(ICFKeyHash256 requiredId) {
+	public void setPKey(ICFKeyHash384 requiredId) {
 		if(requiredId != null) {
 			this.requiredId = requiredId;
 		}
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return(requiredId);
 	}
 
-	public void setRequiredId( ICFKeyHash256 value ) {
+	public void setRequiredId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredId",
@@ -150,7 +152,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public List<IBusModelPubRelationCol> getOptionalChildrenRefRelFromCol(ICFKeyHash256 argId) {
+	public List<IBusModelPubRelationCol> getOptionalChildrenRefRelFromCol(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalChildrenRefRelFromCol", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -174,7 +176,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public List<IBusModelPubRelationCol> getOptionalChildrenRefRelToCol(ICFKeyHash256 argId) {
+	public List<IBusModelPubRelationCol> getOptionalChildrenRefRelToCol(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalChildrenRefRelToCol", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -253,7 +255,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public IBusModelPubIndex getRequiredContainerIndex(ICFKeyHash256 argIndexId) {
+	public IBusModelPubIndex getRequiredContainerIndex(ICFKeyHash384 argIndexId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerIndex", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -266,7 +268,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public void setRequiredContainerIndex(ICFKeyHash256 argIndexId) {
+	public void setRequiredContainerIndex(ICFKeyHash384 argIndexId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerIndex-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -300,7 +302,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public IBusModelPubSchemaDef getOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId) {
+	public IBusModelPubSchemaDef getOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupDefSchema", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -313,7 +315,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId) {
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupDefSchema-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -344,7 +346,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public IBusModelPubIndexCol getOptionalLookupPrev(ICFKeyHash256 argPrevId) {
+	public IBusModelPubIndexCol getOptionalLookupPrev(ICFKeyHash384 argPrevId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupPrev", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -357,7 +359,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public void setOptionalLookupPrev(ICFKeyHash256 argPrevId) {
+	public void setOptionalLookupPrev(ICFKeyHash384 argPrevId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupPrev-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -388,7 +390,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public IBusModelPubIndexCol getOptionalLookupNext(ICFKeyHash256 argNextId) {
+	public IBusModelPubIndexCol getOptionalLookupNext(ICFKeyHash384 argNextId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupNext", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -401,7 +403,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public void setOptionalLookupNext(ICFKeyHash256 argNextId) {
+	public void setOptionalLookupNext(ICFKeyHash384 argNextId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupNext-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -432,7 +434,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public IBusModelPubValue getRequiredLookupColumn(ICFKeyHash256 argColumnId) {
+	public IBusModelPubValue getRequiredLookupColumn(ICFKeyHash384 argColumnId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredLookupColumn", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -445,7 +447,7 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public void setRequiredLookupColumn(ICFKeyHash256 argColumnId) {
+	public void setRequiredLookupColumn(ICFKeyHash384 argColumnId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredLookupColumn-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -479,11 +481,11 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredIndexId() {
+	public ICFKeyHash384 getRequiredIndexId() {
 		return(requiredIndexId);
 	}
 
-	public void setRequiredIndexId( ICFKeyHash256 value ) {
+	public void setRequiredIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredIndexId",
@@ -494,11 +496,11 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -594,11 +596,11 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredColumnId() {
+	public ICFKeyHash384 getRequiredColumnId() {
 		return(requiredColumnId);
 	}
 
-	public void setRequiredColumnId( ICFKeyHash256 value ) {
+	public void setRequiredColumnId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredColumnId",
@@ -618,20 +620,20 @@ public class BusModelPubBuffIndexCol
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNextId() {
+	public ICFKeyHash384 getOptionalNextId() {
 		return(optionalNextId);
 	}
 
-	public void setOptionalNextId( ICFKeyHash256 value ) {
+	public void setOptionalNextId( ICFKeyHash384 value ) {
 		optionalNextId = value;
 	}
 

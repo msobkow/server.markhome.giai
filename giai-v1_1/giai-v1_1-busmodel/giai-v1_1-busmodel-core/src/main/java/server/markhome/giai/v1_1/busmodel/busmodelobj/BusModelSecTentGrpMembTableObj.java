@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecTentGrpMembTableObj
@@ -360,14 +362,14 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecTentGrpMembObj readSecTentGrpMemb( ICFKeyHash256 SecTentGrpId,
+	public ISecureSecTentGrpMembObj readSecTentGrpMemb( ICFKeyHash384 SecTentGrpId,
 		String LoginId ) {
 		return( readSecTentGrpMemb( SecTentGrpId,
 			LoginId, false ) );
 	}
 
 	@Override
-	public ISecureSecTentGrpMembObj readSecTentGrpMemb( ICFKeyHash256 SecTentGrpId,
+	public ISecureSecTentGrpMembObj readSecTentGrpMemb( ICFKeyHash384 SecTentGrpId,
 		String LoginId, boolean forceRead ) {
 		ISecureSecTentGrpMembObj obj = null;
 		ISecureSecTentGrpMemb readRec = schema.getSecureBackingStore().getTableSecTentGrpMemb().readDerivedByIdIdx( null,
@@ -592,7 +594,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecTentGrpMembObj readSecTentGrpMembByIdIdx( ICFKeyHash256 SecTentGrpId,
+	public ISecureSecTentGrpMembObj readSecTentGrpMembByIdIdx( ICFKeyHash384 SecTentGrpId,
 		String LoginId )
 	{
 		return( readSecTentGrpMembByIdIdx( SecTentGrpId,
@@ -601,7 +603,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecTentGrpMembObj readSecTentGrpMembByIdIdx( ICFKeyHash256 SecTentGrpId,
+	public ISecureSecTentGrpMembObj readSecTentGrpMembByIdIdx( ICFKeyHash384 SecTentGrpId,
 		String LoginId, boolean forceRead )
 	{
 		ISecureSecTentGrpMembPKey pkey = schema.getSecureBackingStore().getSecureFactory().getFactorySecTentGrpMemb().newPKey();
@@ -612,14 +614,14 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecTentGrpMembObj> readSecTentGrpMembByTentGrpIdx( ICFKeyHash256 SecTentGrpId )
+	public List<ISecureSecTentGrpMembObj> readSecTentGrpMembByTentGrpIdx( ICFKeyHash384 SecTentGrpId )
 	{
 		return( readSecTentGrpMembByTentGrpIdx( SecTentGrpId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecTentGrpMembObj> readSecTentGrpMembByTentGrpIdx( ICFKeyHash256 SecTentGrpId,
+	public List<ISecureSecTentGrpMembObj> readSecTentGrpMembByTentGrpIdx( ICFKeyHash384 SecTentGrpId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecTentGrpMembByTentGrpIdx";
@@ -798,7 +800,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecTentGrpMembObj readCachedSecTentGrpMembByIdIdx( ICFKeyHash256 SecTentGrpId,
+	public ISecureSecTentGrpMembObj readCachedSecTentGrpMembByIdIdx( ICFKeyHash384 SecTentGrpId,
 		String LoginId )
 	{
 		ISecureSecTentGrpMembObj obj = null;
@@ -812,7 +814,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecTentGrpMembObj> readCachedSecTentGrpMembByTentGrpIdx( ICFKeyHash256 SecTentGrpId )
+	public List<ISecureSecTentGrpMembObj> readCachedSecTentGrpMembByTentGrpIdx( ICFKeyHash384 SecTentGrpId )
 	{
 		final String S_ProcName = "readCachedSecTentGrpMembByTentGrpIdx";
 		ISecureSecTentGrpMembByTentGrpIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecTentGrpMemb().newByTentGrpIdxKey();
@@ -966,7 +968,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecTentGrpMembByIdIdx( ICFKeyHash256 SecTentGrpId,
+	public void deepDisposeSecTentGrpMembByIdIdx( ICFKeyHash384 SecTentGrpId,
 		String LoginId )
 	{
 		ISecureSecTentGrpMembObj obj = readCachedSecTentGrpMembByIdIdx( SecTentGrpId,
@@ -977,7 +979,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecTentGrpMembByTentGrpIdx( ICFKeyHash256 SecTentGrpId )
+	public void deepDisposeSecTentGrpMembByTentGrpIdx( ICFKeyHash384 SecTentGrpId )
 	{
 		final String S_ProcName = "deepDisposeSecTentGrpMembByTentGrpIdx";
 		ISecureSecTentGrpMembObj obj;
@@ -1029,7 +1031,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public void deleteSecTentGrpMembByIdIdx( ICFKeyHash256 SecTentGrpId,
+	public void deleteSecTentGrpMembByIdIdx( ICFKeyHash384 SecTentGrpId,
 		String LoginId )
 	{
 		ISecureSecTentGrpMembObj obj = readSecTentGrpMemb(SecTentGrpId,
@@ -1062,7 +1064,7 @@ public class BusModelSecTentGrpMembTableObj
 	}
 
 	@Override
-	public void deleteSecTentGrpMembByTentGrpIdx( ICFKeyHash256 SecTentGrpId )
+	public void deleteSecTentGrpMembByTentGrpIdx( ICFKeyHash384 SecTentGrpId )
 	{
 		ISecureSecTentGrpMembByTentGrpIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecTentGrpMemb().newByTentGrpIdxKey();
 		key.setRequiredSecTentGrpId( SecTentGrpId );

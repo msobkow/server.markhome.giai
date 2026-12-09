@@ -1,62 +1,41 @@
 // Description: Java 25 Table Object implementation for SecClusRole.
 
 /*
- *	server.markhome.giai.BusModel
+ *	com.tournamenthouse.mms.MovMemSys
  *
  *	Copyright (c) 2016-2027 Mark Stephen Sobkow
  *	
- *	server.markhome.giai.busmodel - Guided Intelligence Architecture Implementation v1.1.42 BusModel - Business Model
+ *	Tournamenthouse International Movement Memory System (MMS) 1.1
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+ *	This file and related directories are part of The Tournamenthouse International
+ *	Movement Memory System, Version 1.1.
  *	
- *	Licensed under the GNU General Public License, Version 3.0 or later with classpath exception, or under a Commercial License
- *	purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal
- *	requirements for your product and tool development plans, arrange payment using Canadian legal currency transfer facilities,
- *	and receive your customized Commercial License granting permission to extend and enhance the GNU GPL 3.0 or later licensed
- *	code base that comprises the Guided Intelligence Business Model definition and implementation.
+ *	This file and related directories consist of proprietary software copyright
+ *	and owned by Robert Pomedli of Tournamenthouse.com headquartered in Orleans,
+ *	Ontario, Canada, and produced in accordance with Canadian Legal requirements.
  *	
- *	In the event that you purchase a Commercial Development License, your License will be terminated if your organization distributes the application source
- *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate
- *	International or Canadian Legal Restrictions on Software Development and Deployment.
+ *	All rights reserved. You may not possess, review, reference, or use this
+ *	file or the subdirectories below unless authorized in writing by Robert Pomedli.
  *	
- *	In the event that you purchase a Commercial Distribution License, your License will be terminated if your oganization is rebranded, merged, or restructured.
+ *	Unless required by applicable law or agreed to in writing, software
+ *	distributed under the License is distributed on an "AS IS" BASIS,
+ *	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+ *	unless required by the Canadian Legal System or international Treaties that
+ *	Canada has signed on to.
  *	
- *	In the event that you purchase a Transferrable Commercial License, your License is only terminated if your organization develops or produces illegal software
- *	tools and technologies according to International Treaty Law, or Laws of the Country of Canada, in accordance with the legal restrictions on Canadian Application
- *	Source Code Development, Deployment, and Distribution.
+ *	See the License for the specific language governing permissions and
+ *	limitations under the License.
  *	
- *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
- *	License or Commercial License applicable to the source code files in question.
+ *	This project incorporates and requires the giai-core 1.1 services from Mark
+ *	Stephen Sobkow's projects:
  *	
- *	Samples of the Commercial License permission grants are available at the following URL.  You should also have received samples of the commercial licenses with
- *	this module of application code or configuration and driver data.
+ *		git clone git://github.com/msobkow/server.markhome.giai.giai-core.git
  *	
- *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
- *		file:sample-giai-v1_1-ethical-development-license.txt
- *		file:sample-giai-v1_1-ethical-deployment-license.txt
- *		file:sample-giai-v1_1-ethical-distribution-license.txt
- *		file:sample-giai-v1_1-transferrable-ethical-license.txt
+ *	Tournamenthouse International and Robert Pomedli are granted a Commercial Distribution
+ *	License for giai-core by Mark Stephen Sobkow effective 2026-12-01T00:00:00Z as described
+ *	by the sample license included with this project source, allowing them to distribute
+ *	modified versions of the giai-core source code if they so require.
  *	
- *	but do not actually grant any permissions to your organization as they have not yet been negotiated for, paid for, or delivered to your organization; they are
- *	only examples of what permissions the Commercial Licenses grant.
- *	
- *	You may obtain a copy of the General Public License at:
- *	
- *		http://gnu.org/
- *	
- *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
- *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
- *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
- *	and limitations under the Licenses.
- *	
- *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow
- *	for a commercial license at mark.sobkow@gmail.com.
- *	
- *	SPDX-License-Identifier: GPL-3.0-or-later
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
  */
 
 package server.markhome.giai.v1_1.internet.internetobj;
@@ -81,7 +60,7 @@ import server.markhome.giai.v1_1.secure.securepubobj.*;
 public class InterNetSecClusRoleTableObj
 	implements IInterNetSecClusRoleTableObj
 {
-	protected IBusModelSchemaObj schema;
+	protected IMovMemSysSchemaObj schema;
 	private Map<$implCommaIJavaOptAtomType$, ISecureSecClusRoleObj> members;
 	private Map<$implCommaIJavaOptAtomType$, ISecureSecClusRoleObj> allSecClusRole;
 	private Map< ISecureSecClusRoleByClusterIdxKey,
@@ -103,7 +82,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	public InterNetSecClusRoleTableObj( ISecureSchemaObj argSchema ) {
-		schema = (IBusModelSchemaObj)argSchema;
+		schema = (IMovMemSysSchemaObj)argSchema;
 		members = new HashMap<$implCommaIJavaOptAtomType$, ISecureSecClusRoleObj>();
 		allSecClusRole = null;
 		indexByClusterIdx = null;
@@ -146,7 +125,7 @@ public class InterNetSecClusRoleTableObj
 
 	@Override
 	public void setSchema( ISecureSchemaObj value ) {
-		schema = (IBusModelSchemaObj)value;
+		schema = (IMovMemSysSchemaObj)value;
 	}
 
 	@Override
@@ -606,28 +585,28 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		return( readSecClusRoleByIdIdx( SecClusRoleId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId, boolean forceRead )
+	public ISecureSecClusRoleObj readSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId, boolean forceRead )
 	{
 		ISecureSecClusRoleObj obj = readSecClusRole( SecClusRoleId, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		return( readSecClusRoleByClusterIdx( ClusterId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId,
+	public List<ISecureSecClusRoleObj> readSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecClusRoleByClusterIdx";
@@ -806,7 +785,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		return( readSecClusRoleByUNameIdx( ClusterId,
@@ -815,7 +794,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusRoleObj readSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -844,7 +823,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readCachedSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public ISecureSecClusRoleObj readCachedSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		ISecureSecClusRoleObj obj = null;
 		obj = readCachedSecClusRole( SecClusRoleId );
@@ -852,7 +831,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public List<ISecureSecClusRoleObj> readCachedSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSecClusRoleObj> readCachedSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "readCachedSecClusRoleByClusterIdx";
 		ISecureSecClusRoleByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusRole().newByClusterIdxKey();
@@ -1006,7 +985,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleObj readCachedSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureSecClusRoleObj readCachedSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		ISecureSecClusRoleObj obj = null;
@@ -1044,7 +1023,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public void deepDisposeSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		ISecureSecClusRoleObj obj = readCachedSecClusRoleByIdIdx( SecClusRoleId );
 		if( obj != null ) {
@@ -1053,7 +1032,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deepDisposeSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "deepDisposeSecClusRoleByClusterIdx";
 		ISecureSecClusRoleObj obj;
@@ -1087,7 +1066,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deepDisposeSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		ISecureSecClusRoleObj obj = readCachedSecClusRoleByUNameIdx( ClusterId,
@@ -1116,7 +1095,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleByIdIdx( ICFKeyHash256 SecClusRoleId )
+	public void deleteSecClusRoleByIdIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		ISecureSecClusRoleObj obj = readSecClusRole(SecClusRoleId);
 		if( obj != null ) {
@@ -1146,7 +1125,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deleteSecClusRoleByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		ISecureSecClusRoleByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusRole().newByClusterIdxKey();
 		key.setRequiredClusterId( ClusterId );
@@ -1214,7 +1193,7 @@ public class InterNetSecClusRoleTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deleteSecClusRoleByUNameIdx( ICFKeyHash384 ClusterId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {

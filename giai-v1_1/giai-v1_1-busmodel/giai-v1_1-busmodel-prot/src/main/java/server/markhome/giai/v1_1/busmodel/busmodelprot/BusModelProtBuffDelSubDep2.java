@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -88,12 +90,12 @@ public class BusModelProtBuffDelSubDep2
 	extends BusModelProtBuffDelDep
 	implements IBusModelDelSubDep2
 {
-	protected ICFKeyHash256 requiredDelSubDep1Id;
+	protected ICFKeyHash384 requiredDelSubDep1Id;
 	protected String requiredName;
 
 	public BusModelProtBuffDelSubDep2() {
 		super();
-		requiredDelSubDep1Id = CFDbKeyHash256.fromHex( IBusModelPubDelSubDep2.DELSUBDEP1ID_INIT_VALUE.toString() );
+		requiredDelSubDep1Id = CFDbKeyHash384.fromHex( IBusModelPubDelSubDep2.DELSUBDEP1ID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubDelSubDep2.NAME_INIT_VALUE;
 	}
 
@@ -103,7 +105,7 @@ public class BusModelProtBuffDelSubDep2
 	}
 
 	@Override
-	public IBusModelProtDelSubDep1 getRequiredContainerDelSubDep1(ICFKeyHash256 argDelSubDep1Id) {
+	public IBusModelProtDelSubDep1 getRequiredContainerDelSubDep1(ICFKeyHash384 argDelSubDep1Id) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerDelSubDep1", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -116,7 +118,7 @@ public class BusModelProtBuffDelSubDep2
 	}
 
 	@Override
-	public void setRequiredContainerDelSubDep1(ICFKeyHash256 argDelSubDep1Id) {
+	public void setRequiredContainerDelSubDep1(ICFKeyHash384 argDelSubDep1Id) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerDelSubDep1-args", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -161,7 +163,7 @@ public class BusModelProtBuffDelSubDep2
 	}
 
 	@Override
-	public List<IBusModelProtDelSubDep3> getOptionalComponentsDelDep(ICFKeyHash256 argId) {
+	public List<IBusModelProtDelSubDep3> getOptionalComponentsDelDep(ICFKeyHash384 argId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsDelDep", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -185,11 +187,11 @@ public class BusModelProtBuffDelSubDep2
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredDelSubDep1Id() {
+	public ICFKeyHash384 getRequiredDelSubDep1Id() {
 		return(requiredDelSubDep1Id);
 	}
 
-	public void setRequiredDelSubDep1Id( ICFKeyHash256 value ) {
+	public void setRequiredDelSubDep1Id( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredDelSubDep1Id",

@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -619,28 +621,28 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public IBusModelPopDepObj readPopDepByIdIdx( ICFKeyHash256 Id )
+	public IBusModelPopDepObj readPopDepByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readPopDepByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelPopDepObj readPopDepByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelPopDepObj readPopDepByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelPopDepObj obj = readPopDep( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readPopDepByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelPopDepObj> readPopDepByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readPopDepByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readPopDepByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IBusModelPopDepObj> readPopDepByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readPopDepByTenantIdx";
@@ -726,14 +728,14 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readPopDepByRelationIdx( ICFKeyHash256 RelationId )
+	public List<IBusModelPopDepObj> readPopDepByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		return( readPopDepByRelationIdx( RelationId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readPopDepByRelationIdx( ICFKeyHash256 RelationId,
+	public List<IBusModelPopDepObj> readPopDepByRelationIdx( ICFKeyHash384 RelationId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readPopDepByRelationIdx";
@@ -819,14 +821,14 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readPopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelPopDepObj> readPopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readPopDepByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readPopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelPopDepObj> readPopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readPopDepByDefSchemaIdx";
@@ -912,7 +914,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public IBusModelPopDepObj readCachedPopDepByIdIdx( ICFKeyHash256 Id )
+	public IBusModelPopDepObj readCachedPopDepByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelPopDepObj obj = null;
 		obj = readCachedPopDep( Id );
@@ -920,7 +922,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readCachedPopDepByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelPopDepObj> readCachedPopDepByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedPopDepByTenantIdx";
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
@@ -997,7 +999,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readCachedPopDepByRelationIdx( ICFKeyHash256 RelationId )
+	public List<IBusModelPopDepObj> readCachedPopDepByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "readCachedPopDepByRelationIdx";
 		IBusModelPopDepByRelationIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryPopDep().newByRelationIdxKey();
@@ -1074,7 +1076,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public List<IBusModelPopDepObj> readCachedPopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelPopDepObj> readCachedPopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedPopDepByDefSchemaIdx";
 		IBusModelPopDepByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryPopDep().newByDefSchemaIdxKey();
@@ -1151,7 +1153,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deepDisposePopDepByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposePopDepByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelPopDepObj obj = readCachedPopDepByIdIdx( Id );
 		if( obj != null ) {
@@ -1160,7 +1162,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deepDisposePopDepByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposePopDepByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposePopDepByTenantIdx";
 		IBusModelPopDepObj obj;
@@ -1177,7 +1179,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deepDisposePopDepByRelationIdx( ICFKeyHash256 RelationId )
+	public void deepDisposePopDepByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		final String S_ProcName = "deepDisposePopDepByRelationIdx";
 		IBusModelPopDepObj obj;
@@ -1194,7 +1196,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deepDisposePopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposePopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposePopDepByDefSchemaIdx";
 		IBusModelPopDepObj obj;
@@ -1231,7 +1233,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deletePopDepByIdIdx( ICFKeyHash256 Id )
+	public void deletePopDepByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelPopDepObj obj = readPopDep(Id);
 		if( obj != null ) {
@@ -1261,7 +1263,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deletePopDepByTenantIdx( ICFKeyHash256 TenantId )
+	public void deletePopDepByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1295,7 +1297,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deletePopDepByRelationIdx( ICFKeyHash256 RelationId )
+	public void deletePopDepByRelationIdx( ICFKeyHash384 RelationId )
 	{
 		IBusModelPopDepByRelationIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryPopDep().newByRelationIdxKey();
 		key.setRequiredRelationId( RelationId );
@@ -1329,7 +1331,7 @@ public class BusModelPopDepTableObj
 	}
 
 	@Override
-	public void deletePopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deletePopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelPopDepByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryPopDep().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );

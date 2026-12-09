@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubRelationObj
 	extends IBusModelPubScopeObj
@@ -216,25 +218,25 @@ public interface IBusModelPubRelationObj
 	IBusModelPubRelationObj getOptionalLookupNarrowed( boolean forceRead );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute TableId.
+	 *	Get the required CFDbKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute TableId.
+	 *	@return	The required CFDbKeyHash384 attribute TableId.
 	 */
-	CFDbKeyHash256 getRequiredTableId();
+	CFDbKeyHash384 getRequiredTableId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -293,25 +295,25 @@ public interface IBusModelPubRelationObj
 	String getOptionalSuffix();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute FromIndexId.
+	 *	Get the required CFDbKeyHash384 attribute FromIndexId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute FromIndexId.
+	 *	@return	The required CFDbKeyHash384 attribute FromIndexId.
 	 */
-	CFDbKeyHash256 getRequiredFromIndexId();
+	CFDbKeyHash384 getRequiredFromIndexId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute ToTableId.
+	 *	Get the required CFDbKeyHash384 attribute ToTableId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute ToTableId.
+	 *	@return	The required CFDbKeyHash384 attribute ToTableId.
 	 */
-	CFDbKeyHash256 getRequiredToTableId();
+	CFDbKeyHash384 getRequiredToTableId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute ToIndexId.
+	 *	Get the required CFDbKeyHash384 attribute ToIndexId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute ToIndexId.
+	 *	@return	The required CFDbKeyHash384 attribute ToIndexId.
 	 */
-	CFDbKeyHash256 getRequiredToIndexId();
+	CFDbKeyHash384 getRequiredToIndexId();
 
 	/**
 	 *	Get the required boolean attribute IsRequired.
@@ -342,11 +344,11 @@ public interface IBusModelPubRelationObj
 	boolean getRequiredAllowAddendum();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NarrowedId.
+	 *	Get the optional CFDbKeyHash384 attribute NarrowedId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NarrowedId.
+	 *	@return	The optional CFDbKeyHash384 attribute NarrowedId.
 	 */
-	CFDbKeyHash256 getOptionalNarrowedId();
+	CFDbKeyHash384 getOptionalNarrowedId();
 
 	/**
 	 *	Get the required IBusModelPubSchema.CodeVisibilityEnum attribute CodeVis.

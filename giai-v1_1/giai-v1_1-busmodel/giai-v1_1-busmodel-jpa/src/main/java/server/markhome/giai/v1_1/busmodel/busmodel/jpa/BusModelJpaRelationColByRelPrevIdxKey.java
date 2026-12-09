@@ -74,26 +74,28 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaRelationColByRelPrevIdxKey
 	implements IBusModelRelationColByRelPrevIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredRelationId;
-	protected ICFKeyHash256 optionalPrevId;
+	protected ICFKeyHash384 requiredRelationId;
+	protected ICFKeyHash384 optionalPrevId;
 	public BusModelJpaRelationColByRelPrevIdxKey() {
-		requiredRelationId = CFDbKeyHash256.fromHex( IBusModelPubRelationCol.RELATIONID_INIT_VALUE.toString() );
-		optionalPrevId = CFDbKeyHash256.nullGet();
+		requiredRelationId = CFDbKeyHash384.fromHex( IBusModelPubRelationCol.RELATIONID_INIT_VALUE.toString() );
+		optionalPrevId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredRelationId() {
+	public ICFKeyHash384 getRequiredRelationId() {
 		return(requiredRelationId);
 	}
 
-	public void setRequiredRelationId( ICFKeyHash256 value ) {
+	public void setRequiredRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredRelationId",
@@ -104,11 +106,11 @@ public class BusModelJpaRelationColByRelPrevIdxKey
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 

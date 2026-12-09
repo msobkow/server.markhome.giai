@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTableColObj readTableColByIdIdx( ICFKeyHash256 Id );
+	IBusModelTableColObj readTableColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTableColObj readTableColByIdIdx( ICFKeyHash256 Id,
+	IBusModelTableColObj readTableColByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTableColObj readTableColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTableColObj readTableColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTableColObj readTableColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTableColObj readTableColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTableColObj> readTableColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelTableColObj> readTableColByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTableColObj> readTableColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelTableColObj> readTableColByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTableColObj> readTableColByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelTableColObj> readTableColByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTableColObj> readTableColByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelTableColObj> readTableColByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTableColObj> readTableColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelTableColObj> readTableColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTableColObj> readTableColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,8 +364,8 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelTableColObj> readTableColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -374,7 +376,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelTableColObj> readTableColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate TableIdx key.
@@ -384,7 +386,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelTableColObj> readTableColByTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -395,7 +397,7 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate DataIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByDataIdx( ICFKeyHash256 DataId );
+	List<IBusModelTableColObj> readTableColByDataIdx( ICFKeyHash384 DataId );
 
 	/**
 	 *	Get the map of BusModelTableColObj instances sorted by their primary keys for the duplicate DataIdx key.
@@ -405,54 +407,54 @@ public interface IBusModelTableColTableObj
 	 *	@return	List of BusModelTableColObj cached instances sorted by their primary keys for the duplicate DataIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTableColObj> readTableColByDataIdx( ICFKeyHash256 DataId,
+	List<IBusModelTableColObj> readTableColByDataIdx( ICFKeyHash384 DataId,
 		boolean forceRead );
 
-	IBusModelTableColObj readCachedTableColByIdIdx( ICFKeyHash256 Id );
+	IBusModelTableColObj readCachedTableColByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelTableColObj readCachedTableColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTableColObj readCachedTableColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelTableColObj> readCachedTableColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTableColObj> readCachedTableColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelTableColObj> readCachedTableColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTableColObj> readCachedTableColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelTableColObj> readCachedTableColByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTableColObj> readCachedTableColByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelTableColObj> readCachedTableColByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTableColObj> readCachedTableColByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelTableColObj> readCachedTableColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTableColObj> readCachedTableColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelTableColObj> readCachedTableColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTableColObj> readCachedTableColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	List<IBusModelTableColObj> readCachedTableColByTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelTableColObj> readCachedTableColByTableIdx( ICFKeyHash384 TableId );
 
-	List<IBusModelTableColObj> readCachedTableColByDataIdx( ICFKeyHash256 DataId );
+	List<IBusModelTableColObj> readCachedTableColByDataIdx( ICFKeyHash384 DataId );
 
-	void deepDisposeTableColByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeTableColByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeTableColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeTableColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTableColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeTableColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeTableColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeTableColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeTableColByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeTableColByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeTableColByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeTableColByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeTableColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeTableColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeTableColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeTableColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeTableColByTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeTableColByTableIdx( ICFKeyHash384 TableId );
 
-	void deepDisposeTableColByDataIdx( ICFKeyHash256 DataId );
+	void deepDisposeTableColByDataIdx( ICFKeyHash384 DataId );
 
 	/**
 	 *	Internal use only.
@@ -469,7 +471,7 @@ public interface IBusModelTableColTableObj
 	 *
 	 *	@param	Id	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByIdIdx( ICFKeyHash256 Id );
+	void deleteTableColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -478,7 +480,7 @@ public interface IBusModelTableColTableObj
 	 *
 	 *	@param	Name	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteTableColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -486,28 +488,28 @@ public interface IBusModelTableColTableObj
 	 *
 	 *	@param	ScopeId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteTableColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteTableColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteTableColByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByNextIdx( ICFKeyHash256 NextId );
+	void deleteTableColByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -516,8 +518,8 @@ public interface IBusModelTableColTableObj
 	 *
 	 *	@param	PrevId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteTableColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -526,22 +528,22 @@ public interface IBusModelTableColTableObj
 	 *
 	 *	@param	NextId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteTableColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByTableIdx( ICFKeyHash256 TableId );
+	void deleteTableColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DataId	The TableCol key attribute of the instance generating the id.
 	 */
-	void deleteTableColByDataIdx( ICFKeyHash256 DataId );
+	void deleteTableColByDataIdx( ICFKeyHash384 DataId );
 
 	/**
 	 *	Move the BusModelTableColObj instance up in the chain.  The instance is always refreshed.

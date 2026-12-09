@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -84,10 +86,10 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
  */
 public interface IBusModelValueByContPrevIdxKey
 {
-	public ICFKeyHash256 getRequiredScopeId();
-	public void setRequiredScopeId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalPrevId();
-	public void setOptionalPrevId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredScopeId();
+	public void setRequiredScopeId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalPrevId();
+	public void setOptionalPrevId( ICFKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

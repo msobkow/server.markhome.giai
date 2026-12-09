@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubParamEditObj
 	extends IBusModelPubParamObj
@@ -250,32 +252,32 @@ public interface IBusModelPubParamEditObj
 	void setRequiredLookupType( IBusModelPubValueObj value );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute ServerMethodId.
+	 *	Get the required CFDbKeyHash384 attribute ServerMethodId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute ServerMethodId.
+	 *	@return	The required CFDbKeyHash384 attribute ServerMethodId.
 	 */
-	CFDbKeyHash256 getRequiredServerMethodId();
+	CFDbKeyHash384 getRequiredServerMethodId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
-	 *	Set the required CFDbKeyHash256 attribute Id.
+	 *	Set the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@param value The required CFDbKeyHash256 attribute Id value to be applied.
+	 *	@param value The required CFDbKeyHash384 attribute Id value to be applied.
 	 */
-	void setRequiredId(CFDbKeyHash256 value);
+	void setRequiredId(CFDbKeyHash384 value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -334,25 +336,25 @@ public interface IBusModelPubParamEditObj
 	void setRequiredIsNullable(boolean value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute TypeId.
+	 *	Get the optional CFDbKeyHash384 attribute TypeId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute TypeId.
+	 *	@return	The optional CFDbKeyHash384 attribute TypeId.
 	 */
-	CFDbKeyHash256 getOptionalTypeId();
+	CFDbKeyHash384 getOptionalTypeId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrevId.
+	 *	Get the optional CFDbKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrevId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrevId.
 	 */
-	CFDbKeyHash256 getOptionalPrevId();
+	CFDbKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NextId.
+	 *	Get the optional CFDbKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NextId.
+	 *	@return	The optional CFDbKeyHash384 attribute NextId.
 	 */
-	CFDbKeyHash256 getOptionalNextId();
+	CFDbKeyHash384 getOptionalNextId();
 
 	public void copyRecToOrig();
 	public void copyOrigToRec();

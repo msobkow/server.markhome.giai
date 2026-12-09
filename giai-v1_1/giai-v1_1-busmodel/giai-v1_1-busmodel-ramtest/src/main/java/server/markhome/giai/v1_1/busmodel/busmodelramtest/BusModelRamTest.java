@@ -90,17 +90,22 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureram.*;
 import server.markhome.giai.v1_1.internet.internetram.*;
+import server.markhome.giai.v1_1.fractal.gikbram.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelram.*;
 
@@ -253,6 +258,11 @@ public class BusModelRamTest
 		finalvalue = jsInterNet.initClassMapEntries(finalvalue);
 		jsInterNet.setInterNetSchema(jsInterNet);
 		jsInterNet.wireTableTableInstances();
+
+		GiKbRamSchema jsGiKb = new GiKbRamSchema();
+		finalvalue = jsGiKb.initClassMapEntries(finalvalue);
+		jsGiKb.setGiKbSchema(jsGiKb);
+		jsGiKb.wireTableTableInstances();
 
 		BusModelRamSchema jsBusModel = new BusModelRamSchema();
 		finalvalue = jsBusModel.initClassMapEntries(finalvalue);

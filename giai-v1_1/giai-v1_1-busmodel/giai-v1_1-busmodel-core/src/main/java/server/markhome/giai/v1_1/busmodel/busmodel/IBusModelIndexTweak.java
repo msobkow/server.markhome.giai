@@ -79,14 +79,14 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelIndexTweak
 	extends IBusModelTweak
 {
-	public static final String S_INDEXID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 INDEXID_INIT_VALUE = CFDbKeyHash256.fromHex( S_INDEXID_INIT_VALUE );
+	public static final String S_INDEXID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 INDEXID_INIT_VALUE = CFDbKeyHash384.fromHex( S_INDEXID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa80b;
 	public final static String S_CLASS_CODE = "a80b";
 
 	public IBusModelIndex getRequiredContainerIndexDef();
 
-	public void setRequiredContainerIndexDef(ICFKeyHash256 argIndexId);
+	public void setRequiredContainerIndexDef(ICFKeyHash384 argIndexId);
 
 	public void setRequiredContainerIndexDef(IBusModelIndex argObj);
 
@@ -94,8 +94,8 @@ public interface IBusModelIndexTweak
 
 	public void setRequiredContainerIndexDef(IBusModelPubIndex argObj);
 
-	public ICFKeyHash256 getRequiredIndexId();
-	public void setRequiredIndexId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredIndexId();
+	public void setRequiredIndexId( ICFKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

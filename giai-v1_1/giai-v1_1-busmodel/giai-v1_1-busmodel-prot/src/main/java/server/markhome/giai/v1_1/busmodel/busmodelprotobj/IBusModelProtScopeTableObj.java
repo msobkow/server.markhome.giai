@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtScopeTableObj
@@ -145,7 +147,7 @@ public interface IBusModelProtScopeTableObj
 	 *	@return	The Scope-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtScopeObj readScope( CFDbKeyHash256 pkey );
+	IBusModelProtScopeObj readScope( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a Scope-derived instance by it's primary key.
@@ -155,19 +157,19 @@ public interface IBusModelProtScopeTableObj
 	 *	@return	The Scope-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtScopeObj readScope( CFDbKeyHash256 pkey,
+	IBusModelProtScopeObj readScope( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtScopeObj readCachedScope( CFDbKeyHash256 pkey );
+	IBusModelProtScopeObj readCachedScope( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeScope( IBusModelProtScopeObj obj );
 
-	void deepDisposeScope( CFDbKeyHash256 pkey );
+	void deepDisposeScope( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtScopeObj lockScope( CFDbKeyHash256 pkey );
+	IBusModelProtScopeObj lockScope( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the Scope-derived instances in the database.
@@ -195,7 +197,7 @@ public interface IBusModelProtScopeTableObj
 	 *	@return	IBusModelProtScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtScopeObj readScopeByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtScopeObj readScopeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtScopeObj instance for the primary key attributes.
@@ -205,7 +207,7 @@ public interface IBusModelProtScopeTableObj
 	 *	@return	IBusModelProtScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtScopeObj readScopeByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtScopeObj readScopeByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -216,7 +218,7 @@ public interface IBusModelProtScopeTableObj
 	 *	@return	List of List<IBusModelProtScopeObj> cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtScopeObj> readScopeByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelProtScopeObj> readScopeByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of List<IBusModelProtScopeObj> instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -226,16 +228,16 @@ public interface IBusModelProtScopeTableObj
 	 *	@return	List of List<IBusModelProtScopeObj> cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtScopeObj> readScopeByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelProtScopeObj> readScopeByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
-	IBusModelProtScopeObj readCachedScopeByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtScopeObj readCachedScopeByIdIdx( ICFKeyHash384 Id );
 
-	List<List<IBusModelProtScopeObj>> readCachedScopeByTenantIdx( ICFKeyHash256 TenantId );
+	List<List<IBusModelProtScopeObj>> readCachedScopeByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeScopeByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeScopeByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeScopeByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeScopeByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -252,12 +254,12 @@ public interface IBusModelProtScopeTableObj
 	 *
 	 *	@param	Id	The Scope key attribute of the instance generating the id.
 	 */
-	void deleteScopeByIdIdx( ICFKeyHash256 Id );
+	void deleteScopeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The Scope key attribute of the instance generating the id.
 	 */
-	void deleteScopeByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteScopeByTenantIdx( ICFKeyHash384 TenantId );
 }

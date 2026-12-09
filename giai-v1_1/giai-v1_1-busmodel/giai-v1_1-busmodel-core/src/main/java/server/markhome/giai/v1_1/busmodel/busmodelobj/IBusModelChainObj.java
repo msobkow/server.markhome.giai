@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -311,18 +313,18 @@ public interface IBusModelChainObj
 	IBusModelRelationObj getRequiredLookupNextRel( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute DefSchemaId.
+	 *	Get the optional ICFKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional ICFKeyHash384 attribute DefSchemaId.
 	 */
-	ICFKeyHash256 getOptionalDefSchemaId();
+	ICFKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -360,11 +362,11 @@ public interface IBusModelChainObj
 	String getOptionalDescription();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute TableId.
+	 *	Get the required ICFKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute TableId.
+	 *	@return	The required ICFKeyHash384 attribute TableId.
 	 */
-	ICFKeyHash256 getRequiredTableId();
+	ICFKeyHash384 getRequiredTableId();
 
 	/**
 	 *	Get the optional String attribute Suffix.
@@ -374,18 +376,18 @@ public interface IBusModelChainObj
 	String getOptionalSuffix();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute PrevRelationId.
+	 *	Get the required ICFKeyHash384 attribute PrevRelationId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute PrevRelationId.
+	 *	@return	The required ICFKeyHash384 attribute PrevRelationId.
 	 */
-	ICFKeyHash256 getRequiredPrevRelationId();
+	ICFKeyHash384 getRequiredPrevRelationId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute NextRelationId.
+	 *	Get the required ICFKeyHash384 attribute NextRelationId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute NextRelationId.
+	 *	@return	The required ICFKeyHash384 attribute NextRelationId.
 	 */
-	ICFKeyHash256 getRequiredNextRelationId();
+	ICFKeyHash384 getRequiredNextRelationId();
 
 	/**
 	 *	Internal use only.

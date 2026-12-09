@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubAtomTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	The Atom-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubAtomObj readAtom( ICFKeyHash256 pkey );
+	IBusModelPubAtomObj readAtom( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a Atom-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	The Atom-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubAtomObj readAtom( ICFKeyHash256 pkey,
+	IBusModelPubAtomObj readAtom( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubAtomObj readCachedAtom( ICFKeyHash256 pkey );
+	IBusModelPubAtomObj readCachedAtom( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeAtom( IBusModelPubAtomObj obj );
 
-	void deepDisposeAtom( ICFKeyHash256 pkey );
+	void deepDisposeAtom( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubAtomObj lockAtom( ICFKeyHash256 pkey );
+	IBusModelPubAtomObj lockAtom( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the Atom-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubAtomObj readAtomByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubAtomObj readAtomByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubAtomObj readAtomByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubAtomObj readAtomByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubAtomObj readAtomByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubAtomObj readAtomByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubAtomObj readAtomByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubAtomObj readAtomByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubAtomObj> readAtomByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubAtomObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubAtomObj> readAtomByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubAtomObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubAtomObj> readAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubAtomObj> readAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubAtomObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubAtomObj> readAtomByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubAtomObj> readAtomByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubAtomObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubAtomObj> readAtomByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubAtomObj> readAtomByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubAtomObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubAtomObj> readAtomByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubAtomObj> readAtomByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubAtomObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,47 +360,47 @@ public interface IBusModelPubAtomTableObj
 	 *	@return	List of BusModelPubAtomObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubAtomObj> readAtomByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubAtomObj> readAtomByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelPubAtomObj readCachedAtomByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubAtomObj readCachedAtomByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubAtomObj readCachedAtomByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubAtomObj readCachedAtomByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubAtomObj> readCachedAtomByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubAtomObj> readCachedAtomByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubAtomObj> readCachedAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubAtomObj> readCachedAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubAtomObj> readCachedAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubAtomObj> readCachedAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubAtomObj> readCachedAtomByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubAtomObj> readCachedAtomByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubAtomObj> readCachedAtomByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubAtomObj> readCachedAtomByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubAtomObj> readCachedAtomByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubAtomObj> readCachedAtomByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeAtomByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeAtomByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeAtomByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeAtomByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeAtomByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeAtomByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeAtomByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeAtomByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeAtomByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeAtomByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeAtomByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeAtomByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -415,7 +417,7 @@ public interface IBusModelPubAtomTableObj
 	 *
 	 *	@param	Id	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByIdIdx( CFDbKeyHash256 Id );
+	void deleteAtomByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -424,7 +426,7 @@ public interface IBusModelPubAtomTableObj
 	 *
 	 *	@param	Name	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteAtomByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -432,28 +434,28 @@ public interface IBusModelPubAtomTableObj
 	 *
 	 *	@param	ScopeId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteAtomByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteAtomByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteAtomByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByNextIdx( CFDbKeyHash256 NextId );
+	void deleteAtomByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -462,8 +464,8 @@ public interface IBusModelPubAtomTableObj
 	 *
 	 *	@param	PrevId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteAtomByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -472,8 +474,8 @@ public interface IBusModelPubAtomTableObj
 	 *
 	 *	@param	NextId	The Atom key attribute of the instance generating the id.
 	 */
-	void deleteAtomByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteAtomByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelPubAtomObj instance up in the chain.  The instance is always refreshed.

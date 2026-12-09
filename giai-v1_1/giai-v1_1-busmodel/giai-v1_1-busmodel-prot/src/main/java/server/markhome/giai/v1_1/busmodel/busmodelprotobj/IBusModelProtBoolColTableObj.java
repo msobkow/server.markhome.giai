@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtBoolColTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	The BoolCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtBoolColObj readBoolCol( CFDbKeyHash256 pkey );
+	IBusModelProtBoolColObj readBoolCol( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a BoolCol-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	The BoolCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtBoolColObj readBoolCol( CFDbKeyHash256 pkey,
+	IBusModelProtBoolColObj readBoolCol( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtBoolColObj readCachedBoolCol( CFDbKeyHash256 pkey );
+	IBusModelProtBoolColObj readCachedBoolCol( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeBoolCol( IBusModelProtBoolColObj obj );
 
-	void deepDisposeBoolCol( CFDbKeyHash256 pkey );
+	void deepDisposeBoolCol( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtBoolColObj lockBoolCol( CFDbKeyHash256 pkey );
+	IBusModelProtBoolColObj lockBoolCol( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the BoolCol-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtBoolColObj readBoolColByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtBoolColObj readBoolColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtValueObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtBoolColObj readBoolColByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtBoolColObj readBoolColByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtBoolColObj readBoolColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtBoolColObj readBoolColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -222,7 +224,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtBoolColObj readBoolColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtBoolColObj readBoolColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -234,7 +236,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelProtBoolColObj> readBoolColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of IBusModelProtBoolColObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -244,7 +246,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelProtBoolColObj> readBoolColByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -255,7 +257,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtBoolColObj> readBoolColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtBoolColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -265,7 +267,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtBoolColObj> readBoolColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -276,7 +278,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtBoolColObj> readBoolColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtBoolColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -286,7 +288,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtBoolColObj> readBoolColByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -297,7 +299,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtBoolColObj> readBoolColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtBoolColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -307,7 +309,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtBoolColObj> readBoolColByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -320,8 +322,8 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelProtBoolColObj> readBoolColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtBoolColObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -333,8 +335,8 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelProtBoolColObj> readBoolColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -347,8 +349,8 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelProtBoolColObj> readBoolColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtBoolColObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -360,8 +362,8 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of IBusModelProtBoolColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelProtBoolColObj> readBoolColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -372,7 +374,7 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of List<IBusModelProtBoolColObj> cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelProtBoolColObj> readBoolColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of List<IBusModelProtBoolColObj> instances sorted by their primary keys for the duplicate TableIdx key.
@@ -382,50 +384,50 @@ public interface IBusModelProtBoolColTableObj
 	 *	@return	List of List<IBusModelProtBoolColObj> cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtBoolColObj> readBoolColByTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelProtBoolColObj> readBoolColByTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
-	IBusModelProtValueObj readCachedBoolColByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtValueObj readCachedBoolColByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtValueObj readCachedBoolColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtValueObj readCachedBoolColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<List<IBusModelProtValueObj>> readCachedBoolColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<List<IBusModelProtValueObj>> readCachedBoolColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<List<IBusModelProtValueObj>> readCachedBoolColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtValueObj>> readCachedBoolColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtValueObj>> readCachedBoolColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedBoolColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedBoolColByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedBoolColByNextIdx( CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtValueObj>> readCachedBoolColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedBoolColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedBoolColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedBoolColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtBoolColObj>> readCachedBoolColByTableIdx( ICFKeyHash256 TableId );
+	List<List<IBusModelProtBoolColObj>> readCachedBoolColByTableIdx( ICFKeyHash384 TableId );
 
-	void deepDisposeBoolColByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeBoolColByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeBoolColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeBoolColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeBoolColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeBoolColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeBoolColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeBoolColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeBoolColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeBoolColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeBoolColByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeBoolColByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeBoolColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeBoolColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeBoolColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeBoolColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeBoolColByTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeBoolColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -442,7 +444,7 @@ public interface IBusModelProtBoolColTableObj
 	 *
 	 *	@param	Id	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByIdIdx( ICFKeyHash256 Id );
+	void deleteBoolColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -451,7 +453,7 @@ public interface IBusModelProtBoolColTableObj
 	 *
 	 *	@param	Name	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteBoolColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -459,28 +461,28 @@ public interface IBusModelProtBoolColTableObj
 	 *
 	 *	@param	ScopeId	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteBoolColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteBoolColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteBoolColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByNextIdx( CFDbKeyHash256 NextId );
+	void deleteBoolColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -489,8 +491,8 @@ public interface IBusModelProtBoolColTableObj
 	 *
 	 *	@param	PrevId	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteBoolColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -499,15 +501,15 @@ public interface IBusModelProtBoolColTableObj
 	 *
 	 *	@param	NextId	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteBoolColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The BoolCol key attribute of the instance generating the id.
 	 */
-	void deleteBoolColByTableIdx( ICFKeyHash256 TableId );
+	void deleteBoolColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Move the IBusModelProtBoolColObj instance up in the chain.  The instance is always refreshed.

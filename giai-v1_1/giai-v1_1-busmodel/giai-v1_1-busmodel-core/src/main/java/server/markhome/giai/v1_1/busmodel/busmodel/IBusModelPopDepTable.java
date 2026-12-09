@@ -124,7 +124,7 @@ public interface IBusModelPopDepTable
 	 *	@param	RelationId	The PopDep key attribute of the instance generating the id.
 	 */
 	void deletePopDepByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId );
+		ICFKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the PopDep instances identified by the key RelationIdx.
@@ -143,7 +143,7 @@ public interface IBusModelPopDepTable
 	 *	@param	DefSchemaId	The PopDep key attribute of the instance generating the id.
 	 */
 	void deletePopDepByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the PopDep instances identified by the key DefSchemaIdx.
@@ -171,7 +171,7 @@ public interface IBusModelPopDepTable
 	 *	@param	TenantId	The PopDep key attribute of the instance generating the id.
 	 */
 	void deletePopDepByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the PopDep instances identified by the key TenantIdx.
@@ -230,7 +230,7 @@ public interface IBusModelPopDepTable
 	 *		no such existing key value.
 	 */
 	IBusModelPopDep readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived PopDep record instances identified by the duplicate key TenantIdx.
@@ -242,7 +242,7 @@ public interface IBusModelPopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelPopDep[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived PopDep record instances identified by the duplicate key RelationIdx.
@@ -254,7 +254,7 @@ public interface IBusModelPopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelPopDep[] readDerivedByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived PopDep record instances identified by the duplicate key DefSchemaIdx.
@@ -266,7 +266,7 @@ public interface IBusModelPopDepTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelPopDep[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific PopDep record instance identified by the primary key.
@@ -320,7 +320,7 @@ public interface IBusModelPopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopDep readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific PopDep record instances identified by the duplicate key TenantIdx.
@@ -334,7 +334,7 @@ public interface IBusModelPopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopDep[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific PopDep record instances identified by the duplicate key RelationIdx.
@@ -348,7 +348,7 @@ public interface IBusModelPopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopDep[] readRecByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific PopDep record instances identified by the duplicate key DefSchemaIdx.
@@ -362,5 +362,5 @@ public interface IBusModelPopDepTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelPopDep[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 }

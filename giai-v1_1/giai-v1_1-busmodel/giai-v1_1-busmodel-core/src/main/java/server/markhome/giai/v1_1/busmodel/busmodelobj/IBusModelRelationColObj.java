@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -353,25 +355,25 @@ public interface IBusModelRelationColObj
 	IBusModelIndexColObj getRequiredLookupToCol( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute RelationId.
+	 *	Get the required ICFKeyHash384 attribute RelationId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute RelationId.
+	 *	@return	The required ICFKeyHash384 attribute RelationId.
 	 */
-	ICFKeyHash256 getRequiredRelationId();
+	ICFKeyHash384 getRequiredRelationId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute DefSchemaId.
+	 *	Get the optional ICFKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional ICFKeyHash384 attribute DefSchemaId.
 	 */
-	ICFKeyHash256 getOptionalDefSchemaId();
+	ICFKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -409,32 +411,32 @@ public interface IBusModelRelationColObj
 	String getOptionalDescription();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute FromColId.
+	 *	Get the required ICFKeyHash384 attribute FromColId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute FromColId.
+	 *	@return	The required ICFKeyHash384 attribute FromColId.
 	 */
-	ICFKeyHash256 getRequiredFromColId();
+	ICFKeyHash384 getRequiredFromColId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ToColId.
+	 *	Get the required ICFKeyHash384 attribute ToColId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ToColId.
+	 *	@return	The required ICFKeyHash384 attribute ToColId.
 	 */
-	ICFKeyHash256 getRequiredToColId();
+	ICFKeyHash384 getRequiredToColId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute PrevId.
+	 *	Get the optional ICFKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute PrevId.
+	 *	@return	The optional ICFKeyHash384 attribute PrevId.
 	 */
-	ICFKeyHash256 getOptionalPrevId();
+	ICFKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute NextId.
+	 *	Get the optional ICFKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute NextId.
+	 *	@return	The optional ICFKeyHash384 attribute NextId.
 	 */
-	ICFKeyHash256 getOptionalNextId();
+	ICFKeyHash384 getOptionalNextId();
 
 	/**
 	 *	Internal use only.

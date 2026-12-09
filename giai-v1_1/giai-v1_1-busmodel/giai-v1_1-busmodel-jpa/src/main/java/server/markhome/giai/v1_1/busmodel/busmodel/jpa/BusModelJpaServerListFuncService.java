@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaServerListFuncService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredOwnerTenant() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -183,7 +184,7 @@ public class BusModelJpaServerListFuncService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -330,7 +331,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaServerListFunc find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaServerListFunc find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11ServerListFuncRepository.get(requiredId));
 	}
 
@@ -354,7 +355,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return List&lt;BusModelJpaServerListFunc&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> findByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaServerListFunc> findByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11ServerListFuncRepository.findByTenantIdx(requiredTenantId));
 	}
 
@@ -381,7 +382,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaServerListFunc findByUNameIdx(@Param("tableId") ICFKeyHash256 requiredTableId,
+	public BusModelJpaServerListFunc findByUNameIdx(@Param("tableId") ICFKeyHash384 requiredTableId,
 		@Param("name") String requiredName) {
 		return( busmodel11ServerListFuncRepository.findByUNameIdx(requiredTableId,
 			requiredName));
@@ -407,7 +408,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return List&lt;BusModelJpaServerListFunc&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> findByMethTableIdx(@Param("tableId") ICFKeyHash256 requiredTableId) {
+	public List<BusModelJpaServerListFunc> findByMethTableIdx(@Param("tableId") ICFKeyHash384 requiredTableId) {
 		return( busmodel11ServerListFuncRepository.findByMethTableIdx(requiredTableId));
 	}
 
@@ -456,7 +457,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return List&lt;BusModelJpaServerListFunc&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> findByMethTableVisIdx(@Param("tableId") ICFKeyHash256 requiredTableId,
+	public List<BusModelJpaServerListFunc> findByMethTableVisIdx(@Param("tableId") ICFKeyHash384 requiredTableId,
 		@Param("codeVis") IBusModelPubSchema.CodeVisibilityEnum requiredCodeVis) {
 		return( busmodel11ServerListFuncRepository.findByMethTableVisIdx(requiredTableId,
 			requiredCodeVis));
@@ -482,7 +483,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return List&lt;BusModelJpaServerListFunc&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaServerListFunc> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11ServerListFuncRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -508,7 +509,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return List&lt;BusModelJpaServerListFunc&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> findByRetTblIdx(@Param("retTableId") ICFKeyHash256 optionalRetTableId) {
+	public List<BusModelJpaServerListFunc> findByRetTblIdx(@Param("retTableId") ICFKeyHash384 optionalRetTableId) {
 		return( busmodel11ServerListFuncRepository.findByRetTblIdx(optionalRetTableId));
 	}
 
@@ -534,7 +535,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaServerListFunc lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaServerListFunc lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11ServerListFuncRepository.lockByIdIdx(requiredId));
 	}
 
@@ -546,7 +547,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> lockByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaServerListFunc> lockByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11ServerListFuncRepository.lockByTenantIdx(requiredTenantId));
 	}
 
@@ -573,7 +574,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaServerListFunc lockByUNameIdx(@Param("tableId") ICFKeyHash256 requiredTableId,
+	public BusModelJpaServerListFunc lockByUNameIdx(@Param("tableId") ICFKeyHash384 requiredTableId,
 		@Param("name") String requiredName) {
 		return( busmodel11ServerListFuncRepository.lockByUNameIdx(requiredTableId,
 			requiredName));
@@ -599,7 +600,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> lockByMethTableIdx(@Param("tableId") ICFKeyHash256 requiredTableId) {
+	public List<BusModelJpaServerListFunc> lockByMethTableIdx(@Param("tableId") ICFKeyHash384 requiredTableId) {
 		return( busmodel11ServerListFuncRepository.lockByMethTableIdx(requiredTableId));
 	}
 
@@ -648,7 +649,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> lockByMethTableVisIdx(@Param("tableId") ICFKeyHash256 requiredTableId,
+	public List<BusModelJpaServerListFunc> lockByMethTableVisIdx(@Param("tableId") ICFKeyHash384 requiredTableId,
 		@Param("codeVis") IBusModelPubSchema.CodeVisibilityEnum requiredCodeVis) {
 		return( busmodel11ServerListFuncRepository.lockByMethTableVisIdx(requiredTableId,
 			requiredCodeVis));
@@ -674,7 +675,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaServerListFunc> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11ServerListFuncRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -700,7 +701,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaServerListFunc> lockByRetTblIdx(@Param("retTableId") ICFKeyHash256 optionalRetTableId) {
+	public List<BusModelJpaServerListFunc> lockByRetTblIdx(@Param("retTableId") ICFKeyHash384 optionalRetTableId) {
 		return( busmodel11ServerListFuncRepository.lockByRetTblIdx(optionalRetTableId));
 	}
 
@@ -724,7 +725,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11ServerListFuncRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -734,7 +735,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@param requiredTenantId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public void deleteByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		busmodel11ServerListFuncRepository.deleteByTenantIdx(requiredTenantId);
 	}
 
@@ -757,7 +758,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUNameIdx(@Param("tableId") ICFKeyHash256 requiredTableId,
+	public void deleteByUNameIdx(@Param("tableId") ICFKeyHash384 requiredTableId,
 		@Param("name") String requiredName) {
 		busmodel11ServerListFuncRepository.deleteByUNameIdx(requiredTableId,
 			requiredName);
@@ -779,7 +780,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@param requiredTableId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByMethTableIdx(@Param("tableId") ICFKeyHash256 requiredTableId) {
+	public void deleteByMethTableIdx(@Param("tableId") ICFKeyHash384 requiredTableId) {
 		busmodel11ServerListFuncRepository.deleteByMethTableIdx(requiredTableId);
 	}
 
@@ -820,7 +821,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@param requiredCodeVis
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByMethTableVisIdx(@Param("tableId") ICFKeyHash256 requiredTableId,
+	public void deleteByMethTableVisIdx(@Param("tableId") ICFKeyHash384 requiredTableId,
 		@Param("codeVis") IBusModelPubSchema.CodeVisibilityEnum requiredCodeVis) {
 		busmodel11ServerListFuncRepository.deleteByMethTableVisIdx(requiredTableId,
 			requiredCodeVis);
@@ -842,7 +843,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11ServerListFuncRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -864,7 +865,7 @@ public class BusModelJpaServerListFuncService {
 	 *		@param optionalRetTableId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByRetTblIdx(@Param("retTableId") ICFKeyHash256 optionalRetTableId) {
+	public void deleteByRetTblIdx(@Param("retTableId") ICFKeyHash384 optionalRetTableId) {
 		busmodel11ServerListFuncRepository.deleteByRetTblIdx(optionalRetTableId);
 	}
 

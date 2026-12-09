@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubClearSubDep1EditObj
 	extends IBusModelPubClearSubDep1Obj, IBusModelPubClearDepEditObj
@@ -117,11 +119,11 @@ public interface IBusModelPubClearSubDep1EditObj
 	List<IBusModelPubClearSubDep2Obj> getOptionalComponentsClearDep();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute ClearTopDepId.
+	 *	Get the required CFDbKeyHash384 attribute ClearTopDepId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute ClearTopDepId.
+	 *	@return	The required CFDbKeyHash384 attribute ClearTopDepId.
 	 */
-	CFDbKeyHash256 getRequiredClearTopDepId();
+	CFDbKeyHash384 getRequiredClearTopDepId();
 
 	/**
 	 *	Get the required String attribute Name.

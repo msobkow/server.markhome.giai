@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaServerObjFuncByRetTblIdxKey
 	implements IBusModelServerObjFuncByRetTblIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalRetTableId;
+	protected ICFKeyHash384 optionalRetTableId;
 	public BusModelJpaServerObjFuncByRetTblIdxKey() {
-		optionalRetTableId = CFDbKeyHash256.nullGet();
+		optionalRetTableId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalRetTableId() {
+	public ICFKeyHash384 getOptionalRetTableId() {
 		return(optionalRetTableId);
 	}
 
-	public void setOptionalRetTableId( ICFKeyHash256 value ) {
+	public void setOptionalRetTableId( ICFKeyHash384 value ) {
 		optionalRetTableId = value;
 	}
 

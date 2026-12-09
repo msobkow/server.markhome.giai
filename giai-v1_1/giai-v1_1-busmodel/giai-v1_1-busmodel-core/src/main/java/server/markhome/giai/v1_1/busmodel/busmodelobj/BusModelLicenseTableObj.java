@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public class BusModelLicenseTableObj
@@ -605,28 +607,28 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public IInterNetLicenseObj readLicenseByIdIdx( ICFKeyHash256 Id )
+	public IInterNetLicenseObj readLicenseByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readLicenseByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IInterNetLicenseObj readLicenseByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IInterNetLicenseObj readLicenseByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IInterNetLicenseObj obj = readLicense( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IInterNetLicenseObj> readLicenseByLicnTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetLicenseObj> readLicenseByLicnTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readLicenseByLicnTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetLicenseObj> readLicenseByLicnTenantIdx( ICFKeyHash256 TenantId,
+	public List<IInterNetLicenseObj> readLicenseByLicnTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readLicenseByLicnTenantIdx";
@@ -712,14 +714,14 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public List<IInterNetLicenseObj> readLicenseByDomainIdx( ICFKeyHash256 TopDomainId )
+	public List<IInterNetLicenseObj> readLicenseByDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		return( readLicenseByDomainIdx( TopDomainId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetLicenseObj> readLicenseByDomainIdx( ICFKeyHash256 TopDomainId,
+	public List<IInterNetLicenseObj> readLicenseByDomainIdx( ICFKeyHash384 TopDomainId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readLicenseByDomainIdx";
@@ -805,7 +807,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public IInterNetLicenseObj readLicenseByUNameIdx( ICFKeyHash256 TopDomainId,
+	public IInterNetLicenseObj readLicenseByUNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		return( readLicenseByUNameIdx( TopDomainId,
@@ -814,7 +816,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public IInterNetLicenseObj readLicenseByUNameIdx( ICFKeyHash256 TopDomainId,
+	public IInterNetLicenseObj readLicenseByUNameIdx( ICFKeyHash384 TopDomainId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -843,7 +845,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public IInterNetLicenseObj readCachedLicenseByIdIdx( ICFKeyHash256 Id )
+	public IInterNetLicenseObj readCachedLicenseByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetLicenseObj obj = null;
 		obj = readCachedLicense( Id );
@@ -851,7 +853,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public List<IInterNetLicenseObj> readCachedLicenseByLicnTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetLicenseObj> readCachedLicenseByLicnTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedLicenseByLicnTenantIdx";
 		IInterNetLicenseByLicnTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryLicense().newByLicnTenantIdxKey();
@@ -928,7 +930,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public List<IInterNetLicenseObj> readCachedLicenseByDomainIdx( ICFKeyHash256 TopDomainId )
+	public List<IInterNetLicenseObj> readCachedLicenseByDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		final String S_ProcName = "readCachedLicenseByDomainIdx";
 		IInterNetLicenseByDomainIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryLicense().newByDomainIdxKey();
@@ -1005,7 +1007,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public IInterNetLicenseObj readCachedLicenseByUNameIdx( ICFKeyHash256 TopDomainId,
+	public IInterNetLicenseObj readCachedLicenseByUNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		IInterNetLicenseObj obj = null;
@@ -1043,7 +1045,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deepDisposeLicenseByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeLicenseByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetLicenseObj obj = readCachedLicenseByIdIdx( Id );
 		if( obj != null ) {
@@ -1052,7 +1054,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deepDisposeLicenseByLicnTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeLicenseByLicnTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeLicenseByLicnTenantIdx";
 		IInterNetLicenseObj obj;
@@ -1069,7 +1071,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deepDisposeLicenseByDomainIdx( ICFKeyHash256 TopDomainId )
+	public void deepDisposeLicenseByDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		final String S_ProcName = "deepDisposeLicenseByDomainIdx";
 		IInterNetLicenseObj obj;
@@ -1086,7 +1088,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deepDisposeLicenseByUNameIdx( ICFKeyHash256 TopDomainId,
+	public void deepDisposeLicenseByUNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		IInterNetLicenseObj obj = readCachedLicenseByUNameIdx( TopDomainId,
@@ -1115,7 +1117,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deleteLicenseByIdIdx( ICFKeyHash256 Id )
+	public void deleteLicenseByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetLicenseObj obj = readLicense(Id);
 		if( obj != null ) {
@@ -1145,7 +1147,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deleteLicenseByLicnTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteLicenseByLicnTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IInterNetLicenseByLicnTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryLicense().newByLicnTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1179,7 +1181,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deleteLicenseByDomainIdx( ICFKeyHash256 TopDomainId )
+	public void deleteLicenseByDomainIdx( ICFKeyHash384 TopDomainId )
 	{
 		IInterNetLicenseByDomainIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryLicense().newByDomainIdxKey();
 		key.setRequiredTopDomainId( TopDomainId );
@@ -1213,7 +1215,7 @@ public class BusModelLicenseTableObj
 	}
 
 	@Override
-	public void deleteLicenseByUNameIdx( ICFKeyHash256 TopDomainId,
+	public void deleteLicenseByUNameIdx( ICFKeyHash384 TopDomainId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {

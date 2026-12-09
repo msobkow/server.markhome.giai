@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecSysGrpMembTableObj
@@ -360,14 +362,14 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysGrpMembObj readSecSysGrpMemb( ICFKeyHash256 SecSysGrpId,
+	public ISecureSecSysGrpMembObj readSecSysGrpMemb( ICFKeyHash384 SecSysGrpId,
 		String LoginId ) {
 		return( readSecSysGrpMemb( SecSysGrpId,
 			LoginId, false ) );
 	}
 
 	@Override
-	public ISecureSecSysGrpMembObj readSecSysGrpMemb( ICFKeyHash256 SecSysGrpId,
+	public ISecureSecSysGrpMembObj readSecSysGrpMemb( ICFKeyHash384 SecSysGrpId,
 		String LoginId, boolean forceRead ) {
 		ISecureSecSysGrpMembObj obj = null;
 		ISecureSecSysGrpMemb readRec = schema.getSecureBackingStore().getTableSecSysGrpMemb().readDerivedByIdIdx( null,
@@ -592,7 +594,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysGrpMembObj readSecSysGrpMembByIdIdx( ICFKeyHash256 SecSysGrpId,
+	public ISecureSecSysGrpMembObj readSecSysGrpMembByIdIdx( ICFKeyHash384 SecSysGrpId,
 		String LoginId )
 	{
 		return( readSecSysGrpMembByIdIdx( SecSysGrpId,
@@ -601,7 +603,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysGrpMembObj readSecSysGrpMembByIdIdx( ICFKeyHash256 SecSysGrpId,
+	public ISecureSecSysGrpMembObj readSecSysGrpMembByIdIdx( ICFKeyHash384 SecSysGrpId,
 		String LoginId, boolean forceRead )
 	{
 		ISecureSecSysGrpMembPKey pkey = schema.getSecureBackingStore().getSecureFactory().getFactorySecSysGrpMemb().newPKey();
@@ -612,14 +614,14 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecSysGrpMembObj> readSecSysGrpMembBySysGrpIdx( ICFKeyHash256 SecSysGrpId )
+	public List<ISecureSecSysGrpMembObj> readSecSysGrpMembBySysGrpIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		return( readSecSysGrpMembBySysGrpIdx( SecSysGrpId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecSysGrpMembObj> readSecSysGrpMembBySysGrpIdx( ICFKeyHash256 SecSysGrpId,
+	public List<ISecureSecSysGrpMembObj> readSecSysGrpMembBySysGrpIdx( ICFKeyHash384 SecSysGrpId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecSysGrpMembBySysGrpIdx";
@@ -798,7 +800,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysGrpMembObj readCachedSecSysGrpMembByIdIdx( ICFKeyHash256 SecSysGrpId,
+	public ISecureSecSysGrpMembObj readCachedSecSysGrpMembByIdIdx( ICFKeyHash384 SecSysGrpId,
 		String LoginId )
 	{
 		ISecureSecSysGrpMembObj obj = null;
@@ -812,7 +814,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecSysGrpMembObj> readCachedSecSysGrpMembBySysGrpIdx( ICFKeyHash256 SecSysGrpId )
+	public List<ISecureSecSysGrpMembObj> readCachedSecSysGrpMembBySysGrpIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		final String S_ProcName = "readCachedSecSysGrpMembBySysGrpIdx";
 		ISecureSecSysGrpMembBySysGrpIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSysGrpMemb().newBySysGrpIdxKey();
@@ -966,7 +968,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSysGrpMembByIdIdx( ICFKeyHash256 SecSysGrpId,
+	public void deepDisposeSecSysGrpMembByIdIdx( ICFKeyHash384 SecSysGrpId,
 		String LoginId )
 	{
 		ISecureSecSysGrpMembObj obj = readCachedSecSysGrpMembByIdIdx( SecSysGrpId,
@@ -977,7 +979,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSysGrpMembBySysGrpIdx( ICFKeyHash256 SecSysGrpId )
+	public void deepDisposeSecSysGrpMembBySysGrpIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		final String S_ProcName = "deepDisposeSecSysGrpMembBySysGrpIdx";
 		ISecureSecSysGrpMembObj obj;
@@ -1029,7 +1031,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public void deleteSecSysGrpMembByIdIdx( ICFKeyHash256 SecSysGrpId,
+	public void deleteSecSysGrpMembByIdIdx( ICFKeyHash384 SecSysGrpId,
 		String LoginId )
 	{
 		ISecureSecSysGrpMembObj obj = readSecSysGrpMemb(SecSysGrpId,
@@ -1062,7 +1064,7 @@ public class BusModelSecSysGrpMembTableObj
 	}
 
 	@Override
-	public void deleteSecSysGrpMembBySysGrpIdx( ICFKeyHash256 SecSysGrpId )
+	public void deleteSecSysGrpMembBySysGrpIdx( ICFKeyHash384 SecSysGrpId )
 	{
 		ISecureSecSysGrpMembBySysGrpIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSysGrpMemb().newBySysGrpIdxKey();
 		key.setRequiredSecSysGrpId( SecSysGrpId );

@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -88,8 +90,8 @@ public class BusModelPubBuffSchemaDef
 	extends BusModelPubBuffScope
 	implements IBusModelSchemaDef
 {
-	protected ICFKeyHash256 requiredCTenantId;
-	protected ICFKeyHash256 requiredMinorVersionId;
+	protected ICFKeyHash384 requiredCTenantId;
+	protected ICFKeyHash384 requiredMinorVersionId;
 	protected String requiredName;
 	protected String optionalDbName;
 	protected String optionalShortName;
@@ -104,8 +106,8 @@ public class BusModelPubBuffSchemaDef
 
 	public BusModelPubBuffSchemaDef() {
 		super();
-		requiredCTenantId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
-		requiredMinorVersionId = CFDbKeyHash256.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
+		requiredCTenantId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.CTENANTID_INIT_VALUE.toString() );
+		requiredMinorVersionId = CFDbKeyHash384.fromHex( IBusModelPubSchemaDef.MINORVERSIONID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubSchemaDef.NAME_INIT_VALUE;
 		optionalDbName = null;
 		optionalShortName = null;
@@ -125,7 +127,7 @@ public class BusModelPubBuffSchemaDef
 	}
 
 	@Override
-	public IInterNetPubMinorVersion getRequiredContainerMinorVersion(ICFKeyHash256 argMinorVersionId) {
+	public IInterNetPubMinorVersion getRequiredContainerMinorVersion(ICFKeyHash384 argMinorVersionId) {
 		IInterNetPubSchema targetBackingInterNet = IInterNetPubSchema.getBackingInterNet();
 		if (targetBackingInterNet == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerMinorVersion", 0, "IInterNetPubSchema.getBackingInterNet()");
@@ -138,7 +140,7 @@ public class BusModelPubBuffSchemaDef
 	}
 
 	@Override
-	public void setRequiredContainerMinorVersion(ICFKeyHash256 argMinorVersionId) {
+	public void setRequiredContainerMinorVersion(ICFKeyHash384 argMinorVersionId) {
 		IInterNetPubSchema targetBackingInterNet = IInterNetPubSchema.getBackingInterNet();
 		if (targetBackingInterNet == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerMinorVersion-args", 0, "IInterNetPubSchema.getBackingInterNet()");
@@ -172,7 +174,7 @@ public class BusModelPubBuffSchemaDef
 	}
 
 	@Override
-	public ISecurePubTenant getRequiredOwnerCTenant(ICFKeyHash256 argCTenantId) {
+	public ISecurePubTenant getRequiredOwnerCTenant(ICFKeyHash384 argCTenantId) {
 		ISecurePubSchema targetBackingSecure = ISecurePubSchema.getBackingSecure();
 		if (targetBackingSecure == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredOwnerCTenant", 0, "ISecurePubSchema.getBackingSecure()");
@@ -185,7 +187,7 @@ public class BusModelPubBuffSchemaDef
 	}
 
 	@Override
-	public void setRequiredOwnerTenant(ICFKeyHash256 argCTenantId) {
+	public void setRequiredOwnerTenant(ICFKeyHash384 argCTenantId) {
 		ISecurePubSchema targetBackingSecure = ISecurePubSchema.getBackingSecure();
 		if (targetBackingSecure == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredOwnerCTenant-args", 0, "ISecureSchema.getBackingSecure()");
@@ -208,7 +210,7 @@ public class BusModelPubBuffSchemaDef
 	}
 $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	@Override
-	public void setRequiredOwnerCTenant(ICFKeyHash256 argCTenantId) {
+	public void setRequiredOwnerCTenant(ICFKeyHash384 argCTenantId) {
 		ISecurePubSchema targetBackingSecure = ISecurePubSchema.getBackingSecure();
 		if (targetBackingSecure == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredOwnerCTenant-args", 0, "ISecureSchema.getBackingSecure()");
@@ -242,7 +244,7 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public List<IBusModelPubTable> getOptionalComponentsTables(ICFKeyHash256 argId) {
+	public List<IBusModelPubTable> getOptionalComponentsTables(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsTables", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -266,7 +268,7 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public List<IBusModelPubValue> getOptionalComponentsTypes(ICFKeyHash256 argId) {
+	public List<IBusModelPubValue> getOptionalComponentsTypes(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsTypes", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -290,7 +292,7 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public List<IBusModelPubSchemaRef> getOptionalComponentsSchemaRefs(ICFKeyHash256 argId) {
+	public List<IBusModelPubSchemaRef> getOptionalComponentsSchemaRefs(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsSchemaRefs", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -314,7 +316,7 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public List<IBusModelPubTweak> getOptionalComponentsTweaks(ICFKeyHash256 argId) {
+	public List<IBusModelPubTweak> getOptionalComponentsTweaks(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsTweaks", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -338,7 +340,7 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public List<IBusModelPubSchemaRole> getOptionalComponentsRoles(ICFKeyHash256 argId) {
+	public List<IBusModelPubSchemaRole> getOptionalComponentsRoles(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsRoles", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -362,11 +364,11 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredCTenantId() {
+	public ICFKeyHash384 getRequiredCTenantId() {
 		return(requiredCTenantId);
 	}
 
-	public void setRequiredCTenantId( ICFKeyHash256 value ) {
+	public void setRequiredCTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredCTenantId",
@@ -377,11 +379,11 @@ $reimplJustPubSchemaPubBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredMinorVersionId() {
+	public ICFKeyHash384 getRequiredMinorVersionId() {
 		return(requiredMinorVersionId);
 	}
 
-	public void setRequiredMinorVersionId( ICFKeyHash256 value ) {
+	public void setRequiredMinorVersionId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredMinorVersionId",

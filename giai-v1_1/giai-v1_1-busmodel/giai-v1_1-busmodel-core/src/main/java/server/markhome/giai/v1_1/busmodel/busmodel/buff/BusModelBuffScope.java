@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,7 +91,7 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffScope
 	implements IBusModelScope, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredId;
+	protected ICFKeyHash384 requiredId;
 	protected int requiredRevision;
 	protected CFDbKeyHash256 createdByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_CREATED_BY);
 	protected CFDbKeyHash256 createdBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
@@ -97,11 +99,11 @@ public class BusModelBuffScope
 	protected CFDbKeyHash256 updatedByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_UPDATED_BY);
 	protected CFDbKeyHash256 updatedBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
 	protected LocalDateTime updatedAt = LocalDateTime.now();
-	protected ICFKeyHash256 requiredTenantId;
+	protected ICFKeyHash384 requiredTenantId;
 
 	public BusModelBuffScope() {
-		requiredId = CFDbKeyHash256.fromHex( IBusModelPubScope.ID_INIT_VALUE.toString() );
-		requiredTenantId = CFDbKeyHash256.fromHex( IBusModelPubScope.TENANTID_INIT_VALUE.toString() );
+		requiredId = CFDbKeyHash384.fromHex( IBusModelPubScope.ID_INIT_VALUE.toString() );
+		requiredTenantId = CFDbKeyHash384.fromHex( IBusModelPubScope.TENANTID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -117,11 +119,11 @@ public class BusModelBuffScope
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return(requiredId);
 	}
 
-	public void setRequiredId( ICFKeyHash256 value ) {
+	public void setRequiredId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredId",
@@ -201,7 +203,7 @@ public class BusModelBuffScope
 	}
 
 	@Override
-	public void setRequiredOwnerTenant(ICFKeyHash256 argTenantId) {
+	public void setRequiredOwnerTenant(ICFKeyHash384 argTenantId) {
 		ISecureSchema targetBackingSecure = ISecureSchema.getBackingSecure();
 		if (targetBackingSecure == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredOwnerTenant-args", 0, "ISecureSchema.getBackingSecure()");
@@ -223,11 +225,11 @@ public class BusModelBuffScope
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTenantId() {
+	public ICFKeyHash384 getRequiredTenantId() {
 		return(requiredTenantId);
 	}
 
-	public void setRequiredTenantId( ICFKeyHash256 value ) {
+	public void setRequiredTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTenantId",

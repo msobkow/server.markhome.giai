@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtTweakTable,
 	 *	@param	IndexId	The IndexTweak key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexTweakByIndexIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argIndexId );
+		ICFKeyHash384 argIndexId );
 
 	/**
 	 *	Delete the IndexTweak instances identified by the key IndexIdx.
@@ -181,7 +183,7 @@ extends IBusModelProtTweakTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteIndexTweakByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the IndexTweak instances identified by the key UNameIdx.
 	 *
@@ -192,7 +194,7 @@ extends IBusModelProtTweakTable,
 	 *	@param	Name	The IndexTweak key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexTweakByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -221,7 +223,7 @@ extends IBusModelProtTweakTable,
 	 *	@param	TenantId	The IndexTweak key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexTweakByValTentIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the IndexTweak instances identified by the key ValTentIdx.
@@ -249,7 +251,7 @@ extends IBusModelProtTweakTable,
 	 *	@param	ScopeId	The IndexTweak key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexTweakByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the IndexTweak instances identified by the key ScopeIdx.
@@ -277,7 +279,7 @@ extends IBusModelProtTweakTable,
 	 *	@param	DefSchemaId	The IndexTweak key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexTweakByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the IndexTweak instances identified by the key DefSchemaIdx.
@@ -313,10 +315,10 @@ extends IBusModelProtTweakTable,
 	 *	@param	Name	The IndexTweak key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexTweakByUDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argDefSchemaTenantId,
-		CFDbKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argTenantId,
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argDefSchemaTenantId,
+		CFDbKeyHash384 argDefSchemaId,
 		String argName );
 
 	/**
@@ -360,7 +362,7 @@ extends IBusModelProtTweakTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexTweak protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived IndexTweak record instance by protected primary key.
@@ -373,7 +375,7 @@ extends IBusModelProtTweakTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexTweak protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all IndexTweak instances.
@@ -395,7 +397,7 @@ extends IBusModelProtTweakTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexTweak protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived IndexTweak record instance identified by the unique key UNameIdx.
@@ -410,7 +412,7 @@ extends IBusModelProtTweakTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexTweak protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -423,7 +425,7 @@ extends IBusModelProtTweakTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexTweak[] protreadDerivedByValTentIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived IndexTweak record instances identified by the duplicate key ScopeIdx.
@@ -435,7 +437,7 @@ extends IBusModelProtTweakTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexTweak[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived IndexTweak record instances identified by the duplicate key DefSchemaIdx.
@@ -447,7 +449,7 @@ extends IBusModelProtTweakTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexTweak[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived IndexTweak record instance identified by the unique key UDefIdx.
@@ -468,10 +470,10 @@ extends IBusModelProtTweakTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexTweak protreadDerivedByUDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaTenantId,
-		CFDbKeyHash256 DefSchemaId,
+		ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaTenantId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -484,7 +486,7 @@ extends IBusModelProtTweakTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexTweak[] protreadDerivedByIndexIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId );
+		ICFKeyHash384 IndexId );
 
 	/**
 	 *	Read the specific IndexTweak record instance identified by the primary key.
@@ -499,7 +501,7 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific IndexTweak record instance identified by the primary key.
@@ -514,7 +516,7 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific IndexTweak record instances.
@@ -538,7 +540,7 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific IndexTweak record instance identified by the unique key UNameIdx.
@@ -555,7 +557,7 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -570,7 +572,7 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak[] protreadRecByValTentIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific IndexTweak record instances identified by the duplicate key ScopeIdx.
@@ -584,7 +586,7 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific IndexTweak record instances identified by the duplicate key DefSchemaIdx.
@@ -598,7 +600,7 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific IndexTweak record instance identified by the unique key UDefIdx.
@@ -621,10 +623,10 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak protreadRecByUDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaTenantId,
-		CFDbKeyHash256 DefSchemaId,
+		ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaTenantId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -639,5 +641,5 @@ extends IBusModelProtTweakTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexTweak[] protreadRecByIndexIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId );
+		ICFKeyHash384 IndexId );
 }

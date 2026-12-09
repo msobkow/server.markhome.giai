@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubTZDateColTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	The TZDateCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubTZDateColObj readTZDateCol( ICFKeyHash256 pkey );
+	IBusModelPubTZDateColObj readTZDateCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a TZDateCol-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	The TZDateCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubTZDateColObj readTZDateCol( ICFKeyHash256 pkey,
+	IBusModelPubTZDateColObj readTZDateCol( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubTZDateColObj readCachedTZDateCol( ICFKeyHash256 pkey );
+	IBusModelPubTZDateColObj readCachedTZDateCol( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeTZDateCol( IBusModelPubTZDateColObj obj );
 
-	void deepDisposeTZDateCol( ICFKeyHash256 pkey );
+	void deepDisposeTZDateCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubTZDateColObj lockTZDateCol( ICFKeyHash256 pkey );
+	IBusModelPubTZDateColObj lockTZDateCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the TZDateCol-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTZDateColObj readTZDateColByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubTZDateColObj readTZDateColByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTZDateColObj readTZDateColByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubTZDateColObj readTZDateColByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTZDateColObj readTZDateColByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubTZDateColObj readTZDateColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubTZDateColObj readTZDateColByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubTZDateColObj readTZDateColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubTZDateColObj> readTZDateColByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubTZDateColObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubTZDateColObj> readTZDateColByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubTZDateColObj> readTZDateColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubTZDateColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubTZDateColObj> readTZDateColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubTZDateColObj> readTZDateColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubTZDateColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubTZDateColObj> readTZDateColByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubTZDateColObj> readTZDateColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubTZDateColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubTZDateColObj> readTZDateColByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubTZDateColObj> readTZDateColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubTZDateColObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubTZDateColObj> readTZDateColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubTZDateColObj> readTZDateColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubTZDateColObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,8 +360,8 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubTZDateColObj> readTZDateColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -370,7 +372,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubTZDateColObj> readTZDateColByTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelPubTZDateColObj instances sorted by their primary keys for the duplicate TableIdx key.
@@ -380,50 +382,50 @@ public interface IBusModelPubTZDateColTableObj
 	 *	@return	List of BusModelPubTZDateColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubTZDateColObj> readTZDateColByTableIdx( CFDbKeyHash256 TableId,
+	List<IBusModelPubTZDateColObj> readTZDateColByTableIdx( CFDbKeyHash384 TableId,
 		boolean forceRead );
 
-	IBusModelPubTZDateColObj readCachedTZDateColByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubTZDateColObj readCachedTZDateColByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubTZDateColObj readCachedTZDateColByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubTZDateColObj readCachedTZDateColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubTZDateColObj> readCachedTZDateColByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubTZDateColObj> readCachedTZDateColByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubTZDateColObj> readCachedTZDateColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubTZDateColObj> readCachedTZDateColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubTZDateColObj> readCachedTZDateColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubTZDateColObj> readCachedTZDateColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubTZDateColObj> readCachedTZDateColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubTZDateColObj> readCachedTZDateColByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubTZDateColObj> readCachedTZDateColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubTZDateColObj> readCachedTZDateColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubTZDateColObj> readCachedTZDateColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubTZDateColObj> readCachedTZDateColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<IBusModelPubTZDateColObj> readCachedTZDateColByTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubTZDateColObj> readCachedTZDateColByTableIdx( CFDbKeyHash384 TableId );
 
-	void deepDisposeTZDateColByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeTZDateColByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeTZDateColByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeTZDateColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTZDateColByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeTZDateColByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeTZDateColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeTZDateColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeTZDateColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeTZDateColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeTZDateColByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeTZDateColByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeTZDateColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeTZDateColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeTZDateColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeTZDateColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeTZDateColByTableIdx( CFDbKeyHash256 TableId );
+	void deepDisposeTZDateColByTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -440,7 +442,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *
 	 *	@param	Id	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByIdIdx( CFDbKeyHash256 Id );
+	void deleteTZDateColByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -449,7 +451,7 @@ public interface IBusModelPubTZDateColTableObj
 	 *
 	 *	@param	Name	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteTZDateColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -457,28 +459,28 @@ public interface IBusModelPubTZDateColTableObj
 	 *
 	 *	@param	ScopeId	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteTZDateColByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteTZDateColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteTZDateColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByNextIdx( CFDbKeyHash256 NextId );
+	void deleteTZDateColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -487,8 +489,8 @@ public interface IBusModelPubTZDateColTableObj
 	 *
 	 *	@param	PrevId	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteTZDateColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -497,15 +499,15 @@ public interface IBusModelPubTZDateColTableObj
 	 *
 	 *	@param	NextId	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteTZDateColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The TZDateCol key attribute of the instance generating the id.
 	 */
-	void deleteTZDateColByTableIdx( CFDbKeyHash256 TableId );
+	void deleteTZDateColByTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Move the BusModelPubTZDateColObj instance up in the chain.  The instance is always refreshed.

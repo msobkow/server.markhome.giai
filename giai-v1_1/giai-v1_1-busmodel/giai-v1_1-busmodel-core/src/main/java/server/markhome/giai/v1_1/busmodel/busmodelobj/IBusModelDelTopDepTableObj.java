@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDelTopDepObj readDelTopDepByIdIdx( ICFKeyHash256 Id );
+	IBusModelDelTopDepObj readDelTopDepByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDelTopDepObj readDelTopDepByIdIdx( ICFKeyHash256 Id,
+	IBusModelDelTopDepObj readDelTopDepByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelDelTopDepObj> readDelTopDepByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelDelTopDepObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelDelTopDepObj> readDelTopDepByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -230,7 +232,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelDelTopDepObj> readDelTopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelDelTopDepObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -240,7 +242,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelDelTopDepObj> readDelTopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -251,7 +253,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate DelDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByDelDepIdx( ICFKeyHash256 RelationId );
+	List<IBusModelDelTopDepObj> readDelTopDepByDelDepIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Get the map of BusModelDelTopDepObj instances sorted by their primary keys for the duplicate DelDepIdx key.
@@ -261,7 +263,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate DelDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByDelDepIdx( ICFKeyHash256 RelationId,
+	List<IBusModelDelTopDepObj> readDelTopDepByDelDepIdx( ICFKeyHash384 RelationId,
 		boolean forceRead );
 
 	/**
@@ -272,7 +274,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate DelTopDepTblIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByDelTopDepTblIdx( ICFKeyHash256 TableId );
+	List<IBusModelDelTopDepObj> readDelTopDepByDelTopDepTblIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelDelTopDepObj instances sorted by their primary keys for the duplicate DelTopDepTblIdx key.
@@ -282,7 +284,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate DelTopDepTblIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByDelTopDepTblIdx( ICFKeyHash256 TableId,
+	List<IBusModelDelTopDepObj> readDelTopDepByDelTopDepTblIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	BusModelDelTopDepObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDelTopDepObj readDelTopDepByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelDelTopDepObj readDelTopDepByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -308,7 +310,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	BusModelDelTopDepObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDelTopDepObj readDelTopDepByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelDelTopDepObj readDelTopDepByUNameIdx(ICFKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -320,7 +322,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelDelTopDepObj> readDelTopDepByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelDelTopDepObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -330,7 +332,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelDelTopDepObj> readDelTopDepByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -341,7 +343,7 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelDelTopDepObj> readDelTopDepByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelDelTopDepObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -351,42 +353,42 @@ public interface IBusModelDelTopDepTableObj
 	 *	@return	List of BusModelDelTopDepObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDelTopDepObj> readDelTopDepByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelDelTopDepObj> readDelTopDepByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelDelTopDepObj readCachedDelTopDepByIdIdx( ICFKeyHash256 Id );
+	IBusModelDelTopDepObj readCachedDelTopDepByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelDelTopDepObj> readCachedDelTopDepByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelDelTopDepObj> readCachedDelTopDepByTenantIdx( ICFKeyHash384 TenantId );
 
-	List<IBusModelDelTopDepObj> readCachedDelTopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelDelTopDepObj> readCachedDelTopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelDelTopDepObj> readCachedDelTopDepByDelDepIdx( ICFKeyHash256 RelationId );
+	List<IBusModelDelTopDepObj> readCachedDelTopDepByDelDepIdx( ICFKeyHash384 RelationId );
 
-	List<IBusModelDelTopDepObj> readCachedDelTopDepByDelTopDepTblIdx( ICFKeyHash256 TableId );
+	List<IBusModelDelTopDepObj> readCachedDelTopDepByDelTopDepTblIdx( ICFKeyHash384 TableId );
 
-	IBusModelDelTopDepObj readCachedDelTopDepByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelDelTopDepObj readCachedDelTopDepByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	List<IBusModelDelTopDepObj> readCachedDelTopDepByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelDelTopDepObj> readCachedDelTopDepByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelDelTopDepObj> readCachedDelTopDepByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelDelTopDepObj> readCachedDelTopDepByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeDelTopDepByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeDelTopDepByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeDelTopDepByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeDelTopDepByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeDelTopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeDelTopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeDelTopDepByDelDepIdx( ICFKeyHash256 RelationId );
+	void deepDisposeDelTopDepByDelDepIdx( ICFKeyHash384 RelationId );
 
-	void deepDisposeDelTopDepByDelTopDepTblIdx( ICFKeyHash256 TableId );
+	void deepDisposeDelTopDepByDelTopDepTblIdx( ICFKeyHash384 TableId );
 
-	void deepDisposeDelTopDepByUNameIdx( ICFKeyHash256 TableId,
+	void deepDisposeDelTopDepByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeDelTopDepByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeDelTopDepByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeDelTopDepByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeDelTopDepByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -403,35 +405,35 @@ public interface IBusModelDelTopDepTableObj
 	 *
 	 *	@param	Id	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByIdIdx( ICFKeyHash256 Id );
+	void deleteDelTopDepByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteDelTopDepByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteDelTopDepByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	RelationId	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByDelDepIdx( ICFKeyHash256 RelationId );
+	void deleteDelTopDepByDelDepIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByDelTopDepTblIdx( ICFKeyHash256 TableId );
+	void deleteDelTopDepByDelTopDepTblIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -440,7 +442,7 @@ public interface IBusModelDelTopDepTableObj
 	 *
 	 *	@param	Name	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByUNameIdx(ICFKeyHash256 TableId,
+	void deleteDelTopDepByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -448,14 +450,14 @@ public interface IBusModelDelTopDepTableObj
 	 *
 	 *	@param	PrevId	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteDelTopDepByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The DelTopDep key attribute of the instance generating the id.
 	 */
-	void deleteDelTopDepByNextIdx( ICFKeyHash256 NextId );
+	void deleteDelTopDepByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelDelTopDepObj instance up in the chain.  The instance is always refreshed.

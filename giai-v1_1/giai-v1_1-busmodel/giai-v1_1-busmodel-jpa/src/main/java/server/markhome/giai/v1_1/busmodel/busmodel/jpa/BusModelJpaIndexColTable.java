@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -337,7 +339,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
+		ICFKeyHash384 argIndexId,
 		String argName )
 	{
 		final String S_ProcName = "deleteIndexColByUNameIdx";
@@ -381,7 +383,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId )
+		ICFKeyHash384 argIndexId )
 	{
 		final String S_ProcName = "deleteIndexColByIndexIdx";
 		boolean permissionGranted = canDeleteIndexCol(S_ProcName, Authorization);
@@ -422,7 +424,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteIndexColByDefSchemaIdx";
 		boolean permissionGranted = canDeleteIndexCol(S_ProcName, Authorization);
@@ -463,7 +465,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argColumnId )
+		ICFKeyHash384 argColumnId )
 	{
 		final String S_ProcName = "deleteIndexColByColIdx";
 		boolean permissionGranted = canDeleteIndexCol(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteIndexColByPrevIdx";
 		boolean permissionGranted = canDeleteIndexCol(S_ProcName, Authorization);
@@ -545,7 +547,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteIndexColByNextIdx";
 		boolean permissionGranted = canDeleteIndexCol(S_ProcName, Authorization);
@@ -588,8 +590,8 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteIndexColByIdxPrevIdx";
 		boolean permissionGranted = canDeleteIndexCol(S_ProcName, Authorization);
@@ -634,8 +636,8 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public void deleteIndexColByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteIndexColByIdxNextIdx";
 		boolean permissionGranted = canDeleteIndexCol(S_ProcName, Authorization);
@@ -754,7 +756,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -791,7 +793,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
+		ICFKeyHash384 argIndexId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -827,7 +829,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readDerivedByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId )
+		ICFKeyHash384 argIndexId )
 	{
 		final String S_ProcName = "readDerivedByIndexIdx";
 		boolean permissionGranted = false;
@@ -857,7 +859,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -887,7 +889,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readDerivedByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argColumnId )
+		ICFKeyHash384 argColumnId )
 	{
 		final String S_ProcName = "readDerivedByColIdx";
 		boolean permissionGranted = false;
@@ -917,7 +919,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByPrevIdx";
 		boolean permissionGranted = false;
@@ -947,7 +949,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByNextIdx";
 		boolean permissionGranted = false;
@@ -979,8 +981,8 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readDerivedByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByIdxPrevIdx";
 		boolean permissionGranted = false;
@@ -1013,8 +1015,8 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readDerivedByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByIdxNextIdx";
 		boolean permissionGranted = false;
@@ -1117,7 +1119,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1146,7 +1148,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
+		ICFKeyHash384 argIndexId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1173,7 +1175,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readRecByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId )
+		ICFKeyHash384 argIndexId )
 	{
 		final String S_ProcName = "readRecByIndexIdx";
 		boolean permissionGranted = false;
@@ -1199,7 +1201,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1225,7 +1227,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readRecByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argColumnId )
+		ICFKeyHash384 argColumnId )
 	{
 		final String S_ProcName = "readRecByColIdx";
 		boolean permissionGranted = false;
@@ -1251,7 +1253,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByPrevIdx";
 		boolean permissionGranted = false;
@@ -1277,7 +1279,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByNextIdx";
 		boolean permissionGranted = false;
@@ -1305,8 +1307,8 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readRecByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByIdxPrevIdx";
 		boolean permissionGranted = false;
@@ -1334,8 +1336,8 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol[] readRecByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByIdxNextIdx";
 		boolean permissionGranted = false;
@@ -1355,7 +1357,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -1374,7 +1376,7 @@ public class BusModelJpaIndexColTable implements IBusModelIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";

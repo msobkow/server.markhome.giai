@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDateColObj readDateColByIdIdx( ICFKeyHash256 Id );
+	IBusModelDateColObj readDateColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDateColObj readDateColByIdIdx( ICFKeyHash256 Id,
+	IBusModelDateColObj readDateColByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDateColObj readDateColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelDateColObj readDateColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelDateColObj readDateColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelDateColObj readDateColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelDateColObj> readDateColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelDateColObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelDateColObj> readDateColByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelDateColObj> readDateColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelDateColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelDateColObj> readDateColByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelDateColObj> readDateColByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelDateColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelDateColObj> readDateColByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelDateColObj> readDateColByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelDateColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelDateColObj> readDateColByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelDateColObj> readDateColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelDateColObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelDateColObj> readDateColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelDateColObj> readDateColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelDateColObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,8 +364,8 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelDateColObj> readDateColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -374,7 +376,7 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelDateColObj> readDateColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelDateColObj instances sorted by their primary keys for the duplicate TableIdx key.
@@ -384,50 +386,50 @@ public interface IBusModelDateColTableObj
 	 *	@return	List of BusModelDateColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelDateColObj> readDateColByTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelDateColObj> readDateColByTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
-	IBusModelDateColObj readCachedDateColByIdIdx( ICFKeyHash256 Id );
+	IBusModelDateColObj readCachedDateColByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelDateColObj readCachedDateColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelDateColObj readCachedDateColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelDateColObj> readCachedDateColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelDateColObj> readCachedDateColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelDateColObj> readCachedDateColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelDateColObj> readCachedDateColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelDateColObj> readCachedDateColByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelDateColObj> readCachedDateColByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelDateColObj> readCachedDateColByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelDateColObj> readCachedDateColByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelDateColObj> readCachedDateColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelDateColObj> readCachedDateColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelDateColObj> readCachedDateColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelDateColObj> readCachedDateColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	List<IBusModelDateColObj> readCachedDateColByTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelDateColObj> readCachedDateColByTableIdx( ICFKeyHash384 TableId );
 
-	void deepDisposeDateColByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeDateColByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeDateColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeDateColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeDateColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeDateColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeDateColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeDateColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeDateColByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeDateColByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeDateColByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeDateColByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeDateColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeDateColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeDateColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeDateColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeDateColByTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeDateColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -444,7 +446,7 @@ public interface IBusModelDateColTableObj
 	 *
 	 *	@param	Id	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByIdIdx( ICFKeyHash256 Id );
+	void deleteDateColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -453,7 +455,7 @@ public interface IBusModelDateColTableObj
 	 *
 	 *	@param	Name	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteDateColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -461,28 +463,28 @@ public interface IBusModelDateColTableObj
 	 *
 	 *	@param	ScopeId	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteDateColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteDateColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteDateColByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByNextIdx( ICFKeyHash256 NextId );
+	void deleteDateColByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -491,8 +493,8 @@ public interface IBusModelDateColTableObj
 	 *
 	 *	@param	PrevId	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteDateColByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -501,15 +503,15 @@ public interface IBusModelDateColTableObj
 	 *
 	 *	@param	NextId	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteDateColByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The DateCol key attribute of the instance generating the id.
 	 */
-	void deleteDateColByTableIdx( ICFKeyHash256 TableId );
+	void deleteDateColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Move the BusModelDateColObj instance up in the chain.  The instance is always refreshed.

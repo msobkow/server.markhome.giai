@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubPopDepEditObj
 	extends IBusModelPubPopDepObj, IBusModelPubScopeEditObj
@@ -131,17 +133,17 @@ public interface IBusModelPubPopDepEditObj
 	void setOptionalLookupDefSchema( IBusModelPubSchemaDefObj value );
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute RelationId.
+	 *	Get the required CFDbKeyHash384 attribute RelationId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute RelationId.
+	 *	@return	The required CFDbKeyHash384 attribute RelationId.
 	 */
-	CFDbKeyHash256 getRequiredRelationId();
+	CFDbKeyHash384 getRequiredRelationId();
 
 }

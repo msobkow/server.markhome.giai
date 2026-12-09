@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelTenantTableObj
@@ -637,28 +639,28 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public ISecureTenantObj readTenantByIdIdx( ICFKeyHash256 Id )
+	public ISecureTenantObj readTenantByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readTenantByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public ISecureTenantObj readTenantByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public ISecureTenantObj readTenantByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		ISecureTenantObj obj = readTenant( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<ISecureTenantObj> readTenantByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureTenantObj> readTenantByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		return( readTenantByClusterIdx( ClusterId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureTenantObj> readTenantByClusterIdx( ICFKeyHash256 ClusterId,
+	public List<ISecureTenantObj> readTenantByClusterIdx( ICFKeyHash384 ClusterId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTenantByClusterIdx";
@@ -744,7 +746,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public ISecureTenantObj readTenantByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureTenantObj readTenantByUNameIdx( ICFKeyHash384 ClusterId,
 		String TenantName )
 	{
 		return( readTenantByUNameIdx( ClusterId,
@@ -753,7 +755,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public ISecureTenantObj readTenantByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureTenantObj readTenantByUNameIdx( ICFKeyHash384 ClusterId,
 		String TenantName, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -782,7 +784,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public ISecureTenantObj readCachedTenantByIdIdx( ICFKeyHash256 Id )
+	public ISecureTenantObj readCachedTenantByIdIdx( ICFKeyHash384 Id )
 	{
 		ISecureTenantObj obj = null;
 		obj = readCachedTenant( Id );
@@ -790,7 +792,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public List<ISecureTenantObj> readCachedTenantByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureTenantObj> readCachedTenantByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "readCachedTenantByClusterIdx";
 		ISecureTenantByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactoryTenant().newByClusterIdxKey();
@@ -867,7 +869,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public ISecureTenantObj readCachedTenantByUNameIdx( ICFKeyHash256 ClusterId,
+	public ISecureTenantObj readCachedTenantByUNameIdx( ICFKeyHash384 ClusterId,
 		String TenantName )
 	{
 		ISecureTenantObj obj = null;
@@ -905,7 +907,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public void deepDisposeTenantByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeTenantByIdIdx( ICFKeyHash384 Id )
 	{
 		ISecureTenantObj obj = readCachedTenantByIdIdx( Id );
 		if( obj != null ) {
@@ -914,7 +916,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public void deepDisposeTenantByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deepDisposeTenantByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "deepDisposeTenantByClusterIdx";
 		ISecureTenantObj obj;
@@ -931,7 +933,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public void deepDisposeTenantByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deepDisposeTenantByUNameIdx( ICFKeyHash384 ClusterId,
 		String TenantName )
 	{
 		ISecureTenantObj obj = readCachedTenantByUNameIdx( ClusterId,
@@ -960,7 +962,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public void deleteTenantByIdIdx( ICFKeyHash256 Id )
+	public void deleteTenantByIdIdx( ICFKeyHash384 Id )
 	{
 		ISecureTenantObj obj = readTenant(Id);
 		if( obj != null ) {
@@ -990,7 +992,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public void deleteTenantByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deleteTenantByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		ISecureTenantByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactoryTenant().newByClusterIdxKey();
 		key.setRequiredClusterId( ClusterId );
@@ -1024,7 +1026,7 @@ public class BusModelTenantTableObj
 	}
 
 	@Override
-	public void deleteTenantByUNameIdx( ICFKeyHash256 ClusterId,
+	public void deleteTenantByUNameIdx( ICFKeyHash384 ClusterId,
 		String TenantName )
 	{
 		if( indexByUNameIdx == null ) {

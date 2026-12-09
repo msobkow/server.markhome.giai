@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -82,10 +83,10 @@ public interface IBusModelPubScope
 	public static final CFDbKeyHash256 INIT_CREATED_BY = CFDbKeyHash256.fromHex(S_INIT_CREATED_BY);
 	public static final String S_INIT_UPDATED_BY = "0000000000000000000000000000000000000000000000000000000000000000";
 	public static final CFDbKeyHash256 INIT_UPDATED_BY = CFDbKeyHash256.fromHex(S_INIT_UPDATED_BY);
-	public static final String S_ID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 ID_INIT_VALUE = CFDbKeyHash256.fromHex( S_ID_INIT_VALUE );
-	public static final String S_TENANTID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TENANTID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TENANTID_INIT_VALUE );
+	public static final String S_ID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 ID_INIT_VALUE = CFDbKeyHash384.fromHex( S_ID_INIT_VALUE );
+	public static final String S_TENANTID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TENANTID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TENANTID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa801;
 	public final static String S_CLASS_CODE = "a801";
 
@@ -107,19 +108,19 @@ public interface IBusModelPubScope
 
 	public void setUpdatedAt( LocalDateTime value );
 
-	public ICFKeyHash256 getPKey();
-	public void setPKey(ICFKeyHash256 requiredId);
-	public CFDbKeyHash256 getRequiredId();
-	public void setRequiredId( CFDbKeyHash256 value );
+	public ICFKeyHash384 getPKey();
+	public void setPKey(ICFKeyHash384 requiredId);
+	public CFDbKeyHash384 getRequiredId();
+	public void setRequiredId( CFDbKeyHash384 value );
 	public int getRequiredRevision();
 	public void setRequiredRevision( int value );
 
 	public ISecurePubTenant getRequiredOwnerTenant();
 
-	public void setRequiredOwnerTenant(ICFKeyHash256 argTenantId);
+	public void setRequiredOwnerTenant(ICFKeyHash384 argTenantId);
 
-	public CFDbKeyHash256 getRequiredTenantId();
-	public void setRequiredTenantId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredTenantId();
+	public void setRequiredTenantId( CFDbKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubNmTokensColTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	The NmTokensCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubNmTokensColObj readNmTokensCol( ICFKeyHash256 pkey );
+	IBusModelPubNmTokensColObj readNmTokensCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a NmTokensCol-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	The NmTokensCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubNmTokensColObj readNmTokensCol( ICFKeyHash256 pkey,
+	IBusModelPubNmTokensColObj readNmTokensCol( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubNmTokensColObj readCachedNmTokensCol( ICFKeyHash256 pkey );
+	IBusModelPubNmTokensColObj readCachedNmTokensCol( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeNmTokensCol( IBusModelPubNmTokensColObj obj );
 
-	void deepDisposeNmTokensCol( ICFKeyHash256 pkey );
+	void deepDisposeNmTokensCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubNmTokensColObj lockNmTokensCol( ICFKeyHash256 pkey );
+	IBusModelPubNmTokensColObj lockNmTokensCol( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the NmTokensCol-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNmTokensColObj readNmTokensColByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubNmTokensColObj readNmTokensColByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNmTokensColObj readNmTokensColByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubNmTokensColObj readNmTokensColByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNmTokensColObj readNmTokensColByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubNmTokensColObj readNmTokensColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubNmTokensColObj readNmTokensColByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubNmTokensColObj readNmTokensColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubNmTokensColObj> readNmTokensColByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubNmTokensColObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubNmTokensColObj> readNmTokensColByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubNmTokensColObj> readNmTokensColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubNmTokensColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubNmTokensColObj> readNmTokensColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubNmTokensColObj> readNmTokensColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubNmTokensColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubNmTokensColObj> readNmTokensColByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubNmTokensColObj> readNmTokensColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubNmTokensColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubNmTokensColObj> readNmTokensColByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubNmTokensColObj> readNmTokensColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubNmTokensColObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubNmTokensColObj> readNmTokensColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubNmTokensColObj> readNmTokensColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubNmTokensColObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,8 +360,8 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubNmTokensColObj> readNmTokensColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -370,7 +372,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubNmTokensColObj> readNmTokensColByTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelPubNmTokensColObj instances sorted by their primary keys for the duplicate TableIdx key.
@@ -380,50 +382,50 @@ public interface IBusModelPubNmTokensColTableObj
 	 *	@return	List of BusModelPubNmTokensColObj cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubNmTokensColObj> readNmTokensColByTableIdx( CFDbKeyHash256 TableId,
+	List<IBusModelPubNmTokensColObj> readNmTokensColByTableIdx( CFDbKeyHash384 TableId,
 		boolean forceRead );
 
-	IBusModelPubNmTokensColObj readCachedNmTokensColByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubNmTokensColObj readCachedNmTokensColByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubNmTokensColObj readCachedNmTokensColByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubNmTokensColObj readCachedNmTokensColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubNmTokensColObj> readCachedNmTokensColByTableIdx( CFDbKeyHash384 TableId );
 
-	void deepDisposeNmTokensColByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeNmTokensColByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeNmTokensColByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeNmTokensColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeNmTokensColByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeNmTokensColByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeNmTokensColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeNmTokensColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeNmTokensColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeNmTokensColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeNmTokensColByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeNmTokensColByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeNmTokensColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeNmTokensColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeNmTokensColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeNmTokensColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeNmTokensColByTableIdx( CFDbKeyHash256 TableId );
+	void deepDisposeNmTokensColByTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -440,7 +442,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *
 	 *	@param	Id	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByIdIdx( CFDbKeyHash256 Id );
+	void deleteNmTokensColByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -449,7 +451,7 @@ public interface IBusModelPubNmTokensColTableObj
 	 *
 	 *	@param	Name	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteNmTokensColByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -457,28 +459,28 @@ public interface IBusModelPubNmTokensColTableObj
 	 *
 	 *	@param	ScopeId	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteNmTokensColByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteNmTokensColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteNmTokensColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByNextIdx( CFDbKeyHash256 NextId );
+	void deleteNmTokensColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -487,8 +489,8 @@ public interface IBusModelPubNmTokensColTableObj
 	 *
 	 *	@param	PrevId	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteNmTokensColByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -497,15 +499,15 @@ public interface IBusModelPubNmTokensColTableObj
 	 *
 	 *	@param	NextId	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteNmTokensColByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The NmTokensCol key attribute of the instance generating the id.
 	 */
-	void deleteNmTokensColByTableIdx( CFDbKeyHash256 TableId );
+	void deleteNmTokensColByTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Move the BusModelPubNmTokensColObj instance up in the chain.  The instance is always refreshed.

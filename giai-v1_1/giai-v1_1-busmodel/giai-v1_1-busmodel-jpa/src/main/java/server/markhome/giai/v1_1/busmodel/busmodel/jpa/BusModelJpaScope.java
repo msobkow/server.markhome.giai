@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 @Entity
 @Table(
@@ -98,9 +100,9 @@ public class BusModelJpaScope
 {
 	@Id
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="Id", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="Id", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredId;
+	protected ICFKeyHash384 requiredId;
 	protected int requiredRevision;
 
 
@@ -130,13 +132,13 @@ public class BusModelJpaScope
 	@Column(name="UpdatedAt", nullable=false)
 	protected LocalDateTime updatedAt = LocalDateTime.now();
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="TenantId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="TenantId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredTenantId;
+	protected ICFKeyHash384 requiredTenantId;
 
 	public BusModelJpaScope() {
-		requiredId = CFDbKeyHash256.fromHex( IBusModelPubScope.ID_INIT_VALUE.toString() );
-		requiredTenantId = CFDbKeyHash256.fromHex( IBusModelPubScope.TENANTID_INIT_VALUE.toString() );
+		requiredId = CFDbKeyHash384.fromHex( IBusModelPubScope.ID_INIT_VALUE.toString() );
+		requiredTenantId = CFDbKeyHash384.fromHex( IBusModelPubScope.TENANTID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -169,7 +171,7 @@ public class BusModelJpaScope
 	}
 
 	@Override
-	public void setRequiredOwnerTenant(ICFKeyHash256 argTenantId) {
+	public void setRequiredOwnerTenant(ICFKeyHash384 argTenantId) {
 		requiredTenantId = argTenantId;
 	}
 
@@ -236,11 +238,11 @@ public class BusModelJpaScope
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return(getPKey().getRequiredId());
 	}
 
-	public void setRequiredId( ICFKeyHash256 value ) {
+	public void setRequiredId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredId",
@@ -261,11 +263,11 @@ public class BusModelJpaScope
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTenantId() {
+	public ICFKeyHash384 getRequiredTenantId() {
 		return(requiredTenantId);
 	}
 
-	public void setRequiredTenantId( ICFKeyHash256 value ) {
+	public void setRequiredTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTenantId",

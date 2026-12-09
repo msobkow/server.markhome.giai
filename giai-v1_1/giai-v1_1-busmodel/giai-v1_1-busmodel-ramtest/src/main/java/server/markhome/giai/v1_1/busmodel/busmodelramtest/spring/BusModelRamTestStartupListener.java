@@ -71,17 +71,22 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureram.*;
 import server.markhome.giai.v1_1.internet.internetram.*;
+import server.markhome.giai.v1_1.fractal.gikbram.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelram.*;
 
@@ -96,6 +101,10 @@ public class BusModelRamTestStartupListener {
     private InterNetRamTestTestSchema testInterNet;
 
     @Autowired
+    // @Qualifier("TestGiKb")
+    private GiKbRamTestTestSchema testGiKb;
+
+    @Autowired
     // @Qualifier("TestBusModel")
     private BusModelRamTestTestSchema testBusModel;
 
@@ -105,6 +114,7 @@ public class BusModelRamTestStartupListener {
 
 		ISecureSchema.getBackingSecure().wireTableTableInstances();
 		IInterNetSchema.getBackingInterNet().wireTableTableInstances();
+		IGiKbSchema.getBackingGiKb().wireTableTableInstances();
 		IBusModelSchema.getBackingBusModel().wireTableTableInstances();
 
 		IBusModelSchema.getBackingBusModel().bootstrapSchema(IBusModelSchema.getConsolidatedTableData());
@@ -136,6 +146,21 @@ public class BusModelRamTestStartupListener {
         }
         catch (Throwable th) {
             System.err.println("testInterNet.performTests() threw " + th.getClass().getCanonicalName() + " - " + th.getMessage());
+            th.printStackTrace(System.err);
+        }
+
+        System.err.println("Executing testGiKb.performTests()");
+        try {
+            String response = testGiKb.performTests(null);
+            if (response != null) {
+                System.err.println("GiKbRamTestTestSchema.performTests() responded: " + response);
+            }
+            else {
+                System.err.println("GiKbRamTestTestSchema.performTests() did not return a response");
+            }
+        }
+        catch (Throwable th) {
+            System.err.println("testGiKb.performTests() threw " + th.getClass().getCanonicalName() + " - " + th.getMessage());
             th.printStackTrace(System.err);
         }
 

@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -760,28 +762,28 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash256 Id )
+	public IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readSchemaRefByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelSchemaRefObj obj = readSchemaRef( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readSchemaRefByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRefByTenantIdx";
@@ -867,14 +869,14 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId )
+	public List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId )
 	{
 		return( readSchemaRefBySchemaIdx( SchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId,
+	public List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRefBySchemaIdx";
@@ -960,7 +962,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRefObj readSchemaRefByUNameIdx( ICFKeyHash256 SchemaId,
+	public IBusModelSchemaRefObj readSchemaRefByUNameIdx( ICFKeyHash384 SchemaId,
 		String Name )
 	{
 		return( readSchemaRefByUNameIdx( SchemaId,
@@ -969,7 +971,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRefObj readSchemaRefByUNameIdx( ICFKeyHash256 SchemaId,
+	public IBusModelSchemaRefObj readSchemaRefByUNameIdx( ICFKeyHash384 SchemaId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -998,14 +1000,14 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId )
+	public List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId )
 	{
 		return( readSchemaRefByRefSchemaIdx( RefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId,
+	public List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRefByRefSchemaIdx";
@@ -1091,14 +1093,14 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readSchemaRefByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRefByPrevIdx";
@@ -1184,14 +1186,14 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readSchemaRefByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRefByNextIdx";
@@ -1277,7 +1279,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRefObj readCachedSchemaRefByIdIdx( ICFKeyHash256 Id )
+	public IBusModelSchemaRefObj readCachedSchemaRefByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaRefObj obj = null;
 		obj = readCachedSchemaRef( Id );
@@ -1285,7 +1287,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readCachedSchemaRefByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelSchemaRefObj> readCachedSchemaRefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedSchemaRefByTenantIdx";
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
@@ -1362,7 +1364,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readCachedSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId )
+	public List<IBusModelSchemaRefObj> readCachedSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId )
 	{
 		final String S_ProcName = "readCachedSchemaRefBySchemaIdx";
 		IBusModelSchemaRefBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newBySchemaIdxKey();
@@ -1439,7 +1441,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRefObj readCachedSchemaRefByUNameIdx( ICFKeyHash256 SchemaId,
+	public IBusModelSchemaRefObj readCachedSchemaRefByUNameIdx( ICFKeyHash384 SchemaId,
 		String Name )
 	{
 		IBusModelSchemaRefObj obj = null;
@@ -1477,7 +1479,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readCachedSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId )
+	public List<IBusModelSchemaRefObj> readCachedSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId )
 	{
 		final String S_ProcName = "readCachedSchemaRefByRefSchemaIdx";
 		IBusModelSchemaRefByRefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newByRefSchemaIdxKey();
@@ -1554,7 +1556,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readCachedSchemaRefByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelSchemaRefObj> readCachedSchemaRefByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedSchemaRefByPrevIdx";
 		IBusModelSchemaRefByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newByPrevIdxKey();
@@ -1631,7 +1633,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRefObj> readCachedSchemaRefByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelSchemaRefObj> readCachedSchemaRefByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedSchemaRefByNextIdx";
 		IBusModelSchemaRefByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newByNextIdxKey();
@@ -1708,7 +1710,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRefByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeSchemaRefByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaRefObj obj = readCachedSchemaRefByIdIdx( Id );
 		if( obj != null ) {
@@ -1717,7 +1719,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRefByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeSchemaRefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRefByTenantIdx";
 		IBusModelSchemaRefObj obj;
@@ -1734,7 +1736,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId )
+	public void deepDisposeSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRefBySchemaIdx";
 		IBusModelSchemaRefObj obj;
@@ -1751,7 +1753,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRefByUNameIdx( ICFKeyHash256 SchemaId,
+	public void deepDisposeSchemaRefByUNameIdx( ICFKeyHash384 SchemaId,
 		String Name )
 	{
 		IBusModelSchemaRefObj obj = readCachedSchemaRefByUNameIdx( SchemaId,
@@ -1762,7 +1764,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId )
+	public void deepDisposeSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRefByRefSchemaIdx";
 		IBusModelSchemaRefObj obj;
@@ -1779,7 +1781,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRefByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeSchemaRefByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRefByPrevIdx";
 		IBusModelSchemaRefObj obj;
@@ -1796,7 +1798,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRefByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeSchemaRefByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRefByNextIdx";
 		IBusModelSchemaRefObj obj;
@@ -1841,7 +1843,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deleteSchemaRefByIdIdx( ICFKeyHash256 Id )
+	public void deleteSchemaRefByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaRefObj obj = readSchemaRef(Id);
 		if( obj != null ) {
@@ -1871,7 +1873,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deleteSchemaRefByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteSchemaRefByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1905,7 +1907,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deleteSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId )
+	public void deleteSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId )
 	{
 		IBusModelSchemaRefBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newBySchemaIdxKey();
 		key.setRequiredSchemaId( SchemaId );
@@ -1939,7 +1941,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deleteSchemaRefByUNameIdx( ICFKeyHash256 SchemaId,
+	public void deleteSchemaRefByUNameIdx( ICFKeyHash384 SchemaId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -1967,7 +1969,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deleteSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId )
+	public void deleteSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId )
 	{
 		IBusModelSchemaRefByRefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newByRefSchemaIdxKey();
 		key.setOptionalRefSchemaId( RefSchemaId );
@@ -2001,7 +2003,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deleteSchemaRefByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteSchemaRefByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelSchemaRefByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2035,7 +2037,7 @@ public class BusModelSchemaRefTableObj
 	}
 
 	@Override
-	public void deleteSchemaRefByNextIdx( ICFKeyHash256 NextId )
+	public void deleteSchemaRefByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelSchemaRefByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRef().newByNextIdxKey();
 		key.setOptionalNextId( NextId );

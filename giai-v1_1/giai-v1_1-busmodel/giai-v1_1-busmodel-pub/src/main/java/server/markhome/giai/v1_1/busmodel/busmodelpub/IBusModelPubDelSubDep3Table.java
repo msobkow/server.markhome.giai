@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@param	DelSubDep2Id	The DelSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDelSubDep3ByDelSubDep2Idx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDelSubDep2Id );
+		CFDbKeyHash384 argDelSubDep2Id );
 
 	/**
 	 *	Delete the DelSubDep3 instances identified by the key DelSubDep2Idx.
@@ -147,7 +149,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@param	Name	The DelSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDelSubDep3ByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDelSubDep2Id,
+		CFDbKeyHash384 argDelSubDep2Id,
 		String argName );
 
 	/**
@@ -167,7 +169,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@param	DefSchemaId	The DelSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDelSubDep3ByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the DelSubDep3 instances identified by the key DefSchemaIdx.
@@ -186,7 +188,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@param	RelationId	The DelSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDelSubDep3ByDelDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRelationId );
+		CFDbKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the DelSubDep3 instances identified by the key DelDepIdx.
@@ -205,7 +207,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteDelSubDep3ByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the DelSubDep3 instances identified by the key TenantIdx.
 	 *
@@ -214,7 +216,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@param	TenantId	The DelSubDep3 key attribute of the instance generating the id.
 	 */
 	public void pubdeleteDelSubDep3ByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the DelSubDep3 instances identified by the key TenantIdx.
@@ -238,7 +240,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDelSubDep3 pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived DelSubDep3 record instance by primary key.
@@ -251,7 +253,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDelSubDep3 publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all DelSubDep3 instances.
@@ -273,7 +275,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDelSubDep3 pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived DelSubDep3 record instances identified by the duplicate key TenantIdx.
@@ -285,7 +287,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived DelSubDep3 record instances identified by the duplicate key DefSchemaIdx.
@@ -297,7 +299,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived DelSubDep3 record instances identified by the duplicate key DelDepIdx.
@@ -309,7 +311,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadDerivedByDelDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived DelSubDep3 record instances identified by the duplicate key DelSubDep2Idx.
@@ -321,7 +323,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadDerivedByDelSubDep2Idx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DelSubDep2Id );
+		CFDbKeyHash384 DelSubDep2Id );
 
 	/**
 	 *	Read the derived DelSubDep3 record instance identified by the unique key UNameIdx.
@@ -336,7 +338,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *		no such existing key value.
 	 */
 	public IBusModelPubDelSubDep3 pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DelSubDep2Id,
+		CFDbKeyHash384 DelSubDep2Id,
 		String Name );
 
 	/**
@@ -352,7 +354,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3 pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific DelSubDep3 record instance identified by the primary key.
@@ -367,7 +369,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3 publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific DelSubDep3 record instances.
@@ -391,7 +393,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3 pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific DelSubDep3 record instances identified by the duplicate key TenantIdx.
@@ -405,7 +407,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific DelSubDep3 record instances identified by the duplicate key DefSchemaIdx.
@@ -419,7 +421,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific DelSubDep3 record instances identified by the duplicate key DelDepIdx.
@@ -433,7 +435,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadRecByDelDepIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific DelSubDep3 record instances identified by the duplicate key DelSubDep2Idx.
@@ -447,7 +449,7 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3[] pubreadRecByDelSubDep2Idx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DelSubDep2Id );
+		CFDbKeyHash384 DelSubDep2Id );
 
 	/**
 	 *	Read the specific DelSubDep3 record instance identified by the unique key UNameIdx.
@@ -464,6 +466,6 @@ public interface IBusModelPubDelSubDep3Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubDelSubDep3 pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DelSubDep2Id,
+		CFDbKeyHash384 DelSubDep2Id,
 		String Name );
 }

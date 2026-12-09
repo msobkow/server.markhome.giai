@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtSchemaRefObj
@@ -177,18 +179,18 @@ public interface IBusModelProtSchemaRefObj
 	IBusModelProtSchemaRefObj getOptionalLookupNext( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SchemaId.
+	 *	Get the required ICFKeyHash384 attribute SchemaId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SchemaId.
+	 *	@return	The required ICFKeyHash384 attribute SchemaId.
 	 */
-	ICFKeyHash256 getRequiredSchemaId();
+	ICFKeyHash384 getRequiredSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -212,24 +214,24 @@ public interface IBusModelProtSchemaRefObj
 	String getRequiredIncludeRoot();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute RefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute RefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute RefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute RefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalRefSchemaId();
+	CFDbKeyHash384 getOptionalRefSchemaId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrevId.
+	 *	Get the optional CFDbKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrevId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrevId.
 	 */
-	CFDbKeyHash256 getOptionalPrevId();
+	CFDbKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NextId.
+	 *	Get the optional CFDbKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NextId.
+	 *	@return	The optional CFDbKeyHash384 attribute NextId.
 	 */
-	CFDbKeyHash256 getOptionalNextId();
+	CFDbKeyHash384 getOptionalNextId();
 
 }

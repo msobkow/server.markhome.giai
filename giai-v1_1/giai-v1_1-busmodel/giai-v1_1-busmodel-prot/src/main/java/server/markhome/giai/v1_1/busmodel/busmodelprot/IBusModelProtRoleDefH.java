@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -107,13 +109,13 @@ public interface IBusModelProtRoleDefH
 	public CFDbKeyHash256 getAuditSessionId();
 	public void setAuditSessionId(CFDbKeyHash256 auditSessionId);
 
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 requiredId );
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 requiredId );
 
-	public ICFKeyHash256 getRequiredScopeId();
-	public void setRequiredScopeId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredScopeId();
+	public void setRequiredScopeId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getRequiredEnables();

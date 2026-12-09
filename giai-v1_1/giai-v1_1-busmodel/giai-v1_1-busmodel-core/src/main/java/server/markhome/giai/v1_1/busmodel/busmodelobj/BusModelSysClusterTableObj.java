@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSysClusterTableObj
@@ -532,14 +534,14 @@ public class BusModelSysClusterTableObj
 	}
 
 	@Override
-	public List<ISecureSysClusterObj> readSysClusterByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSysClusterObj> readSysClusterByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		return( readSysClusterByClusterIdx( ClusterId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSysClusterObj> readSysClusterByClusterIdx( ICFKeyHash256 ClusterId,
+	public List<ISecureSysClusterObj> readSysClusterByClusterIdx( ICFKeyHash384 ClusterId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSysClusterByClusterIdx";
@@ -633,7 +635,7 @@ public class BusModelSysClusterTableObj
 	}
 
 	@Override
-	public List<ISecureSysClusterObj> readCachedSysClusterByClusterIdx( ICFKeyHash256 ClusterId )
+	public List<ISecureSysClusterObj> readCachedSysClusterByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "readCachedSysClusterByClusterIdx";
 		ISecureSysClusterByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySysCluster().newByClusterIdxKey();
@@ -719,7 +721,7 @@ public class BusModelSysClusterTableObj
 	}
 
 	@Override
-	public void deepDisposeSysClusterByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deepDisposeSysClusterByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		final String S_ProcName = "deepDisposeSysClusterByClusterIdx";
 		ISecureSysClusterObj obj;
@@ -784,7 +786,7 @@ public class BusModelSysClusterTableObj
 	}
 
 	@Override
-	public void deleteSysClusterByClusterIdx( ICFKeyHash256 ClusterId )
+	public void deleteSysClusterByClusterIdx( ICFKeyHash384 ClusterId )
 	{
 		ISecureSysClusterByClusterIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySysCluster().newByClusterIdxKey();
 		key.setRequiredClusterId( ClusterId );

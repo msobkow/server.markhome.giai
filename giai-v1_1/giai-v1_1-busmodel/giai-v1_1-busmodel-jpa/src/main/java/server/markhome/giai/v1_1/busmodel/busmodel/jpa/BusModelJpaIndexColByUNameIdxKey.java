@@ -74,26 +74,28 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaIndexColByUNameIdxKey
 	implements IBusModelIndexColByUNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredIndexId;
+	protected ICFKeyHash384 requiredIndexId;
 	protected String requiredName;
 	public BusModelJpaIndexColByUNameIdxKey() {
-		requiredIndexId = CFDbKeyHash256.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
+		requiredIndexId = CFDbKeyHash384.fromHex( IBusModelPubIndexCol.INDEXID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubIndexCol.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredIndexId() {
+	public ICFKeyHash384 getRequiredIndexId() {
 		return(requiredIndexId);
 	}
 
-	public void setRequiredIndexId( ICFKeyHash256 value ) {
+	public void setRequiredIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredIndexId",

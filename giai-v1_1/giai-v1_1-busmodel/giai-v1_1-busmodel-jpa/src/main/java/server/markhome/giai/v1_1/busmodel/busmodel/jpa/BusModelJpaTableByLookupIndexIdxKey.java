@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaTableByLookupIndexIdxKey
 	implements IBusModelTableByLookupIndexIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalLookupIndexId;
+	protected ICFKeyHash384 optionalLookupIndexId;
 	public BusModelJpaTableByLookupIndexIdxKey() {
-		optionalLookupIndexId = CFDbKeyHash256.nullGet();
+		optionalLookupIndexId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalLookupIndexId() {
+	public ICFKeyHash384 getOptionalLookupIndexId() {
 		return(optionalLookupIndexId);
 	}
 
-	public void setOptionalLookupIndexId( ICFKeyHash256 value ) {
+	public void setOptionalLookupIndexId( ICFKeyHash384 value ) {
 		optionalLookupIndexId = value;
 	}
 

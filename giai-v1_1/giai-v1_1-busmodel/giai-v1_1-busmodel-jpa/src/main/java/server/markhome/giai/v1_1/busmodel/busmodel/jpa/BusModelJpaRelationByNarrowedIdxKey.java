@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaRelationByNarrowedIdxKey
 	implements IBusModelRelationByNarrowedIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalNarrowedId;
+	protected ICFKeyHash384 optionalNarrowedId;
 	public BusModelJpaRelationByNarrowedIdxKey() {
-		optionalNarrowedId = CFDbKeyHash256.nullGet();
+		optionalNarrowedId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNarrowedId() {
+	public ICFKeyHash384 getOptionalNarrowedId() {
 		return(optionalNarrowedId);
 	}
 
-	public void setOptionalNarrowedId( ICFKeyHash256 value ) {
+	public void setOptionalNarrowedId( ICFKeyHash384 value ) {
 		optionalNarrowedId = value;
 	}
 

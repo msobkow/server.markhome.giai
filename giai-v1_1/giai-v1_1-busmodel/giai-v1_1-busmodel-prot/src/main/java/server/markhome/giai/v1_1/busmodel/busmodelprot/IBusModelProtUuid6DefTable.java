@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtAtomTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteUuid6DefByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the Uuid6Def instances identified by the key UNameIdx.
 	 *
@@ -164,7 +166,7 @@ extends IBusModelProtAtomTable,
 	 *	@param	Name	The Uuid6Def key attribute of the instance generating the id.
 	 */
 	public void protdeleteUuid6DefByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -193,7 +195,7 @@ extends IBusModelProtAtomTable,
 	 *	@param	ScopeId	The Uuid6Def key attribute of the instance generating the id.
 	 */
 	public void protdeleteUuid6DefByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the Uuid6Def instances identified by the key ScopeIdx.
@@ -221,7 +223,7 @@ extends IBusModelProtAtomTable,
 	 *	@param	DefSchemaId	The Uuid6Def key attribute of the instance generating the id.
 	 */
 	public void protdeleteUuid6DefByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Uuid6Def instances identified by the key DefSchemaIdx.
@@ -249,7 +251,7 @@ extends IBusModelProtAtomTable,
 	 *	@param	PrevId	The Uuid6Def key attribute of the instance generating the id.
 	 */
 	public void protdeleteUuid6DefByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Uuid6Def instances identified by the key PrevIdx.
@@ -277,7 +279,7 @@ extends IBusModelProtAtomTable,
 	 *	@param	NextId	The Uuid6Def key attribute of the instance generating the id.
 	 */
 	public void protdeleteUuid6DefByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Uuid6Def instances identified by the key NextIdx.
@@ -307,8 +309,8 @@ extends IBusModelProtAtomTable,
 	 *	@param	PrevId	The Uuid6Def key attribute of the instance generating the id.
 	 */
 	public void protdeleteUuid6DefByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argPrevId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Uuid6Def instances identified by the key ContPrevIdx.
@@ -338,8 +340,8 @@ extends IBusModelProtAtomTable,
 	 *	@param	NextId	The Uuid6Def key attribute of the instance generating the id.
 	 */
 	public void protdeleteUuid6DefByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		CFDbKeyHash256 argNextId );
+		ICFKeyHash384 argScopeId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Uuid6Def instances identified by the key ContNextIdx.
@@ -382,7 +384,7 @@ extends IBusModelProtAtomTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUuid6Def protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Uuid6Def record instance by protected primary key.
@@ -395,7 +397,7 @@ extends IBusModelProtAtomTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUuid6Def protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all Uuid6Def instances.
@@ -417,7 +419,7 @@ extends IBusModelProtAtomTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUuid6Def protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived Uuid6Def record instance identified by the unique key UNameIdx.
@@ -432,7 +434,7 @@ extends IBusModelProtAtomTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtUuid6Def protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -445,7 +447,7 @@ extends IBusModelProtAtomTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUuid6Def[] protreadDerivedByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived Uuid6Def record instances identified by the duplicate key DefSchemaIdx.
@@ -457,7 +459,7 @@ extends IBusModelProtAtomTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUuid6Def[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Uuid6Def record instances identified by the duplicate key PrevIdx.
@@ -469,7 +471,7 @@ extends IBusModelProtAtomTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUuid6Def[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Uuid6Def record instances identified by the duplicate key NextIdx.
@@ -481,7 +483,7 @@ extends IBusModelProtAtomTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUuid6Def[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Uuid6Def record instances identified by the duplicate key ContPrevIdx.
@@ -495,8 +497,8 @@ extends IBusModelProtAtomTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUuid6Def[] protreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Uuid6Def record instances identified by the duplicate key ContNextIdx.
@@ -510,8 +512,8 @@ extends IBusModelProtAtomTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtUuid6Def[] protreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific Uuid6Def record instance identified by the primary key.
@@ -526,7 +528,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Uuid6Def record instance identified by the primary key.
@@ -541,7 +543,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Uuid6Def record instances.
@@ -565,7 +567,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific Uuid6Def record instance identified by the unique key UNameIdx.
@@ -582,7 +584,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -597,7 +599,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def[] protreadRecByScopeIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific Uuid6Def record instances identified by the duplicate key DefSchemaIdx.
@@ -611,7 +613,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Uuid6Def record instances identified by the duplicate key PrevIdx.
@@ -625,7 +627,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Uuid6Def record instances identified by the duplicate key NextIdx.
@@ -639,7 +641,7 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Uuid6Def record instances identified by the duplicate key ContPrevIdx.
@@ -655,8 +657,8 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def[] protreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Uuid6Def record instances identified by the duplicate key ContNextIdx.
@@ -672,8 +674,8 @@ extends IBusModelProtAtomTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtUuid6Def[] protreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -681,7 +683,7 @@ extends IBusModelProtAtomTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtUuid6Def protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -690,6 +692,6 @@ extends IBusModelProtAtomTable,
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtUuid6Def protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

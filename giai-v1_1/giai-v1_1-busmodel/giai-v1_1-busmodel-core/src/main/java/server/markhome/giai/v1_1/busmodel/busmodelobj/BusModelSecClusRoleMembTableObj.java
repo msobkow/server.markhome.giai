@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecClusRoleMembTableObj
@@ -360,14 +362,14 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleMembObj readSecClusRoleMemb( ICFKeyHash256 SecClusRoleId,
+	public ISecureSecClusRoleMembObj readSecClusRoleMemb( ICFKeyHash384 SecClusRoleId,
 		String LoginId ) {
 		return( readSecClusRoleMemb( SecClusRoleId,
 			LoginId, false ) );
 	}
 
 	@Override
-	public ISecureSecClusRoleMembObj readSecClusRoleMemb( ICFKeyHash256 SecClusRoleId,
+	public ISecureSecClusRoleMembObj readSecClusRoleMemb( ICFKeyHash384 SecClusRoleId,
 		String LoginId, boolean forceRead ) {
 		ISecureSecClusRoleMembObj obj = null;
 		ISecureSecClusRoleMemb readRec = schema.getSecureBackingStore().getTableSecClusRoleMemb().readDerivedByIdIdx( null,
@@ -592,7 +594,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleMembObj readSecClusRoleMembByIdIdx( ICFKeyHash256 SecClusRoleId,
+	public ISecureSecClusRoleMembObj readSecClusRoleMembByIdIdx( ICFKeyHash384 SecClusRoleId,
 		String LoginId )
 	{
 		return( readSecClusRoleMembByIdIdx( SecClusRoleId,
@@ -601,7 +603,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleMembObj readSecClusRoleMembByIdIdx( ICFKeyHash256 SecClusRoleId,
+	public ISecureSecClusRoleMembObj readSecClusRoleMembByIdIdx( ICFKeyHash384 SecClusRoleId,
 		String LoginId, boolean forceRead )
 	{
 		ISecureSecClusRoleMembPKey pkey = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusRoleMemb().newPKey();
@@ -612,14 +614,14 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecClusRoleMembObj> readSecClusRoleMembByClusRoleIdx( ICFKeyHash256 SecClusRoleId )
+	public List<ISecureSecClusRoleMembObj> readSecClusRoleMembByClusRoleIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		return( readSecClusRoleMembByClusRoleIdx( SecClusRoleId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecClusRoleMembObj> readSecClusRoleMembByClusRoleIdx( ICFKeyHash256 SecClusRoleId,
+	public List<ISecureSecClusRoleMembObj> readSecClusRoleMembByClusRoleIdx( ICFKeyHash384 SecClusRoleId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecClusRoleMembByClusRoleIdx";
@@ -798,7 +800,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecClusRoleMembObj readCachedSecClusRoleMembByIdIdx( ICFKeyHash256 SecClusRoleId,
+	public ISecureSecClusRoleMembObj readCachedSecClusRoleMembByIdIdx( ICFKeyHash384 SecClusRoleId,
 		String LoginId )
 	{
 		ISecureSecClusRoleMembObj obj = null;
@@ -812,7 +814,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecClusRoleMembObj> readCachedSecClusRoleMembByClusRoleIdx( ICFKeyHash256 SecClusRoleId )
+	public List<ISecureSecClusRoleMembObj> readCachedSecClusRoleMembByClusRoleIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		final String S_ProcName = "readCachedSecClusRoleMembByClusRoleIdx";
 		ISecureSecClusRoleMembByClusRoleIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusRoleMemb().newByClusRoleIdxKey();
@@ -966,7 +968,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleMembByIdIdx( ICFKeyHash256 SecClusRoleId,
+	public void deepDisposeSecClusRoleMembByIdIdx( ICFKeyHash384 SecClusRoleId,
 		String LoginId )
 	{
 		ISecureSecClusRoleMembObj obj = readCachedSecClusRoleMembByIdIdx( SecClusRoleId,
@@ -977,7 +979,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecClusRoleMembByClusRoleIdx( ICFKeyHash256 SecClusRoleId )
+	public void deepDisposeSecClusRoleMembByClusRoleIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		final String S_ProcName = "deepDisposeSecClusRoleMembByClusRoleIdx";
 		ISecureSecClusRoleMembObj obj;
@@ -1029,7 +1031,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleMembByIdIdx( ICFKeyHash256 SecClusRoleId,
+	public void deleteSecClusRoleMembByIdIdx( ICFKeyHash384 SecClusRoleId,
 		String LoginId )
 	{
 		ISecureSecClusRoleMembObj obj = readSecClusRoleMemb(SecClusRoleId,
@@ -1062,7 +1064,7 @@ public class BusModelSecClusRoleMembTableObj
 	}
 
 	@Override
-	public void deleteSecClusRoleMembByClusRoleIdx( ICFKeyHash256 SecClusRoleId )
+	public void deleteSecClusRoleMembByClusRoleIdx( ICFKeyHash384 SecClusRoleId )
 	{
 		ISecureSecClusRoleMembByClusRoleIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecClusRoleMemb().newByClusRoleIdxKey();
 		key.setRequiredSecClusRoleId( SecClusRoleId );

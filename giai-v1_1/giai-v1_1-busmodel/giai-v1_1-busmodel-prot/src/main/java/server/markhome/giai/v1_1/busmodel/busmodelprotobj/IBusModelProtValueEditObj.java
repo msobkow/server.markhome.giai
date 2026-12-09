@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtValueEditObj
@@ -244,32 +246,32 @@ public interface IBusModelProtValueEditObj
 	void setOptionalLookupNext( IBusModelProtValueObj value );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ScopeId.
+	 *	Get the required ICFKeyHash384 attribute ScopeId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ScopeId.
+	 *	@return	The required ICFKeyHash384 attribute ScopeId.
 	 */
-	ICFKeyHash256 getRequiredScopeId();
+	ICFKeyHash384 getRequiredScopeId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Set the required ICFKeyHash256 attribute Id.
+	 *	Set the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@param value The required ICFKeyHash256 attribute Id value to be applied.
+	 *	@param value The required ICFKeyHash384 attribute Id value to be applied.
 	 */
-	void setRequiredId(ICFKeyHash256 value);
+	void setRequiredId(ICFKeyHash384 value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -398,18 +400,18 @@ public interface IBusModelProtValueEditObj
 	void setRequiredImplementsPolymorph(boolean value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrevId.
+	 *	Get the optional CFDbKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrevId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrevId.
 	 */
-	CFDbKeyHash256 getOptionalPrevId();
+	CFDbKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NextId.
+	 *	Get the optional CFDbKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NextId.
+	 *	@return	The optional CFDbKeyHash384 attribute NextId.
 	 */
-	CFDbKeyHash256 getOptionalNextId();
+	CFDbKeyHash384 getOptionalNextId();
 
 	public void copyRecToOrig();
 	public void copyOrigToRec();

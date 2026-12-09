@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtPopDepTable,
 	 *	@param	PopSubDep1Id	The PopSubDep2 key attribute of the instance generating the id.
 	 */
 	public void protdeletePopSubDep2ByPopSubDep1Idx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argPopSubDep1Id );
+		ICFKeyHash384 argPopSubDep1Id );
 
 	/**
 	 *	Delete the PopSubDep2 instances identified by the key PopSubDep1Idx.
@@ -183,7 +185,7 @@ extends IBusModelProtPopDepTable,
 	 *	@param	Name	The PopSubDep2 key attribute of the instance generating the id.
 	 */
 	public void protdeletePopSubDep2ByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argPopSubDep1Id,
+		ICFKeyHash384 argPopSubDep1Id,
 		String argName );
 
 	/**
@@ -212,7 +214,7 @@ extends IBusModelProtPopDepTable,
 	 *	@param	RelationId	The PopSubDep2 key attribute of the instance generating the id.
 	 */
 	public void protdeletePopSubDep2ByRelationIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argRelationId );
+		ICFKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the PopSubDep2 instances identified by the key RelationIdx.
@@ -240,7 +242,7 @@ extends IBusModelProtPopDepTable,
 	 *	@param	DefSchemaId	The PopSubDep2 key attribute of the instance generating the id.
 	 */
 	public void protdeletePopSubDep2ByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the PopSubDep2 instances identified by the key DefSchemaIdx.
@@ -268,7 +270,7 @@ extends IBusModelProtPopDepTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeletePopSubDep2ByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the PopSubDep2 instances identified by the key TenantIdx.
 	 *
@@ -277,7 +279,7 @@ extends IBusModelProtPopDepTable,
 	 *	@param	TenantId	The PopSubDep2 key attribute of the instance generating the id.
 	 */
 	public void protdeletePopSubDep2ByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the PopSubDep2 instances identified by the key TenantIdx.
@@ -320,7 +322,7 @@ extends IBusModelProtPopDepTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtPopSubDep2 protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived PopSubDep2 record instance by protected primary key.
@@ -333,7 +335,7 @@ extends IBusModelProtPopDepTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtPopSubDep2 protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all PopSubDep2 instances.
@@ -355,7 +357,7 @@ extends IBusModelProtPopDepTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtPopSubDep2 protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived PopSubDep2 record instances identified by the duplicate key TenantIdx.
@@ -367,7 +369,7 @@ extends IBusModelProtPopDepTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtPopSubDep2[] protreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived PopSubDep2 record instances identified by the duplicate key RelationIdx.
@@ -379,7 +381,7 @@ extends IBusModelProtPopDepTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtPopSubDep2[] protreadDerivedByRelationIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived PopSubDep2 record instances identified by the duplicate key DefSchemaIdx.
@@ -391,7 +393,7 @@ extends IBusModelProtPopDepTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtPopSubDep2[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived PopSubDep2 record instances identified by the duplicate key PopSubDep1Idx.
@@ -403,7 +405,7 @@ extends IBusModelProtPopDepTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtPopSubDep2[] protreadDerivedByPopSubDep1Idx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PopSubDep1Id );
+		ICFKeyHash384 PopSubDep1Id );
 
 	/**
 	 *	Read the derived PopSubDep2 record instance identified by the unique key UNameIdx.
@@ -418,7 +420,7 @@ extends IBusModelProtPopDepTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtPopSubDep2 protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PopSubDep1Id,
+		ICFKeyHash384 PopSubDep1Id,
 		String Name );
 
 	/**
@@ -434,7 +436,7 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2 protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific PopSubDep2 record instance identified by the primary key.
@@ -449,7 +451,7 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2 protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific PopSubDep2 record instances.
@@ -473,7 +475,7 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2 protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific PopSubDep2 record instances identified by the duplicate key TenantIdx.
@@ -487,7 +489,7 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2[] protreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific PopSubDep2 record instances identified by the duplicate key RelationIdx.
@@ -501,7 +503,7 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2[] protreadRecByRelationIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific PopSubDep2 record instances identified by the duplicate key DefSchemaIdx.
@@ -515,7 +517,7 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific PopSubDep2 record instances identified by the duplicate key PopSubDep1Idx.
@@ -529,7 +531,7 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2[] protreadRecByPopSubDep1Idx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PopSubDep1Id );
+		ICFKeyHash384 PopSubDep1Id );
 
 	/**
 	 *	Read the specific PopSubDep2 record instance identified by the unique key UNameIdx.
@@ -546,6 +548,6 @@ extends IBusModelProtPopDepTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtPopSubDep2 protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PopSubDep1Id,
+		ICFKeyHash384 PopSubDep1Id,
 		String Name );
 }

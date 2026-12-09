@@ -57,7 +57,7 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="ClusterIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="ISO6391LangCodeType">
@@ -137,35 +137,35 @@
 </xsd:simpleType>
 
 <xsd:simpleType name="SecSessionIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecUserIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="TenantIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecSysGrpIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecClusGrpIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecClusRoleIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecTentGrpIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <xsd:simpleType name="SecTentRoleIdGenType">
-	<xsd:restriction base="DbKeyHash256"/>
+	<xsd:restriction base="DbKeyHash384"/>
 </xsd:simpleType>
 
 <!-- ************************************************************************

@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -102,13 +103,13 @@ public interface IBusModelPubIndexColH
 	public CFDbKeyHash256 getAuditSessionId();
 	public void setAuditSessionId(CFDbKeyHash256 auditSessionId);
 
-	public ICFKeyHash256 getRequiredId();
-	public void setRequiredId( ICFKeyHash256 requiredId );
+	public ICFKeyHash384 getRequiredId();
+	public void setRequiredId( ICFKeyHash384 requiredId );
 
-	public CFDbKeyHash256 getRequiredIndexId();
-	public void setRequiredIndexId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredIndexId();
+	public void setRequiredIndexId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -119,14 +120,14 @@ public interface IBusModelPubIndexColH
 	public void setOptionalShortDescription( String value );
 	public String getOptionalDescription();
 	public void setOptionalDescription( String value );
-	public CFDbKeyHash256 getRequiredColumnId();
-	public void setRequiredColumnId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredColumnId();
+	public void setRequiredColumnId( CFDbKeyHash384 value );
 	public boolean getRequiredIsAscending();
 	public void setRequiredIsAscending( boolean value );
-	public CFDbKeyHash256 getOptionalPrevId();
-	public void setOptionalPrevId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalNextId();
-	public void setOptionalNextId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalPrevId();
+	public void setOptionalPrevId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalNextId();
+	public void setOptionalNextId( CFDbKeyHash384 value );
 	@Override
 	public boolean equals( Object obj );
 

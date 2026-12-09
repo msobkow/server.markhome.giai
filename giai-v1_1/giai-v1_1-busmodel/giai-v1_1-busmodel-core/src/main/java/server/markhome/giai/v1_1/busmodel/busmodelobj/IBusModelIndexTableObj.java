@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelIndexObj readIndexByIdIdx( ICFKeyHash256 Id );
+	IBusModelIndexObj readIndexByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelIndexObj readIndexByIdIdx( ICFKeyHash256 Id,
+	IBusModelIndexObj readIndexByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelIndexObj> readIndexByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelIndexObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelIndexObj> readIndexByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -232,7 +234,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	BusModelIndexObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelIndexObj readIndexByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelIndexObj readIndexByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -245,7 +247,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	BusModelIndexObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelIndexObj readIndexByUNameIdx(ICFKeyHash256 TableId,
+	IBusModelIndexObj readIndexByUNameIdx(ICFKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -257,7 +259,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate IdxTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByIdxTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelIndexObj> readIndexByIdxTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelIndexObj instances sorted by their primary keys for the duplicate IdxTableIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate IdxTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByIdxTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelIndexObj> readIndexByIdxTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -301,7 +303,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate IdxTblCdVisX key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByIdxTblCdVisX( ICFKeyHash256 TableId,
+	List<IBusModelIndexObj> readIndexByIdxTblCdVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -314,7 +316,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate IdxTblCdVisX key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByIdxTblCdVisX( ICFKeyHash256 TableId,
+	List<IBusModelIndexObj> readIndexByIdxTblCdVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis,
 		boolean forceRead );
 
@@ -326,7 +328,7 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelIndexObj> readIndexByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelIndexObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -336,40 +338,40 @@ public interface IBusModelIndexTableObj
 	 *	@return	List of BusModelIndexObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelIndexObj> readIndexByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelIndexObj> readIndexByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
-	IBusModelIndexObj readCachedIndexByIdIdx( ICFKeyHash256 Id );
+	IBusModelIndexObj readCachedIndexByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelIndexObj> readCachedIndexByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelIndexObj> readCachedIndexByTenantIdx( ICFKeyHash384 TenantId );
 
-	IBusModelIndexObj readCachedIndexByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelIndexObj readCachedIndexByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	List<IBusModelIndexObj> readCachedIndexByIdxTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelIndexObj> readCachedIndexByIdxTableIdx( ICFKeyHash384 TableId );
 
 	List<IBusModelIndexObj> readCachedIndexByIdxCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelIndexObj> readCachedIndexByIdxTblCdVisX( ICFKeyHash256 TableId,
+	List<IBusModelIndexObj> readCachedIndexByIdxTblCdVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelIndexObj> readCachedIndexByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelIndexObj> readCachedIndexByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeIndexByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeIndexByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeIndexByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeIndexByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeIndexByUNameIdx( ICFKeyHash256 TableId,
+	void deepDisposeIndexByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeIndexByIdxTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeIndexByIdxTableIdx( ICFKeyHash384 TableId );
 
 	void deepDisposeIndexByIdxCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeIndexByIdxTblCdVisX( ICFKeyHash256 TableId,
+	void deepDisposeIndexByIdxTblCdVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeIndexByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeIndexByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -386,14 +388,14 @@ public interface IBusModelIndexTableObj
 	 *
 	 *	@param	Id	The Index key attribute of the instance generating the id.
 	 */
-	void deleteIndexByIdIdx( ICFKeyHash256 Id );
+	void deleteIndexByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The Index key attribute of the instance generating the id.
 	 */
-	void deleteIndexByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteIndexByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -402,7 +404,7 @@ public interface IBusModelIndexTableObj
 	 *
 	 *	@param	Name	The Index key attribute of the instance generating the id.
 	 */
-	void deleteIndexByUNameIdx(ICFKeyHash256 TableId,
+	void deleteIndexByUNameIdx(ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -410,7 +412,7 @@ public interface IBusModelIndexTableObj
 	 *
 	 *	@param	TableId	The Index key attribute of the instance generating the id.
 	 */
-	void deleteIndexByIdxTableIdx( ICFKeyHash256 TableId );
+	void deleteIndexByIdxTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -426,7 +428,7 @@ public interface IBusModelIndexTableObj
 	 *
 	 *	@param	CodeVis	The Index key attribute of the instance generating the id.
 	 */
-	void deleteIndexByIdxTblCdVisX( ICFKeyHash256 TableId,
+	void deleteIndexByIdxTblCdVisX( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -434,5 +436,5 @@ public interface IBusModelIndexTableObj
 	 *
 	 *	@param	DefSchemaId	The Index key attribute of the instance generating the id.
 	 */
-	void deleteIndexByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteIndexByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 }

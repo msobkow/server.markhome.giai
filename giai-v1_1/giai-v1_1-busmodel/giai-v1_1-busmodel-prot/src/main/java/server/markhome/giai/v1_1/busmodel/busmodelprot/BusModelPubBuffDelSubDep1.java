@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -88,12 +90,12 @@ public class BusModelPubBuffDelSubDep1
 	extends BusModelPubBuffDelDep
 	implements IBusModelDelSubDep1
 {
-	protected ICFKeyHash256 requiredDelTopDepId;
+	protected ICFKeyHash384 requiredDelTopDepId;
 	protected String requiredName;
 
 	public BusModelPubBuffDelSubDep1() {
 		super();
-		requiredDelTopDepId = CFDbKeyHash256.fromHex( IBusModelPubDelSubDep1.DELTOPDEPID_INIT_VALUE.toString() );
+		requiredDelTopDepId = CFDbKeyHash384.fromHex( IBusModelPubDelSubDep1.DELTOPDEPID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubDelSubDep1.NAME_INIT_VALUE;
 	}
 
@@ -103,7 +105,7 @@ public class BusModelPubBuffDelSubDep1
 	}
 
 	@Override
-	public IBusModelPubDelTopDep getRequiredContainerDelTopDep(ICFKeyHash256 argDelTopDepId) {
+	public IBusModelPubDelTopDep getRequiredContainerDelTopDep(ICFKeyHash384 argDelTopDepId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerDelTopDep", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -116,7 +118,7 @@ public class BusModelPubBuffDelSubDep1
 	}
 
 	@Override
-	public void setRequiredContainerDelTopDep(ICFKeyHash256 argDelTopDepId) {
+	public void setRequiredContainerDelTopDep(ICFKeyHash384 argDelTopDepId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerDelTopDep-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -150,7 +152,7 @@ public class BusModelPubBuffDelSubDep1
 	}
 
 	@Override
-	public List<IBusModelPubDelSubDep2> getOptionalComponentsDelDep(ICFKeyHash256 argId) {
+	public List<IBusModelPubDelSubDep2> getOptionalComponentsDelDep(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsDelDep", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -174,11 +176,11 @@ public class BusModelPubBuffDelSubDep1
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredDelTopDepId() {
+	public ICFKeyHash384 getRequiredDelTopDepId() {
 		return(requiredDelTopDepId);
 	}
 
-	public void setRequiredDelTopDepId( ICFKeyHash256 value ) {
+	public void setRequiredDelTopDepId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredDelTopDepId",

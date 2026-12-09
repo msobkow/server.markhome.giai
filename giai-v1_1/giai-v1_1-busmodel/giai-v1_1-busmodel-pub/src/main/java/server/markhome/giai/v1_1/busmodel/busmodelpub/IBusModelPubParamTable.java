@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubParamTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteParamByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the Param instances identified by the key UNameIdx.
 	 *
@@ -137,7 +139,7 @@ public interface IBusModelPubParamTable
 	 *	@param	Name	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argServerMethodId,
+		CFDbKeyHash384 argServerMethodId,
 		String argName );
 
 	/**
@@ -157,7 +159,7 @@ public interface IBusModelPubParamTable
 	 *	@param	ServerMethodId	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByServerMethodIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argServerMethodId );
+		CFDbKeyHash384 argServerMethodId );
 
 	/**
 	 *	Delete the Param instances identified by the key ServerMethodIdx.
@@ -176,7 +178,7 @@ public interface IBusModelPubParamTable
 	 *	@param	DefSchemaId	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Param instances identified by the key DefSchemaIdx.
@@ -195,7 +197,7 @@ public interface IBusModelPubParamTable
 	 *	@param	TypeId	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByServerTypeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTypeId );
+		CFDbKeyHash384 argTypeId );
 
 	/**
 	 *	Delete the Param instances identified by the key ServerTypeIdx.
@@ -214,7 +216,7 @@ public interface IBusModelPubParamTable
 	 *	@param	PrevId	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Param instances identified by the key PrevIdx.
@@ -233,7 +235,7 @@ public interface IBusModelPubParamTable
 	 *	@param	NextId	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Param instances identified by the key NextIdx.
@@ -254,8 +256,8 @@ public interface IBusModelPubParamTable
 	 *	@param	PrevId	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argServerMethodId,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argServerMethodId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the Param instances identified by the key ContPrevIdx.
@@ -276,8 +278,8 @@ public interface IBusModelPubParamTable
 	 *	@param	NextId	The Param key attribute of the instance generating the id.
 	 */
 	public void pubdeleteParamByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argServerMethodId,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argServerMethodId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the Param instances identified by the key ContNextIdx.
@@ -301,7 +303,7 @@ public interface IBusModelPubParamTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubParam pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Param record instance by primary key.
@@ -314,7 +316,7 @@ public interface IBusModelPubParamTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubParam publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all Param instances.
@@ -336,7 +338,7 @@ public interface IBusModelPubParamTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubParam pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived Param record instance identified by the unique key UNameIdx.
@@ -351,7 +353,7 @@ public interface IBusModelPubParamTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubParam pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId,
+		CFDbKeyHash384 ServerMethodId,
 		String Name );
 
 	/**
@@ -364,7 +366,7 @@ public interface IBusModelPubParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubParam[] pubreadDerivedByServerMethodIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId );
+		CFDbKeyHash384 ServerMethodId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key DefSchemaIdx.
@@ -376,7 +378,7 @@ public interface IBusModelPubParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubParam[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key ServerTypeIdx.
@@ -388,7 +390,7 @@ public interface IBusModelPubParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubParam[] pubreadDerivedByServerTypeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TypeId );
+		CFDbKeyHash384 TypeId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key PrevIdx.
@@ -400,7 +402,7 @@ public interface IBusModelPubParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubParam[] pubreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key NextIdx.
@@ -412,7 +414,7 @@ public interface IBusModelPubParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubParam[] pubreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key ContPrevIdx.
@@ -426,8 +428,8 @@ public interface IBusModelPubParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubParam[] pubreadDerivedByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ServerMethodId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived Param record instances identified by the duplicate key ContNextIdx.
@@ -441,8 +443,8 @@ public interface IBusModelPubParamTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubParam[] pubreadDerivedByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ServerMethodId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific Param record instance identified by the primary key.
@@ -457,7 +459,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Param record instance identified by the primary key.
@@ -472,7 +474,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Param record instances.
@@ -496,7 +498,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific Param record instance identified by the unique key UNameIdx.
@@ -513,7 +515,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId,
+		CFDbKeyHash384 ServerMethodId,
 		String Name );
 
 	/**
@@ -528,7 +530,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam[] pubreadRecByServerMethodIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId );
+		CFDbKeyHash384 ServerMethodId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key DefSchemaIdx.
@@ -542,7 +544,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key ServerTypeIdx.
@@ -556,7 +558,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam[] pubreadRecByServerTypeIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TypeId );
+		CFDbKeyHash384 TypeId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key PrevIdx.
@@ -570,7 +572,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam[] pubreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key NextIdx.
@@ -584,7 +586,7 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam[] pubreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key ContPrevIdx.
@@ -600,8 +602,8 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam[] pubreadRecByContPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 ServerMethodId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific Param record instances identified by the duplicate key ContNextIdx.
@@ -617,8 +619,8 @@ public interface IBusModelPubParamTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubParam[] pubreadRecByContNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ServerMethodId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 ServerMethodId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -626,7 +628,7 @@ public interface IBusModelPubParamTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubParam pubmoveRecUp( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id,
+		CFDbKeyHash384 Id,
 		int revision );
 
 	/**
@@ -635,6 +637,6 @@ public interface IBusModelPubParamTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubParam pubmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

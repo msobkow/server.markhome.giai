@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -83,24 +84,24 @@ public interface IBusModelPubRelation
 	public static final IBusModelPubSchema.CodeVisibilityEnum CODEVIS_MIN_VALUE = IBusModelPubSchema.CodeVisibilityEnum.Public;
 	public static final IBusModelPubSchema.RelationTypeEnum RELATIONTYPE_MAX_VALUE = IBusModelPubSchema.RelationTypeEnum.Children;
 	public static final IBusModelPubSchema.CodeVisibilityEnum CODEVIS_MAX_VALUE = IBusModelPubSchema.CodeVisibilityEnum.Private;
-	public static final String S_TABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TABLEID_INIT_VALUE );
-	public static final String S_DEFSCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DEFSCHEMAID_INIT_VALUE );
+	public static final String S_TABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TABLEID_INIT_VALUE );
+	public static final String S_DEFSCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DEFSCHEMAID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public static final IBusModelPubSchema.RelationTypeEnum RELATIONTYPE_INIT_VALUE = IBusModelPubSchema.ordinalToRelationTypeEnum( 0 );
-	public static final String S_FROMINDEXID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 FROMINDEXID_INIT_VALUE = CFDbKeyHash256.fromHex( S_FROMINDEXID_INIT_VALUE );
-	public static final String S_TOTABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TOTABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TOTABLEID_INIT_VALUE );
-	public static final String S_TOINDEXID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TOINDEXID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TOINDEXID_INIT_VALUE );
+	public static final String S_FROMINDEXID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 FROMINDEXID_INIT_VALUE = CFDbKeyHash384.fromHex( S_FROMINDEXID_INIT_VALUE );
+	public static final String S_TOTABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TOTABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TOTABLEID_INIT_VALUE );
+	public static final String S_TOINDEXID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TOINDEXID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TOINDEXID_INIT_VALUE );
 	public final static boolean ISREQUIRED_INIT_VALUE = false;
 	public final static boolean ISXSDCONTAINER_INIT_VALUE = false;
 	public final static boolean ISLATERESOLVER_INIT_VALUE = false;
 	public final static boolean ALLOWADDENDUM_INIT_VALUE = false;
-	public static final String S_NARROWEDID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 NARROWEDID_INIT_VALUE = CFDbKeyHash256.fromHex( S_NARROWEDID_INIT_VALUE );
+	public static final String S_NARROWEDID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 NARROWEDID_INIT_VALUE = CFDbKeyHash384.fromHex( S_NARROWEDID_INIT_VALUE );
 	public static final IBusModelPubSchema.CodeVisibilityEnum CODEVIS_INIT_VALUE = IBusModelPubSchema.ordinalToCodeVisibilityEnum( 0 );
 	public final static int CLASS_CODE = 0xa839;
 	public final static String S_CLASS_CODE = "a839";
@@ -108,41 +109,41 @@ public interface IBusModelPubRelation
 	public IBusModelPubSchemaDef getOptionalLookupDefSchema();
 
 	public void setOptionalLookupDefSchema(IBusModelPubSchemaDef argObj);
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId);
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId);
 
 	public IBusModelPubTable getRequiredContainerFromTable();
 
 	public void setRequiredContainerFromTable(IBusModelPubTable argObj);
-	public void setRequiredContainerFromTable(ICFKeyHash256 argTableId);
+	public void setRequiredContainerFromTable(ICFKeyHash384 argTableId);
 
 	public IBusModelPubIndex getRequiredLookupFromIndex();
 
 	public void setRequiredLookupFromIndex(IBusModelPubIndex argObj);
-	public void setRequiredLookupFromIndex(ICFKeyHash256 argFromIndexId);
+	public void setRequiredLookupFromIndex(ICFKeyHash384 argFromIndexId);
 
 	public IBusModelPubTable getRequiredLookupToTable();
 
 	public void setRequiredLookupToTable(IBusModelPubTable argObj);
-	public void setRequiredLookupToTable(ICFKeyHash256 argToTableId);
+	public void setRequiredLookupToTable(ICFKeyHash384 argToTableId);
 
 	public IBusModelPubIndex getRequiredLookupToIndex();
 
 	public void setRequiredLookupToIndex(IBusModelPubIndex argObj);
-	public void setRequiredLookupToIndex(ICFKeyHash256 argToIndexId);
+	public void setRequiredLookupToIndex(ICFKeyHash384 argToIndexId);
 
 	public IBusModelPubRelation getOptionalLookupNarrowed();
 
 	public void setOptionalLookupNarrowed(IBusModelPubRelation argObj);
-	public void setOptionalLookupNarrowed(ICFKeyHash256 argNarrowedId);
+	public void setOptionalLookupNarrowed(ICFKeyHash384 argNarrowedId);
 
 	public List<IBusModelPubRelationCol> getOptionalComponentsColumns();
 
 	public List<IBusModelPubPopTopDep> getOptionalComponentsPopDep();
 
-	public CFDbKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalShortName();
@@ -159,12 +160,12 @@ public interface IBusModelPubRelation
 	public void setOptionalDbName( String value );
 	public String getOptionalSuffix();
 	public void setOptionalSuffix( String value );
-	public CFDbKeyHash256 getRequiredFromIndexId();
-	public void setRequiredFromIndexId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getRequiredToTableId();
-	public void setRequiredToTableId( CFDbKeyHash256 value );
-	public CFDbKeyHash256 getRequiredToIndexId();
-	public void setRequiredToIndexId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredFromIndexId();
+	public void setRequiredFromIndexId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getRequiredToTableId();
+	public void setRequiredToTableId( CFDbKeyHash384 value );
+	public CFDbKeyHash384 getRequiredToIndexId();
+	public void setRequiredToIndexId( CFDbKeyHash384 value );
 	public boolean getRequiredIsRequired();
 	public void setRequiredIsRequired( boolean value );
 	public boolean getRequiredIsXsdContainer();
@@ -173,8 +174,8 @@ public interface IBusModelPubRelation
 	public void setRequiredIsLateResolver( boolean value );
 	public boolean getRequiredAllowAddendum();
 	public void setRequiredAllowAddendum( boolean value );
-	public CFDbKeyHash256 getOptionalNarrowedId();
-	public void setOptionalNarrowedId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getOptionalNarrowedId();
+	public void setOptionalNarrowedId( CFDbKeyHash384 value );
 	public IBusModelPubSchema.CodeVisibilityEnum getRequiredCodeVis();
 	public void setRequiredCodeVis( IBusModelPubSchema.CodeVisibilityEnum value );
 	public boolean equals( Object obj );

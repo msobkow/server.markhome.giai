@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaPopTopDepByContRelIdxKey
 	implements IBusModelPopTopDepByContRelIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredContRelationId;
+	protected ICFKeyHash384 requiredContRelationId;
 	public BusModelJpaPopTopDepByContRelIdxKey() {
-		requiredContRelationId = CFDbKeyHash256.fromHex( IBusModelPubPopTopDep.CONTRELATIONID_INIT_VALUE.toString() );
+		requiredContRelationId = CFDbKeyHash384.fromHex( IBusModelPubPopTopDep.CONTRELATIONID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredContRelationId() {
+	public ICFKeyHash384 getRequiredContRelationId() {
 		return(requiredContRelationId);
 	}
 
-	public void setRequiredContRelationId( ICFKeyHash256 value ) {
+	public void setRequiredContRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredContRelationId",

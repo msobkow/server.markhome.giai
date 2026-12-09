@@ -83,17 +83,22 @@ import server.markhome.cf.CFXmlUtil;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -101,13 +106,16 @@ import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffSchema;
 import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffFactoryService;
 import server.markhome.giai.v1_1.internet.internet.buff.InterNetBuffSchema;
 import server.markhome.giai.v1_1.internet.internet.buff.InterNetBuffFactoryService;
+import server.markhome.giai.v1_1.fractal.gikb.buff.GiKbBuffSchema;
+import server.markhome.giai.v1_1.fractal.gikb.buff.GiKbBuffFactoryService;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.BusModelBuffSchema;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.BusModelBuffFactoryService;
 
 public class BusModelJpaSchema
 	implements IBusModelSchema,
 		ISecureSchema,
-		IInterNetSchema
+		IInterNetSchema,
+		IGiKbSchema
 {
 	private static BusModelJpaHooksSchema busmodelJpaHooksSchema = null;
 
@@ -2745,6 +2753,17 @@ public class BusModelJpaSchema
 	}
 
 	@Override		
+	public IGiKbSchema getGiKbSchema() {
+		return( IGiKbSchema.getBackingGiKb() );
+	}
+
+	@Override
+	public void setGiKbSchema(IGiKbSchema schema) {
+		IGiKbSchema.setBackingGiKb(schema);
+		schema.wireRecConstructors();
+	}
+
+	@Override		
 	public IBusModelSchema getBusModelSchema() {
 		return( IBusModelSchema.getBackingBusModel() );
 	}
@@ -2793,6 +2812,22 @@ public class BusModelJpaSchema
 	@Override
 	public InterNetBuffFactoryService getInterNetBuffFactory() {
 		return(InterNetBuffSchema.getBuffHooksSchema().getFactoryService());
+	}
+
+	@Override
+	public IGiKbFactory getGiKbFactory() {
+		IGiKbSchema sch = IGiKbSchema.getBackingGiKb();
+		if (sch == null) {
+			return null;
+		}
+		else {
+			return(sch.getGiKbFactory());
+		}
+	}
+	
+	@Override
+	public GiKbBuffFactoryService getGiKbBuffFactory() {
+		return(GiKbBuffSchema.getBuffHooksSchema().getFactoryService());
 	}
 
 	@Override
@@ -3035,152 +3070,152 @@ public class BusModelJpaSchema
 	}
 
 	@Override
-	public CFDbKeyHash256 nextClusterIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextClusterIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSecSessionIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSecSessionIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSecUserIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSecUserIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextTenantIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextTenantIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSecSysGrpIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSecSysGrpIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSecClusGrpIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSecClusGrpIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSecClusRoleIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSecClusRoleIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSecTentGrpIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSecTentGrpIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSecTentRoleIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSecTentRoleIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextMajorVersionIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextMajorVersionIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextMinorVersionIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextMinorVersionIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextSubProjectIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextSubProjectIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextTldIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextTldIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextTopDomainIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextTopDomainIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextTopProjectIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextTopProjectIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextLicenseIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextLicenseIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextChainIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextChainIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextEnumTagIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextEnumTagIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextIndexColIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextIndexColIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextParamIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextParamIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextRelationColIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextRelationColIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextTweakIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextTweakIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextScopeIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextScopeIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextValueIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextValueIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextRoleIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextRoleIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 

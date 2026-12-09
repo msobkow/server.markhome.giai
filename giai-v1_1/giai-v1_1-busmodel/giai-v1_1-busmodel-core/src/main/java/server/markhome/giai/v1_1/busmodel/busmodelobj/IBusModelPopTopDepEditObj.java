@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -120,11 +122,11 @@ public interface IBusModelPopTopDepEditObj
 	List<IBusModelPopSubDep1Obj> getOptionalComponentsPopDep();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ContRelationId.
+	 *	Get the required ICFKeyHash384 attribute ContRelationId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ContRelationId.
+	 *	@return	The required ICFKeyHash384 attribute ContRelationId.
 	 */
-	ICFKeyHash256 getRequiredContRelationId();
+	ICFKeyHash384 getRequiredContRelationId();
 
 	/**
 	 *	Get the required String attribute Name.

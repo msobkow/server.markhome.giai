@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaChainByPrevRelIdxKey
 	implements IBusModelChainByPrevRelIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredPrevRelationId;
+	protected ICFKeyHash384 requiredPrevRelationId;
 	public BusModelJpaChainByPrevRelIdxKey() {
-		requiredPrevRelationId = CFDbKeyHash256.fromHex( IBusModelPubChain.PREVRELATIONID_INIT_VALUE.toString() );
+		requiredPrevRelationId = CFDbKeyHash384.fromHex( IBusModelPubChain.PREVRELATIONID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredPrevRelationId() {
+	public ICFKeyHash384 getRequiredPrevRelationId() {
 		return(requiredPrevRelationId);
 	}
 
-	public void setRequiredPrevRelationId( ICFKeyHash256 value ) {
+	public void setRequiredPrevRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredPrevRelationId",

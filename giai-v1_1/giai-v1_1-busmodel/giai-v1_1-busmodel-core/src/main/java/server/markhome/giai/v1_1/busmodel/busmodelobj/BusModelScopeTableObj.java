@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -611,28 +613,28 @@ public class BusModelScopeTableObj
 	}
 
 	@Override
-	public IBusModelScopeObj readScopeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelScopeObj readScopeByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readScopeByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelScopeObj readScopeByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelScopeObj readScopeByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelScopeObj obj = readScope( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readScopeByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readScopeByTenantIdx";
@@ -718,7 +720,7 @@ public class BusModelScopeTableObj
 	}
 
 	@Override
-	public IBusModelScopeObj readCachedScopeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelScopeObj readCachedScopeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelScopeObj obj = null;
 		obj = readCachedScope( Id );
@@ -726,7 +728,7 @@ public class BusModelScopeTableObj
 	}
 
 	@Override
-	public List<IBusModelScopeObj> readCachedScopeByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IBusModelScopeObj> readCachedScopeByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedScopeByTenantIdx";
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
@@ -803,7 +805,7 @@ public class BusModelScopeTableObj
 	}
 
 	@Override
-	public void deepDisposeScopeByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeScopeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelScopeObj obj = readCachedScopeByIdIdx( Id );
 		if( obj != null ) {
@@ -812,7 +814,7 @@ public class BusModelScopeTableObj
 	}
 
 	@Override
-	public void deepDisposeScopeByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeScopeByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeScopeByTenantIdx";
 		IBusModelScopeObj obj;
@@ -849,7 +851,7 @@ public class BusModelScopeTableObj
 	}
 
 	@Override
-	public void deleteScopeByIdIdx( ICFKeyHash256 Id )
+	public void deleteScopeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelScopeObj obj = readScope(Id);
 		if( obj != null ) {
@@ -879,7 +881,7 @@ public class BusModelScopeTableObj
 	}
 
 	@Override
-	public void deleteScopeByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteScopeByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IBusModelScopeByTenantIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryScope().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );

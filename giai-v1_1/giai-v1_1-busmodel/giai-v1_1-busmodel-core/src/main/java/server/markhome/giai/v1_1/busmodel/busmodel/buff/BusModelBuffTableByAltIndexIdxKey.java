@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,17 +91,17 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffTableByAltIndexIdxKey
 	implements IBusModelTableByAltIndexIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalAltIndexId;
+	protected ICFKeyHash384 optionalAltIndexId;
 	public BusModelBuffTableByAltIndexIdxKey() {
-		optionalAltIndexId = CFDbKeyHash256.nullGet();
+		optionalAltIndexId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalAltIndexId() {
+	public ICFKeyHash384 getOptionalAltIndexId() {
 		return(optionalAltIndexId);
 	}
 
-	public void setOptionalAltIndexId( ICFKeyHash256 value ) {
+	public void setOptionalAltIndexId( ICFKeyHash384 value ) {
 		optionalAltIndexId = value;
 	}
 

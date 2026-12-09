@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtServerObjFuncTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	The ServerObjFunc-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtServerObjFuncObj readServerObjFunc( CFDbKeyHash256 pkey );
+	IBusModelProtServerObjFuncObj readServerObjFunc( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a ServerObjFunc-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	The ServerObjFunc-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtServerObjFuncObj readServerObjFunc( CFDbKeyHash256 pkey,
+	IBusModelProtServerObjFuncObj readServerObjFunc( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtServerObjFuncObj readCachedServerObjFunc( CFDbKeyHash256 pkey );
+	IBusModelProtServerObjFuncObj readCachedServerObjFunc( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeServerObjFunc( IBusModelProtServerObjFuncObj obj );
 
-	void deepDisposeServerObjFunc( CFDbKeyHash256 pkey );
+	void deepDisposeServerObjFunc( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtServerObjFuncObj lockServerObjFunc( CFDbKeyHash256 pkey );
+	IBusModelProtServerObjFuncObj lockServerObjFunc( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the ServerObjFunc-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	IBusModelProtScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtScopeObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	IBusModelProtScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtServerObjFuncObj readServerObjFuncByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of IBusModelProtServerObjFuncObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -217,7 +219,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -230,7 +232,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	IBusModelProtServerMethodObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelProtServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -243,7 +245,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	IBusModelProtServerMethodObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelProtServerObjFuncObj readServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -255,7 +257,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of IBusModelProtServerObjFuncObj instances sorted by their primary keys for the duplicate MethTableIdx key.
@@ -265,7 +267,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -312,7 +314,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis,
 		boolean forceRead );
 
@@ -324,7 +326,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtServerObjFuncObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -334,7 +336,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of IBusModelProtServerObjFuncObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -345,7 +347,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of List<IBusModelProtServerObjFuncObj> cached instances sorted by their primary keys for the duplicate RetTblIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByRetTblIdx( CFDbKeyHash256 RetTableId );
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByRetTblIdx( CFDbKeyHash384 RetTableId );
 
 	/**
 	 *	Get the map of List<IBusModelProtServerObjFuncObj> instances sorted by their primary keys for the duplicate RetTblIdx key.
@@ -355,44 +357,44 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *	@return	List of List<IBusModelProtServerObjFuncObj> cached instances sorted by their primary keys for the duplicate RetTblIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtServerObjFuncObj> readServerObjFuncByRetTblIdx( CFDbKeyHash256 RetTableId,
+	List<IBusModelProtServerObjFuncObj> readServerObjFuncByRetTblIdx( CFDbKeyHash384 RetTableId,
 		boolean forceRead );
 
-	IBusModelProtScopeObj readCachedServerObjFuncByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtScopeObj readCachedServerObjFuncByIdIdx( ICFKeyHash384 Id );
 
-	List<List<IBusModelProtScopeObj>> readCachedServerObjFuncByTenantIdx( ICFKeyHash256 TenantId );
+	List<List<IBusModelProtScopeObj>> readCachedServerObjFuncByTenantIdx( ICFKeyHash384 TenantId );
 
-	IBusModelProtServerMethodObj readCachedServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	IBusModelProtServerMethodObj readCachedServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	List<List<IBusModelProtServerMethodObj>> readCachedServerObjFuncByMethTableIdx( ICFKeyHash256 TableId );
+	List<List<IBusModelProtServerMethodObj>> readCachedServerObjFuncByMethTableIdx( ICFKeyHash384 TableId );
 
 	List<List<IBusModelProtServerMethodObj>> readCachedServerObjFuncByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<List<IBusModelProtServerMethodObj>> readCachedServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	List<List<IBusModelProtServerMethodObj>> readCachedServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<List<IBusModelProtServerMethodObj>> readCachedServerObjFuncByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtServerMethodObj>> readCachedServerObjFuncByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtServerObjFuncObj>> readCachedServerObjFuncByRetTblIdx( CFDbKeyHash256 RetTableId );
+	List<List<IBusModelProtServerObjFuncObj>> readCachedServerObjFuncByRetTblIdx( CFDbKeyHash384 RetTableId );
 
-	void deepDisposeServerObjFuncByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeServerObjFuncByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeServerObjFuncByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeServerObjFuncByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	void deepDisposeServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeServerObjFuncByMethTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeServerObjFuncByMethTableIdx( ICFKeyHash384 TableId );
 
 	void deepDisposeServerObjFuncByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	void deepDisposeServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerObjFuncByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeServerObjFuncByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeServerObjFuncByRetTblIdx( CFDbKeyHash256 RetTableId );
+	void deepDisposeServerObjFuncByRetTblIdx( CFDbKeyHash384 RetTableId );
 
 	/**
 	 *	Internal use only.
@@ -409,14 +411,14 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *
 	 *	@param	Id	The ServerObjFunc key attribute of the instance generating the id.
 	 */
-	void deleteServerObjFuncByIdIdx( ICFKeyHash256 Id );
+	void deleteServerObjFuncByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
-	void deleteServerObjFuncByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteServerObjFuncByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -425,7 +427,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *
 	 *	@param	Name	The ServerObjFunc key attribute of the instance generating the id.
 	 */
-	void deleteServerObjFuncByUNameIdx( ICFKeyHash256 TableId,
+	void deleteServerObjFuncByUNameIdx( ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -433,7 +435,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *
 	 *	@param	TableId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
-	void deleteServerObjFuncByMethTableIdx( ICFKeyHash256 TableId );
+	void deleteServerObjFuncByMethTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -449,7 +451,7 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *
 	 *	@param	CodeVis	The ServerObjFunc key attribute of the instance generating the id.
 	 */
-	void deleteServerObjFuncByMethTableVisIdx( ICFKeyHash256 TableId,
+	void deleteServerObjFuncByMethTableVisIdx( ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -457,12 +459,12 @@ public interface IBusModelProtServerObjFuncTableObj
 	 *
 	 *	@param	DefSchemaId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
-	void deleteServerObjFuncByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteServerObjFuncByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	RetTableId	The ServerObjFunc key attribute of the instance generating the id.
 	 */
-	void deleteServerObjFuncByRetTblIdx( CFDbKeyHash256 RetTableId );
+	void deleteServerObjFuncByRetTblIdx( CFDbKeyHash384 RetTableId );
 }

@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -197,7 +199,7 @@ public interface IBusModelScopeTableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelScopeObj readScopeByIdIdx( ICFKeyHash256 Id );
+	IBusModelScopeObj readScopeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -207,7 +209,7 @@ public interface IBusModelScopeTableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelScopeObj readScopeByIdIdx( ICFKeyHash256 Id,
+	IBusModelScopeObj readScopeByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -218,7 +220,7 @@ public interface IBusModelScopeTableObj
 	 *	@return	List of BusModelScopeObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelScopeObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -228,16 +230,16 @@ public interface IBusModelScopeTableObj
 	 *	@return	List of BusModelScopeObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelScopeObj> readScopeByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
-	IBusModelScopeObj readCachedScopeByIdIdx( ICFKeyHash256 Id );
+	IBusModelScopeObj readCachedScopeByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelScopeObj> readCachedScopeByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelScopeObj> readCachedScopeByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeScopeByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeScopeByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeScopeByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeScopeByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -254,12 +256,12 @@ public interface IBusModelScopeTableObj
 	 *
 	 *	@param	Id	The Scope key attribute of the instance generating the id.
 	 */
-	void deleteScopeByIdIdx( ICFKeyHash256 Id );
+	void deleteScopeByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The Scope key attribute of the instance generating the id.
 	 */
-	void deleteScopeByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteScopeByTenantIdx( ICFKeyHash384 TenantId );
 }

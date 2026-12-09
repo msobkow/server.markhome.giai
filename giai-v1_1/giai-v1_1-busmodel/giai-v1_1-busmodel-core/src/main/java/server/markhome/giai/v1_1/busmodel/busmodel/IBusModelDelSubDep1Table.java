@@ -124,7 +124,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@param	DelTopDepId	The DelSubDep1 key attribute of the instance generating the id.
 	 */
 	void deleteDelSubDep1ByDelTopDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDelTopDepId );
+		ICFKeyHash384 argDelTopDepId );
 
 	/**
 	 *	Delete the DelSubDep1 instances identified by the key DelTopDepIdx.
@@ -145,7 +145,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@param	Name	The DelSubDep1 key attribute of the instance generating the id.
 	 */
 	void deleteDelSubDep1ByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDelTopDepId,
+		ICFKeyHash384 argDelTopDepId,
 		String argName );
 
 	/**
@@ -165,7 +165,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@param	DefSchemaId	The DelSubDep1 key attribute of the instance generating the id.
 	 */
 	void deleteDelSubDep1ByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the DelSubDep1 instances identified by the key DefSchemaIdx.
@@ -184,7 +184,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@param	RelationId	The DelSubDep1 key attribute of the instance generating the id.
 	 */
 	void deleteDelSubDep1ByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId );
+		ICFKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the DelSubDep1 instances identified by the key DelDepIdx.
@@ -212,7 +212,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@param	TenantId	The DelSubDep1 key attribute of the instance generating the id.
 	 */
 	void deleteDelSubDep1ByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the DelSubDep1 instances identified by the key TenantIdx.
@@ -271,7 +271,7 @@ public interface IBusModelDelSubDep1Table
 	 *		no such existing key value.
 	 */
 	IBusModelDelSubDep1 readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived DelSubDep1 record instances identified by the duplicate key TenantIdx.
@@ -283,7 +283,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelSubDep1[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived DelSubDep1 record instances identified by the duplicate key DefSchemaIdx.
@@ -295,7 +295,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelSubDep1[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived DelSubDep1 record instances identified by the duplicate key DelDepIdx.
@@ -307,7 +307,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelSubDep1[] readDerivedByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived DelSubDep1 record instances identified by the duplicate key DelTopDepIdx.
@@ -319,7 +319,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelDelSubDep1[] readDerivedByDelTopDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelTopDepId );
+		ICFKeyHash384 DelTopDepId );
 
 	/**
 	 *	Read the derived DelSubDep1 record instance identified by the unique key UNameIdx.
@@ -334,7 +334,7 @@ public interface IBusModelDelSubDep1Table
 	 *		no such existing key value.
 	 */
 	IBusModelDelSubDep1 readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelTopDepId,
+		ICFKeyHash384 DelTopDepId,
 		String Name );
 
 	/**
@@ -389,7 +389,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelSubDep1 readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific DelSubDep1 record instances identified by the duplicate key TenantIdx.
@@ -403,7 +403,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelSubDep1[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific DelSubDep1 record instances identified by the duplicate key DefSchemaIdx.
@@ -417,7 +417,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelSubDep1[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific DelSubDep1 record instances identified by the duplicate key DelDepIdx.
@@ -431,7 +431,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelSubDep1[] readRecByDelDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 RelationId );
+		ICFKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific DelSubDep1 record instances identified by the duplicate key DelTopDepIdx.
@@ -445,7 +445,7 @@ public interface IBusModelDelSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelSubDep1[] readRecByDelTopDepIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelTopDepId );
+		ICFKeyHash384 DelTopDepId );
 
 	/**
 	 *	Read the specific DelSubDep1 record instance identified by the unique key UNameIdx.
@@ -462,6 +462,6 @@ public interface IBusModelDelSubDep1Table
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelDelSubDep1 readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DelTopDepId,
+		ICFKeyHash384 DelTopDepId,
 		String Name );
 }

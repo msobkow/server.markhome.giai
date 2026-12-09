@@ -74,9 +74,11 @@ import org.apache.commons.text.StringEscapeUtils;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubDateColEditObj
 	extends IBusModelPubDateColObj, IBusModelPubDateDefEditObj
@@ -110,10 +112,10 @@ public interface IBusModelPubDateColEditObj
 	void setRequiredContainerTable( IBusModelPubTableObj value );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute TableId.
+	 *	Get the required CFDbKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute TableId.
+	 *	@return	The required CFDbKeyHash384 attribute TableId.
 	 */
-	CFDbKeyHash256 getRequiredTableId();
+	CFDbKeyHash384 getRequiredTableId();
 
 }

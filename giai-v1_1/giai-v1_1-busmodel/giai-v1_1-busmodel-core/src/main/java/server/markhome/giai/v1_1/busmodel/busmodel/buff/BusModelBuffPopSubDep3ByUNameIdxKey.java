@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,19 +91,19 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffPopSubDep3ByUNameIdxKey
 	implements IBusModelPopSubDep3ByUNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredPopSubDep2Id;
+	protected ICFKeyHash384 requiredPopSubDep2Id;
 	protected String requiredName;
 	public BusModelBuffPopSubDep3ByUNameIdxKey() {
-		requiredPopSubDep2Id = CFDbKeyHash256.fromHex( IBusModelPubPopSubDep3.POPSUBDEP2ID_INIT_VALUE.toString() );
+		requiredPopSubDep2Id = CFDbKeyHash384.fromHex( IBusModelPubPopSubDep3.POPSUBDEP2ID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubPopSubDep3.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredPopSubDep2Id() {
+	public ICFKeyHash384 getRequiredPopSubDep2Id() {
 		return(requiredPopSubDep2Id);
 	}
 
-	public void setRequiredPopSubDep2Id( ICFKeyHash256 value ) {
+	public void setRequiredPopSubDep2Id( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredPopSubDep2Id",

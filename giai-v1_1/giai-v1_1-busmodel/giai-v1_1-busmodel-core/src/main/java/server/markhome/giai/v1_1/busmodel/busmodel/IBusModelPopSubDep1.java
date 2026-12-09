@@ -79,15 +79,15 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelPopSubDep1
 	extends IBusModelPopDep
 {
-	public static final String S_POPTOPDEPID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 POPTOPDEPID_INIT_VALUE = CFDbKeyHash256.fromHex( S_POPTOPDEPID_INIT_VALUE );
+	public static final String S_POPTOPDEPID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 POPTOPDEPID_INIT_VALUE = CFDbKeyHash384.fromHex( S_POPTOPDEPID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa835;
 	public final static String S_CLASS_CODE = "a835";
 
 	public IBusModelPopTopDep getRequiredContainerContPopTopDep();
 
-	public void setRequiredContainerContPopTopDep(ICFKeyHash256 argPopTopDepId);
+	public void setRequiredContainerContPopTopDep(ICFKeyHash384 argPopTopDepId);
 
 	public void setRequiredContainerContPopTopDep(IBusModelPopTopDep argObj);
 
@@ -97,8 +97,8 @@ public interface IBusModelPopSubDep1
 
 	public List<IBusModelPopSubDep2> getOptionalComponentsPopDep();
 
-	public ICFKeyHash256 getRequiredPopTopDepId();
-	public void setRequiredPopTopDepId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredPopTopDepId();
+	public void setRequiredPopTopDepId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean equals( Object obj );

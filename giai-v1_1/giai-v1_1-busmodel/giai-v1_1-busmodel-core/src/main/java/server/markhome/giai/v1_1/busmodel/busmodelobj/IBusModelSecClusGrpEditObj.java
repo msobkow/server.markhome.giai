@@ -73,13 +73,15 @@ import server.markhome.cf.dbutil.*;
 import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface IBusModelSecClusGrpEditObj
-	extends IBusModelSecClusGrpObj, ISecureSecClusGrpEditObj, IInterNetSecClusGrpEditObj
+	extends IBusModelSecClusGrpObj, ISecureSecClusGrpEditObj, IInterNetSecClusGrpEditObj, IGiKbSecClusGrpEditObj
 {
 	/*
 	 *	create() may return a different instance than the

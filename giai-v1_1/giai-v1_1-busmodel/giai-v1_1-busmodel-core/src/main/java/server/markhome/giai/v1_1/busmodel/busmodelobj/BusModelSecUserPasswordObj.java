@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecUserPasswordObj
@@ -119,7 +121,7 @@ public class BusModelSecUserPasswordObj
 	@Override
 	public String getObjName() {
 		String objName;
-		CFDbKeyHash256 val = rec.getRequiredSecUserId();
+		CFDbKeyHash384 val = rec.getRequiredSecUserId();
 		if (val != null) {
 			objName = val.toString();
 		}
@@ -370,7 +372,7 @@ public class BusModelSecUserPasswordObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSecUserId() {
+	public ICFKeyHash384 getRequiredSecUserId() {
 		return( getPKey() );
 	}
 

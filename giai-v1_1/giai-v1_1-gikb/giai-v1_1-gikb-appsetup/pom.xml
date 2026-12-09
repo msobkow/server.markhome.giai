@@ -8,10 +8,10 @@
   </parent>
 
   <groupId>server.markhome.giai.v1_1</groupId>
-  <artifactId>server.markhome.giai.v1_1.gikb.gikbappsetup</artifactId>
-  <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
-  <name>server.markhome.giai.v1_1.gikb.gikbappsetup</name>
-  <description>giai 1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000 GiKb gikbappsetup - JavaFX program to perform initial application configuration and setup</description>
+  <artifactId>server.markhome.giai.v1_1.fractal.gikbappsetup</artifactId>
+  <version>1.1.1.1.42-alpha21-202612030000</version>
+  <name>server.markhome.giai.v1_1.fractal.gikbappsetup</name>
+  <description>giai 1.1.1.1.42-alpha21-202612030000 Fractal gikbappsetup - JavaFX program to perform initial application configuration and setup</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -37,17 +37,17 @@
 	<dependency>
 	  <groupId>server.markhome.cf.v3_1</groupId>
 	  <artifactId>server.markhome.cf</artifactId>
-	  <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+	  <version>3.1.1.1.42-alpha21-202612030000</version>
 	</dependency>
 	<dependency>
 	  <groupId>server.markhome.cf.v3_1</groupId>
 	  <artifactId>server.markhome.cf.dbutil</artifactId>
-	  <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+	  <version>3.1.1.1.42-alpha21-202612030000</version>
 	</dependency>
 	<dependency>
 	  <groupId>server.markhome.cf.v3_1</groupId>
 	  <artifactId>server.markhome.cf.javafx</artifactId>
-	  <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+	  <version>3.1.1.1.42-alpha21-202612030000</version>
 	</dependency>
 	<dependency>
 		<groupId>ch.qos.logback</groupId>
@@ -110,13 +110,43 @@
 	</dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.gikb.gikbpub</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.gikb.gikbprot</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <artifactId>server.markhome.giai.v1_1.internet.internetpub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.fractal.gikbpub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.secure.secureprot</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.internet.internetprot</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.fractal.gikbprot</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.secure.secure</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.internet.internet</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
     </dependency>
   </dependencies>
 	<distributionManagement>
@@ -173,7 +203,7 @@
 				<artifactId>javafx-maven-plugin</artifactId>
 				<version>0.0.8</version>
 				<configuration>
-					<mainClass>server.markhome.giai.v1_1.gikb.gikbappsetup.fx.GiKbAppSetupFxApplication</mainClass>
+					<mainClass>server.markhome.giai.v1_1.fractal.gikbappsetup.fx.GiKbAppSetupFxApplication</mainClass>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -187,7 +217,7 @@
 						</goals>
 						<configuration>
 							<classifier>spring-boot</classifier>
-							<mainClass>server.markhome.giai.v1_1.gikb.gikbappsetup.GiKbAppSetup</mainClass>
+							<mainClass>server.markhome.giai.v1_1.fractal.gikbappsetup.GiKbAppSetup</mainClass>
 						</configuration>
 					</execution>
 				</executions>
@@ -212,7 +242,7 @@
 							<goal>compile-javascript</goal>
 						</goals>
 						<configuration>
-							<mainClass>server.markhome.giai.v1_1.gikb.gikb.GiKbAppSetupLibraryEntry</mainClass> 
+							<mainClass>server.markhome.giai.v1_1.fractal.gikb.GiKbAppSetupLibraryEntry</mainClass> 
 							<targetDirectory>${project.build.directory}/generated-js</targetDirectory>
 							<targetFileName>gikb-appsetup-module.js</targetFileName>
 							<jsTargetType>WEBASSEMBLY_GC</jsTargetType>
@@ -221,7 +251,7 @@
 							<optimizationLevel>SIMPLE</optimizationLevel>
 							<sourceMapsGenerated>true</sourceMapsGenerated>
 							<preservedClasses>
-								<string>server.markhome.giai.v1_1.gikb.gikb.GiKbAppSetupLibraryEntry</string>
+								<string>server.markhome.giai.v1_1.fractal.gikb.GiKbAppSetupLibraryEntry</string>
 							</preservedClasses>
 						</configuration>
 					</execution>

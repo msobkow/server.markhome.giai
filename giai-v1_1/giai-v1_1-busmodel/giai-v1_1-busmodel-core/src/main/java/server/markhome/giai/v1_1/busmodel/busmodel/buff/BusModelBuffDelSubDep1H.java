@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,12 +91,12 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffDelSubDep1H extends BusModelBuffDelDepH
     implements IBusModelDelSubDep1H
 {
-	protected ICFKeyHash256 requiredDelTopDepId;
+	protected ICFKeyHash384 requiredDelTopDepId;
 	protected String requiredName;
 
     public BusModelBuffDelSubDep1H() {
             super();
-		requiredDelTopDepId = CFDbKeyHash256.fromHex( IBusModelPubDelSubDep1.DELTOPDEPID_INIT_VALUE.toString() );
+		requiredDelTopDepId = CFDbKeyHash384.fromHex( IBusModelPubDelSubDep1.DELTOPDEPID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubDelSubDep1.NAME_INIT_VALUE;
     }
 
@@ -104,11 +106,11 @@ public class BusModelBuffDelSubDep1H extends BusModelBuffDelDepH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredDelTopDepId() {
+	public ICFKeyHash384 getRequiredDelTopDepId() {
 		return(requiredDelTopDepId);
 	}
 
-	public void setRequiredDelTopDepId( ICFKeyHash256 value ) {
+	public void setRequiredDelTopDepId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredDelTopDepId",

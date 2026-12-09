@@ -78,14 +78,17 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 
 //import server.markhome.giai.v1_1.secure.securepub.buff.SecurePubBuffFactoryService;
 //import server.markhome.giai.v1_1.internet.internetpub.buff.InterNetPubBuffFactoryService;
+//import server.markhome.giai.v1_1.fractal.gikbpub.buff.GiKbPubBuffFactoryService;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.buff.BusModelPubBuffFactoryService;
 
 public interface IBusModelPubSchema
 extends ISecurePubSchema,
-	IInterNetPubSchema
+	IInterNetPubSchema,
+	IGiKbPubSchema
 {
 
 	public static final String SCHEMA_NAME = "BusModel";
@@ -249,6 +252,9 @@ extends ISecurePubSchema,
 			for( SecurePubTableData data: IInterNetPubSchema.getTableData()) {
 				lst.add(data);
 			}
+			for( SecurePubTableData data: IGiKbPubSchema.getTableData()) {
+				lst.add(data);
+			}
 			for( SecurePubTableData data: TABLE_DATA) {
 				lst.add(data);
 			}
@@ -273,6 +279,9 @@ extends ISecurePubSchema,
 				lst.add(info);
 			}
 			for( SecurePubRoleInfo info: IInterNetPubSchema.getRoleInfo()) {
+				lst.add(info);
+			}
+			for( SecurePubRoleInfo info: IGiKbPubSchema.getRoleInfo()) {
 				lst.add(info);
 			}
 			for( SecurePubRoleInfo info: ROLE_INFO) {
@@ -843,6 +852,7 @@ extends ISecurePubSchema,
 		public static int doInitClassMapEntries(int value) {
 			value = ISecurePubSchema.doInitClassMapEntries(value);
 			value = IInterNetPubSchema.doInitClassMapEntries(value);
+			value = IGiKbPubSchema.doInitClassMapEntries(value);
 			if (IBusModelPubSchema.entries.isEmpty()) {
 				ISecurePubSchema.ClassMapEntry entry;
 				entry = new ISecurePubSchema.ClassMapEntry(IBusModelPubSchema.SCHEMA_NAME, "Atom", IBusModelPubAtom.CLASS_CODE);
@@ -1152,6 +1162,10 @@ extends ISecurePubSchema,
 			if (entry != null) {
 				return( entry );
 			}
+			entry = IGiKbPubSchema.mapBackingClassCodeToEntry.get(code);
+			if (entry != null) {
+				return( entry );
+			}
 			entry = IBusModelPubSchema.mapBackingClassCodeToEntry.get(code);
 			if (entry != null) {
 				return( entry );
@@ -1166,6 +1180,10 @@ extends ISecurePubSchema,
 				return( entry );
 			}
 			entry = IInterNetPubSchema.mapRuntimeClassCodeToEntry.get(code);
+			if (entry != null) {
+				return( entry );
+			}
+			entry = IGiKbPubSchema.mapRuntimeClassCodeToEntry.get(code);
 			if (entry != null) {
 				return( entry );
 			}
@@ -1257,7 +1275,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextClusterIdGen();
+	public CFDbKeyHash384 nextClusterIdGen();
 
 	/**
 	 *	Get the next SecSessionIdGen identifier.
@@ -1266,7 +1284,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecSessionIdGen();
+	public CFDbKeyHash384 nextSecSessionIdGen();
 
 	/**
 	 *	Get the next SecUserIdGen identifier.
@@ -1275,7 +1293,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecUserIdGen();
+	public CFDbKeyHash384 nextSecUserIdGen();
 
 	/**
 	 *	Get the next TenantIdGen identifier.
@@ -1284,7 +1302,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTenantIdGen();
+	public CFDbKeyHash384 nextTenantIdGen();
 
 	/**
 	 *	Get the next SecSysGrpIdGen identifier.
@@ -1293,7 +1311,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecSysGrpIdGen();
+	public CFDbKeyHash384 nextSecSysGrpIdGen();
 
 	/**
 	 *	Get the next SecClusGrpIdGen identifier.
@@ -1302,7 +1320,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecClusGrpIdGen();
+	public CFDbKeyHash384 nextSecClusGrpIdGen();
 
 	/**
 	 *	Get the next SecClusRoleIdGen identifier.
@@ -1311,7 +1329,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecClusRoleIdGen();
+	public CFDbKeyHash384 nextSecClusRoleIdGen();
 
 	/**
 	 *	Get the next SecTentGrpIdGen identifier.
@@ -1320,7 +1338,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecTentGrpIdGen();
+	public CFDbKeyHash384 nextSecTentGrpIdGen();
 
 	/**
 	 *	Get the next SecTentRoleIdGen identifier.
@@ -1329,7 +1347,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecTentRoleIdGen();
+	public CFDbKeyHash384 nextSecTentRoleIdGen();
 
 	/**
 	 *	Get the next MajorVersionIdGen identifier.
@@ -1338,7 +1356,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextMajorVersionIdGen();
+	public CFDbKeyHash384 nextMajorVersionIdGen();
 
 	/**
 	 *	Get the next MinorVersionIdGen identifier.
@@ -1347,7 +1365,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextMinorVersionIdGen();
+	public CFDbKeyHash384 nextMinorVersionIdGen();
 
 	/**
 	 *	Get the next SubProjectIdGen identifier.
@@ -1356,7 +1374,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSubProjectIdGen();
+	public CFDbKeyHash384 nextSubProjectIdGen();
 
 	/**
 	 *	Get the next TldIdGen identifier.
@@ -1365,7 +1383,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTldIdGen();
+	public CFDbKeyHash384 nextTldIdGen();
 
 	/**
 	 *	Get the next TopDomainIdGen identifier.
@@ -1374,7 +1392,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTopDomainIdGen();
+	public CFDbKeyHash384 nextTopDomainIdGen();
 
 	/**
 	 *	Get the next TopProjectIdGen identifier.
@@ -1383,7 +1401,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTopProjectIdGen();
+	public CFDbKeyHash384 nextTopProjectIdGen();
 
 	/**
 	 *	Get the next LicenseIdGen identifier.
@@ -1392,7 +1410,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextLicenseIdGen();
+	public CFDbKeyHash384 nextLicenseIdGen();
 
 	/**
 	 *	Get the next ChainIdGen identifier.
@@ -1401,7 +1419,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextChainIdGen();
+	public CFDbKeyHash384 nextChainIdGen();
 
 	/**
 	 *	Get the next EnumTagIdGen identifier.
@@ -1410,7 +1428,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextEnumTagIdGen();
+	public CFDbKeyHash384 nextEnumTagIdGen();
 
 	/**
 	 *	Get the next IndexColIdGen identifier.
@@ -1419,7 +1437,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextIndexColIdGen();
+	public CFDbKeyHash384 nextIndexColIdGen();
 
 	/**
 	 *	Get the next ParamIdGen identifier.
@@ -1428,7 +1446,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextParamIdGen();
+	public CFDbKeyHash384 nextParamIdGen();
 
 	/**
 	 *	Get the next RelationColIdGen identifier.
@@ -1437,7 +1455,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextRelationColIdGen();
+	public CFDbKeyHash384 nextRelationColIdGen();
 
 	/**
 	 *	Get the next TweakIdGen identifier.
@@ -1446,7 +1464,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTweakIdGen();
+	public CFDbKeyHash384 nextTweakIdGen();
 
 	/**
 	 *	Get the next ScopeIdGen identifier.
@@ -1455,7 +1473,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextScopeIdGen();
+	public CFDbKeyHash384 nextScopeIdGen();
 
 	/**
 	 *	Get the next ValueIdGen identifier.
@@ -1464,7 +1482,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextValueIdGen();
+	public CFDbKeyHash384 nextValueIdGen();
 
 	/**
 	 *	Get the next RoleIdGen identifier.
@@ -1473,7 +1491,7 @@ extends ISecurePubSchema,
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextRoleIdGen();
+	public CFDbKeyHash384 nextRoleIdGen();
 
 	/**
 	 *	Get the factory for SecurePub data objects.
@@ -1494,6 +1512,16 @@ extends ISecurePubSchema,
 	 *	Get the buffer factory for InterNetPub data buffers.
 	 */
 	// public InterNetPubBuffFactoryService getInterNetBuffFactory();
+
+	/**
+	 *	Get the factory for GiKbPub data objects.
+	 */
+	// public IGiKbPubFactory getGiKbFactory();
+
+	/**
+	 *	Get the buffer factory for GiKbPub data buffers.
+	 */
+	// public GiKbPubBuffFactoryService getGiKbBuffFactory();
 
 	/**
 	 *	Get the factory for BusModelPub data objects.

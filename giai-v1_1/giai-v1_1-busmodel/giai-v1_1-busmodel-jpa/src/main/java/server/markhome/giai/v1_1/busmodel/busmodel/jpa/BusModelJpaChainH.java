@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaChainH provides history objects matching the BusModelChain change history.
@@ -105,7 +107,7 @@ public class BusModelJpaChainH
 		@AttributeOverride(name="auditAction", column = @Column( name="auditAction", nullable=false ) ),
 		@AttributeOverride(name="requiredRevision", column = @Column( name="requiredRevision", nullable=false ) ),
 		@AttributeOverride(name="auditSessionId", column = @Column( name="auditSessionId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) ),
-		@AttributeOverride(name="Id", column = @Column( name="Id", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="Id", column = @Column( name="Id", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
     @EmbeddedId
     protected BusModelJpaChainHPKey pkey;
@@ -135,9 +137,9 @@ public class BusModelJpaChainH
 	@Column(name="UpdatedAt", nullable=false)
 	protected LocalDateTime updatedAt = LocalDateTime.now();
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 	@Column( name="short_name", nullable=true, length=16 )
@@ -149,33 +151,33 @@ public class BusModelJpaChainH
 	@Column( name="descr", nullable=true, length=1023 )
 	protected String optionalDescription;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="TableId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 	@Column( name="Suffix", nullable=true, length=16 )
 	protected String optionalSuffix;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="PrevRelationId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="PrevRelationId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredPrevRelationId;
+	protected ICFKeyHash384 requiredPrevRelationId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="NextRelationId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="NextRelationId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredNextRelationId;
+	protected ICFKeyHash384 requiredNextRelationId;
 
     public BusModelJpaChainH() {
             // The primary key member attributes are initialized on construction
             pkey = new BusModelJpaChainHPKey();
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubChain.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
 		optionalShortDescription = null;
 		optionalDescription = null;
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubChain.TABLEID_INIT_VALUE.toString() );
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubChain.TABLEID_INIT_VALUE.toString() );
 		optionalSuffix = null;
-		requiredPrevRelationId = CFDbKeyHash256.fromHex( IBusModelPubChain.PREVRELATIONID_INIT_VALUE.toString() );
-		requiredNextRelationId = CFDbKeyHash256.fromHex( IBusModelPubChain.NEXTRELATIONID_INIT_VALUE.toString() );
+		requiredPrevRelationId = CFDbKeyHash384.fromHex( IBusModelPubChain.PREVRELATIONID_INIT_VALUE.toString() );
+		requiredNextRelationId = CFDbKeyHash384.fromHex( IBusModelPubChain.NEXTRELATIONID_INIT_VALUE.toString() );
     }
 
     @Override
@@ -303,21 +305,21 @@ public class BusModelJpaChainH
     }
 
     @Override
-    public ICFKeyHash256 getRequiredId() {
+    public ICFKeyHash384 getRequiredId() {
         return( pkey.getRequiredId() );
     }
 
     @Override
-    public void setRequiredId( ICFKeyHash256 requiredId ) {
+    public void setRequiredId( ICFKeyHash384 requiredId ) {
         pkey.setRequiredId( requiredId );
     }
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -413,11 +415,11 @@ public class BusModelJpaChainH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -445,11 +447,11 @@ public class BusModelJpaChainH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredPrevRelationId() {
+	public ICFKeyHash384 getRequiredPrevRelationId() {
 		return(requiredPrevRelationId);
 	}
 
-	public void setRequiredPrevRelationId( ICFKeyHash256 value ) {
+	public void setRequiredPrevRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredPrevRelationId",
@@ -460,11 +462,11 @@ public class BusModelJpaChainH
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredNextRelationId() {
+	public ICFKeyHash384 getRequiredNextRelationId() {
 		return(requiredNextRelationId);
 	}
 
-	public void setRequiredNextRelationId( ICFKeyHash256 value ) {
+	public void setRequiredNextRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredNextRelationId",

@@ -135,7 +135,7 @@ public interface IBusModelIndexColTable
 	 *	@param	Name	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
+		ICFKeyHash384 argIndexId,
 		String argName );
 
 	/**
@@ -155,7 +155,7 @@ public interface IBusModelIndexColTable
 	 *	@param	IndexId	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId );
+		ICFKeyHash384 argIndexId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key IndexIdx.
@@ -174,7 +174,7 @@ public interface IBusModelIndexColTable
 	 *	@param	DefSchemaId	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key DefSchemaIdx.
@@ -193,7 +193,7 @@ public interface IBusModelIndexColTable
 	 *	@param	ColumnId	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argColumnId );
+		ICFKeyHash384 argColumnId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key ColIdx.
@@ -212,7 +212,7 @@ public interface IBusModelIndexColTable
 	 *	@param	PrevId	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key PrevIdx.
@@ -231,7 +231,7 @@ public interface IBusModelIndexColTable
 	 *	@param	NextId	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key NextIdx.
@@ -252,8 +252,8 @@ public interface IBusModelIndexColTable
 	 *	@param	PrevId	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key IdxPrevIdx.
@@ -274,8 +274,8 @@ public interface IBusModelIndexColTable
 	 *	@param	NextId	The IndexCol key attribute of the instance generating the id.
 	 */
 	void deleteIndexColByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key IdxNextIdx.
@@ -334,7 +334,7 @@ public interface IBusModelIndexColTable
 	 *		no such existing key value.
 	 */
 	IBusModelIndexCol readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived IndexCol record instance identified by the unique key UNameIdx.
@@ -349,7 +349,7 @@ public interface IBusModelIndexColTable
 	 *		no such existing key value.
 	 */
 	IBusModelIndexCol readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
+		ICFKeyHash384 IndexId,
 		String Name );
 
 	/**
@@ -362,7 +362,7 @@ public interface IBusModelIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelIndexCol[] readDerivedByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId );
+		ICFKeyHash384 IndexId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key DefSchemaIdx.
@@ -374,7 +374,7 @@ public interface IBusModelIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelIndexCol[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key ColIdx.
@@ -386,7 +386,7 @@ public interface IBusModelIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelIndexCol[] readDerivedByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ColumnId );
+		ICFKeyHash384 ColumnId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key PrevIdx.
@@ -398,7 +398,7 @@ public interface IBusModelIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelIndexCol[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key NextIdx.
@@ -410,7 +410,7 @@ public interface IBusModelIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelIndexCol[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key IdxPrevIdx.
@@ -424,8 +424,8 @@ public interface IBusModelIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelIndexCol[] readDerivedByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key IdxNextIdx.
@@ -439,8 +439,8 @@ public interface IBusModelIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelIndexCol[] readDerivedByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific IndexCol record instance identified by the primary key.
@@ -494,7 +494,7 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific IndexCol record instance identified by the unique key UNameIdx.
@@ -511,7 +511,7 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
+		ICFKeyHash384 IndexId,
 		String Name );
 
 	/**
@@ -526,7 +526,7 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol[] readRecByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId );
+		ICFKeyHash384 IndexId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key DefSchemaIdx.
@@ -540,7 +540,7 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key ColIdx.
@@ -554,7 +554,7 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol[] readRecByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ColumnId );
+		ICFKeyHash384 ColumnId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key PrevIdx.
@@ -568,7 +568,7 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key NextIdx.
@@ -582,7 +582,7 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key IdxPrevIdx.
@@ -598,8 +598,8 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol[] readRecByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key IdxNextIdx.
@@ -615,8 +615,8 @@ public interface IBusModelIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelIndexCol[] readRecByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -624,7 +624,7 @@ public interface IBusModelIndexColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelIndexCol moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -633,6 +633,6 @@ public interface IBusModelIndexColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelIndexCol moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

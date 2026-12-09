@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -724,28 +726,28 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public IBusModelChainObj readChainByIdIdx( ICFKeyHash256 Id )
+	public IBusModelChainObj readChainByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readChainByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelChainObj readChainByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelChainObj readChainByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelChainObj obj = readChain( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByChainTableIdx( ICFKeyHash256 TableId )
+	public List<IBusModelChainObj> readChainByChainTableIdx( ICFKeyHash384 TableId )
 	{
 		return( readChainByChainTableIdx( TableId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByChainTableIdx( ICFKeyHash256 TableId,
+	public List<IBusModelChainObj> readChainByChainTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readChainByChainTableIdx";
@@ -831,14 +833,14 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelChainObj> readChainByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readChainByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelChainObj> readChainByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readChainByDefSchemaIdx";
@@ -924,7 +926,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public IBusModelChainObj readChainByUNameIdx( ICFKeyHash256 TableId,
+	public IBusModelChainObj readChainByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		return( readChainByUNameIdx( TableId,
@@ -933,7 +935,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public IBusModelChainObj readChainByUNameIdx( ICFKeyHash256 TableId,
+	public IBusModelChainObj readChainByUNameIdx( ICFKeyHash384 TableId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -962,14 +964,14 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByPrevRelIdx( ICFKeyHash256 PrevRelationId )
+	public List<IBusModelChainObj> readChainByPrevRelIdx( ICFKeyHash384 PrevRelationId )
 	{
 		return( readChainByPrevRelIdx( PrevRelationId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByPrevRelIdx( ICFKeyHash256 PrevRelationId,
+	public List<IBusModelChainObj> readChainByPrevRelIdx( ICFKeyHash384 PrevRelationId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readChainByPrevRelIdx";
@@ -1055,14 +1057,14 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByNextRelIdx( ICFKeyHash256 NextRelationId )
+	public List<IBusModelChainObj> readChainByNextRelIdx( ICFKeyHash384 NextRelationId )
 	{
 		return( readChainByNextRelIdx( NextRelationId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelChainObj> readChainByNextRelIdx( ICFKeyHash256 NextRelationId,
+	public List<IBusModelChainObj> readChainByNextRelIdx( ICFKeyHash384 NextRelationId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readChainByNextRelIdx";
@@ -1148,7 +1150,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public IBusModelChainObj readCachedChainByIdIdx( ICFKeyHash256 Id )
+	public IBusModelChainObj readCachedChainByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelChainObj obj = null;
 		obj = readCachedChain( Id );
@@ -1156,7 +1158,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public List<IBusModelChainObj> readCachedChainByChainTableIdx( ICFKeyHash256 TableId )
+	public List<IBusModelChainObj> readCachedChainByChainTableIdx( ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "readCachedChainByChainTableIdx";
 		IBusModelChainByChainTableIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByChainTableIdxKey();
@@ -1233,7 +1235,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public List<IBusModelChainObj> readCachedChainByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelChainObj> readCachedChainByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedChainByDefSchemaIdx";
 		IBusModelChainByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByDefSchemaIdxKey();
@@ -1310,7 +1312,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public IBusModelChainObj readCachedChainByUNameIdx( ICFKeyHash256 TableId,
+	public IBusModelChainObj readCachedChainByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		IBusModelChainObj obj = null;
@@ -1348,7 +1350,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public List<IBusModelChainObj> readCachedChainByPrevRelIdx( ICFKeyHash256 PrevRelationId )
+	public List<IBusModelChainObj> readCachedChainByPrevRelIdx( ICFKeyHash384 PrevRelationId )
 	{
 		final String S_ProcName = "readCachedChainByPrevRelIdx";
 		IBusModelChainByPrevRelIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByPrevRelIdxKey();
@@ -1425,7 +1427,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public List<IBusModelChainObj> readCachedChainByNextRelIdx( ICFKeyHash256 NextRelationId )
+	public List<IBusModelChainObj> readCachedChainByNextRelIdx( ICFKeyHash384 NextRelationId )
 	{
 		final String S_ProcName = "readCachedChainByNextRelIdx";
 		IBusModelChainByNextRelIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByNextRelIdxKey();
@@ -1502,7 +1504,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deepDisposeChainByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeChainByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelChainObj obj = readCachedChainByIdIdx( Id );
 		if( obj != null ) {
@@ -1511,7 +1513,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deepDisposeChainByChainTableIdx( ICFKeyHash256 TableId )
+	public void deepDisposeChainByChainTableIdx( ICFKeyHash384 TableId )
 	{
 		final String S_ProcName = "deepDisposeChainByChainTableIdx";
 		IBusModelChainObj obj;
@@ -1528,7 +1530,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deepDisposeChainByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeChainByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeChainByDefSchemaIdx";
 		IBusModelChainObj obj;
@@ -1545,7 +1547,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deepDisposeChainByUNameIdx( ICFKeyHash256 TableId,
+	public void deepDisposeChainByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		IBusModelChainObj obj = readCachedChainByUNameIdx( TableId,
@@ -1556,7 +1558,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deepDisposeChainByPrevRelIdx( ICFKeyHash256 PrevRelationId )
+	public void deepDisposeChainByPrevRelIdx( ICFKeyHash384 PrevRelationId )
 	{
 		final String S_ProcName = "deepDisposeChainByPrevRelIdx";
 		IBusModelChainObj obj;
@@ -1573,7 +1575,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deepDisposeChainByNextRelIdx( ICFKeyHash256 NextRelationId )
+	public void deepDisposeChainByNextRelIdx( ICFKeyHash384 NextRelationId )
 	{
 		final String S_ProcName = "deepDisposeChainByNextRelIdx";
 		IBusModelChainObj obj;
@@ -1608,7 +1610,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deleteChainByIdIdx( ICFKeyHash256 Id )
+	public void deleteChainByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelChainObj obj = readChain(Id);
 		if( obj != null ) {
@@ -1638,7 +1640,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deleteChainByChainTableIdx( ICFKeyHash256 TableId )
+	public void deleteChainByChainTableIdx( ICFKeyHash384 TableId )
 	{
 		IBusModelChainByChainTableIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByChainTableIdxKey();
 		key.setRequiredTableId( TableId );
@@ -1672,7 +1674,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deleteChainByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteChainByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelChainByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -1706,7 +1708,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deleteChainByUNameIdx( ICFKeyHash256 TableId,
+	public void deleteChainByUNameIdx( ICFKeyHash384 TableId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -1734,7 +1736,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deleteChainByPrevRelIdx( ICFKeyHash256 PrevRelationId )
+	public void deleteChainByPrevRelIdx( ICFKeyHash384 PrevRelationId )
 	{
 		IBusModelChainByPrevRelIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByPrevRelIdxKey();
 		key.setRequiredPrevRelationId( PrevRelationId );
@@ -1768,7 +1770,7 @@ public class BusModelChainTableObj
 	}
 
 	@Override
-	public void deleteChainByNextRelIdx( ICFKeyHash256 NextRelationId )
+	public void deleteChainByNextRelIdx( ICFKeyHash384 NextRelationId )
 	{
 		IBusModelChainByNextRelIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryChain().newByNextRelIdxKey();
 		key.setRequiredNextRelationId( NextRelationId );

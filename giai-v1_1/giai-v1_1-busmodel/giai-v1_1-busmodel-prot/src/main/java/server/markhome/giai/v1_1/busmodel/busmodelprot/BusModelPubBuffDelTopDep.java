@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
@@ -89,16 +91,16 @@ public class BusModelPubBuffDelTopDep
 	implements IBusModelDelTopDep
 {
 	protected String requiredName;
-	protected ICFKeyHash256 requiredTableId;
-	protected ICFKeyHash256 optionalPrevId;
-	protected ICFKeyHash256 optionalNextId;
+	protected ICFKeyHash384 requiredTableId;
+	protected ICFKeyHash384 optionalPrevId;
+	protected ICFKeyHash384 optionalNextId;
 
 	public BusModelPubBuffDelTopDep() {
 		super();
 		requiredName = IBusModelPubDelTopDep.NAME_INIT_VALUE;
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubDelTopDep.TABLEID_INIT_VALUE.toString() );
-		optionalPrevId = CFDbKeyHash256.nullGet();
-		optionalNextId = CFDbKeyHash256.nullGet();
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubDelTopDep.TABLEID_INIT_VALUE.toString() );
+		optionalPrevId = CFDbKeyHash384.nullGet();
+		optionalNextId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
@@ -107,7 +109,7 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public IBusModelPubTable getRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public IBusModelPubTable getRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerTable", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -120,7 +122,7 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTable-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -154,7 +156,7 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public IBusModelPubDelTopDep getOptionalLookupPrev(ICFKeyHash256 argPrevId) {
+	public IBusModelPubDelTopDep getOptionalLookupPrev(ICFKeyHash384 argPrevId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupPrev", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -167,7 +169,7 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public void setOptionalLookupPrev(ICFKeyHash256 argPrevId) {
+	public void setOptionalLookupPrev(ICFKeyHash384 argPrevId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupPrev-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -198,7 +200,7 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public IBusModelPubDelTopDep getOptionalLookupNext(ICFKeyHash256 argNextId) {
+	public IBusModelPubDelTopDep getOptionalLookupNext(ICFKeyHash384 argNextId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupNext", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -211,7 +213,7 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public void setOptionalLookupNext(ICFKeyHash256 argNextId) {
+	public void setOptionalLookupNext(ICFKeyHash384 argNextId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupNext-args", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -242,7 +244,7 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public List<IBusModelPubDelSubDep1> getOptionalComponentsDelDep(ICFKeyHash256 argId) {
+	public List<IBusModelPubDelSubDep1> getOptionalComponentsDelDep(ICFKeyHash384 argId) {
 		IBusModelPubSchema targetBackingBusModel = IBusModelPubSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalComponentsDelDep", 0, "IBusModelPubSchema.getBackingBusModel()");
@@ -289,11 +291,11 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -304,20 +306,20 @@ public class BusModelPubBuffDelTopDep
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNextId() {
+	public ICFKeyHash384 getOptionalNextId() {
 		return(optionalNextId);
 	}
 
-	public void setOptionalNextId( ICFKeyHash256 value ) {
+	public void setOptionalNextId( ICFKeyHash384 value ) {
 		optionalNextId = value;
 	}
 

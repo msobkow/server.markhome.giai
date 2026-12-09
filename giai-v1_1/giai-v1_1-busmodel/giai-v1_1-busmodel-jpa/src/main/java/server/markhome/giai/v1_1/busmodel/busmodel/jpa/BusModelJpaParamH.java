@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaParamH provides history objects matching the BusModelParam change history.
@@ -108,7 +110,7 @@ public class BusModelJpaParamH
 		@AttributeOverride(name="auditAction", column = @Column( name="auditAction", nullable=false ) ),
 		@AttributeOverride(name="requiredRevision", column = @Column( name="requiredRevision", nullable=false ) ),
 		@AttributeOverride(name="auditSessionId", column = @Column( name="auditSessionId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) ),
-		@AttributeOverride(name="Id", column = @Column( name="Id", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="Id", column = @Column( name="Id", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
     @EmbeddedId
     protected BusModelJpaParamHPKey pkey;
@@ -138,13 +140,13 @@ public class BusModelJpaParamH
 	@Column(name="UpdatedAt", nullable=false)
 	protected LocalDateTime updatedAt = LocalDateTime.now();
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="srvmeth_id", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="srvmeth_id", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredServerMethodId;
+	protected ICFKeyHash384 requiredServerMethodId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="defschid", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 	@Column( name="short_descr", nullable=true, length=128 )
@@ -154,30 +156,30 @@ public class BusModelJpaParamH
 	@Column( name="IsNullable", nullable=false )
 	protected boolean requiredIsNullable;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="TpId", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="TpId", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalTypeId;
+	protected ICFKeyHash384 optionalTypeId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="PrevId", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="PrevId", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalPrevId;
+	protected ICFKeyHash384 optionalPrevId;
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="NextId", nullable=true, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="NextId", nullable=true, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 optionalNextId;
+	protected ICFKeyHash384 optionalNextId;
 
     public BusModelJpaParamH() {
             // The primary key member attributes are initialized on construction
             pkey = new BusModelJpaParamHPKey();
-		requiredServerMethodId = CFDbKeyHash256.fromHex( IBusModelPubParam.SERVERMETHODID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredServerMethodId = CFDbKeyHash384.fromHex( IBusModelPubParam.SERVERMETHODID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubParam.NAME_INIT_VALUE;
 		optionalShortDescription = null;
 		optionalDescription = null;
 		requiredIsNullable = IBusModelPubParam.ISNULLABLE_INIT_VALUE;
-		optionalTypeId = CFDbKeyHash256.nullGet();
-		optionalPrevId = CFDbKeyHash256.nullGet();
-		optionalNextId = CFDbKeyHash256.nullGet();
+		optionalTypeId = CFDbKeyHash384.nullGet();
+		optionalPrevId = CFDbKeyHash384.nullGet();
+		optionalNextId = CFDbKeyHash384.nullGet();
     }
 
     @Override
@@ -305,21 +307,21 @@ public class BusModelJpaParamH
     }
 
     @Override
-    public ICFKeyHash256 getRequiredId() {
+    public ICFKeyHash384 getRequiredId() {
         return( pkey.getRequiredId() );
     }
 
     @Override
-    public void setRequiredId( ICFKeyHash256 requiredId ) {
+    public void setRequiredId( ICFKeyHash384 requiredId ) {
         pkey.setRequiredId( requiredId );
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredServerMethodId() {
+	public ICFKeyHash384 getRequiredServerMethodId() {
 		return(requiredServerMethodId);
 	}
 
-	public void setRequiredServerMethodId( ICFKeyHash256 value ) {
+	public void setRequiredServerMethodId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredServerMethodId",
@@ -330,11 +332,11 @@ public class BusModelJpaParamH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -405,29 +407,29 @@ public class BusModelJpaParamH
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalTypeId() {
+	public ICFKeyHash384 getOptionalTypeId() {
 		return(optionalTypeId);
 	}
 
-	public void setOptionalTypeId( ICFKeyHash256 value ) {
+	public void setOptionalTypeId( ICFKeyHash384 value ) {
 		optionalTypeId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNextId() {
+	public ICFKeyHash384 getOptionalNextId() {
 		return(optionalNextId);
 	}
 
-	public void setOptionalNextId( ICFKeyHash256 value ) {
+	public void setOptionalNextId( ICFKeyHash384 value ) {
 		optionalNextId = value;
 	}
 

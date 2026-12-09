@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -135,7 +138,7 @@ public class BusModelRamDbKeyHash384TypeTable
 				Buff.setOptionalLookupPrev(tail.getRequiredId());
 			}
 			else {
-				Buff.setOptionalLookupPrev((ICFKeyHash256)null);
+				Buff.setOptionalLookupPrev((ICFKeyHash384)null);
 			}
 		}
 		$implCommaIJavaOptAtomType$ pkey;
@@ -915,7 +918,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByUNameIdx";
@@ -935,7 +938,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId )
+		ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByScopeIdx";
 		IBusModelValue buffList[] = schema.getTableValue().readDerivedByScopeIdx( Authorization,
@@ -958,7 +961,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByDefSchemaIdx";
 		IBusModelValue buffList[] = schema.getTableValue().readDerivedByDefSchemaIdx( Authorization,
@@ -981,7 +984,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByPrevIdx";
 		IBusModelValue buffList[] = schema.getTableValue().readDerivedByPrevIdx( Authorization,
@@ -1004,7 +1007,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByNextIdx";
 		IBusModelValue buffList[] = schema.getTableValue().readDerivedByNextIdx( Authorization,
@@ -1027,8 +1030,8 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByContPrevIdx";
 		IBusModelValue buffList[] = schema.getTableValue().readDerivedByContPrevIdx( Authorization,
@@ -1052,8 +1055,8 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByContNextIdx";
 		IBusModelValue buffList[] = schema.getTableValue().readDerivedByContNextIdx( Authorization,
@@ -1077,7 +1080,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId )
+		ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "BusModelRamDbKeyHash384Type.readDerivedBySchemaIdx";
 		BusModelBuffDbKeyHash384TypeBySchemaIdxKey key = (BusModelBuffDbKeyHash384TypeBySchemaIdxKey)schema.getBusModelBuffFactory().getFactoryDbKeyHash384Type().newBySchemaIdxKey();
@@ -1105,7 +1108,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamValue.readDerivedByIdIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1160,7 +1163,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByIdIdx() ";
 		IBusModelDbKeyHash384Type buff = readDerivedByIdIdx( Authorization,
@@ -1175,7 +1178,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByUNameIdx() ";
@@ -1192,7 +1195,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId )
+		ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByScopeIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1210,7 +1213,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByDefSchemaIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1228,7 +1231,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByPrevIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1246,7 +1249,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByNextIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1264,8 +1267,8 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByContPrevIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1284,8 +1287,8 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamValue.readRecByContNextIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1304,7 +1307,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public IBusModelDbKeyHash384Type[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId )
+		ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "BusModelRamDbKeyHash384Type.readRecBySchemaIdx() ";
 		IBusModelDbKeyHash384Type buff;
@@ -1327,7 +1330,7 @@ public class BusModelRamDbKeyHash384TypeTable
 	 */
 	@Override
 	public IBusModelDbKeyHash384Type moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -2680,7 +2683,7 @@ public class BusModelRamDbKeyHash384TypeTable
 			editCur.setOptionalLookupPrev(grandprev.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupPrev((ICFKeyHash256)null);
+			editCur.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editPrev.setOptionalLookupPrev(cur.getRequiredId());
@@ -2692,7 +2695,7 @@ public class BusModelRamDbKeyHash384TypeTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editPrev.setOptionalLookupNext((ICFKeyHash256)null);
+			editPrev.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editGrandprev != null ) {
@@ -4001,7 +4004,7 @@ public class BusModelRamDbKeyHash384TypeTable
 	 */
 	@Override
 	public IBusModelDbKeyHash384Type moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";
@@ -5354,7 +5357,7 @@ public class BusModelRamDbKeyHash384TypeTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editNext.setOptionalLookupPrev((ICFKeyHash256)null);
+			editNext.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editCur.setOptionalLookupPrev(next.getRequiredId());
@@ -5366,7 +5369,7 @@ public class BusModelRamDbKeyHash384TypeTable
 			editGrandnext.setOptionalLookupPrev(cur.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupNext((ICFKeyHash256)null);
+			editCur.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editPrev != null ) {
@@ -6774,7 +6777,7 @@ public class BusModelRamDbKeyHash384TypeTable
 				"deleteDbKeyHash384Type",
 				pkey );
 		}
-		ICFKeyHash256 varSchemaDefId = existing.getRequiredSchemaDefId();
+		ICFKeyHash384 varSchemaDefId = existing.getRequiredSchemaDefId();
 		BusModelBuffSchemaDef container = (BusModelBuffSchemaDef)(schema.getTableSchemaDef().readDerivedByIdIdx( Authorization,
 			varSchemaDefId ));
 		if( container == null ) {
@@ -6784,8 +6787,8 @@ public class BusModelRamDbKeyHash384TypeTable
 				"container" );
 		}
 
-		ICFKeyHash256 prevId = existing.getOptionalPrevId();
-		ICFKeyHash256 nextId = existing.getOptionalNextId();
+		ICFKeyHash384 prevId = existing.getOptionalPrevId();
+		ICFKeyHash384 nextId = existing.getOptionalNextId();
 
 		BusModelBuffValue prev = null;
 		if( ( prevId != null ) )
@@ -8151,7 +8154,7 @@ public class BusModelRamDbKeyHash384TypeTable
 	}
 	@Override
 	public void deleteDbKeyHash384TypeBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId )
+		ICFKeyHash384 argSchemaDefId )
 	{
 		BusModelBuffDbKeyHash384TypeBySchemaIdxKey key = (BusModelBuffDbKeyHash384TypeBySchemaIdxKey)schema.getBusModelBuffFactory().getFactoryDbKeyHash384Type().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( argSchemaDefId );
@@ -8234,7 +8237,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public void deleteDbKeyHash384TypeByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		BusModelBuffValueByUNameIdxKey key = (BusModelBuffValueByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryValue().newByUNameIdxKey();
@@ -8283,7 +8286,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public void deleteDbKeyHash384TypeByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		BusModelBuffValueByScopeIdxKey key = (BusModelBuffValueByScopeIdxKey)schema.getBusModelBuffFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( argScopeId );
@@ -8329,7 +8332,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public void deleteDbKeyHash384TypeByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffValueByDefSchemaIdxKey key = (BusModelBuffValueByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -8377,7 +8380,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public void deleteDbKeyHash384TypeByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffValueByPrevIdxKey key = (BusModelBuffValueByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( argPrevId );
@@ -8425,7 +8428,7 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public void deleteDbKeyHash384TypeByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffValueByNextIdxKey key = (BusModelBuffValueByNextIdxKey)schema.getBusModelBuffFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( argNextId );
@@ -8473,8 +8476,8 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public void deleteDbKeyHash384TypeByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffValueByContPrevIdxKey key = (BusModelBuffValueByContPrevIdxKey)schema.getBusModelBuffFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( argScopeId );
@@ -8524,8 +8527,8 @@ public class BusModelRamDbKeyHash384TypeTable
 
 	@Override
 	public void deleteDbKeyHash384TypeByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffValueByContNextIdxKey key = (BusModelBuffValueByContNextIdxKey)schema.getBusModelBuffFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( argScopeId );

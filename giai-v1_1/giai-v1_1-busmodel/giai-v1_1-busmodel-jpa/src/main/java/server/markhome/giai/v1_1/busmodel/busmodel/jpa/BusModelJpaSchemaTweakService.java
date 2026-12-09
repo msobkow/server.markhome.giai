@@ -80,6 +80,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -109,7 +110,7 @@ public class BusModelJpaSchemaTweakService {
 		if (data == null) {
 			return( null );
 		}
-		ICFKeyHash256 originalRequiredId = data.getRequiredId();
+		ICFKeyHash384 originalRequiredId = data.getRequiredId();
 		boolean generatedRequiredId = false;
 		if (data.getRequiredContainerScopeDef() == null) {
 			throw new CFUnresolvedRelationException(getClass(),
@@ -171,7 +172,7 @@ public class BusModelJpaSchemaTweakService {
 				data.setRequiredRevision(1);
 			}
 			if (data.getRequiredId() == null || data.getRequiredId().isNull()) {
-				data.setRequiredId(new CFDbKeyHash256(0));
+				data.setRequiredId(new CFDbKeyHash384(0));
 				generatedRequiredId = true;
 			}
 			LocalDateTime now = LocalDateTime.now();
@@ -295,7 +296,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return The retrieved entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaSchemaTweak find(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaSchemaTweak find(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11SchemaTweakRepository.get(requiredId));
 	}
 
@@ -320,7 +321,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaSchemaTweak findByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaSchemaTweak findByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11SchemaTweakRepository.findByUNameIdx(requiredScopeId,
 			requiredName));
@@ -346,7 +347,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return List&lt;BusModelJpaSchemaTweak&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> findByValTentIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaSchemaTweak> findByValTentIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11SchemaTweakRepository.findByValTentIdx(requiredTenantId));
 	}
 
@@ -370,7 +371,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return List&lt;BusModelJpaSchemaTweak&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> findByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaSchemaTweak> findByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11SchemaTweakRepository.findByScopeIdx(requiredScopeId));
 	}
 
@@ -394,7 +395,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return List&lt;BusModelJpaSchemaTweak&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaSchemaTweak> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11SchemaTweakRepository.findByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -422,10 +423,10 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return The found entity, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaSchemaTweak findByUDefIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId,
-		@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaTenantId") ICFKeyHash256 optionalDefSchemaTenantId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	public BusModelJpaSchemaTweak findByUDefIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId,
+		@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaTenantId") ICFKeyHash384 optionalDefSchemaTenantId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName) {
 		return( busmodel11SchemaTweakRepository.findByUDefIdx(requiredTenantId,
 			requiredScopeId,
@@ -456,7 +457,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return List&lt;BusModelJpaSchemaTweak&gt; of the found entities, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> findBySchemaIdx(@Param("schemaDefId") ICFKeyHash256 requiredSchemaDefId) {
+	public List<BusModelJpaSchemaTweak> findBySchemaIdx(@Param("schemaDefId") ICFKeyHash384 requiredSchemaDefId) {
 		return( busmodel11SchemaTweakRepository.findBySchemaIdx(requiredSchemaDefId));
 	}
 
@@ -482,7 +483,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaSchemaTweak lockByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public BusModelJpaSchemaTweak lockByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		return( busmodel11SchemaTweakRepository.lockByIdIdx(requiredId));
 	}
 
@@ -495,7 +496,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaSchemaTweak lockByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public BusModelJpaSchemaTweak lockByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		return( busmodel11SchemaTweakRepository.lockByUNameIdx(requiredScopeId,
 			requiredName));
@@ -521,7 +522,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> lockByValTentIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public List<BusModelJpaSchemaTweak> lockByValTentIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		return( busmodel11SchemaTweakRepository.lockByValTentIdx(requiredTenantId));
 	}
 
@@ -545,7 +546,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> lockByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public List<BusModelJpaSchemaTweak> lockByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		return( busmodel11SchemaTweakRepository.lockByScopeIdx(requiredScopeId));
 	}
 
@@ -569,7 +570,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public List<BusModelJpaSchemaTweak> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		return( busmodel11SchemaTweakRepository.lockByDefSchemaIdx(optionalDefSchemaId));
 	}
 
@@ -597,10 +598,10 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return The locked entity, refreshed from the data store, or null if no such entity exists.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public BusModelJpaSchemaTweak lockByUDefIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId,
-		@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaTenantId") ICFKeyHash256 optionalDefSchemaTenantId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	public BusModelJpaSchemaTweak lockByUDefIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId,
+		@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaTenantId") ICFKeyHash384 optionalDefSchemaTenantId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName) {
 		return( busmodel11SchemaTweakRepository.lockByUDefIdx(requiredTenantId,
 			requiredScopeId,
@@ -631,7 +632,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@return A list of locked entities, refreshed from the data store, or an empty list if no such entities exist.
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public List<BusModelJpaSchemaTweak> lockBySchemaIdx(@Param("schemaDefId") ICFKeyHash256 requiredSchemaDefId) {
+	public List<BusModelJpaSchemaTweak> lockBySchemaIdx(@Param("schemaDefId") ICFKeyHash384 requiredSchemaDefId) {
 		return( busmodel11SchemaTweakRepository.lockBySchemaIdx(requiredSchemaDefId));
 	}
 
@@ -655,7 +656,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@param requiredId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId) {
+	public void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId) {
 		busmodel11SchemaTweakRepository.deleteByIdIdx(requiredId);
 	}
 
@@ -666,7 +667,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	public void deleteByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName) {
 		busmodel11SchemaTweakRepository.deleteByUNameIdx(requiredScopeId,
 			requiredName);
@@ -688,7 +689,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@param requiredTenantId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByValTentIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId) {
+	public void deleteByValTentIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId) {
 		busmodel11SchemaTweakRepository.deleteByValTentIdx(requiredTenantId);
 	}
 
@@ -708,7 +709,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@param requiredScopeId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId) {
+	public void deleteByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId) {
 		busmodel11SchemaTweakRepository.deleteByScopeIdx(requiredScopeId);
 	}
 
@@ -728,7 +729,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@param optionalDefSchemaId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId) {
+	public void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId) {
 		busmodel11SchemaTweakRepository.deleteByDefSchemaIdx(optionalDefSchemaId);
 	}
 
@@ -752,10 +753,10 @@ public class BusModelJpaSchemaTweakService {
 	 *		@param requiredName
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteByUDefIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId,
-		@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaTenantId") ICFKeyHash256 optionalDefSchemaTenantId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	public void deleteByUDefIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId,
+		@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaTenantId") ICFKeyHash384 optionalDefSchemaTenantId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName) {
 		busmodel11SchemaTweakRepository.deleteByUDefIdx(requiredTenantId,
 			requiredScopeId,
@@ -782,7 +783,7 @@ public class BusModelJpaSchemaTweakService {
 	 *		@param requiredSchemaDefId
 	 */
 	@Transactional(propagation = Propagation.REQUIRED, noRollbackFor = NoResultException.class, transactionManager = "busmodel11TransactionManager")
-	public void deleteBySchemaIdx(@Param("schemaDefId") ICFKeyHash256 requiredSchemaDefId) {
+	public void deleteBySchemaIdx(@Param("schemaDefId") ICFKeyHash384 requiredSchemaDefId) {
 		busmodel11SchemaTweakRepository.deleteBySchemaIdx(requiredSchemaDefId);
 	}
 

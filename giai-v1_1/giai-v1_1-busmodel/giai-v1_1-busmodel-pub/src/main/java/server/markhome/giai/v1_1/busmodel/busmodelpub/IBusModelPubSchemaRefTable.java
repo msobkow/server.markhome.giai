@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@param	SchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRefBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaId );
+		CFDbKeyHash384 argSchemaId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key SchemaIdx.
@@ -147,7 +149,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@param	Name	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRefByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argSchemaId,
+		CFDbKeyHash384 argSchemaId,
 		String argName );
 
 	/**
@@ -167,7 +169,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@param	RefSchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRefByRefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRefSchemaId );
+		CFDbKeyHash384 argRefSchemaId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key RefSchemaIdx.
@@ -186,7 +188,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@param	PrevId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRefByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key PrevIdx.
@@ -205,7 +207,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@param	NextId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRefByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key NextIdx.
@@ -224,7 +226,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteSchemaRefByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the SchemaRef instances identified by the key TenantIdx.
 	 *
@@ -233,7 +235,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@param	TenantId	The SchemaRef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaRefByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the SchemaRef instances identified by the key TenantIdx.
@@ -257,7 +259,7 @@ public interface IBusModelPubSchemaRefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRef pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived SchemaRef record instance by primary key.
@@ -270,7 +272,7 @@ public interface IBusModelPubSchemaRefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRef publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all SchemaRef instances.
@@ -292,7 +294,7 @@ public interface IBusModelPubSchemaRefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRef pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key TenantIdx.
@@ -304,7 +306,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRef[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key SchemaIdx.
@@ -316,7 +318,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRef[] pubreadDerivedBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaId );
+		CFDbKeyHash384 SchemaId );
 
 	/**
 	 *	Read the derived SchemaRef record instance identified by the unique key UNameIdx.
@@ -331,7 +333,7 @@ public interface IBusModelPubSchemaRefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaRef pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaId,
+		CFDbKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -344,7 +346,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRef[] pubreadDerivedByRefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RefSchemaId );
+		CFDbKeyHash384 RefSchemaId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key PrevIdx.
@@ -356,7 +358,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRef[] pubreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived SchemaRef record instances identified by the duplicate key NextIdx.
@@ -368,7 +370,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaRef[] pubreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific SchemaRef record instance identified by the primary key.
@@ -383,7 +385,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific SchemaRef record instance identified by the primary key.
@@ -398,7 +400,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific SchemaRef record instances.
@@ -422,7 +424,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key TenantIdx.
@@ -436,7 +438,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key SchemaIdx.
@@ -450,7 +452,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef[] pubreadRecBySchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaId );
+		CFDbKeyHash384 SchemaId );
 
 	/**
 	 *	Read the specific SchemaRef record instance identified by the unique key UNameIdx.
@@ -467,7 +469,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 SchemaId,
+		CFDbKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -482,7 +484,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef[] pubreadRecByRefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RefSchemaId );
+		CFDbKeyHash384 RefSchemaId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key PrevIdx.
@@ -496,7 +498,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef[] pubreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific SchemaRef record instances identified by the duplicate key NextIdx.
@@ -510,7 +512,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaRef[] pubreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -518,7 +520,7 @@ public interface IBusModelPubSchemaRefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubSchemaRef pubmoveRecUp( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id,
+		CFDbKeyHash384 Id,
 		int revision );
 
 	/**
@@ -527,6 +529,6 @@ public interface IBusModelPubSchemaRefTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubSchemaRef pubmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

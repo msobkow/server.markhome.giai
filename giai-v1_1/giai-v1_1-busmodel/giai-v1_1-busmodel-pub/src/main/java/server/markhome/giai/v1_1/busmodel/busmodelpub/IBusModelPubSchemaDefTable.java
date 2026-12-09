@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	CTenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaDefByCTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argCTenantId );
+		CFDbKeyHash384 argCTenantId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key CTenantIdx.
@@ -145,7 +147,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	MinorVersionId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaDefByMinorVersionIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argMinorVersionId );
+		CFDbKeyHash384 argMinorVersionId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key MinorVersionIdx.
@@ -166,7 +168,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	Name	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaDefByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argMinorVersionId,
+		CFDbKeyHash384 argMinorVersionId,
 		String argName );
 
 	/**
@@ -188,7 +190,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	AuthorEMail	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaDefByAuthEMailIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argCTenantId,
+		CFDbKeyHash384 argCTenantId,
 		String argAuthorEMail );
 
 	/**
@@ -210,7 +212,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	ProjectURL	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaDefByProjectURLIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argCTenantId,
+		CFDbKeyHash384 argCTenantId,
 		String argProjectURL );
 
 	/**
@@ -232,7 +234,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	PublishURI	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaDefByPubURIIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argCTenantId,
+		CFDbKeyHash384 argCTenantId,
 		String argPublishURI );
 
 	/**
@@ -252,7 +254,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteSchemaDefByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the SchemaDef instances identified by the key TenantIdx.
 	 *
@@ -261,7 +263,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@param	TenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void pubdeleteSchemaDefByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key TenantIdx.
@@ -285,7 +287,7 @@ public interface IBusModelPubSchemaDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaDef pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived SchemaDef record instance by primary key.
@@ -298,7 +300,7 @@ public interface IBusModelPubSchemaDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaDef publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all SchemaDef instances.
@@ -320,7 +322,7 @@ public interface IBusModelPubSchemaDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaDef pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key TenantIdx.
@@ -332,7 +334,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaDef[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key CTenantIdx.
@@ -344,7 +346,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaDef[] pubreadDerivedByCTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId );
+		CFDbKeyHash384 CTenantId );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key MinorVersionIdx.
@@ -356,7 +358,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaDef[] pubreadDerivedByMinorVersionIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 MinorVersionId );
+		CFDbKeyHash384 MinorVersionId );
 
 	/**
 	 *	Read the derived SchemaDef record instance identified by the unique key UNameIdx.
@@ -371,7 +373,7 @@ public interface IBusModelPubSchemaDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaDef pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 MinorVersionId,
+		CFDbKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -386,7 +388,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaDef[] pubreadDerivedByAuthEMailIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId,
+		CFDbKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -401,7 +403,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubSchemaDef[] pubreadDerivedByProjectURLIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId,
+		CFDbKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -417,7 +419,7 @@ public interface IBusModelPubSchemaDefTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubSchemaDef pubreadDerivedByPubURIIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId,
+		CFDbKeyHash384 CTenantId,
 		String PublishURI );
 
 	/**
@@ -433,7 +435,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific SchemaDef record instance identified by the primary key.
@@ -448,7 +450,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific SchemaDef record instances.
@@ -472,7 +474,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key TenantIdx.
@@ -486,7 +488,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key CTenantIdx.
@@ -500,7 +502,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef[] pubreadRecByCTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId );
+		CFDbKeyHash384 CTenantId );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key MinorVersionIdx.
@@ -514,7 +516,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef[] pubreadRecByMinorVersionIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 MinorVersionId );
+		CFDbKeyHash384 MinorVersionId );
 
 	/**
 	 *	Read the specific SchemaDef record instance identified by the unique key UNameIdx.
@@ -531,7 +533,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 MinorVersionId,
+		CFDbKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -548,7 +550,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef[] pubreadRecByAuthEMailIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId,
+		CFDbKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -565,7 +567,7 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef[] pubreadRecByProjectURLIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId,
+		CFDbKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -583,6 +585,6 @@ public interface IBusModelPubSchemaDefTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubSchemaDef pubreadRecByPubURIIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 CTenantId,
+		CFDbKeyHash384 CTenantId,
 		String PublishURI );
 }

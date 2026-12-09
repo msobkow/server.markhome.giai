@@ -79,6 +79,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.transaction.annotation.Transactional;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -100,7 +101,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	 *		@return The retrieved entity, usually from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaScope r where r.requiredId = :id")
-	BusModelJpaPopTopDep get(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaPopTopDep get(@Param("id") ICFKeyHash384 requiredId);
 
 	// BusModelJpaScope specified index readers
 
@@ -112,7 +113,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	 *		@return List&lt;BusModelJpaPopTopDep&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaScope r where r.requiredTenantId = :tenantId")
-	List<BusModelJpaPopTopDep> findByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId);
+	List<BusModelJpaPopTopDep> findByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId);
 
 	/**
 	 *	BusModelScopeByTenantIdxKey entity list reader convenience method for object-cored access.
@@ -135,7 +136,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	 *		@return List&lt;BusModelJpaPopTopDep&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaPopDep r where r.requiredLookupRelation.requiredId = :relationId")
-	List<BusModelJpaPopTopDep> findByRelationIdx(@Param("relationId") ICFKeyHash256 requiredRelationId);
+	List<BusModelJpaPopTopDep> findByRelationIdx(@Param("relationId") ICFKeyHash384 requiredRelationId);
 
 	/**
 	 *	BusModelPopDepByRelationIdxKey entity list reader convenience method for object-cored access.
@@ -156,7 +157,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	 *		@return List&lt;BusModelJpaPopTopDep&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaPopDep r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaPopTopDep> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaPopTopDep> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelPopDepByDefSchemaIdxKey entity list reader convenience method for object-cored access.
@@ -179,7 +180,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	 *		@return List&lt;BusModelJpaPopTopDep&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaPopTopDep r where r.requiredContainerContRelation.requiredId = :contRelationId")
-	List<BusModelJpaPopTopDep> findByContRelIdx(@Param("contRelationId") ICFKeyHash256 requiredContRelationId);
+	List<BusModelJpaPopTopDep> findByContRelIdx(@Param("contRelationId") ICFKeyHash384 requiredContRelationId);
 
 	/**
 	 *	BusModelPopTopDepByContRelIdxKey entity list reader convenience method for object-cored access.
@@ -201,7 +202,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	 *		@return The found entity, typically from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaPopTopDep r where r.requiredContainerContRelation.requiredId = :contRelationId and r.requiredName = :name")
-	BusModelJpaPopTopDep findByUNameIdx(@Param("contRelationId") ICFKeyHash256 requiredContRelationId,
+	BusModelJpaPopTopDep findByUNameIdx(@Param("contRelationId") ICFKeyHash384 requiredContRelationId,
 		@Param("name") String requiredName);
 
 	/**
@@ -227,7 +228,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaScope r where r.requiredId = :id")
-	BusModelJpaPopTopDep lockByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaPopTopDep lockByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored lock database instance for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity locks, which may or may not imply an actual database lock during the transaction.
@@ -239,7 +240,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaScope r where r.requiredTenantId = :tenantId")
-	List<BusModelJpaPopTopDep> lockByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId);
+	List<BusModelJpaPopTopDep> lockByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId);
 
 	/**
 	 *	BusModelScopeByTenantIdxKey based lock method for object-cored access.
@@ -264,7 +265,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaPopDep r where r.requiredLookupRelation.requiredId = :relationId")
-	List<BusModelJpaPopTopDep> lockByRelationIdx(@Param("relationId") ICFKeyHash256 requiredRelationId);
+	List<BusModelJpaPopTopDep> lockByRelationIdx(@Param("relationId") ICFKeyHash384 requiredRelationId);
 
 	/**
 	 *	BusModelPopDepByRelationIdxKey based lock method for object-cored access.
@@ -287,7 +288,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaPopDep r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaPopTopDep> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaPopTopDep> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelPopDepByDefSchemaIdxKey based lock method for object-cored access.
@@ -312,7 +313,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaPopTopDep r where r.requiredContainerContRelation.requiredId = :contRelationId")
-	List<BusModelJpaPopTopDep> lockByContRelIdx(@Param("contRelationId") ICFKeyHash256 requiredContRelationId);
+	List<BusModelJpaPopTopDep> lockByContRelIdx(@Param("contRelationId") ICFKeyHash384 requiredContRelationId);
 
 	/**
 	 *	BusModelPopTopDepByContRelIdxKey based lock method for object-cored access.
@@ -336,7 +337,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaPopTopDep r where r.requiredContainerContRelation.requiredId = :contRelationId and r.requiredName = :name")
-	BusModelJpaPopTopDep lockByUNameIdx(@Param("contRelationId") ICFKeyHash256 requiredContRelationId,
+	BusModelJpaPopTopDep lockByUNameIdx(@Param("contRelationId") ICFKeyHash384 requiredContRelationId,
 		@Param("name") String requiredName);
 
 	/**
@@ -360,7 +361,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaScope r where r.requiredId = :id")
-	void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored delete entity for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity lock, which may or may not imply an actual database lock during the transaction.
@@ -370,7 +371,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaScope r where r.requiredTenantId = :tenantId")
-	void deleteByTenantIdx(@Param("tenantId") ICFKeyHash256 requiredTenantId);
+	void deleteByTenantIdx(@Param("tenantId") ICFKeyHash384 requiredTenantId);
 
 	/**
 	 *	BusModelScopeByTenantIdxKey based lock method for object-cored access.
@@ -391,7 +392,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaPopDep r where r.requiredLookupRelation.requiredId = :relationId")
-	void deleteByRelationIdx(@Param("relationId") ICFKeyHash256 requiredRelationId);
+	void deleteByRelationIdx(@Param("relationId") ICFKeyHash384 requiredRelationId);
 
 	/**
 	 *	BusModelPopDepByRelationIdxKey based lock method for object-cored access.
@@ -410,7 +411,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaPopDep r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelPopDepByDefSchemaIdxKey based lock method for object-cored access.
@@ -431,7 +432,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaPopTopDep r where r.requiredContainerContRelation.requiredId = :contRelationId")
-	void deleteByContRelIdx(@Param("contRelationId") ICFKeyHash256 requiredContRelationId);
+	void deleteByContRelIdx(@Param("contRelationId") ICFKeyHash384 requiredContRelationId);
 
 	/**
 	 *	BusModelPopTopDepByContRelIdxKey based lock method for object-cored access.
@@ -451,7 +452,7 @@ public interface BusModelJpaPopTopDepRepository extends JpaRepository<BusModelJp
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaPopTopDep r where r.requiredContainerContRelation.requiredId = :contRelationId and r.requiredName = :name")
-	void deleteByUNameIdx(@Param("contRelationId") ICFKeyHash256 requiredContRelationId,
+	void deleteByUNameIdx(@Param("contRelationId") ICFKeyHash384 requiredContRelationId,
 		@Param("name") String requiredName);
 
 	/**

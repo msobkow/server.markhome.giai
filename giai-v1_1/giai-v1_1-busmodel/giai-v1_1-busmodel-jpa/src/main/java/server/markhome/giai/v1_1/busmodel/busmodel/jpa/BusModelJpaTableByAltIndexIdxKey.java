@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaTableByAltIndexIdxKey
 	implements IBusModelTableByAltIndexIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalAltIndexId;
+	protected ICFKeyHash384 optionalAltIndexId;
 	public BusModelJpaTableByAltIndexIdxKey() {
-		optionalAltIndexId = CFDbKeyHash256.nullGet();
+		optionalAltIndexId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalAltIndexId() {
+	public ICFKeyHash384 getOptionalAltIndexId() {
 		return(optionalAltIndexId);
 	}
 
-	public void setOptionalAltIndexId( ICFKeyHash256 value ) {
+	public void setOptionalAltIndexId( ICFKeyHash384 value ) {
 		optionalAltIndexId = value;
 	}
 

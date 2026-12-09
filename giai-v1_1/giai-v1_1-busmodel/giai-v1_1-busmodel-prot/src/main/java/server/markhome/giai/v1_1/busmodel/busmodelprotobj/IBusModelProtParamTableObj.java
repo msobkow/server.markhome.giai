@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtParamTableObj
@@ -145,7 +147,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	The Param-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtParamObj readParam( CFDbKeyHash256 pkey );
+	IBusModelProtParamObj readParam( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a Param-derived instance by it's primary key.
@@ -155,19 +157,19 @@ public interface IBusModelProtParamTableObj
 	 *	@return	The Param-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtParamObj readParam( CFDbKeyHash256 pkey,
+	IBusModelProtParamObj readParam( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtParamObj readCachedParam( CFDbKeyHash256 pkey );
+	IBusModelProtParamObj readCachedParam( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeParam( IBusModelProtParamObj obj );
 
-	void deepDisposeParam( CFDbKeyHash256 pkey );
+	void deepDisposeParam( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtParamObj lockParam( CFDbKeyHash256 pkey );
+	IBusModelProtParamObj lockParam( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the Param-derived instances in the database.
@@ -195,7 +197,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	IBusModelProtParamObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtParamObj readParamByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtParamObj readParamByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtParamObj instance for the primary key attributes.
@@ -205,7 +207,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	IBusModelProtParamObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtParamObj readParamByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtParamObj readParamByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -218,7 +220,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	IBusModelProtParamObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtParamObj readParamByUNameIdx(ICFKeyHash256 ServerMethodId,
+	IBusModelProtParamObj readParamByUNameIdx(ICFKeyHash384 ServerMethodId,
 		String Name );
 
 	/**
@@ -231,7 +233,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	IBusModelProtParamObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtParamObj readParamByUNameIdx(ICFKeyHash256 ServerMethodId,
+	IBusModelProtParamObj readParamByUNameIdx(ICFKeyHash384 ServerMethodId,
 		String Name,
 		boolean forceRead );
 
@@ -243,7 +245,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ServerMethodIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByServerMethodIdx( ICFKeyHash256 ServerMethodId );
+	List<IBusModelProtParamObj> readParamByServerMethodIdx( ICFKeyHash384 ServerMethodId );
 
 	/**
 	 *	Get the map of List<IBusModelProtParamObj> instances sorted by their primary keys for the duplicate ServerMethodIdx key.
@@ -253,7 +255,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ServerMethodIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByServerMethodIdx( ICFKeyHash256 ServerMethodId,
+	List<IBusModelProtParamObj> readParamByServerMethodIdx( ICFKeyHash384 ServerMethodId,
 		boolean forceRead );
 
 	/**
@@ -264,7 +266,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtParamObj> readParamByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of List<IBusModelProtParamObj> instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -274,7 +276,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtParamObj> readParamByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -285,7 +287,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ServerTypeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByServerTypeIdx( CFDbKeyHash256 TypeId );
+	List<IBusModelProtParamObj> readParamByServerTypeIdx( CFDbKeyHash384 TypeId );
 
 	/**
 	 *	Get the map of List<IBusModelProtParamObj> instances sorted by their primary keys for the duplicate ServerTypeIdx key.
@@ -295,7 +297,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ServerTypeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByServerTypeIdx( CFDbKeyHash256 TypeId,
+	List<IBusModelProtParamObj> readParamByServerTypeIdx( CFDbKeyHash384 TypeId,
 		boolean forceRead );
 
 	/**
@@ -306,7 +308,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtParamObj> readParamByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of List<IBusModelProtParamObj> instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -316,7 +318,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtParamObj> readParamByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -327,7 +329,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtParamObj> readParamByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of List<IBusModelProtParamObj> instances sorted by their primary keys for the duplicate NextIdx key.
@@ -337,7 +339,7 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtParamObj> readParamByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -350,8 +352,8 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelProtParamObj> readParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of List<IBusModelProtParamObj> instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -363,8 +365,8 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelProtParamObj> readParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -377,8 +379,8 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelProtParamObj> readParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of List<IBusModelProtParamObj> instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -390,51 +392,51 @@ public interface IBusModelProtParamTableObj
 	 *	@return	List of List<IBusModelProtParamObj> cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtParamObj> readParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelProtParamObj> readParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelProtParamObj readCachedParamByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtParamObj readCachedParamByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtParamObj readCachedParamByUNameIdx( ICFKeyHash256 ServerMethodId,
+	IBusModelProtParamObj readCachedParamByUNameIdx( ICFKeyHash384 ServerMethodId,
 		String Name );
 
-	List<List<IBusModelProtParamObj>> readCachedParamByServerMethodIdx( ICFKeyHash256 ServerMethodId );
+	List<List<IBusModelProtParamObj>> readCachedParamByServerMethodIdx( ICFKeyHash384 ServerMethodId );
 
-	List<List<IBusModelProtParamObj>> readCachedParamByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtParamObj>> readCachedParamByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtParamObj>> readCachedParamByServerTypeIdx( CFDbKeyHash256 TypeId );
+	List<List<IBusModelProtParamObj>> readCachedParamByServerTypeIdx( CFDbKeyHash384 TypeId );
 
-	List<List<IBusModelProtParamObj>> readCachedParamByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtParamObj>> readCachedParamByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtParamObj>> readCachedParamByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtParamObj>> readCachedParamByNextIdx( CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtParamObj>> readCachedParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtParamObj>> readCachedParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtParamObj>> readCachedParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 NextId );
+	List<List<IBusModelProtParamObj>> readCachedParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeParamByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeParamByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeParamByUNameIdx( ICFKeyHash256 ServerMethodId,
+	void deepDisposeParamByUNameIdx( ICFKeyHash384 ServerMethodId,
 		String Name );
 
-	void deepDisposeParamByServerMethodIdx( ICFKeyHash256 ServerMethodId );
+	void deepDisposeParamByServerMethodIdx( ICFKeyHash384 ServerMethodId );
 
-	void deepDisposeParamByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeParamByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeParamByServerTypeIdx( CFDbKeyHash256 TypeId );
+	void deepDisposeParamByServerTypeIdx( CFDbKeyHash384 TypeId );
 
-	void deepDisposeParamByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeParamByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeParamByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeParamByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -451,7 +453,7 @@ public interface IBusModelProtParamTableObj
 	 *
 	 *	@param	Id	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByIdIdx( ICFKeyHash256 Id );
+	void deleteParamByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -460,7 +462,7 @@ public interface IBusModelProtParamTableObj
 	 *
 	 *	@param	Name	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByUNameIdx(ICFKeyHash256 ServerMethodId,
+	void deleteParamByUNameIdx(ICFKeyHash384 ServerMethodId,
 		String Name );
 
 	/**
@@ -468,35 +470,35 @@ public interface IBusModelProtParamTableObj
 	 *
 	 *	@param	ServerMethodId	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByServerMethodIdx( ICFKeyHash256 ServerMethodId );
+	void deleteParamByServerMethodIdx( ICFKeyHash384 ServerMethodId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteParamByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TypeId	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByServerTypeIdx( CFDbKeyHash256 TypeId );
+	void deleteParamByServerTypeIdx( CFDbKeyHash384 TypeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteParamByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByNextIdx( CFDbKeyHash256 NextId );
+	void deleteParamByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -505,8 +507,8 @@ public interface IBusModelProtParamTableObj
 	 *
 	 *	@param	PrevId	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 PrevId );
+	void deleteParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -515,8 +517,8 @@ public interface IBusModelProtParamTableObj
 	 *
 	 *	@param	NextId	The Param key attribute of the instance generating the id.
 	 */
-	void deleteParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		CFDbKeyHash256 NextId );
+	void deleteParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the IBusModelProtParamObj instance up in the chain.  The instance is always refreshed.

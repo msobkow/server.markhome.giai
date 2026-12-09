@@ -74,10 +74,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 
 public interface IBusModelTablePerms
 extends ISecureTablePerms,
-	IInterNetTablePerms
+	IInterNetTablePerms,
+	IGiKbTablePerms
 {
 	/**
 	 *	Is the session allowed to create Atom instances?

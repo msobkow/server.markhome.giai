@@ -53,6 +53,21 @@
 		<SecGroup Name="InterNetDeleter" IsVisible="true">
 			<SecGroupInclude SubGroup="InterNetAdmin" />
 		</SecGroup>
+		<SecGroup Name="GiKbAdmin" IsVisible="true">
+			<SecGroupInclude SubGroup="ClusterAdmin" />
+		</SecGroup>
+		<SecGroup Name="GiKbReader" IsVisible="true">
+			<SecGroupInclude SubGroup="GiKbAdmin" />
+		</SecGroup>
+		<SecGroup Name="GiKbCreator" IsVisible="true">
+			<SecGroupInclude SubGroup="GiKbAdmin" />
+		</SecGroup>
+		<SecGroup Name="GiKbUpdater" IsVisible="true">
+			<SecGroupInclude SubGroup="GiKbAdmin" />
+		</SecGroup>
+		<SecGroup Name="GiKbDeleter" IsVisible="true">
+			<SecGroupInclude SubGroup="GiKbAdmin" />
+		</SecGroup>
 		<SecGroup Name="ReadSecClusGrp" IsVisible="false" >
 			<SecGroupInclude SubGroup="SecureReader" />
 		</SecGroup>

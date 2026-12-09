@@ -72,14 +72,17 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface IBusModelSecTentGrpMembObj
 	extends ISecureSecTentGrpMembObj,
-		IInterNetSecTentGrpMembObj
+		IInterNetSecTentGrpMembObj,
+		IGiKbSecTentGrpMembObj
 {
 	/**
 	 *	Initially, the class code for an object is ISecureSecTentGrpMemb.CLASS_CODE, but the Obj layer relies on class code translation to map those
@@ -265,11 +268,11 @@ public interface IBusModelSecTentGrpMembObj
 	ISecureSecUserObj getRequiredParentUser( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SecTentGrpId.
+	 *	Get the required ICFKeyHash384 attribute SecTentGrpId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SecTentGrpId.
+	 *	@return	The required ICFKeyHash384 attribute SecTentGrpId.
 	 */
-	ICFKeyHash256 getRequiredSecTentGrpId();
+	ICFKeyHash384 getRequiredSecTentGrpId();
 
 	/**
 	 *	Get the required String attribute LoginId.

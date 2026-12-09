@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -152,7 +154,7 @@ extends IBusModelPubIndexColTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteIndexColByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the IndexCol instances identified by the key UNameIdx.
 	 *
@@ -163,7 +165,7 @@ extends IBusModelPubIndexColTable
 	 *	@param	Name	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
+		ICFKeyHash384 argIndexId,
 		String argName );
 
 	/**
@@ -192,7 +194,7 @@ extends IBusModelPubIndexColTable
 	 *	@param	IndexId	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByIndexIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argIndexId );
+		ICFKeyHash384 argIndexId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key IndexIdx.
@@ -220,7 +222,7 @@ extends IBusModelPubIndexColTable
 	 *	@param	DefSchemaId	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key DefSchemaIdx.
@@ -248,7 +250,7 @@ extends IBusModelPubIndexColTable
 	 *	@param	ColumnId	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByColIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argColumnId );
+		ICFKeyHash384 argColumnId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key ColIdx.
@@ -276,7 +278,7 @@ extends IBusModelPubIndexColTable
 	 *	@param	PrevId	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key PrevIdx.
@@ -304,7 +306,7 @@ extends IBusModelPubIndexColTable
 	 *	@param	NextId	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key NextIdx.
@@ -334,8 +336,8 @@ extends IBusModelPubIndexColTable
 	 *	@param	PrevId	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByIdxPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		CFDbKeyHash256 argPrevId );
+		ICFKeyHash384 argIndexId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key IdxPrevIdx.
@@ -365,8 +367,8 @@ extends IBusModelPubIndexColTable
 	 *	@param	NextId	The IndexCol key attribute of the instance generating the id.
 	 */
 	public void protdeleteIndexColByIdxNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		CFDbKeyHash256 argNextId );
+		ICFKeyHash384 argIndexId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the IndexCol instances identified by the key IdxNextIdx.
@@ -409,7 +411,7 @@ extends IBusModelPubIndexColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexCol protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived IndexCol record instance by protected primary key.
@@ -422,7 +424,7 @@ extends IBusModelPubIndexColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexCol protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all IndexCol instances.
@@ -444,7 +446,7 @@ extends IBusModelPubIndexColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexCol protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived IndexCol record instance identified by the unique key UNameIdx.
@@ -459,7 +461,7 @@ extends IBusModelPubIndexColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelProtIndexCol protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId,
+		ICFKeyHash384 IndexId,
 		String Name );
 
 	/**
@@ -472,7 +474,7 @@ extends IBusModelPubIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexCol[] protreadDerivedByIndexIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId );
+		ICFKeyHash384 IndexId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key DefSchemaIdx.
@@ -484,7 +486,7 @@ extends IBusModelPubIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexCol[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key ColIdx.
@@ -496,7 +498,7 @@ extends IBusModelPubIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexCol[] protreadDerivedByColIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ColumnId );
+		ICFKeyHash384 ColumnId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key PrevIdx.
@@ -508,7 +510,7 @@ extends IBusModelPubIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexCol[] protreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key NextIdx.
@@ -520,7 +522,7 @@ extends IBusModelPubIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexCol[] protreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key IdxPrevIdx.
@@ -534,8 +536,8 @@ extends IBusModelPubIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexCol[] protreadDerivedByIdxPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 IndexId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived IndexCol record instances identified by the duplicate key IdxNextIdx.
@@ -549,8 +551,8 @@ extends IBusModelPubIndexColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtIndexCol[] protreadDerivedByIdxNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 IndexId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific IndexCol record instance identified by the primary key.
@@ -565,7 +567,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific IndexCol record instance identified by the primary key.
@@ -580,7 +582,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific IndexCol record instances.
@@ -604,7 +606,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific IndexCol record instance identified by the unique key UNameIdx.
@@ -621,7 +623,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId,
+		ICFKeyHash384 IndexId,
 		String Name );
 
 	/**
@@ -636,7 +638,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol[] protreadRecByIndexIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId );
+		ICFKeyHash384 IndexId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key DefSchemaIdx.
@@ -650,7 +652,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key ColIdx.
@@ -664,7 +666,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol[] protreadRecByColIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ColumnId );
+		ICFKeyHash384 ColumnId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key PrevIdx.
@@ -678,7 +680,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol[] protreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key NextIdx.
@@ -692,7 +694,7 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol[] protreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key IdxPrevIdx.
@@ -708,8 +710,8 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol[] protreadRecByIdxPrevIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		CFDbKeyHash256 PrevId );
+		ICFKeyHash384 IndexId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific IndexCol record instances identified by the duplicate key IdxNextIdx.
@@ -725,8 +727,8 @@ extends IBusModelPubIndexColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtIndexCol[] protreadRecByIdxNextIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		CFDbKeyHash256 NextId );
+		ICFKeyHash384 IndexId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -734,7 +736,7 @@ extends IBusModelPubIndexColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtIndexCol protmoveRecUp( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -743,6 +745,6 @@ extends IBusModelPubIndexColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelProtIndexCol protmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

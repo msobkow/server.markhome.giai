@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -128,7 +130,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@param	Name	The ServerMethod key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerMethodByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId,
+		CFDbKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -148,7 +150,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@param	TableId	The ServerMethod key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerMethodByMethTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId );
+		CFDbKeyHash384 argTableId );
 
 	/**
 	 *	Delete the ServerMethod instances identified by the key MethTableIdx.
@@ -188,7 +190,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@param	CodeVis	The ServerMethod key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerMethodByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTableId,
+		CFDbKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -208,7 +210,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@param	DefSchemaId	The ServerMethod key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerMethodByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the ServerMethod instances identified by the key DefSchemaIdx.
@@ -227,7 +229,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteServerMethodByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the ServerMethod instances identified by the key TenantIdx.
 	 *
@@ -236,7 +238,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@param	TenantId	The ServerMethod key attribute of the instance generating the id.
 	 */
 	public void pubdeleteServerMethodByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argTenantId );
+		CFDbKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the ServerMethod instances identified by the key TenantIdx.
@@ -260,7 +262,7 @@ public interface IBusModelPubServerMethodTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerMethod pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived ServerMethod record instance by primary key.
@@ -273,7 +275,7 @@ public interface IBusModelPubServerMethodTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerMethod publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all ServerMethod instances.
@@ -295,7 +297,7 @@ public interface IBusModelPubServerMethodTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerMethod pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived ServerMethod record instances identified by the duplicate key TenantIdx.
@@ -307,7 +309,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerMethod[] pubreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived ServerMethod record instance identified by the unique key UNameIdx.
@@ -322,7 +324,7 @@ public interface IBusModelPubServerMethodTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubServerMethod pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -335,7 +337,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerMethod[] pubreadDerivedByMethTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived ServerMethod record instances identified by the duplicate key MethCodeVisIdx.
@@ -361,7 +363,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerMethod[] pubreadDerivedByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -374,7 +376,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubServerMethod[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific ServerMethod record instance identified by the primary key.
@@ -389,7 +391,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific ServerMethod record instance identified by the primary key.
@@ -404,7 +406,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific ServerMethod record instances.
@@ -428,7 +430,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific ServerMethod record instances identified by the duplicate key TenantIdx.
@@ -442,7 +444,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod[] pubreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TenantId );
+		CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific ServerMethod record instance identified by the unique key UNameIdx.
@@ -459,7 +461,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -474,7 +476,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod[] pubreadRecByMethTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId );
+		CFDbKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific ServerMethod record instances identified by the duplicate key MethCodeVisIdx.
@@ -504,7 +506,7 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod[] pubreadRecByMethTableVisIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 TableId,
+		CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -519,5 +521,5 @@ public interface IBusModelPubServerMethodTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubServerMethod[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 }

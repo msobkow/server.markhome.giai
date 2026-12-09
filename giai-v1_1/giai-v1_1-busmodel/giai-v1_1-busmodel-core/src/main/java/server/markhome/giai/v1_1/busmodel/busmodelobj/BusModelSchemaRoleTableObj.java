@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -769,21 +771,21 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readSchemaRoleByIdIdx( ICFKeyHash256 Id )
+	public IBusModelSchemaRoleObj readSchemaRoleByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readSchemaRoleByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readSchemaRoleByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelSchemaRoleObj readSchemaRoleByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelSchemaRoleObj obj = readSchemaRole( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readSchemaRoleByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelSchemaRoleObj readSchemaRoleByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readSchemaRoleByUNameIdx( ScopeId,
@@ -792,7 +794,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readSchemaRoleByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelSchemaRoleObj readSchemaRoleByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -821,14 +823,14 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelSchemaRoleObj> readSchemaRoleByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readSchemaRoleByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelSchemaRoleObj> readSchemaRoleByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRoleByScopeIdx";
@@ -914,14 +916,14 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelSchemaRoleObj> readSchemaRoleByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readSchemaRoleByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelSchemaRoleObj> readSchemaRoleByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRoleByDefSchemaIdx";
@@ -1007,8 +1009,8 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readSchemaRoleByUDefIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+	public IBusModelSchemaRoleObj readSchemaRoleByUDefIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		return( readSchemaRoleByUDefIdx( ScopeId,
@@ -1018,8 +1020,8 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readSchemaRoleByUDefIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+	public IBusModelSchemaRoleObj readSchemaRoleByUDefIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUDefIdx == null ) {
@@ -1050,14 +1052,14 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		return( readSchemaRoleBySchemaIdx( SchemaDefId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSchemaRoleBySchemaIdx";
@@ -1236,7 +1238,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope )
 	{
 		return( readSchemaRoleBySchRoleScpIdx( SchemaDefId,
@@ -1245,7 +1247,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope,
 		boolean forceRead )
 	{
@@ -1334,7 +1336,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readCachedSchemaRoleByIdIdx( ICFKeyHash256 Id )
+	public IBusModelSchemaRoleObj readCachedSchemaRoleByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaRoleObj obj = null;
 		obj = readCachedSchemaRole( Id );
@@ -1342,7 +1344,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readCachedSchemaRoleByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelSchemaRoleObj readCachedSchemaRoleByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelSchemaRoleObj obj = null;
@@ -1380,7 +1382,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedSchemaRoleByScopeIdx";
 		IBusModelRoleDefByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRoleDef().newByScopeIdxKey();
@@ -1457,7 +1459,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedSchemaRoleByDefSchemaIdx";
 		IBusModelRoleDefByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRoleDef().newByDefSchemaIdxKey();
@@ -1534,8 +1536,8 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public IBusModelSchemaRoleObj readCachedSchemaRoleByUDefIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+	public IBusModelSchemaRoleObj readCachedSchemaRoleByUDefIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		IBusModelSchemaRoleObj obj = null;
@@ -1574,7 +1576,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "readCachedSchemaRoleBySchemaIdx";
 		IBusModelSchemaRoleBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRole().newBySchemaIdxKey();
@@ -1728,7 +1730,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleBySchRoleScpIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelSchemaRoleObj> readCachedSchemaRoleBySchRoleScpIdx( ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope )
 	{
 		final String S_ProcName = "readCachedSchemaRoleBySchRoleScpIdx";
@@ -1807,7 +1809,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRoleByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeSchemaRoleByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaRoleObj obj = readCachedSchemaRoleByIdIdx( Id );
 		if( obj != null ) {
@@ -1816,7 +1818,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRoleByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeSchemaRoleByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelSchemaRoleObj obj = readCachedSchemaRoleByUNameIdx( ScopeId,
@@ -1827,7 +1829,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRoleByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeSchemaRoleByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRoleByScopeIdx";
 		IBusModelSchemaRoleObj obj;
@@ -1844,7 +1846,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRoleByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeSchemaRoleByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRoleByDefSchemaIdx";
 		IBusModelSchemaRoleObj obj;
@@ -1861,8 +1863,8 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRoleByUDefIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+	public void deepDisposeSchemaRoleByUDefIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		IBusModelSchemaRoleObj obj = readCachedSchemaRoleByUDefIdx( ScopeId,
@@ -1874,7 +1876,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRoleBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deepDisposeSchemaRoleBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "deepDisposeSchemaRoleBySchemaIdx";
 		IBusModelSchemaRoleObj obj;
@@ -1908,7 +1910,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deepDisposeSchemaRoleBySchRoleScpIdx( ICFKeyHash256 SchemaDefId,
+	public void deepDisposeSchemaRoleBySchRoleScpIdx( ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope )
 	{
 		final String S_ProcName = "deepDisposeSchemaRoleBySchRoleScpIdx";
@@ -1947,7 +1949,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deleteSchemaRoleByIdIdx( ICFKeyHash256 Id )
+	public void deleteSchemaRoleByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelSchemaRoleObj obj = readSchemaRole(Id);
 		if( obj != null ) {
@@ -1977,7 +1979,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deleteSchemaRoleByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteSchemaRoleByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2005,7 +2007,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deleteSchemaRoleByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteSchemaRoleByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelRoleDefByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRoleDef().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2039,7 +2041,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deleteSchemaRoleByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteSchemaRoleByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelRoleDefByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryRoleDef().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2073,8 +2075,8 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deleteSchemaRoleByUDefIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+	public void deleteSchemaRoleByUDefIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name )
 	{
 		if( indexByUDefIdx == null ) {
@@ -2106,7 +2108,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deleteSchemaRoleBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deleteSchemaRoleBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		IBusModelSchemaRoleBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRole().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( SchemaDefId );
@@ -2174,7 +2176,7 @@ public class BusModelSchemaRoleTableObj
 	}
 
 	@Override
-	public void deleteSchemaRoleBySchRoleScpIdx( ICFKeyHash256 SchemaDefId,
+	public void deleteSchemaRoleBySchRoleScpIdx( ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope )
 	{
 		IBusModelSchemaRoleBySchRoleScpIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactorySchemaRole().newBySchRoleScpIdxKey();

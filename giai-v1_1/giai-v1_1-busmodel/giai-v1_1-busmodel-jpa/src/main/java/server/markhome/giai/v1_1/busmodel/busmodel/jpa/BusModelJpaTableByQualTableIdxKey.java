@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaTableByQualTableIdxKey
 	implements IBusModelTableByQualTableIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalQualifyingTableId;
+	protected ICFKeyHash384 optionalQualifyingTableId;
 	public BusModelJpaTableByQualTableIdxKey() {
-		optionalQualifyingTableId = CFDbKeyHash256.nullGet();
+		optionalQualifyingTableId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalQualifyingTableId() {
+	public ICFKeyHash384 getOptionalQualifyingTableId() {
 		return(optionalQualifyingTableId);
 	}
 
-	public void setOptionalQualifyingTableId( ICFKeyHash256 value ) {
+	public void setOptionalQualifyingTableId( ICFKeyHash384 value ) {
 		optionalQualifyingTableId = value;
 	}
 

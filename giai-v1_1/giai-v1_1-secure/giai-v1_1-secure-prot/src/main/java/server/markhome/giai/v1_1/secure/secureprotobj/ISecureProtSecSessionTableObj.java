@@ -1,62 +1,41 @@
 // Description: Java 25 Protected Table Object interface for SecureProt.
 
 /*
- *	server.markhome.giai.BusModel
+ *	com.tournamenthouse.mms.MovMemSys
  *
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow
+ *	Copyright (c) 2021-2027 Robert Pomedli rpomedli@tournamenthouse.com
  *	
- *	server.markhome.giai.busmodel - Guided Intelligence Architecture Implementation v1.1.42 BusModel - Business Model
+ *	Tournamenthouse International Movement Memory System (MMS) 1.1
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+ *	This file and related directories are part of The Tournamenthouse International
+ *	Movement Memory System, Version 1.1.
  *	
- *	Licensed under the GNU General Public License, Version 3.0 or later with classpath exception, or under a Commercial License
- *	purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal
- *	requirements for your product and tool development plans, arrange payment using Canadian legal currency transfer facilities,
- *	and receive your customized Commercial License granting permission to extend and enhance the GNU GPL 3.0 or later licensed
- *	code base that comprises the Guided Intelligence Business Model definition and implementation.
+ *	This file and related directories consist of proprietary software copyright
+ *	and owned by Robert Pomedli of Tournamenthouse.com headquartered in Orleans,
+ *	Ontario, Canada, and produced in accordance with Canadian Legal requirements.
  *	
- *	In the event that you purchase a Commercial Development License, your License will be terminated if your organization distributes the application source
- *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate
- *	International or Canadian Legal Restrictions on Software Development and Deployment.
+ *	All rights reserved. You may not possess, review, reference, or use this
+ *	file or the subdirectories below unless authorized in writing by Robert Pomedli.
  *	
- *	In the event that you purchase a Commercial Distribution License, your License will be terminated if your oganization is rebranded, merged, or restructured.
+ *	Unless required by applicable law or agreed to in writing, software
+ *	distributed under the License is distributed on an "AS IS" BASIS,
+ *	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+ *	unless required by the Canadian Legal System or international Treaties that
+ *	Canada has signed on to.
  *	
- *	In the event that you purchase a Transferrable Commercial License, your License is only terminated if your organization develops or produces illegal software
- *	tools and technologies according to International Treaty Law, or Laws of the Country of Canada, in accordance with the legal restrictions on Canadian Application
- *	Source Code Development, Deployment, and Distribution.
+ *	See the License for the specific language governing permissions and
+ *	limitations under the License.
  *	
- *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
- *	License or Commercial License applicable to the source code files in question.
+ *	This project incorporates and requires the giai-core 1.1 services from Mark
+ *	Stephen Sobkow's projects:
  *	
- *	Samples of the Commercial License permission grants are available at the following URL.  You should also have received samples of the commercial licenses with
- *	this module of application code or configuration and driver data.
+ *		git clone git://github.com/msobkow/server.markhome.giai.giai-core.git
  *	
- *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
- *		file:sample-giai-v1_1-ethical-development-license.txt
- *		file:sample-giai-v1_1-ethical-deployment-license.txt
- *		file:sample-giai-v1_1-ethical-distribution-license.txt
- *		file:sample-giai-v1_1-transferrable-ethical-license.txt
+ *	Tournamenthouse International and Robert Pomedli are granted a Commercial Distribution
+ *	License for giai-core by Mark Stephen Sobkow effective 2026-12-01T00:00:00Z as described
+ *	by the sample license included with this project source, allowing them to distribute
+ *	modified versions of the giai-core source code if they so require.
  *	
- *	but do not actually grant any permissions to your organization as they have not yet been negotiated for, paid for, or delivered to your organization; they are
- *	only examples of what permissions the Commercial Licenses grant.
- *	
- *	You may obtain a copy of the General Public License at:
- *	
- *		http://gnu.org/
- *	
- *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
- *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
- *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
- *	and limitations under the Licenses.
- *	
- *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow
- *	for a commercial license at mark.sobkow@gmail.com.
- *	
- *	SPDX-License-Identifier: GPL-3.0-or-later
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
  */
 
 package server.markhome.giai.v1_1.secure.secureprotobj;
@@ -145,7 +124,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	The SecSession-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	ISecureProtSecSessionObj readSecSession( CFDbKeyHash256 pkey );
+	ISecureProtSecSessionObj readSecSession( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a SecSession-derived instance by it's primary key.
@@ -155,19 +134,19 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	The SecSession-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	ISecureProtSecSessionObj readSecSession( CFDbKeyHash256 pkey,
+	ISecureProtSecSessionObj readSecSession( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	ISecureProtSecSessionObj readCachedSecSession( CFDbKeyHash256 pkey );
+	ISecureProtSecSessionObj readCachedSecSession( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeSecSession( ISecureProtSecSessionObj obj );
 
-	void deepDisposeSecSession( CFDbKeyHash256 pkey );
+	void deepDisposeSecSession( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	ISecureProtSecSessionObj lockSecSession( CFDbKeyHash256 pkey );
+	ISecureProtSecSessionObj lockSecSession( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the SecSession-derived instances in the database.
@@ -195,7 +174,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	ISecureProtSecSessionObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	ISecureProtSecSessionObj readSecSessionByIdIdx( ICFKeyHash256 SecSessionId );
+	ISecureProtSecSessionObj readSecSessionByIdIdx( ICFKeyHash384 SecSessionId );
 
 	/**
 	 *	Get the ISecureProtSecSessionObj instance for the primary key attributes.
@@ -205,7 +184,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	ISecureProtSecSessionObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	ISecureProtSecSessionObj readSecSessionByIdIdx( ICFKeyHash256 SecSessionId,
+	ISecureProtSecSessionObj readSecSessionByIdIdx( ICFKeyHash384 SecSessionId,
 		boolean forceRead );
 
 	/**
@@ -216,7 +195,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	List of List<ISecureProtSecSessionObj> cached instances sorted by their primary keys for the duplicate SecUserIdx key,
 	 *		which may be an empty set.
 	 */
-	List<ISecureProtSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash256 SecUserId );
+	List<ISecureProtSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash384 SecUserId );
 
 	/**
 	 *	Get the map of List<ISecureProtSecSessionObj> instances sorted by their primary keys for the duplicate SecUserIdx key.
@@ -226,7 +205,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	List of List<ISecureProtSecSessionObj> cached instances sorted by their primary keys for the duplicate SecUserIdx key,
 	 *		which may be an empty set.
 	 */
-	List<ISecureProtSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash256 SecUserId,
+	List<ISecureProtSecSessionObj> readSecSessionBySecUserIdx( ICFKeyHash384 SecUserId,
 		boolean forceRead );
 
 	/**
@@ -239,7 +218,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	ISecureProtSecSessionObj cached instance for the unique StartIdx key, or
 	 *		null if no such instance exists.
 	 */
-	ISecureProtSecSessionObj readSecSessionByStartIdx(ICFKeyHash256 SecUserId,
+	ISecureProtSecSessionObj readSecSessionByStartIdx(ICFKeyHash384 SecUserId,
 		LocalDateTime Start );
 
 	/**
@@ -252,7 +231,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	ISecureProtSecSessionObj refreshed instance for the unique StartIdx key, or
 	 *		null if no such instance exists.
 	 */
-	ISecureProtSecSessionObj readSecSessionByStartIdx(ICFKeyHash256 SecUserId,
+	ISecureProtSecSessionObj readSecSessionByStartIdx(ICFKeyHash384 SecUserId,
 		LocalDateTime Start,
 		boolean forceRead );
 
@@ -266,7 +245,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	List of List<ISecureProtSecSessionObj> cached instances sorted by their primary keys for the duplicate FinishIdx key,
 	 *		which may be an empty set.
 	 */
-	List<ISecureProtSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	List<ISecureProtSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish );
 
 	/**
@@ -279,7 +258,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	List of List<ISecureProtSecSessionObj> cached instances sorted by their primary keys for the duplicate FinishIdx key,
 	 *		which may be an empty set.
 	 */
-	List<ISecureProtSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	List<ISecureProtSecSessionObj> readSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish,
 		boolean forceRead );
 
@@ -291,7 +270,7 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	List of List<ISecureProtSecSessionObj> cached instances sorted by their primary keys for the duplicate SecProxyIdx key,
 	 *		which may be an empty set.
 	 */
-	List<ISecureProtSecSessionObj> readSecSessionBySecProxyIdx( CFDbKeyHash256 SecProxyId );
+	List<ISecureProtSecSessionObj> readSecSessionBySecProxyIdx( CFDbKeyHash384 SecProxyId );
 
 	/**
 	 *	Get the map of List<ISecureProtSecSessionObj> instances sorted by their primary keys for the duplicate SecProxyIdx key.
@@ -301,32 +280,32 @@ public interface ISecureProtSecSessionTableObj
 	 *	@return	List of List<ISecureProtSecSessionObj> cached instances sorted by their primary keys for the duplicate SecProxyIdx key,
 	 *		which may be an empty set.
 	 */
-	List<ISecureProtSecSessionObj> readSecSessionBySecProxyIdx( CFDbKeyHash256 SecProxyId,
+	List<ISecureProtSecSessionObj> readSecSessionBySecProxyIdx( CFDbKeyHash384 SecProxyId,
 		boolean forceRead );
 
-	ISecureProtSecSessionObj readCachedSecSessionByIdIdx( ICFKeyHash256 SecSessionId );
+	ISecureProtSecSessionObj readCachedSecSessionByIdIdx( ICFKeyHash384 SecSessionId );
 
-	List<List<ISecureProtSecSessionObj>> readCachedSecSessionBySecUserIdx( ICFKeyHash256 SecUserId );
+	List<List<ISecureProtSecSessionObj>> readCachedSecSessionBySecUserIdx( ICFKeyHash384 SecUserId );
 
-	ISecureProtSecSessionObj readCachedSecSessionByStartIdx( ICFKeyHash256 SecUserId,
+	ISecureProtSecSessionObj readCachedSecSessionByStartIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Start );
 
-	List<List<ISecureProtSecSessionObj>> readCachedSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	List<List<ISecureProtSecSessionObj>> readCachedSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish );
 
-	List<List<ISecureProtSecSessionObj>> readCachedSecSessionBySecProxyIdx( CFDbKeyHash256 SecProxyId );
+	List<List<ISecureProtSecSessionObj>> readCachedSecSessionBySecProxyIdx( CFDbKeyHash384 SecProxyId );
 
-	void deepDisposeSecSessionByIdIdx( ICFKeyHash256 SecSessionId );
+	void deepDisposeSecSessionByIdIdx( ICFKeyHash384 SecSessionId );
 
-	void deepDisposeSecSessionBySecUserIdx( ICFKeyHash256 SecUserId );
+	void deepDisposeSecSessionBySecUserIdx( ICFKeyHash384 SecUserId );
 
-	void deepDisposeSecSessionByStartIdx( ICFKeyHash256 SecUserId,
+	void deepDisposeSecSessionByStartIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Start );
 
-	void deepDisposeSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	void deepDisposeSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish );
 
-	void deepDisposeSecSessionBySecProxyIdx( CFDbKeyHash256 SecProxyId );
+	void deepDisposeSecSessionBySecProxyIdx( CFDbKeyHash384 SecProxyId );
 
 	/**
 	 *	Internal use only.
@@ -343,14 +322,14 @@ public interface ISecureProtSecSessionTableObj
 	 *
 	 *	@param	SecSessionId	The SecSession key attribute of the instance generating the id.
 	 */
-	void deleteSecSessionByIdIdx( ICFKeyHash256 SecSessionId );
+	void deleteSecSessionByIdIdx( ICFKeyHash384 SecSessionId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SecUserId	The SecSession key attribute of the instance generating the id.
 	 */
-	void deleteSecSessionBySecUserIdx( ICFKeyHash256 SecUserId );
+	void deleteSecSessionBySecUserIdx( ICFKeyHash384 SecUserId );
 
 	/**
 	 *	Internal use only.
@@ -359,7 +338,7 @@ public interface ISecureProtSecSessionTableObj
 	 *
 	 *	@param	Start	The SecSession key attribute of the instance generating the id.
 	 */
-	void deleteSecSessionByStartIdx(ICFKeyHash256 SecUserId,
+	void deleteSecSessionByStartIdx(ICFKeyHash384 SecUserId,
 		LocalDateTime Start );
 
 	/**
@@ -369,7 +348,7 @@ public interface ISecureProtSecSessionTableObj
 	 *
 	 *	@param	Finish	The SecSession key attribute of the instance generating the id.
 	 */
-	void deleteSecSessionByFinishIdx( ICFKeyHash256 SecUserId,
+	void deleteSecSessionByFinishIdx( ICFKeyHash384 SecUserId,
 		LocalDateTime Finish );
 
 	/**
@@ -377,5 +356,5 @@ public interface ISecureProtSecSessionTableObj
 	 *
 	 *	@param	SecProxyId	The SecSession key attribute of the instance generating the id.
 	 */
-	void deleteSecSessionBySecProxyIdx( CFDbKeyHash256 SecProxyId );
+	void deleteSecSessionBySecProxyIdx( CFDbKeyHash384 SecProxyId );
 }

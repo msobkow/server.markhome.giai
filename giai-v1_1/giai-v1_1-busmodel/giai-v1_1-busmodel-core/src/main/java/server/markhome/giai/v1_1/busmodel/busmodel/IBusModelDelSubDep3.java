@@ -79,15 +79,15 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelDelSubDep3
 	extends IBusModelDelDep
 {
-	public static final String S_DELSUBDEP2ID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DELSUBDEP2ID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DELSUBDEP2ID_INIT_VALUE );
+	public static final String S_DELSUBDEP2ID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DELSUBDEP2ID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DELSUBDEP2ID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa81e;
 	public final static String S_CLASS_CODE = "a81e";
 
 	public IBusModelDelSubDep2 getRequiredContainerDelSubDep2();
 
-	public void setRequiredContainerDelSubDep2(ICFKeyHash256 argDelSubDep2Id);
+	public void setRequiredContainerDelSubDep2(ICFKeyHash384 argDelSubDep2Id);
 
 	public void setRequiredContainerDelSubDep2(IBusModelDelSubDep2 argObj);
 
@@ -95,8 +95,8 @@ public interface IBusModelDelSubDep3
 
 	public void setRequiredContainerDelSubDep2(IBusModelPubDelSubDep2 argObj);
 
-	public ICFKeyHash256 getRequiredDelSubDep2Id();
-	public void setRequiredDelSubDep2Id( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredDelSubDep2Id();
+	public void setRequiredDelSubDep2Id( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean equals( Object obj );

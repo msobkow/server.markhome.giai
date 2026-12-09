@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 @Entity
 @Table(
@@ -101,15 +103,15 @@ public class BusModelJpaSchemaRole extends BusModelJpaRoleDef
 	protected BusModelJpaSchemaDef requiredContainerSchemaDef;
 
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="SchemaDefId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="SchemaDefId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredSchemaDefId;
+	protected ICFKeyHash384 requiredSchemaDefId;
 	@Column( name="RoleScopeId", nullable=false )
 	protected IBusModelPubSchema.RoleScopeEnum requiredRoleScope;
 
 	public BusModelJpaSchemaRole() {
 		super();
-		requiredSchemaDefId = CFDbKeyHash256.fromHex( IBusModelPubSchemaRole.SCHEMADEFID_INIT_VALUE.toString() );
+		requiredSchemaDefId = CFDbKeyHash384.fromHex( IBusModelPubSchemaRole.SCHEMADEFID_INIT_VALUE.toString() );
 		requiredRoleScope = IBusModelPubSchemaRole.ROLESCOPE_INIT_VALUE;
 	}
 
@@ -152,7 +154,7 @@ public class BusModelJpaSchemaRole extends BusModelJpaRoleDef
 	}
 
 	@Override
-	public void setRequiredContainerSchemaDef(ICFKeyHash256 argSchemaDefId) {
+	public void setRequiredContainerSchemaDef(ICFKeyHash384 argSchemaDefId) {
 		IBusModelSchema targetBackingSchema = IBusModelSchema.getBackingBusModel();
 		if (targetBackingSchema == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerSchemaDef", 0, "IBusModelSchema.getBackingBusModel()");
@@ -166,11 +168,11 @@ public class BusModelJpaSchemaRole extends BusModelJpaRoleDef
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSchemaDefId() {
+	public ICFKeyHash384 getRequiredSchemaDefId() {
 		return(requiredSchemaDefId);
 	}
 
-	public void setRequiredSchemaDefId( ICFKeyHash256 value ) {
+	public void setRequiredSchemaDefId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredSchemaDefId",

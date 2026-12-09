@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -169,7 +172,7 @@ public class BusModelRamIndexColTable
 				Buff.setOptionalLookupPrev(tail.getRequiredId());
 			}
 			else {
-				Buff.setOptionalLookupPrev((ICFKeyHash256)null);
+				Buff.setOptionalLookupPrev((ICFKeyHash384)null);
 			}
 		
 		$implCommaIJavaOptAtomType$ pkey;
@@ -403,7 +406,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
+		ICFKeyHash384 IndexId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByUNameIdx";
@@ -423,7 +426,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readDerivedByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId )
+		ICFKeyHash384 IndexId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByIndexIdx";
 		BusModelBuffIndexColByIndexIdxKey key = (BusModelBuffIndexColByIndexIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByIndexIdxKey();
@@ -451,7 +454,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByDefSchemaIdx";
 		BusModelBuffIndexColByDefSchemaIdxKey key = (BusModelBuffIndexColByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByDefSchemaIdxKey();
@@ -479,7 +482,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readDerivedByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ColumnId )
+		ICFKeyHash384 ColumnId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByColIdx";
 		BusModelBuffIndexColByColIdxKey key = (BusModelBuffIndexColByColIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByColIdxKey();
@@ -507,7 +510,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByPrevIdx";
 		BusModelBuffIndexColByPrevIdxKey key = (BusModelBuffIndexColByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByPrevIdxKey();
@@ -535,7 +538,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByNextIdx";
 		BusModelBuffIndexColByNextIdxKey key = (BusModelBuffIndexColByNextIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByNextIdxKey();
@@ -563,8 +566,8 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readDerivedByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByIdxPrevIdx";
 		BusModelBuffIndexColByIdxPrevIdxKey key = (BusModelBuffIndexColByIdxPrevIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByIdxPrevIdxKey();
@@ -593,8 +596,8 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readDerivedByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByIdxNextIdx";
 		BusModelBuffIndexColByIdxNextIdxKey key = (BusModelBuffIndexColByIdxNextIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByIdxNextIdxKey();
@@ -623,7 +626,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readDerivedByIdIdx() ";
 		IBusModelIndexCol buff;
@@ -678,7 +681,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByIdIdx() ";
 		IBusModelIndexCol buff = readDerivedByIdIdx( Authorization,
@@ -693,7 +696,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
+		ICFKeyHash384 IndexId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByUNameIdx() ";
@@ -710,7 +713,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readRecByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId )
+		ICFKeyHash384 IndexId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByIndexIdx() ";
 		IBusModelIndexCol buff;
@@ -728,7 +731,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByDefSchemaIdx() ";
 		IBusModelIndexCol buff;
@@ -746,7 +749,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readRecByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ColumnId )
+		ICFKeyHash384 ColumnId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByColIdx() ";
 		IBusModelIndexCol buff;
@@ -764,7 +767,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByPrevIdx() ";
 		IBusModelIndexCol buff;
@@ -782,7 +785,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByNextIdx() ";
 		IBusModelIndexCol buff;
@@ -800,8 +803,8 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readRecByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByIdxPrevIdx() ";
 		IBusModelIndexCol buff;
@@ -820,8 +823,8 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public IBusModelIndexCol[] readRecByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 IndexId,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 IndexId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamIndexCol.readRecByIdxNextIdx() ";
 		IBusModelIndexCol buff;
@@ -845,7 +848,7 @@ public class BusModelRamIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -938,7 +941,7 @@ public class BusModelRamIndexColTable
 			editCur.setOptionalLookupPrev(grandprev.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupPrev((ICFKeyHash256)null);
+			editCur.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editPrev.setOptionalLookupPrev(cur.getRequiredId());
@@ -950,7 +953,7 @@ public class BusModelRamIndexColTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editPrev.setOptionalLookupNext((ICFKeyHash256)null);
+			editPrev.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editGrandprev != null ) {
@@ -999,7 +1002,7 @@ public class BusModelRamIndexColTable
 	 */
 	@Override
 	public IBusModelIndexCol moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";
@@ -1092,7 +1095,7 @@ public class BusModelRamIndexColTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editNext.setOptionalLookupPrev((ICFKeyHash256)null);
+			editNext.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editCur.setOptionalLookupPrev(next.getRequiredId());
@@ -1104,7 +1107,7 @@ public class BusModelRamIndexColTable
 			editGrandnext.setOptionalLookupPrev(cur.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupNext((ICFKeyHash256)null);
+			editCur.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editPrev != null ) {
@@ -1397,7 +1400,7 @@ public class BusModelRamIndexColTable
 				"deleteIndexCol",
 				pkey );
 		}
-		ICFKeyHash256 varIndexId = existing.getRequiredIndexId();
+		ICFKeyHash384 varIndexId = existing.getRequiredIndexId();
 		BusModelBuffIndex container = (BusModelBuffIndex)(schema.getTableIndex().readDerivedByIdIdx( Authorization,
 			varIndexId ));
 		if( container == null ) {
@@ -1407,8 +1410,8 @@ public class BusModelRamIndexColTable
 				"container" );
 		}
 
-		ICFKeyHash256 prevId = existing.getOptionalPrevId();
-		ICFKeyHash256 nextId = existing.getOptionalNextId();
+		ICFKeyHash384 prevId = existing.getOptionalPrevId();
+		ICFKeyHash384 nextId = existing.getOptionalNextId();
 
 		BusModelBuffIndexCol prev = null;
 		if( ( prevId != null ) )
@@ -1587,7 +1590,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
+		ICFKeyHash384 argIndexId,
 		String argName )
 	{
 		BusModelBuffIndexColByUNameIdxKey key = (BusModelBuffIndexColByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByUNameIdxKey();
@@ -1626,7 +1629,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByIndexIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId )
+		ICFKeyHash384 argIndexId )
 	{
 		BusModelBuffIndexColByIndexIdxKey key = (BusModelBuffIndexColByIndexIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByIndexIdxKey();
 		key.setRequiredIndexId( argIndexId );
@@ -1662,7 +1665,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffIndexColByDefSchemaIdxKey key = (BusModelBuffIndexColByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -1700,7 +1703,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByColIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argColumnId )
+		ICFKeyHash384 argColumnId )
 	{
 		BusModelBuffIndexColByColIdxKey key = (BusModelBuffIndexColByColIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByColIdxKey();
 		key.setRequiredColumnId( argColumnId );
@@ -1736,7 +1739,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffIndexColByPrevIdxKey key = (BusModelBuffIndexColByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByPrevIdxKey();
 		key.setOptionalPrevId( argPrevId );
@@ -1774,7 +1777,7 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffIndexColByNextIdxKey key = (BusModelBuffIndexColByNextIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByNextIdxKey();
 		key.setOptionalNextId( argNextId );
@@ -1812,8 +1815,8 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByIdxPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffIndexColByIdxPrevIdxKey key = (BusModelBuffIndexColByIdxPrevIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByIdxPrevIdxKey();
 		key.setRequiredIndexId( argIndexId );
@@ -1853,8 +1856,8 @@ public class BusModelRamIndexColTable
 
 	@Override
 	public void deleteIndexColByIdxNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argIndexId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argIndexId,
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffIndexColByIdxNextIdxKey key = (BusModelBuffIndexColByIdxNextIdxKey)schema.getBusModelBuffFactory().getFactoryIndexCol().newByIdxNextIdxKey();
 		key.setRequiredIndexId( argIndexId );

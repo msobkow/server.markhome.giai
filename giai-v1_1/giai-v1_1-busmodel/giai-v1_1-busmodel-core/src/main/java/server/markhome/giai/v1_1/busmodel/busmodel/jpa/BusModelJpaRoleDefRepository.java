@@ -79,6 +79,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.transaction.annotation.Transactional;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 
 /**
@@ -100,7 +101,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	 *		@return The retrieved entity, usually from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaRoleDef r where r.requiredId = :id")
-	BusModelJpaRoleDef get(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaRoleDef get(@Param("id") ICFKeyHash384 requiredId);
 
 	// BusModelJpaRoleDef specified index readers
 
@@ -113,7 +114,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	 *		@return The found entity, typically from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId and r.requiredName = :name")
-	BusModelJpaRoleDef findByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	BusModelJpaRoleDef findByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName);
 
 	/**
@@ -135,7 +136,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	 *		@return List&lt;BusModelJpaRoleDef&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId")
-	List<BusModelJpaRoleDef> findByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId);
+	List<BusModelJpaRoleDef> findByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId);
 
 	/**
 	 *	BusModelRoleDefByScopeIdxKey entity list reader convenience method for object-cored access.
@@ -156,7 +157,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	 *		@return List&lt;BusModelJpaRoleDef&gt; of the found entities, typically from the JPA cache, or an empty list if no such entities exist.
 	 */
 	@Query("select r from BusModelJpaRoleDef r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaRoleDef> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaRoleDef> findByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelRoleDefByDefSchemaIdxKey entity list reader convenience method for object-cored access.
@@ -179,8 +180,8 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	 *		@return The found entity, typically from the JPA cache, or null if no such entity exists.
 	 */
 	@Query("select r from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId and r.optionalLookupDefSchema.requiredId = :defSchemaId and r.requiredName = :name")
-	BusModelJpaRoleDef findByUDefIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	BusModelJpaRoleDef findByUDefIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName);
 
 	/**
@@ -206,7 +207,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaRoleDef r where r.requiredId = :id")
-	BusModelJpaRoleDef lockByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	BusModelJpaRoleDef lockByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored lock database entity for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity locks, which may or may not imply an actual database lock during the transaction.
@@ -219,7 +220,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId and r.requiredName = :name")
-	BusModelJpaRoleDef lockByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	BusModelJpaRoleDef lockByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName);
 
 	/**
@@ -243,7 +244,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId")
-	List<BusModelJpaRoleDef> lockByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId);
+	List<BusModelJpaRoleDef> lockByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId);
 
 	/**
 	 *	BusModelRoleDefByScopeIdxKey based lock method for object-cored access.
@@ -266,7 +267,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaRoleDef r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	List<BusModelJpaRoleDef> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	List<BusModelJpaRoleDef> lockByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelRoleDefByDefSchemaIdxKey based lock method for object-cored access.
@@ -291,8 +292,8 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Lock(LockModeType.WRITE)
 	@Query("select r from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId and r.optionalLookupDefSchema.requiredId = :defSchemaId and r.requiredName = :name")
-	BusModelJpaRoleDef lockByUDefIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	BusModelJpaRoleDef lockByUDefIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName);
 
 	/**
@@ -316,7 +317,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaRoleDef r where r.requiredId = :id")
-	void deleteByIdIdx(@Param("id") ICFKeyHash256 requiredId);
+	void deleteByIdIdx(@Param("id") ICFKeyHash384 requiredId);
 
 	/**
 	 *	Argument-cored delete entity for compatibility with the current MSS code factory code base, uses @Transactional to acquire a JPA entity lock, which may or may not imply an actual database lock during the transaction.
@@ -327,7 +328,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId and r.requiredName = :name")
-	void deleteByUNameIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
+	void deleteByUNameIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
 		@Param("name") String requiredName);
 
 	/**
@@ -347,7 +348,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId")
-	void deleteByScopeIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId);
+	void deleteByScopeIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId);
 
 	/**
 	 *	BusModelRoleDefByScopeIdxKey based lock method for object-cored access.
@@ -366,7 +367,7 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaRoleDef r where r.optionalLookupDefSchema.requiredId = :defSchemaId")
-	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId);
+	void deleteByDefSchemaIdx(@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId);
 
 	/**
 	 *	BusModelRoleDefByDefSchemaIdxKey based lock method for object-cored access.
@@ -387,8 +388,8 @@ public interface BusModelJpaRoleDefRepository extends JpaRepository<BusModelJpaR
 	@Transactional
 	@Modifying
 	@Query("delete from BusModelJpaRoleDef r where r.requiredContainerScopeDef.requiredId = :scopeId and r.optionalLookupDefSchema.requiredId = :defSchemaId and r.requiredName = :name")
-	void deleteByUDefIdx(@Param("scopeId") ICFKeyHash256 requiredScopeId,
-		@Param("defSchemaId") ICFKeyHash256 optionalDefSchemaId,
+	void deleteByUDefIdx(@Param("scopeId") ICFKeyHash384 requiredScopeId,
+		@Param("defSchemaId") ICFKeyHash384 optionalDefSchemaId,
 		@Param("name") String requiredName);
 
 	/**

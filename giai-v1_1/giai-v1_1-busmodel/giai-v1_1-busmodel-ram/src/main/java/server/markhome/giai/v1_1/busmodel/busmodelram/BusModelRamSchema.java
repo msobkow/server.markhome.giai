@@ -71,12 +71,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodelsaxloader.*;
 
@@ -84,6 +87,8 @@ import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffSchema;
 import server.markhome.giai.v1_1.secure.secure.buff.SecureBuffFactoryService;
 import server.markhome.giai.v1_1.internet.internet.buff.InterNetBuffSchema;
 import server.markhome.giai.v1_1.internet.internet.buff.InterNetBuffFactoryService;
+import server.markhome.giai.v1_1.fractal.gikb.buff.GiKbBuffSchema;
+import server.markhome.giai.v1_1.fractal.gikb.buff.GiKbBuffFactoryService;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.buff.BusModelPubBuffFactoryService;
 
 public class BusModelRamSchema
@@ -244,56 +249,56 @@ public class BusModelRamSchema
 	}
 
 	@Override
-	public CFDbKeyHash256 nextChainIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextChainIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextEnumTagIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextEnumTagIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextIndexColIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextIndexColIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextParamIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextParamIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextRelationColIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextRelationColIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextTweakIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextTweakIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextScopeIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextScopeIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextValueIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextValueIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 
 	@Override
-	public CFDbKeyHash256 nextRoleIdGen() {
-		CFDbKeyHash256 retval = new CFDbKeyHash256(0);
+	public CFDbKeyHash384 nextRoleIdGen() {
+		CFDbKeyHash384 retval = new CFDbKeyHash384(0);
 		return( retval );
 	}
 

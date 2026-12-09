@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -155,7 +157,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	Name	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		String argName );
 
 	/**
@@ -184,7 +186,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	TableId	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByRelTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId );
+		ICFKeyHash384 argTableId );
 
 	/**
 	 *	Delete the Relation instances identified by the key RelTableIdx.
@@ -242,7 +244,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	CodeVis	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByRelTableCodeVisX( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTableId,
+		ICFKeyHash384 argTableId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -271,7 +273,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	DefSchemaId	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Relation instances identified by the key DefSchemaIdx.
@@ -299,7 +301,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	FromIndexId	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByFromKeyIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argFromIndexId );
+		ICFKeyHash384 argFromIndexId );
 
 	/**
 	 *	Delete the Relation instances identified by the key FromKeyIdx.
@@ -327,7 +329,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	ToTableId	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByToTblIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argToTableId );
+		ICFKeyHash384 argToTableId );
 
 	/**
 	 *	Delete the Relation instances identified by the key ToTblIdx.
@@ -355,7 +357,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	ToIndexId	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByToKeyIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argToIndexId );
+		ICFKeyHash384 argToIndexId );
 
 	/**
 	 *	Delete the Relation instances identified by the key ToKeyIdx.
@@ -383,7 +385,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	NarrowedId	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByNarrowedIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNarrowedId );
+		CFDbKeyHash384 argNarrowedId );
 
 	/**
 	 *	Delete the Relation instances identified by the key NarrowedIdx.
@@ -411,7 +413,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteRelationByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the Relation instances identified by the key TenantIdx.
 	 *
@@ -420,7 +422,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	TenantId	The Relation key attribute of the instance generating the id.
 	 */
 	public void protdeleteRelationByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the Relation instances identified by the key TenantIdx.
@@ -463,7 +465,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRelation protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Relation record instance by protected primary key.
@@ -476,7 +478,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRelation protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all Relation instances.
@@ -498,7 +500,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRelation protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key TenantIdx.
@@ -510,7 +512,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the derived Relation record instance identified by the unique key UNameIdx.
@@ -525,7 +527,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtRelation protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -538,7 +540,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByRelTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key RelCodeVisIdx.
@@ -564,7 +566,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByRelTableCodeVisX( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -577,7 +579,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key FromKeyIdx.
@@ -589,7 +591,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByFromKeyIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 FromIndexId );
+		ICFKeyHash384 FromIndexId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key ToTblIdx.
@@ -601,7 +603,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByToTblIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ToTableId );
+		ICFKeyHash384 ToTableId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key ToKeyIdx.
@@ -613,7 +615,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByToKeyIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ToIndexId );
+		ICFKeyHash384 ToIndexId );
 
 	/**
 	 *	Read an array of the derived Relation record instances identified by the duplicate key NarrowedIdx.
@@ -625,7 +627,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtRelation[] protreadDerivedByNarrowedIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NarrowedId );
+		CFDbKeyHash384 NarrowedId );
 
 	/**
 	 *	Read the specific Relation record instance identified by the primary key.
@@ -640,7 +642,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Relation record instance identified by the primary key.
@@ -655,7 +657,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Relation record instances.
@@ -679,7 +681,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key TenantIdx.
@@ -693,7 +695,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read the specific Relation record instance identified by the unique key UNameIdx.
@@ -710,7 +712,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -725,7 +727,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByRelTableIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId );
+		ICFKeyHash384 TableId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key RelCodeVisIdx.
@@ -755,7 +757,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByRelTableCodeVisX( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TableId,
+		ICFKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -770,7 +772,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key FromKeyIdx.
@@ -784,7 +786,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByFromKeyIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 FromIndexId );
+		ICFKeyHash384 FromIndexId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key ToTblIdx.
@@ -798,7 +800,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByToTblIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ToTableId );
+		ICFKeyHash384 ToTableId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key ToKeyIdx.
@@ -812,7 +814,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByToKeyIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 ToIndexId );
+		ICFKeyHash384 ToIndexId );
 
 	/**
 	 *	Read an array of the specific Relation record instances identified by the duplicate key NarrowedIdx.
@@ -826,5 +828,5 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtRelation[] protreadRecByNarrowedIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NarrowedId );
+		CFDbKeyHash384 NarrowedId );
 }

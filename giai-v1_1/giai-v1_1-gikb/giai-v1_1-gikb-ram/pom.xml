@@ -4,14 +4,14 @@
   <parent>
     <groupId>server.markhome.giai</groupId>
     <artifactId>server.markhome.giai.v1_1</artifactId>
-    <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+    <version>1.1.1.1.42-alpha21-202612030000</version>
   </parent>
 
   <groupId>server.markhome.giai.v1_1</groupId>
-  <artifactId>server.markhome.giai.v1_1.gikb.gikbram</artifactId>
-  <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
-  <name>server.markhome.giai.v1_1.gikb.gikbram</name>
-  <description>giai 1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000 GiKb GiKbRam - Buffer RAM storageimplementation package</description>
+  <artifactId>server.markhome.giai.v1_1.fractal.gikbram</artifactId>
+  <version>1.1.1.1.42-alpha21-202612030000</version>
+  <name>server.markhome.giai.v1_1.fractal.gikbram</name>
+  <description>giai 1.1.1.1.42-alpha21-202612030000 Fractal GiKbRam - Buffer RAM storageimplementation package</description>
   <url>mailto:mark.sobkow@gmail.com</url>
 
   <properties>
@@ -34,12 +34,12 @@
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf</artifactId>
-      <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+      <version>3.1.1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
       <groupId>server.markhome.cf.v3_1</groupId>
       <artifactId>server.markhome.cf.dbutil</artifactId>
-      <version>3.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+      <version>3.1.1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
         <groupId>ch.qos.logback</groupId>
@@ -80,18 +80,68 @@
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.gikb.gikbpub</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <artifactId>server.markhome.giai.v1_1.secure.securepub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.gikb.gikbprot</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <artifactId>server.markhome.giai.v1_1.internet.internetpub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
     </dependency>
     <dependency>
         <groupId>server.markhome.giai.v1_1</groupId>
-        <artifactId>server.markhome.giai.v1_1.gikb.gikbsaxloader</artifactId>
-        <version>1.1.42-alpha22-202612070000-1.1.42-alpha21-202612030000</version>
+        <artifactId>server.markhome.giai.v1_1.fractal.gikbpub</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.secure.secureprot</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.internet.internetprot</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.fractal.gikbprot</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.secure.secure</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.internet.internet</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.secure.securesaxloader</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.internet.internetsaxloader</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.fractal.gikbsaxloader</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.secure.secureram</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
+    </dependency>
+    <dependency>
+        <groupId>server.markhome.giai.v1_1</groupId>
+        <artifactId>server.markhome.giai.v1_1.internet.internetram</artifactId>
+        <version>1.1.1.1.42-alpha21-202612030000</version>
     </dependency>
   </dependencies>
 
@@ -164,7 +214,7 @@
 							<goal>compile-javascript</goal>
 						</goals>
 						<configuration>
-							<mainClass>server.markhome.giai.v1_1.gikb.gikbram.GiKbRamLibraryEntry</mainClass> 
+							<mainClass>server.markhome.giai.v1_1.fractal.gikbram.GiKbRamLibraryEntry</mainClass> 
 							<targetDirectory>${project.build.directory}/generated-js</targetDirectory>
 							<targetFileName>gikb-ram-module.js</targetFileName>
 							<jsTargetType>WEBASSEMBLY_GC</jsTargetType>
@@ -173,7 +223,7 @@
 							<optimizationLevel>SIMPLE</optimizationLevel>
 							<sourceMapsGenerated>true</sourceMapsGenerated>
 							<preservedClasses>
-								<string>server.markhome.giai.v1_1.gikb.gikbram.GiKbRamLibraryEntry</string>
+								<string>server.markhome.giai.v1_1.fractal.gikbram.GiKbRamLibraryEntry</string>
 							</preservedClasses>
 						</configuration>
 					</execution>

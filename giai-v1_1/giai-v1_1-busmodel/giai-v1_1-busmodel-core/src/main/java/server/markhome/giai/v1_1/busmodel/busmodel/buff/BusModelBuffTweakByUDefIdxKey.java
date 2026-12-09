@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,25 +91,25 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffTweakByUDefIdxKey
 	implements IBusModelTweakByUDefIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredTenantId;
-	protected ICFKeyHash256 requiredScopeId;
-	protected ICFKeyHash256 optionalDefSchemaTenantId;
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 requiredTenantId;
+	protected ICFKeyHash384 requiredScopeId;
+	protected ICFKeyHash384 optionalDefSchemaTenantId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	protected String requiredName;
 	public BusModelBuffTweakByUDefIdxKey() {
-		requiredTenantId = CFDbKeyHash256.fromHex( IBusModelPubTweak.TENANTID_INIT_VALUE.toString() );
-		requiredScopeId = CFDbKeyHash256.fromHex( IBusModelPubTweak.SCOPEID_INIT_VALUE.toString() );
-		optionalDefSchemaTenantId = CFDbKeyHash256.nullGet();
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredTenantId = CFDbKeyHash384.fromHex( IBusModelPubTweak.TENANTID_INIT_VALUE.toString() );
+		requiredScopeId = CFDbKeyHash384.fromHex( IBusModelPubTweak.SCOPEID_INIT_VALUE.toString() );
+		optionalDefSchemaTenantId = CFDbKeyHash384.nullGet();
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubTweak.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTenantId() {
+	public ICFKeyHash384 getRequiredTenantId() {
 		return(requiredTenantId);
 	}
 
-	public void setRequiredTenantId( ICFKeyHash256 value ) {
+	public void setRequiredTenantId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTenantId",
@@ -118,11 +120,11 @@ public class BusModelBuffTweakByUDefIdxKey
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredScopeId() {
+	public ICFKeyHash384 getRequiredScopeId() {
 		return(requiredScopeId);
 	}
 
-	public void setRequiredScopeId( ICFKeyHash256 value ) {
+	public void setRequiredScopeId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredScopeId",
@@ -133,20 +135,20 @@ public class BusModelBuffTweakByUDefIdxKey
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaTenantId() {
+	public ICFKeyHash384 getOptionalDefSchemaTenantId() {
 		return(optionalDefSchemaTenantId);
 	}
 
-	public void setOptionalDefSchemaTenantId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaTenantId( ICFKeyHash384 value ) {
 		optionalDefSchemaTenantId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 

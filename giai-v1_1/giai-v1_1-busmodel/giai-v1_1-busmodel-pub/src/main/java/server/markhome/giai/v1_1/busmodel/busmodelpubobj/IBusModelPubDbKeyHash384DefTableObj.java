@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubDbKeyHash384DefTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	The DbKeyHash384Def-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubDbKeyHash384DefObj readDbKeyHash384Def( ICFKeyHash256 pkey );
+	IBusModelPubDbKeyHash384DefObj readDbKeyHash384Def( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a DbKeyHash384Def-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	The DbKeyHash384Def-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubDbKeyHash384DefObj readDbKeyHash384Def( ICFKeyHash256 pkey,
+	IBusModelPubDbKeyHash384DefObj readDbKeyHash384Def( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubDbKeyHash384DefObj readCachedDbKeyHash384Def( ICFKeyHash256 pkey );
+	IBusModelPubDbKeyHash384DefObj readCachedDbKeyHash384Def( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeDbKeyHash384Def( IBusModelPubDbKeyHash384DefObj obj );
 
-	void deepDisposeDbKeyHash384Def( ICFKeyHash256 pkey );
+	void deepDisposeDbKeyHash384Def( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubDbKeyHash384DefObj lockDbKeyHash384Def( ICFKeyHash256 pkey );
+	IBusModelPubDbKeyHash384DefObj lockDbKeyHash384Def( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the DbKeyHash384Def-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubDbKeyHash384DefObj readDbKeyHash384DefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubDbKeyHash384DefObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubDbKeyHash384DefObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubDbKeyHash384DefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubDbKeyHash384DefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubDbKeyHash384DefObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubDbKeyHash384DefObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,47 +360,47 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *	@return	List of BusModelPubDbKeyHash384DefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubDbKeyHash384DefObj> readDbKeyHash384DefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelPubDbKeyHash384DefObj readCachedDbKeyHash384DefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubDbKeyHash384DefObj readCachedDbKeyHash384DefByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubDbKeyHash384DefObj readCachedDbKeyHash384DefByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubDbKeyHash384DefObj readCachedDbKeyHash384DefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubDbKeyHash384DefObj> readCachedDbKeyHash384DefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeDbKeyHash384DefByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeDbKeyHash384DefByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeDbKeyHash384DefByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeDbKeyHash384DefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeDbKeyHash384DefByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeDbKeyHash384DefByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeDbKeyHash384DefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeDbKeyHash384DefByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeDbKeyHash384DefByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeDbKeyHash384DefByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeDbKeyHash384DefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeDbKeyHash384DefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeDbKeyHash384DefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeDbKeyHash384DefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -415,7 +417,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *
 	 *	@param	Id	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByIdIdx( CFDbKeyHash256 Id );
+	void deleteDbKeyHash384DefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -424,7 +426,7 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *
 	 *	@param	Name	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteDbKeyHash384DefByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -432,28 +434,28 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *
 	 *	@param	ScopeId	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteDbKeyHash384DefByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteDbKeyHash384DefByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteDbKeyHash384DefByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByNextIdx( CFDbKeyHash256 NextId );
+	void deleteDbKeyHash384DefByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -462,8 +464,8 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *
 	 *	@param	PrevId	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteDbKeyHash384DefByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -472,8 +474,8 @@ public interface IBusModelPubDbKeyHash384DefTableObj
 	 *
 	 *	@param	NextId	The DbKeyHash384Def key attribute of the instance generating the id.
 	 */
-	void deleteDbKeyHash384DefByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteDbKeyHash384DefByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelPubDbKeyHash384DefObj instance up in the chain.  The instance is always refreshed.

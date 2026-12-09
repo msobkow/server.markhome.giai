@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -84,10 +86,10 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelProtSchemaDef
 	extends IBusModelProtScope
 {
-	public static final String S_CTENANTID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 CTENANTID_INIT_VALUE = CFDbKeyHash256.fromHex( S_CTENANTID_INIT_VALUE );
-	public static final String S_MINORVERSIONID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 MINORVERSIONID_INIT_VALUE = CFDbKeyHash256.fromHex( S_MINORVERSIONID_INIT_VALUE );
+	public static final String S_CTENANTID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 CTENANTID_INIT_VALUE = CFDbKeyHash384.fromHex( S_CTENANTID_INIT_VALUE );
+	public static final String S_MINORVERSIONID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 MINORVERSIONID_INIT_VALUE = CFDbKeyHash384.fromHex( S_MINORVERSIONID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public static final String COPYRIGHTPERIOD_INIT_VALUE = new String( "2020" );
 	public static final String COPYRIGHTHOLDER_INIT_VALUE = new String( "YourNameHere" );
@@ -99,13 +101,13 @@ public interface IBusModelProtSchemaDef
 
 	public IInterNetProtMinorVersion getRequiredContainerMinorVersion();
 
-	public void setRequiredContainerMinorVersion(ICFKeyHash256 argMinorVersionId);
+	public void setRequiredContainerMinorVersion(ICFKeyHash384 argMinorVersionId);
 
 	public void setRequiredContainerMinorVersion(IInterNetPubMinorVersion argObj);
 
 	public ISecureProtTenant getRequiredOwnerCTenant();
 
-	public void setRequiredOwnerCTenant(ICFKeyHash256 argCTenantId);
+	public void setRequiredOwnerCTenant(ICFKeyHash384 argCTenantId);
 
 	public void setRequiredOwnerCTenant(ISecurePubTenant argObj);
 
@@ -119,10 +121,10 @@ public interface IBusModelProtSchemaDef
 
 	public List<IBusModelProtSchemaRole> getOptionalComponentsRoles();
 
-	public ICFKeyHash256 getRequiredCTenantId();
-	public void setRequiredCTenantId( ICFKeyHash256 value );
-	public ICFKeyHash256 getRequiredMinorVersionId();
-	public void setRequiredMinorVersionId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredCTenantId();
+	public void setRequiredCTenantId( ICFKeyHash384 value );
+	public ICFKeyHash384 getRequiredMinorVersionId();
+	public void setRequiredMinorVersionId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalDbName();

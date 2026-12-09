@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 @Entity
 @Table(
@@ -99,13 +101,13 @@ public class BusModelJpaIndexTweak extends BusModelJpaTweak
 	protected BusModelJpaIndex requiredContainerIndexDef;
 
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="IndexId", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="IndexId", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredIndexId;
+	protected ICFKeyHash384 requiredIndexId;
 
 	public BusModelJpaIndexTweak() {
 		super();
-		requiredIndexId = CFDbKeyHash256.fromHex( IBusModelPubIndexTweak.INDEXID_INIT_VALUE.toString() );
+		requiredIndexId = CFDbKeyHash384.fromHex( IBusModelPubIndexTweak.INDEXID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -147,7 +149,7 @@ public class BusModelJpaIndexTweak extends BusModelJpaTweak
 	}
 
 	@Override
-	public void setRequiredContainerIndexDef(ICFKeyHash256 argIndexId) {
+	public void setRequiredContainerIndexDef(ICFKeyHash384 argIndexId) {
 		IBusModelSchema targetBackingSchema = IBusModelSchema.getBackingBusModel();
 		if (targetBackingSchema == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerIndexDef", 0, "IBusModelSchema.getBackingBusModel()");
@@ -161,11 +163,11 @@ public class BusModelJpaIndexTweak extends BusModelJpaTweak
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredIndexId() {
+	public ICFKeyHash384 getRequiredIndexId() {
 		return(requiredIndexId);
 	}
 
-	public void setRequiredIndexId( ICFKeyHash256 value ) {
+	public void setRequiredIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredIndexId",

@@ -124,7 +124,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@param	SchemaDefId	The SchemaRole key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRoleBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the SchemaRole instances identified by the key SchemaIdx.
@@ -164,7 +164,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@param	RoleScope	The SchemaRole key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRoleBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum argRoleScope );
 
 	/**
@@ -195,7 +195,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@param	Name	The SchemaRole key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRoleByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName );
 
 	/**
@@ -215,7 +215,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@param	ScopeId	The SchemaRole key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRoleByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId );
+		ICFKeyHash384 argScopeId );
 
 	/**
 	 *	Delete the SchemaRole instances identified by the key ScopeIdx.
@@ -234,7 +234,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@param	DefSchemaId	The SchemaRole key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRoleByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the SchemaRole instances identified by the key DefSchemaIdx.
@@ -257,8 +257,8 @@ public interface IBusModelSchemaRoleTable
 	 *	@param	Name	The SchemaRole key attribute of the instance generating the id.
 	 */
 	void deleteSchemaRoleByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argDefSchemaId,
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argDefSchemaId,
 		String argName );
 
 	/**
@@ -318,7 +318,7 @@ public interface IBusModelSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaRole readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the derived SchemaRole record instance identified by the unique key UNameIdx.
@@ -333,7 +333,7 @@ public interface IBusModelSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaRole readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -346,7 +346,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRole[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the derived SchemaRole record instances identified by the duplicate key DefSchemaIdx.
@@ -358,7 +358,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRole[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived SchemaRole record instance identified by the unique key UDefIdx.
@@ -375,8 +375,8 @@ public interface IBusModelSchemaRoleTable
 	 *		no such existing key value.
 	 */
 	IBusModelSchemaRole readDerivedByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -389,7 +389,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRole[] readDerivedBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the derived SchemaRole record instances identified by the duplicate key RoleScopeIdx.
@@ -415,7 +415,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelSchemaRole[] readDerivedBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 
 	/**
@@ -470,7 +470,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRole readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read the specific SchemaRole record instance identified by the unique key UNameIdx.
@@ -487,7 +487,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRole readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
+		ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -502,7 +502,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRole[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId );
+		ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Read an array of the specific SchemaRole record instances identified by the duplicate key DefSchemaIdx.
@@ -516,7 +516,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRole[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific SchemaRole record instance identified by the unique key UDefIdx.
@@ -535,8 +535,8 @@ public interface IBusModelSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRole readRecByUDefIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -551,7 +551,7 @@ public interface IBusModelSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRole[] readRecBySchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the specific SchemaRole record instances identified by the duplicate key RoleScopeIdx.
@@ -581,6 +581,6 @@ public interface IBusModelSchemaRoleTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelSchemaRole[] readRecBySchRoleScpIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 }

@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -785,21 +787,21 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public IBusModelBlobTypeObj readBlobTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelBlobTypeObj readBlobTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readBlobTypeByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelBlobTypeObj readBlobTypeByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelBlobTypeObj readBlobTypeByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelBlobTypeObj obj = readBlobType( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelBlobTypeObj readBlobTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelBlobTypeObj readBlobTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readBlobTypeByUNameIdx( ScopeId,
@@ -808,7 +810,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public IBusModelBlobTypeObj readBlobTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelBlobTypeObj readBlobTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -837,14 +839,14 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelBlobTypeObj> readBlobTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readBlobTypeByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelBlobTypeObj> readBlobTypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readBlobTypeByScopeIdx";
@@ -930,14 +932,14 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelBlobTypeObj> readBlobTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readBlobTypeByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelBlobTypeObj> readBlobTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readBlobTypeByDefSchemaIdx";
@@ -1023,14 +1025,14 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelBlobTypeObj> readBlobTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readBlobTypeByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelBlobTypeObj> readBlobTypeByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readBlobTypeByPrevIdx";
@@ -1116,14 +1118,14 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelBlobTypeObj> readBlobTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readBlobTypeByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelBlobTypeObj> readBlobTypeByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readBlobTypeByNextIdx";
@@ -1209,8 +1211,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelBlobTypeObj> readBlobTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readBlobTypeByContPrevIdx( ScopeId,
 			PrevId,
@@ -1218,8 +1220,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelBlobTypeObj> readBlobTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readBlobTypeByContPrevIdx";
@@ -1307,8 +1309,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelBlobTypeObj> readBlobTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readBlobTypeByContNextIdx( ScopeId,
 			NextId,
@@ -1316,8 +1318,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelBlobTypeObj> readBlobTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readBlobTypeByContNextIdx";
@@ -1405,14 +1407,14 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelBlobTypeObj> readBlobTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		return( readBlobTypeBySchemaIdx( SchemaDefId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readBlobTypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelBlobTypeObj> readBlobTypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readBlobTypeBySchemaIdx";
@@ -1498,7 +1500,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public IBusModelBlobTypeObj readCachedBlobTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelBlobTypeObj readCachedBlobTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelBlobTypeObj obj = null;
 		obj = readCachedBlobType( Id );
@@ -1506,7 +1508,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public IBusModelBlobTypeObj readCachedBlobTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelBlobTypeObj readCachedBlobTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelBlobTypeObj obj = null;
@@ -1544,7 +1546,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readCachedBlobTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelBlobTypeObj> readCachedBlobTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedBlobTypeByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1621,7 +1623,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readCachedBlobTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelBlobTypeObj> readCachedBlobTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedBlobTypeByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1698,7 +1700,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readCachedBlobTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelBlobTypeObj> readCachedBlobTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedBlobTypeByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1775,7 +1777,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readCachedBlobTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelBlobTypeObj> readCachedBlobTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedBlobTypeByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1852,8 +1854,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readCachedBlobTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelBlobTypeObj> readCachedBlobTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedBlobTypeByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1931,8 +1933,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readCachedBlobTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelBlobTypeObj> readCachedBlobTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedBlobTypeByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -2010,7 +2012,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelBlobTypeObj> readCachedBlobTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelBlobTypeObj> readCachedBlobTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "readCachedBlobTypeBySchemaIdx";
 		IBusModelBlobTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryBlobType().newBySchemaIdxKey();
@@ -2087,7 +2089,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeBlobTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelBlobTypeObj obj = readCachedBlobTypeByIdIdx( Id );
 		if( obj != null ) {
@@ -2096,7 +2098,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeBlobTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelBlobTypeObj obj = readCachedBlobTypeByUNameIdx( ScopeId,
@@ -2107,7 +2109,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeBlobTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeBlobTypeByScopeIdx";
 		IBusModelBlobTypeObj obj;
@@ -2124,7 +2126,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeBlobTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeBlobTypeByDefSchemaIdx";
 		IBusModelBlobTypeObj obj;
@@ -2141,7 +2143,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeBlobTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeBlobTypeByPrevIdx";
 		IBusModelBlobTypeObj obj;
@@ -2158,7 +2160,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeBlobTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeBlobTypeByNextIdx";
 		IBusModelBlobTypeObj obj;
@@ -2175,8 +2177,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeBlobTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeBlobTypeByContPrevIdx";
 		IBusModelBlobTypeObj obj;
@@ -2194,8 +2196,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeBlobTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeBlobTypeByContNextIdx";
 		IBusModelBlobTypeObj obj;
@@ -2213,7 +2215,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeBlobTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deepDisposeBlobTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "deepDisposeBlobTypeBySchemaIdx";
 		IBusModelBlobTypeObj obj;
@@ -2258,7 +2260,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByIdIdx( ICFKeyHash256 Id )
+	public void deleteBlobTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelBlobTypeObj obj = readBlobType(Id);
 		if( obj != null ) {
@@ -2288,7 +2290,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteBlobTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2316,7 +2318,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteBlobTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2350,7 +2352,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteBlobTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2384,7 +2386,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteBlobTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2418,7 +2420,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deleteBlobTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2452,8 +2454,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteBlobTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2491,8 +2493,8 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteBlobTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2530,7 +2532,7 @@ public class BusModelBlobTypeTableObj
 	}
 
 	@Override
-	public void deleteBlobTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deleteBlobTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		IBusModelBlobTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryBlobType().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( SchemaDefId );

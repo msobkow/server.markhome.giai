@@ -79,14 +79,14 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelTokenCol
 	extends IBusModelTokenDef
 {
-	public static final String S_TABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 TABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_TABLEID_INIT_VALUE );
+	public static final String S_TABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 TABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_TABLEID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa886;
 	public final static String S_CLASS_CODE = "a886";
 
 	public IBusModelTable getRequiredContainerTable();
 
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId);
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId);
 
 	public void setRequiredContainerTable(IBusModelTable argObj);
 
@@ -94,8 +94,8 @@ public interface IBusModelTokenCol
 
 	public void setRequiredContainerTable(IBusModelPubTable argObj);
 
-	public ICFKeyHash256 getRequiredTableId();
-	public void setRequiredTableId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredTableId();
+	public void setRequiredTableId( ICFKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

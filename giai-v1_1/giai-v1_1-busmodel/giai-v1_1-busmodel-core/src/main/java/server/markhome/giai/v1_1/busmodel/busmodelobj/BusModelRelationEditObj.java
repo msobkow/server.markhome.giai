@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -303,24 +305,24 @@ public class BusModelRelationEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return( getPKey() );
 	}
 
 	@Override
-	public void setRequiredId(ICFKeyHash256 value) {
+	public void setRequiredId(ICFKeyHash384 value) {
 		if (getPKey() != value) {
 			setPKey(value);
 		}
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return( getRelationRec().getRequiredTableId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return( getRelationRec().getOptionalDefSchemaId() );
 	}
 
@@ -421,17 +423,17 @@ public class BusModelRelationEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredFromIndexId() {
+	public ICFKeyHash384 getRequiredFromIndexId() {
 		return( getRelationRec().getRequiredFromIndexId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredToTableId() {
+	public ICFKeyHash384 getRequiredToTableId() {
 		return( getRelationRec().getRequiredToTableId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredToIndexId() {
+	public ICFKeyHash384 getRequiredToIndexId() {
 		return( getRelationRec().getRequiredToIndexId() );
 	}
 
@@ -484,7 +486,7 @@ public class BusModelRelationEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNarrowedId() {
+	public ICFKeyHash384 getOptionalNarrowedId() {
 		return( getRelationRec().getOptionalNarrowedId() );
 	}
 

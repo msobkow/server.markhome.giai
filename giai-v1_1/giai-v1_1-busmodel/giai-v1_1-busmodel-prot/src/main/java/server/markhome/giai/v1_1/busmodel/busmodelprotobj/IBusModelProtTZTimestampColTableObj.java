@@ -72,10 +72,12 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtTZTimestampColTableObj
@@ -136,7 +138,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	The TZTimestampCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtTZTimestampColObj readTZTimestampCol( CFDbKeyHash256 pkey );
+	IBusModelProtTZTimestampColObj readTZTimestampCol( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Read a TZTimestampCol-derived instance by it's primary key.
@@ -146,19 +148,19 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	The TZTimestampCol-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelProtTZTimestampColObj readTZTimestampCol( CFDbKeyHash256 pkey,
+	IBusModelProtTZTimestampColObj readTZTimestampCol( CFDbKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelProtTZTimestampColObj readCachedTZTimestampCol( CFDbKeyHash256 pkey );
+	IBusModelProtTZTimestampColObj readCachedTZTimestampCol( CFDbKeyHash384 pkey );
 
 	public void reallyDeepDisposeTZTimestampCol( IBusModelProtTZTimestampColObj obj );
 
-	void deepDisposeTZTimestampCol( CFDbKeyHash256 pkey );
+	void deepDisposeTZTimestampCol( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelProtTZTimestampColObj lockTZTimestampCol( CFDbKeyHash256 pkey );
+	IBusModelProtTZTimestampColObj lockTZTimestampCol( CFDbKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the TZTimestampCol-derived instances in the database.
@@ -186,7 +188,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the IBusModelProtValueObj instance for the primary key attributes.
@@ -196,7 +198,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash256 Id,
+	IBusModelProtTZTimestampColObj readTZTimestampColByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	IBusModelProtValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -222,7 +224,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	IBusModelProtValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelProtTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtTZTimestampColObj readTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -234,7 +236,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of IBusModelProtTZTimestampColObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -244,7 +246,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -255,7 +257,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of IBusModelProtTZTimestampColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -265,7 +267,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -276,7 +278,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtTZTimestampColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -286,7 +288,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -297,7 +299,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtTZTimestampColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -307,7 +309,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -320,8 +322,8 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of IBusModelProtTZTimestampColObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -333,8 +335,8 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -347,8 +349,8 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of IBusModelProtTZTimestampColObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -360,8 +362,8 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of IBusModelProtTZTimestampColObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -372,7 +374,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of List<IBusModelProtTZTimestampColObj> cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash256 TableId );
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Get the map of List<IBusModelProtTZTimestampColObj> instances sorted by their primary keys for the duplicate TableIdx key.
@@ -382,50 +384,50 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *	@return	List of List<IBusModelProtTZTimestampColObj> cached instances sorted by their primary keys for the duplicate TableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelProtTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash256 TableId,
+	List<IBusModelProtTZTimestampColObj> readTZTimestampColByTableIdx( ICFKeyHash384 TableId,
 		boolean forceRead );
 
-	IBusModelProtValueObj readCachedTZTimestampColByIdIdx( ICFKeyHash256 Id );
+	IBusModelProtValueObj readCachedTZTimestampColByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelProtValueObj readCachedTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelProtValueObj readCachedTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId );
+	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByPrevIdx( CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByNextIdx( CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByNextIdx( CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<List<IBusModelProtValueObj>> readCachedTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<List<IBusModelProtTZTimestampColObj>> readCachedTZTimestampColByTableIdx( ICFKeyHash256 TableId );
+	List<List<IBusModelProtTZTimestampColObj>> readCachedTZTimestampColByTableIdx( ICFKeyHash384 TableId );
 
-	void deepDisposeTZTimestampColByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeTZTimestampColByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeTZTimestampColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeTZTimestampColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeTZTimestampColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeTZTimestampColByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeTZTimestampColByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeTZTimestampColByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeTZTimestampColByTableIdx( ICFKeyHash256 TableId );
+	void deepDisposeTZTimestampColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -442,7 +444,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *
 	 *	@param	Id	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByIdIdx( ICFKeyHash256 Id );
+	void deleteTZTimestampColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -451,7 +453,7 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *
 	 *	@param	Name	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteTZTimestampColByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -459,28 +461,28 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *
 	 *	@param	ScopeId	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteTZTimestampColByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteTZTimestampColByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteTZTimestampColByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByNextIdx( CFDbKeyHash256 NextId );
+	void deleteTZTimestampColByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -489,8 +491,8 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *
 	 *	@param	PrevId	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByContPrevIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteTZTimestampColByContPrevIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -499,15 +501,15 @@ public interface IBusModelProtTZTimestampColTableObj
 	 *
 	 *	@param	NextId	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByContNextIdx( ICFKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteTZTimestampColByContNextIdx( ICFKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TableId	The TZTimestampCol key attribute of the instance generating the id.
 	 */
-	void deleteTZTimestampColByTableIdx( ICFKeyHash256 TableId );
+	void deleteTZTimestampColByTableIdx( ICFKeyHash384 TableId );
 
 	/**
 	 *	Move the IBusModelProtTZTimestampColObj instance up in the chain.  The instance is always refreshed.

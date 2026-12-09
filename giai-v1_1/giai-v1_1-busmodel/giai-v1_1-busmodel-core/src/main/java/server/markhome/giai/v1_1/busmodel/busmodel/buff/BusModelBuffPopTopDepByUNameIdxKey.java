@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,19 +91,19 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffPopTopDepByUNameIdxKey
 	implements IBusModelPopTopDepByUNameIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredContRelationId;
+	protected ICFKeyHash384 requiredContRelationId;
 	protected String requiredName;
 	public BusModelBuffPopTopDepByUNameIdxKey() {
-		requiredContRelationId = CFDbKeyHash256.fromHex( IBusModelPubPopTopDep.CONTRELATIONID_INIT_VALUE.toString() );
+		requiredContRelationId = CFDbKeyHash384.fromHex( IBusModelPubPopTopDep.CONTRELATIONID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubPopTopDep.NAME_INIT_VALUE;
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredContRelationId() {
+	public ICFKeyHash384 getRequiredContRelationId() {
 		return(requiredContRelationId);
 	}
 
-	public void setRequiredContRelationId( ICFKeyHash256 value ) {
+	public void setRequiredContRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredContRelationId",

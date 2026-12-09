@@ -72,14 +72,17 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface IBusModelSecSysRoleEnablesObj
 	extends ISecureSecSysRoleEnablesObj,
-		IInterNetSecSysRoleEnablesObj
+		IInterNetSecSysRoleEnablesObj,
+		IGiKbSecSysRoleEnablesObj
 {
 	/**
 	 *	Initially, the class code for an object is ISecureSecSysRoleEnables.CLASS_CODE, but the Obj layer relies on class code translation to map those
@@ -265,11 +268,11 @@ public interface IBusModelSecSysRoleEnablesObj
 	ISecureSecSysGrpObj getRequiredParentEnableGroup( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SecSysRoleId.
+	 *	Get the required ICFKeyHash384 attribute SecSysRoleId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SecSysRoleId.
+	 *	@return	The required ICFKeyHash384 attribute SecSysRoleId.
 	 */
-	ICFKeyHash256 getRequiredSecSysRoleId();
+	ICFKeyHash384 getRequiredSecSysRoleId();
 
 	/**
 	 *	Get the required String attribute EnableName.

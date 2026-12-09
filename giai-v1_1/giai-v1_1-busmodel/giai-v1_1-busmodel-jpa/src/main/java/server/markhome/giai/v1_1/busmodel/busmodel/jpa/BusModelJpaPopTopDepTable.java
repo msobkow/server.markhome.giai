@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -315,7 +317,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public void deletePopTopDepByContRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argContRelationId )
+		ICFKeyHash384 argContRelationId )
 	{
 		final String S_ProcName = "deletePopTopDepByContRelIdx";
 		boolean permissionGranted = canDeletePopTopDep(S_ProcName, Authorization);
@@ -358,7 +360,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public void deletePopTopDepByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argContRelationId,
+		ICFKeyHash384 argContRelationId,
 		String argName )
 	{
 		final String S_ProcName = "deletePopTopDepByUNameIdx";
@@ -402,7 +404,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public void deletePopTopDepByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		final String S_ProcName = "deletePopTopDepByRelationIdx";
 		boolean permissionGranted = canDeletePopTopDep(S_ProcName, Authorization);
@@ -443,7 +445,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public void deletePopTopDepByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deletePopTopDepByDefSchemaIdx";
 		boolean permissionGranted = canDeletePopTopDep(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public void deletePopTopDepByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "deletePopTopDepByTenantIdx";
 		boolean permissionGranted = canDeletePopTopDep(S_ProcName, Authorization);
@@ -621,7 +623,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -655,7 +657,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readDerivedByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readDerivedByTenantIdx";
 		boolean permissionGranted = false;
@@ -685,7 +687,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readDerivedByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		final String S_ProcName = "readDerivedByRelationIdx";
 		boolean permissionGranted = false;
@@ -715,7 +717,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -745,7 +747,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readDerivedByContRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argContRelationId )
+		ICFKeyHash384 argContRelationId )
 	{
 		final String S_ProcName = "readDerivedByContRelIdx";
 		boolean permissionGranted = false;
@@ -778,7 +780,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argContRelationId,
+		ICFKeyHash384 argContRelationId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -886,7 +888,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -912,7 +914,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readRecByTenantIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTenantId )
+		ICFKeyHash384 argTenantId )
 	{
 		final String S_ProcName = "readRecByTenantIdx";
 		boolean permissionGranted = false;
@@ -938,7 +940,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readRecByRelationIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argRelationId )
+		ICFKeyHash384 argRelationId )
 	{
 		final String S_ProcName = "readRecByRelationIdx";
 		boolean permissionGranted = false;
@@ -964,7 +966,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -990,7 +992,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep[] readRecByContRelIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argContRelationId )
+		ICFKeyHash384 argContRelationId )
 	{
 		final String S_ProcName = "readRecByContRelIdx";
 		boolean permissionGranted = false;
@@ -1019,7 +1021,7 @@ public class BusModelJpaPopTopDepTable implements IBusModelPopTopDepTable
 	 */
 	@Override
 	public IBusModelPopTopDep readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argContRelationId,
+		ICFKeyHash384 argContRelationId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";

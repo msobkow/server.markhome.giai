@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -90,21 +92,21 @@ public interface IBusModelProtTable
 	public static final IBusModelPubSchema.LoaderBehaviourEnum LOADERBEHAVIOUR_MAX_VALUE = IBusModelPubSchema.LoaderBehaviourEnum.Replace;
 	public static final IBusModelPubSchema.SecScopeEnum SECSCOPE_MAX_VALUE = IBusModelPubSchema.SecScopeEnum.TenantGroup;
 	public static final IBusModelPubSchema.CodeVisibilityEnum CODEVIS_MAX_VALUE = IBusModelPubSchema.CodeVisibilityEnum.Private;
-	public static final String S_SCHEMADEFID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 SCHEMADEFID_INIT_VALUE = CFDbKeyHash256.fromHex( S_SCHEMADEFID_INIT_VALUE );
-	public static final String S_DEFSCHEMAID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DEFSCHEMAID_INIT_VALUE );
+	public static final String S_SCHEMADEFID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 SCHEMADEFID_INIT_VALUE = CFDbKeyHash384.fromHex( S_SCHEMADEFID_INIT_VALUE );
+	public static final String S_DEFSCHEMAID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DEFSCHEMAID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DEFSCHEMAID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static boolean PAGEDATA_INIT_VALUE = false;
-	public static final String S_PRIMARYINDEXID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 PRIMARYINDEXID_INIT_VALUE = CFDbKeyHash256.fromHex( S_PRIMARYINDEXID_INIT_VALUE );
+	public static final String S_PRIMARYINDEXID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 PRIMARYINDEXID_INIT_VALUE = CFDbKeyHash384.fromHex( S_PRIMARYINDEXID_INIT_VALUE );
 	public static final String TABLECLASSCODE_INIT_VALUE = new String( "" );
-	public static final String S_LOOKUPINDEXID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 LOOKUPINDEXID_INIT_VALUE = CFDbKeyHash256.fromHex( S_LOOKUPINDEXID_INIT_VALUE );
-	public static final String S_ALTINDEXID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 ALTINDEXID_INIT_VALUE = CFDbKeyHash256.fromHex( S_ALTINDEXID_INIT_VALUE );
-	public static final String S_QUALIFYINGTABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 QUALIFYINGTABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_QUALIFYINGTABLEID_INIT_VALUE );
+	public static final String S_LOOKUPINDEXID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 LOOKUPINDEXID_INIT_VALUE = CFDbKeyHash384.fromHex( S_LOOKUPINDEXID_INIT_VALUE );
+	public static final String S_ALTINDEXID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 ALTINDEXID_INIT_VALUE = CFDbKeyHash384.fromHex( S_ALTINDEXID_INIT_VALUE );
+	public static final String S_QUALIFYINGTABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 QUALIFYINGTABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_QUALIFYINGTABLEID_INIT_VALUE );
 	public final static boolean ISINSTANTIABLE_INIT_VALUE = true;
 	public final static boolean HASHISTORY_INIT_VALUE = false;
 	public final static boolean HASAUDITCOLUMNS_INIT_VALUE = false;
@@ -118,7 +120,7 @@ public interface IBusModelProtTable
 
 	public IBusModelProtSchemaDef getRequiredContainerSchemaDef();
 
-	public void setRequiredContainerSchemaDef(ICFKeyHash256 argSchemaDefId);
+	public void setRequiredContainerSchemaDef(ICFKeyHash384 argSchemaDefId);
 
 
 	public void setRequiredContainerSchemaDef(IBusModelProtSchemaDef argObj);
@@ -127,7 +129,7 @@ public interface IBusModelProtTable
 
 	public IBusModelProtSchemaDef getOptionalLookupDefSchema();
 
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId);
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId);
 
 
 	public void setOptionalLookupDefSchema(IBusModelProtSchemaDef argObj);
@@ -136,7 +138,7 @@ public interface IBusModelProtTable
 
 	public IBusModelProtIndex getOptionalLookupLookupIndex();
 
-	public void setOptionalLookupLookupIndex(ICFKeyHash256 argLookupIndexId);
+	public void setOptionalLookupLookupIndex(ICFKeyHash384 argLookupIndexId);
 
 
 	public void setOptionalLookupLookupIndex(IBusModelProtIndex argObj);
@@ -145,7 +147,7 @@ public interface IBusModelProtTable
 
 	public IBusModelProtIndex getOptionalLookupAltIndex();
 
-	public void setOptionalLookupAltIndex(ICFKeyHash256 argAltIndexId);
+	public void setOptionalLookupAltIndex(ICFKeyHash384 argAltIndexId);
 
 
 	public void setOptionalLookupAltIndex(IBusModelProtIndex argObj);
@@ -154,7 +156,7 @@ public interface IBusModelProtTable
 
 	public IBusModelProtTable getOptionalLookupQualTable();
 
-	public void setOptionalLookupQualTable(ICFKeyHash256 argQualifyingTableId);
+	public void setOptionalLookupQualTable(ICFKeyHash384 argQualifyingTableId);
 
 
 	public void setOptionalLookupQualTable(IBusModelProtTable argObj);
@@ -163,7 +165,7 @@ public interface IBusModelProtTable
 
 	public IBusModelProtIndex getOptionalLookupPrimaryIndex();
 
-	public void setOptionalLookupPrimaryIndex(ICFKeyHash256 argPrimaryIndexId);
+	public void setOptionalLookupPrimaryIndex(ICFKeyHash384 argPrimaryIndexId);
 
 
 	public void setOptionalLookupPrimaryIndex(IBusModelProtIndex argObj);
@@ -188,10 +190,10 @@ public interface IBusModelProtTable
 
 	public List<IBusModelProtTweak> getOptionalComponentsTweaks();
 
-	public ICFKeyHash256 getRequiredSchemaDefId();
-	public void setRequiredSchemaDefId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalDefSchemaId();
-	public void setOptionalDefSchemaId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredSchemaDefId();
+	public void setRequiredSchemaDefId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalDefSchemaId();
+	public void setOptionalDefSchemaId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public String getOptionalDbName();
@@ -206,16 +208,16 @@ public interface IBusModelProtTable
 	public void setOptionalDescription( String value );
 	public boolean getRequiredPageData();
 	public void setRequiredPageData( boolean value );
-	public ICFKeyHash256 getOptionalPrimaryIndexId();
-	public void setOptionalPrimaryIndexId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalPrimaryIndexId();
+	public void setOptionalPrimaryIndexId( ICFKeyHash384 value );
 	public String getRequiredTableClassCode();
 	public void setRequiredTableClassCode( String value );
-	public ICFKeyHash256 getOptionalLookupIndexId();
-	public void setOptionalLookupIndexId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalAltIndexId();
-	public void setOptionalAltIndexId( ICFKeyHash256 value );
-	public ICFKeyHash256 getOptionalQualifyingTableId();
-	public void setOptionalQualifyingTableId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalLookupIndexId();
+	public void setOptionalLookupIndexId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalAltIndexId();
+	public void setOptionalAltIndexId( ICFKeyHash384 value );
+	public ICFKeyHash384 getOptionalQualifyingTableId();
+	public void setOptionalQualifyingTableId( ICFKeyHash384 value );
 	public boolean getRequiredIsInstantiable();
 	public void setRequiredIsInstantiable( boolean value );
 	public boolean getRequiredHasHistory();

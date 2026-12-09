@@ -133,7 +133,7 @@ public interface IBusModelEnumTagTable
 	 *	@param	EnumId	The EnumTag key attribute of the instance generating the id.
 	 */
 	void deleteEnumTagByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId );
+		ICFKeyHash384 argEnumId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key EnumIdx.
@@ -152,7 +152,7 @@ public interface IBusModelEnumTagTable
 	 *	@param	DefSchemaId	The EnumTag key attribute of the instance generating the id.
 	 */
 	void deleteEnumTagByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId );
+		ICFKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key DefSchemaIdx.
@@ -173,7 +173,7 @@ public interface IBusModelEnumTagTable
 	 *	@param	Name	The EnumTag key attribute of the instance generating the id.
 	 */
 	void deleteEnumTagByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argEnumId,
+		ICFKeyHash384 argEnumId,
 		String argName );
 
 	/**
@@ -193,7 +193,7 @@ public interface IBusModelEnumTagTable
 	 *	@param	PrevId	The EnumTag key attribute of the instance generating the id.
 	 */
 	void deleteEnumTagByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId );
+		ICFKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key PrevIdx.
@@ -212,7 +212,7 @@ public interface IBusModelEnumTagTable
 	 *	@param	NextId	The EnumTag key attribute of the instance generating the id.
 	 */
 	void deleteEnumTagByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId );
+		ICFKeyHash384 argNextId );
 
 	/**
 	 *	Delete the EnumTag instances identified by the key NextIdx.
@@ -271,7 +271,7 @@ public interface IBusModelEnumTagTable
 	 *		no such existing key value.
 	 */
 	IBusModelEnumTag readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived EnumTag record instances identified by the duplicate key EnumIdx.
@@ -283,7 +283,7 @@ public interface IBusModelEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelEnumTag[] readDerivedByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId );
+		ICFKeyHash384 EnumId );
 
 	/**
 	 *	Read an array of the derived EnumTag record instances identified by the duplicate key DefSchemaIdx.
@@ -295,7 +295,7 @@ public interface IBusModelEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelEnumTag[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived EnumTag record instance identified by the unique key EnumNameIdx.
@@ -310,7 +310,7 @@ public interface IBusModelEnumTagTable
 	 *		no such existing key value.
 	 */
 	IBusModelEnumTag readDerivedByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId,
+		ICFKeyHash384 EnumId,
 		String Name );
 
 	/**
@@ -323,7 +323,7 @@ public interface IBusModelEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelEnumTag[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived EnumTag record instances identified by the duplicate key NextIdx.
@@ -335,7 +335,7 @@ public interface IBusModelEnumTagTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	IBusModelEnumTag[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Read the specific EnumTag record instance identified by the primary key.
@@ -389,7 +389,7 @@ public interface IBusModelEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelEnumTag readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific EnumTag record instances identified by the duplicate key EnumIdx.
@@ -403,7 +403,7 @@ public interface IBusModelEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelEnumTag[] readRecByEnumIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId );
+		ICFKeyHash384 EnumId );
 
 	/**
 	 *	Read an array of the specific EnumTag record instances identified by the duplicate key DefSchemaIdx.
@@ -417,7 +417,7 @@ public interface IBusModelEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelEnumTag[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId );
+		ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific EnumTag record instance identified by the unique key EnumNameIdx.
@@ -434,7 +434,7 @@ public interface IBusModelEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelEnumTag readRecByEnumNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 EnumId,
+		ICFKeyHash384 EnumId,
 		String Name );
 
 	/**
@@ -449,7 +449,7 @@ public interface IBusModelEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelEnumTag[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId );
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific EnumTag record instances identified by the duplicate key NextIdx.
@@ -463,7 +463,7 @@ public interface IBusModelEnumTagTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	IBusModelEnumTag[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId );
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -471,7 +471,7 @@ public interface IBusModelEnumTagTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelEnumTag moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 
 	/**
@@ -480,6 +480,6 @@ public interface IBusModelEnumTagTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	IBusModelEnumTag moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

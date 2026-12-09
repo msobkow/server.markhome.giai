@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecSysRoleMembTableObj
@@ -360,14 +362,14 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysRoleMembObj readSecSysRoleMemb( ICFKeyHash256 SecSysRoleId,
+	public ISecureSecSysRoleMembObj readSecSysRoleMemb( ICFKeyHash384 SecSysRoleId,
 		String LoginId ) {
 		return( readSecSysRoleMemb( SecSysRoleId,
 			LoginId, false ) );
 	}
 
 	@Override
-	public ISecureSecSysRoleMembObj readSecSysRoleMemb( ICFKeyHash256 SecSysRoleId,
+	public ISecureSecSysRoleMembObj readSecSysRoleMemb( ICFKeyHash384 SecSysRoleId,
 		String LoginId, boolean forceRead ) {
 		ISecureSecSysRoleMembObj obj = null;
 		ISecureSecSysRoleMemb readRec = schema.getSecureBackingStore().getTableSecSysRoleMemb().readDerivedByIdIdx( null,
@@ -592,7 +594,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysRoleMembObj readSecSysRoleMembByIdIdx( ICFKeyHash256 SecSysRoleId,
+	public ISecureSecSysRoleMembObj readSecSysRoleMembByIdIdx( ICFKeyHash384 SecSysRoleId,
 		String LoginId )
 	{
 		return( readSecSysRoleMembByIdIdx( SecSysRoleId,
@@ -601,7 +603,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysRoleMembObj readSecSysRoleMembByIdIdx( ICFKeyHash256 SecSysRoleId,
+	public ISecureSecSysRoleMembObj readSecSysRoleMembByIdIdx( ICFKeyHash384 SecSysRoleId,
 		String LoginId, boolean forceRead )
 	{
 		ISecureSecSysRoleMembPKey pkey = schema.getSecureBackingStore().getSecureFactory().getFactorySecSysRoleMemb().newPKey();
@@ -612,14 +614,14 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecSysRoleMembObj> readSecSysRoleMembBySysRoleIdx( ICFKeyHash256 SecSysRoleId )
+	public List<ISecureSecSysRoleMembObj> readSecSysRoleMembBySysRoleIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		return( readSecSysRoleMembBySysRoleIdx( SecSysRoleId,
 			false ) );
 	}
 
 	@Override
-	public List<ISecureSecSysRoleMembObj> readSecSysRoleMembBySysRoleIdx( ICFKeyHash256 SecSysRoleId,
+	public List<ISecureSecSysRoleMembObj> readSecSysRoleMembBySysRoleIdx( ICFKeyHash384 SecSysRoleId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readSecSysRoleMembBySysRoleIdx";
@@ -798,7 +800,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public ISecureSecSysRoleMembObj readCachedSecSysRoleMembByIdIdx( ICFKeyHash256 SecSysRoleId,
+	public ISecureSecSysRoleMembObj readCachedSecSysRoleMembByIdIdx( ICFKeyHash384 SecSysRoleId,
 		String LoginId )
 	{
 		ISecureSecSysRoleMembObj obj = null;
@@ -812,7 +814,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public List<ISecureSecSysRoleMembObj> readCachedSecSysRoleMembBySysRoleIdx( ICFKeyHash256 SecSysRoleId )
+	public List<ISecureSecSysRoleMembObj> readCachedSecSysRoleMembBySysRoleIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		final String S_ProcName = "readCachedSecSysRoleMembBySysRoleIdx";
 		ISecureSecSysRoleMembBySysRoleIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSysRoleMemb().newBySysRoleIdxKey();
@@ -966,7 +968,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSysRoleMembByIdIdx( ICFKeyHash256 SecSysRoleId,
+	public void deepDisposeSecSysRoleMembByIdIdx( ICFKeyHash384 SecSysRoleId,
 		String LoginId )
 	{
 		ISecureSecSysRoleMembObj obj = readCachedSecSysRoleMembByIdIdx( SecSysRoleId,
@@ -977,7 +979,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public void deepDisposeSecSysRoleMembBySysRoleIdx( ICFKeyHash256 SecSysRoleId )
+	public void deepDisposeSecSysRoleMembBySysRoleIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		final String S_ProcName = "deepDisposeSecSysRoleMembBySysRoleIdx";
 		ISecureSecSysRoleMembObj obj;
@@ -1029,7 +1031,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public void deleteSecSysRoleMembByIdIdx( ICFKeyHash256 SecSysRoleId,
+	public void deleteSecSysRoleMembByIdIdx( ICFKeyHash384 SecSysRoleId,
 		String LoginId )
 	{
 		ISecureSecSysRoleMembObj obj = readSecSysRoleMemb(SecSysRoleId,
@@ -1062,7 +1064,7 @@ public class BusModelSecSysRoleMembTableObj
 	}
 
 	@Override
-	public void deleteSecSysRoleMembBySysRoleIdx( ICFKeyHash256 SecSysRoleId )
+	public void deleteSecSysRoleMembBySysRoleIdx( ICFKeyHash384 SecSysRoleId )
 	{
 		ISecureSecSysRoleMembBySysRoleIdxKey key = schema.getSecureBackingStore().getSecureFactory().getFactorySecSysRoleMemb().newBySysRoleIdxKey();
 		key.setRequiredSecSysRoleId( SecSysRoleId );

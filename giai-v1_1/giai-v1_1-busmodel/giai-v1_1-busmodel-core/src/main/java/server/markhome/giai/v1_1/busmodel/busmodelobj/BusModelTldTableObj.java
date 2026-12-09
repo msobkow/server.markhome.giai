@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public class BusModelTldTableObj
@@ -552,28 +554,28 @@ public class BusModelTldTableObj
 	}
 
 	@Override
-	public IInterNetTldObj readTldByIdIdx( ICFKeyHash256 Id )
+	public IInterNetTldObj readTldByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readTldByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IInterNetTldObj readTldByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IInterNetTldObj readTldByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IInterNetTldObj obj = readTld( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IInterNetTldObj> readTldByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetTldObj> readTldByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readTldByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetTldObj> readTldByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IInterNetTldObj> readTldByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readTldByTenantIdx";
@@ -692,7 +694,7 @@ public class BusModelTldTableObj
 	}
 
 	@Override
-	public IInterNetTldObj readCachedTldByIdIdx( ICFKeyHash256 Id )
+	public IInterNetTldObj readCachedTldByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTldObj obj = null;
 		obj = readCachedTld( Id );
@@ -700,7 +702,7 @@ public class BusModelTldTableObj
 	}
 
 	@Override
-	public List<IInterNetTldObj> readCachedTldByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetTldObj> readCachedTldByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedTldByTenantIdx";
 		IInterNetTldByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTld().newByTenantIdxKey();
@@ -813,7 +815,7 @@ public class BusModelTldTableObj
 	}
 
 	@Override
-	public void deepDisposeTldByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeTldByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTldObj obj = readCachedTldByIdIdx( Id );
 		if( obj != null ) {
@@ -822,7 +824,7 @@ public class BusModelTldTableObj
 	}
 
 	@Override
-	public void deepDisposeTldByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeTldByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeTldByTenantIdx";
 		IInterNetTldObj obj;
@@ -866,7 +868,7 @@ public class BusModelTldTableObj
 	}
 
 	@Override
-	public void deleteTldByIdIdx( ICFKeyHash256 Id )
+	public void deleteTldByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetTldObj obj = readTld(Id);
 		if( obj != null ) {
@@ -896,7 +898,7 @@ public class BusModelTldTableObj
 	}
 
 	@Override
-	public void deleteTldByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteTldByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IInterNetTldByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryTld().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );

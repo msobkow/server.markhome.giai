@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	SchemaDefId	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableBySchemaDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId );
+		ICFKeyHash384 argSchemaDefId );
 
 	/**
 	 *	Delete the Table instances identified by the key SchemaDefIdx.
@@ -211,7 +213,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	CodeVis	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableBySchemaCodeVisIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum argCodeVis );
 
 	/**
@@ -240,7 +242,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	DefSchemaId	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the Table instances identified by the key DefSchemaIdx.
@@ -270,7 +272,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	Name	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argName );
 
 	/**
@@ -301,7 +303,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	TableClassCode	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableBySchemaCdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argSchemaDefId,
+		ICFKeyHash384 argSchemaDefId,
 		String argTableClassCode );
 
 	/**
@@ -330,7 +332,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	PrimaryIndexId	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableByPrimaryIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrimaryIndexId );
+		CFDbKeyHash384 argPrimaryIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key PrimaryIndexIdx.
@@ -358,7 +360,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	LookupIndexId	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableByLookupIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argLookupIndexId );
+		CFDbKeyHash384 argLookupIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key LookupIndexIdx.
@@ -386,7 +388,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	AltIndexId	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableByAltIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argAltIndexId );
+		CFDbKeyHash384 argAltIndexId );
 
 	/**
 	 *	Delete the Table instances identified by the key AltIndexIdx.
@@ -414,7 +416,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	QualifyingTableId	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableByQualTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argQualifyingTableId );
+		CFDbKeyHash384 argQualifyingTableId );
 
 	/**
 	 *	Delete the Table instances identified by the key QualTableIdx.
@@ -442,7 +444,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteTableByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the Table instances identified by the key TenantIdx.
 	 *
@@ -451,7 +453,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	TenantId	The Table key attribute of the instance generating the id.
 	 */
 	public void protdeleteTableByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the Table instances identified by the key TenantIdx.
@@ -494,7 +496,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTable protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived Table record instance by protected primary key.
@@ -507,7 +509,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTable protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all Table instances.
@@ -529,7 +531,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTable protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key TenantIdx.
@@ -541,7 +543,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key SchemaDefIdx.
@@ -553,7 +555,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedBySchemaDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key CodeVisIdx.
@@ -579,7 +581,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedBySchemaCodeVisIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -592,7 +594,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the derived Table record instance identified by the unique key UNameIdx.
@@ -607,7 +609,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTable protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String Name );
 
 	/**
@@ -623,7 +625,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtTable protreadDerivedBySchemaCdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String TableClassCode );
 
 	/**
@@ -636,7 +638,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedByPrimaryIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrimaryIndexId );
+		CFDbKeyHash384 PrimaryIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key LookupIndexIdx.
@@ -648,7 +650,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedByLookupIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 LookupIndexId );
+		CFDbKeyHash384 LookupIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key AltIndexIdx.
@@ -660,7 +662,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedByAltIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 AltIndexId );
+		CFDbKeyHash384 AltIndexId );
 
 	/**
 	 *	Read an array of the derived Table record instances identified by the duplicate key QualTableIdx.
@@ -672,7 +674,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtTable[] protreadDerivedByQualTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 QualifyingTableId );
+		CFDbKeyHash384 QualifyingTableId );
 
 	/**
 	 *	Read the specific Table record instance identified by the primary key.
@@ -687,7 +689,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific Table record instance identified by the primary key.
@@ -702,7 +704,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific Table record instances.
@@ -726,7 +728,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key TenantIdx.
@@ -740,7 +742,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key SchemaDefIdx.
@@ -754,7 +756,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecBySchemaDefIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId );
+		ICFKeyHash384 SchemaDefId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key CodeVisIdx.
@@ -784,7 +786,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecBySchemaCodeVisIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -799,7 +801,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read the specific Table record instance identified by the unique key UNameIdx.
@@ -816,7 +818,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String Name );
 
 	/**
@@ -834,7 +836,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable protreadRecBySchemaCdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 SchemaDefId,
+		ICFKeyHash384 SchemaDefId,
 		String TableClassCode );
 
 	/**
@@ -849,7 +851,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecByPrimaryIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrimaryIndexId );
+		CFDbKeyHash384 PrimaryIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key LookupIndexIdx.
@@ -863,7 +865,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecByLookupIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 LookupIndexId );
+		CFDbKeyHash384 LookupIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key AltIndexIdx.
@@ -877,7 +879,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecByAltIndexIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 AltIndexId );
+		CFDbKeyHash384 AltIndexId );
 
 	/**
 	 *	Read an array of the specific Table record instances identified by the duplicate key QualTableIdx.
@@ -891,5 +893,5 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtTable[] protreadRecByQualTableIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 QualifyingTableId );
+		CFDbKeyHash384 QualifyingTableId );
 }

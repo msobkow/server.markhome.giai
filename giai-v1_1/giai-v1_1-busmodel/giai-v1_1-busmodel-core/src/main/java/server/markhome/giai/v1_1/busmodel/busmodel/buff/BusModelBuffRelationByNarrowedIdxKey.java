@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,17 +91,17 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffRelationByNarrowedIdxKey
 	implements IBusModelRelationByNarrowedIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalNarrowedId;
+	protected ICFKeyHash384 optionalNarrowedId;
 	public BusModelBuffRelationByNarrowedIdxKey() {
-		optionalNarrowedId = CFDbKeyHash256.nullGet();
+		optionalNarrowedId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNarrowedId() {
+	public ICFKeyHash384 getOptionalNarrowedId() {
 		return(optionalNarrowedId);
 	}
 
-	public void setOptionalNarrowedId( ICFKeyHash256 value ) {
+	public void setOptionalNarrowedId( ICFKeyHash384 value ) {
 		optionalNarrowedId = value;
 	}
 

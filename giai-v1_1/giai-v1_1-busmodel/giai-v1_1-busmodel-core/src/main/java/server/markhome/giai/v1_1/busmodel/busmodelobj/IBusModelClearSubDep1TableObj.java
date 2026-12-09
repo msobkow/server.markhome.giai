@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelClearSubDep1Obj readClearSubDep1ByIdIdx( ICFKeyHash256 Id );
+	IBusModelClearSubDep1Obj readClearSubDep1ByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelClearSubDep1Obj readClearSubDep1ByIdIdx( ICFKeyHash256 Id,
+	IBusModelClearSubDep1Obj readClearSubDep1ByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelClearSubDep1Obj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -230,7 +232,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate ClearDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearDepIdx( ICFKeyHash256 RelationId );
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearDepIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Get the map of BusModelClearSubDep1Obj instances sorted by their primary keys for the duplicate ClearDepIdx key.
@@ -240,7 +242,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate ClearDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearDepIdx( ICFKeyHash256 RelationId,
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearDepIdx( ICFKeyHash384 RelationId,
 		boolean forceRead );
 
 	/**
@@ -251,7 +253,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelClearSubDep1Obj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -261,7 +263,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -272,7 +274,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate ClearTopDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearTopDepIdx( ICFKeyHash256 ClearTopDepId );
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearTopDepIdx( ICFKeyHash384 ClearTopDepId );
 
 	/**
 	 *	Get the map of BusModelClearSubDep1Obj instances sorted by their primary keys for the duplicate ClearTopDepIdx key.
@@ -282,7 +284,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	List of BusModelClearSubDep1Obj cached instances sorted by their primary keys for the duplicate ClearTopDepIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearTopDepIdx( ICFKeyHash256 ClearTopDepId,
+	List<IBusModelClearSubDep1Obj> readClearSubDep1ByClearTopDepIdx( ICFKeyHash384 ClearTopDepId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	BusModelClearSubDep1Obj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelClearSubDep1Obj readClearSubDep1ByUNameIdx(ICFKeyHash256 ClearTopDepId,
+	IBusModelClearSubDep1Obj readClearSubDep1ByUNameIdx(ICFKeyHash384 ClearTopDepId,
 		String Name );
 
 	/**
@@ -308,34 +310,34 @@ public interface IBusModelClearSubDep1TableObj
 	 *	@return	BusModelClearSubDep1Obj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelClearSubDep1Obj readClearSubDep1ByUNameIdx(ICFKeyHash256 ClearTopDepId,
+	IBusModelClearSubDep1Obj readClearSubDep1ByUNameIdx(ICFKeyHash384 ClearTopDepId,
 		String Name,
 		boolean forceRead );
 
-	IBusModelClearSubDep1Obj readCachedClearSubDep1ByIdIdx( ICFKeyHash256 Id );
+	IBusModelClearSubDep1Obj readCachedClearSubDep1ByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByTenantIdx( ICFKeyHash384 TenantId );
 
-	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByClearDepIdx( ICFKeyHash256 RelationId );
+	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByClearDepIdx( ICFKeyHash384 RelationId );
 
-	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByClearTopDepIdx( ICFKeyHash256 ClearTopDepId );
+	List<IBusModelClearSubDep1Obj> readCachedClearSubDep1ByClearTopDepIdx( ICFKeyHash384 ClearTopDepId );
 
-	IBusModelClearSubDep1Obj readCachedClearSubDep1ByUNameIdx( ICFKeyHash256 ClearTopDepId,
+	IBusModelClearSubDep1Obj readCachedClearSubDep1ByUNameIdx( ICFKeyHash384 ClearTopDepId,
 		String Name );
 
-	void deepDisposeClearSubDep1ByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeClearSubDep1ByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeClearSubDep1ByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeClearSubDep1ByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeClearSubDep1ByClearDepIdx( ICFKeyHash256 RelationId );
+	void deepDisposeClearSubDep1ByClearDepIdx( ICFKeyHash384 RelationId );
 
-	void deepDisposeClearSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeClearSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeClearSubDep1ByClearTopDepIdx( ICFKeyHash256 ClearTopDepId );
+	void deepDisposeClearSubDep1ByClearTopDepIdx( ICFKeyHash384 ClearTopDepId );
 
-	void deepDisposeClearSubDep1ByUNameIdx( ICFKeyHash256 ClearTopDepId,
+	void deepDisposeClearSubDep1ByUNameIdx( ICFKeyHash384 ClearTopDepId,
 		String Name );
 
 	/**
@@ -353,35 +355,35 @@ public interface IBusModelClearSubDep1TableObj
 	 *
 	 *	@param	Id	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
-	void deleteClearSubDep1ByIdIdx( ICFKeyHash256 Id );
+	void deleteClearSubDep1ByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
-	void deleteClearSubDep1ByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteClearSubDep1ByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	RelationId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
-	void deleteClearSubDep1ByClearDepIdx( ICFKeyHash256 RelationId );
+	void deleteClearSubDep1ByClearDepIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
-	void deleteClearSubDep1ByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteClearSubDep1ByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	ClearTopDepId	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
-	void deleteClearSubDep1ByClearTopDepIdx( ICFKeyHash256 ClearTopDepId );
+	void deleteClearSubDep1ByClearTopDepIdx( ICFKeyHash384 ClearTopDepId );
 
 	/**
 	 *	Internal use only.
@@ -390,6 +392,6 @@ public interface IBusModelClearSubDep1TableObj
 	 *
 	 *	@param	Name	The ClearSubDep1 key attribute of the instance generating the id.
 	 */
-	void deleteClearSubDep1ByUNameIdx(ICFKeyHash256 ClearTopDepId,
+	void deleteClearSubDep1ByUNameIdx(ICFKeyHash384 ClearTopDepId,
 		String Name );
 }

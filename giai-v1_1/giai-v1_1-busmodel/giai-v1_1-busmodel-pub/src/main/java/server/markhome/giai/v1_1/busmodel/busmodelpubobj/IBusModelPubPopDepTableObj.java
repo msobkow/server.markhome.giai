@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubPopDepTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	The PopDep-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubPopDepObj readPopDep( ICFKeyHash256 pkey );
+	IBusModelPubPopDepObj readPopDep( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a PopDep-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	The PopDep-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubPopDepObj readPopDep( ICFKeyHash256 pkey,
+	IBusModelPubPopDepObj readPopDep( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubPopDepObj readCachedPopDep( ICFKeyHash256 pkey );
+	IBusModelPubPopDepObj readCachedPopDep( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposePopDep( IBusModelPubPopDepObj obj );
 
-	void deepDisposePopDep( ICFKeyHash256 pkey );
+	void deepDisposePopDep( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubPopDepObj lockPopDep( ICFKeyHash256 pkey );
+	IBusModelPubPopDepObj lockPopDep( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the PopDep-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	BusModelPubScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubPopDepObj readPopDepByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubPopDepObj readPopDepByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubScopeObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	BusModelPubScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubPopDepObj readPopDepByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubPopDepObj readPopDepByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -205,7 +207,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	List of BusModelPubPopDepObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubPopDepObj> readPopDepByTenantIdx( CFDbKeyHash256 TenantId );
+	List<IBusModelPubPopDepObj> readPopDepByTenantIdx( CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelPubPopDepObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -215,7 +217,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	List of BusModelPubPopDepObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubPopDepObj> readPopDepByTenantIdx( CFDbKeyHash256 TenantId,
+	List<IBusModelPubPopDepObj> readPopDepByTenantIdx( CFDbKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -226,7 +228,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	List of BusModelPubPopDepObj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubPopDepObj> readPopDepByRelationIdx( CFDbKeyHash256 RelationId );
+	List<IBusModelPubPopDepObj> readPopDepByRelationIdx( CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Get the map of BusModelPubPopDepObj instances sorted by their primary keys for the duplicate RelationIdx key.
@@ -236,7 +238,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	List of BusModelPubPopDepObj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubPopDepObj> readPopDepByRelationIdx( CFDbKeyHash256 RelationId,
+	List<IBusModelPubPopDepObj> readPopDepByRelationIdx( CFDbKeyHash384 RelationId,
 		boolean forceRead );
 
 	/**
@@ -247,7 +249,7 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	List of BusModelPubPopDepObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubPopDepObj> readPopDepByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubPopDepObj> readPopDepByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubPopDepObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -257,24 +259,24 @@ public interface IBusModelPubPopDepTableObj
 	 *	@return	List of BusModelPubPopDepObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubPopDepObj> readPopDepByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubPopDepObj> readPopDepByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
-	IBusModelPubPopDepObj readCachedPopDepByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubPopDepObj readCachedPopDepByIdIdx( CFDbKeyHash384 Id );
 
-	List<IBusModelPubPopDepObj> readCachedPopDepByTenantIdx( CFDbKeyHash256 TenantId );
+	List<IBusModelPubPopDepObj> readCachedPopDepByTenantIdx( CFDbKeyHash384 TenantId );
 
-	List<IBusModelPubPopDepObj> readCachedPopDepByRelationIdx( CFDbKeyHash256 RelationId );
+	List<IBusModelPubPopDepObj> readCachedPopDepByRelationIdx( CFDbKeyHash384 RelationId );
 
-	List<IBusModelPubPopDepObj> readCachedPopDepByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubPopDepObj> readCachedPopDepByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposePopDepByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposePopDepByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposePopDepByTenantIdx( CFDbKeyHash256 TenantId );
+	void deepDisposePopDepByTenantIdx( CFDbKeyHash384 TenantId );
 
-	void deepDisposePopDepByRelationIdx( CFDbKeyHash256 RelationId );
+	void deepDisposePopDepByRelationIdx( CFDbKeyHash384 RelationId );
 
-	void deepDisposePopDepByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposePopDepByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -291,26 +293,26 @@ public interface IBusModelPubPopDepTableObj
 	 *
 	 *	@param	Id	The PopDep key attribute of the instance generating the id.
 	 */
-	void deletePopDepByIdIdx( CFDbKeyHash256 Id );
+	void deletePopDepByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The PopDep key attribute of the instance generating the id.
 	 */
-	void deletePopDepByTenantIdx( CFDbKeyHash256 TenantId );
+	void deletePopDepByTenantIdx( CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	RelationId	The PopDep key attribute of the instance generating the id.
 	 */
-	void deletePopDepByRelationIdx( CFDbKeyHash256 RelationId );
+	void deletePopDepByRelationIdx( CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The PopDep key attribute of the instance generating the id.
 	 */
-	void deletePopDepByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deletePopDepByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 }

@@ -72,14 +72,17 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface IBusModelSecTentRoleObj
 	extends ISecureSecTentRoleObj,
-		IInterNetSecTentRoleObj
+		IInterNetSecTentRoleObj,
+		IGiKbSecTentRoleObj
 {
 	/**
 	 *	Initially, the class code for an object is ISecureSecTentRole.CLASS_CODE, but the Obj layer relies on class code translation to map those
@@ -279,18 +282,18 @@ public interface IBusModelSecTentRoleObj
 	List<ISecureSecTentRoleMembObj> getOptionalChildrenMembByRole( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SecTentRoleId.
+	 *	Get the required ICFKeyHash384 attribute SecTentRoleId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SecTentRoleId.
+	 *	@return	The required ICFKeyHash384 attribute SecTentRoleId.
 	 */
-	ICFKeyHash256 getRequiredSecTentRoleId();
+	ICFKeyHash384 getRequiredSecTentRoleId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute TenantId.
+	 *	Get the required ICFKeyHash384 attribute TenantId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute TenantId.
+	 *	@return	The required ICFKeyHash384 attribute TenantId.
 	 */
-	ICFKeyHash256 getRequiredTenantId();
+	ICFKeyHash384 getRequiredTenantId();
 
 	/**
 	 *	Get the required String attribute Name.

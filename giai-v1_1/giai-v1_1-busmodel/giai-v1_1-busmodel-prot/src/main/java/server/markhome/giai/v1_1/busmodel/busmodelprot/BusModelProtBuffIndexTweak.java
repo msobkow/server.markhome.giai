@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -88,11 +90,11 @@ public class BusModelProtBuffIndexTweak
 	extends BusModelProtBuffTweak
 	implements IBusModelIndexTweak
 {
-	protected ICFKeyHash256 requiredIndexId;
+	protected ICFKeyHash384 requiredIndexId;
 
 	public BusModelProtBuffIndexTweak() {
 		super();
-		requiredIndexId = CFDbKeyHash256.fromHex( IBusModelPubIndexTweak.INDEXID_INIT_VALUE.toString() );
+		requiredIndexId = CFDbKeyHash384.fromHex( IBusModelPubIndexTweak.INDEXID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -101,7 +103,7 @@ public class BusModelProtBuffIndexTweak
 	}
 
 	@Override
-	public IBusModelProtIndex getRequiredContainerIndexDef(ICFKeyHash256 argIndexId) {
+	public IBusModelProtIndex getRequiredContainerIndexDef(ICFKeyHash384 argIndexId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerIndexDef", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -114,7 +116,7 @@ public class BusModelProtBuffIndexTweak
 	}
 
 	@Override
-	public void setRequiredContainerScopeDef(ICFKeyHash256 argIndexId) {
+	public void setRequiredContainerScopeDef(ICFKeyHash384 argIndexId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerIndexDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -137,7 +139,7 @@ public class BusModelProtBuffIndexTweak
 	}
 $reimplJustProtSchemaProtBuffTableNarrowedPubRelationSetter$
 	@Override
-	public void setRequiredContainerIndexDef(ICFKeyHash256 argIndexId) {
+	public void setRequiredContainerIndexDef(ICFKeyHash384 argIndexId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerIndexDef-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -182,11 +184,11 @@ $reimplJustProtSchemaProtBuffTableNarrowedPubRelationSetter$
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredIndexId() {
+	public ICFKeyHash384 getRequiredIndexId() {
 		return(requiredIndexId);
 	}
 
-	public void setRequiredIndexId( ICFKeyHash256 value ) {
+	public void setRequiredIndexId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredIndexId",

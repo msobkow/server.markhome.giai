@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -728,28 +730,28 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public IBusModelEnumTagObj readEnumTagByIdIdx( ICFKeyHash256 Id )
+	public IBusModelEnumTagObj readEnumTagByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readEnumTagByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelEnumTagObj readEnumTagByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelEnumTagObj readEnumTagByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelEnumTagObj obj = readEnumTag( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash256 EnumId )
+	public List<IBusModelEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash384 EnumId )
 	{
 		return( readEnumTagByEnumIdx( EnumId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash256 EnumId,
+	public List<IBusModelEnumTagObj> readEnumTagByEnumIdx( ICFKeyHash384 EnumId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTagByEnumIdx";
@@ -835,14 +837,14 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelEnumTagObj> readEnumTagByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readEnumTagByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelEnumTagObj> readEnumTagByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTagByDefSchemaIdx";
@@ -928,7 +930,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public IBusModelEnumTagObj readEnumTagByEnumNameIdx( ICFKeyHash256 EnumId,
+	public IBusModelEnumTagObj readEnumTagByEnumNameIdx( ICFKeyHash384 EnumId,
 		String Name )
 	{
 		return( readEnumTagByEnumNameIdx( EnumId,
@@ -937,7 +939,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public IBusModelEnumTagObj readEnumTagByEnumNameIdx( ICFKeyHash256 EnumId,
+	public IBusModelEnumTagObj readEnumTagByEnumNameIdx( ICFKeyHash384 EnumId,
 		String Name, boolean forceRead )
 	{
 		if( indexByEnumNameIdx == null ) {
@@ -966,14 +968,14 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelEnumTagObj> readEnumTagByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readEnumTagByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelEnumTagObj> readEnumTagByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTagByPrevIdx";
@@ -1059,14 +1061,14 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelEnumTagObj> readEnumTagByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readEnumTagByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readEnumTagByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelEnumTagObj> readEnumTagByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readEnumTagByNextIdx";
@@ -1152,7 +1154,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public IBusModelEnumTagObj readCachedEnumTagByIdIdx( ICFKeyHash256 Id )
+	public IBusModelEnumTagObj readCachedEnumTagByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelEnumTagObj obj = null;
 		obj = readCachedEnumTag( Id );
@@ -1160,7 +1162,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readCachedEnumTagByEnumIdx( ICFKeyHash256 EnumId )
+	public List<IBusModelEnumTagObj> readCachedEnumTagByEnumIdx( ICFKeyHash384 EnumId )
 	{
 		final String S_ProcName = "readCachedEnumTagByEnumIdx";
 		IBusModelEnumTagByEnumIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByEnumIdxKey();
@@ -1237,7 +1239,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readCachedEnumTagByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelEnumTagObj> readCachedEnumTagByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedEnumTagByDefSchemaIdx";
 		IBusModelEnumTagByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByDefSchemaIdxKey();
@@ -1314,7 +1316,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public IBusModelEnumTagObj readCachedEnumTagByEnumNameIdx( ICFKeyHash256 EnumId,
+	public IBusModelEnumTagObj readCachedEnumTagByEnumNameIdx( ICFKeyHash384 EnumId,
 		String Name )
 	{
 		IBusModelEnumTagObj obj = null;
@@ -1352,7 +1354,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readCachedEnumTagByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelEnumTagObj> readCachedEnumTagByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedEnumTagByPrevIdx";
 		IBusModelEnumTagByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByPrevIdxKey();
@@ -1429,7 +1431,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public List<IBusModelEnumTagObj> readCachedEnumTagByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelEnumTagObj> readCachedEnumTagByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedEnumTagByNextIdx";
 		IBusModelEnumTagByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByNextIdxKey();
@@ -1506,7 +1508,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTagByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeEnumTagByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelEnumTagObj obj = readCachedEnumTagByIdIdx( Id );
 		if( obj != null ) {
@@ -1515,7 +1517,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTagByEnumIdx( ICFKeyHash256 EnumId )
+	public void deepDisposeEnumTagByEnumIdx( ICFKeyHash384 EnumId )
 	{
 		final String S_ProcName = "deepDisposeEnumTagByEnumIdx";
 		IBusModelEnumTagObj obj;
@@ -1532,7 +1534,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTagByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeEnumTagByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeEnumTagByDefSchemaIdx";
 		IBusModelEnumTagObj obj;
@@ -1549,7 +1551,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTagByEnumNameIdx( ICFKeyHash256 EnumId,
+	public void deepDisposeEnumTagByEnumNameIdx( ICFKeyHash384 EnumId,
 		String Name )
 	{
 		IBusModelEnumTagObj obj = readCachedEnumTagByEnumNameIdx( EnumId,
@@ -1560,7 +1562,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTagByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeEnumTagByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeEnumTagByPrevIdx";
 		IBusModelEnumTagObj obj;
@@ -1577,7 +1579,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deepDisposeEnumTagByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeEnumTagByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeEnumTagByNextIdx";
 		IBusModelEnumTagObj obj;
@@ -1620,7 +1622,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deleteEnumTagByIdIdx( ICFKeyHash256 Id )
+	public void deleteEnumTagByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelEnumTagObj obj = readEnumTag(Id);
 		if( obj != null ) {
@@ -1650,7 +1652,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deleteEnumTagByEnumIdx( ICFKeyHash256 EnumId )
+	public void deleteEnumTagByEnumIdx( ICFKeyHash384 EnumId )
 	{
 		IBusModelEnumTagByEnumIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByEnumIdxKey();
 		key.setRequiredEnumId( EnumId );
@@ -1684,7 +1686,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deleteEnumTagByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteEnumTagByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelEnumTagByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -1718,7 +1720,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deleteEnumTagByEnumNameIdx( ICFKeyHash256 EnumId,
+	public void deleteEnumTagByEnumNameIdx( ICFKeyHash384 EnumId,
 		String Name )
 	{
 		if( indexByEnumNameIdx == null ) {
@@ -1746,7 +1748,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deleteEnumTagByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteEnumTagByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelEnumTagByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -1780,7 +1782,7 @@ public class BusModelEnumTagTableObj
 	}
 
 	@Override
-	public void deleteEnumTagByNextIdx( ICFKeyHash256 NextId )
+	public void deleteEnumTagByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelEnumTagByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryEnumTag().newByNextIdxKey();
 		key.setOptionalNextId( NextId );

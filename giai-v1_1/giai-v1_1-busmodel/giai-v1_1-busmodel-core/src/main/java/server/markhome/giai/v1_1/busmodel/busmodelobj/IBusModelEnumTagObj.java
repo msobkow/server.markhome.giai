@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -325,25 +327,25 @@ public interface IBusModelEnumTagObj
 	IBusModelEnumTagObj getOptionalLookupNext( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute DefSchemaId.
+	 *	Get the optional ICFKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional ICFKeyHash384 attribute DefSchemaId.
 	 */
-	ICFKeyHash256 getOptionalDefSchemaId();
+	ICFKeyHash384 getOptionalDefSchemaId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute EnumId.
+	 *	Get the required ICFKeyHash384 attribute EnumId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute EnumId.
+	 *	@return	The required ICFKeyHash384 attribute EnumId.
 	 */
-	ICFKeyHash256 getRequiredEnumId();
+	ICFKeyHash384 getRequiredEnumId();
 
 	/**
 	 *	Get the optional Short attribute EnumCode.
@@ -360,18 +362,18 @@ public interface IBusModelEnumTagObj
 	String getRequiredName();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute PrevId.
+	 *	Get the optional ICFKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute PrevId.
+	 *	@return	The optional ICFKeyHash384 attribute PrevId.
 	 */
-	ICFKeyHash256 getOptionalPrevId();
+	ICFKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute NextId.
+	 *	Get the optional ICFKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute NextId.
+	 *	@return	The optional ICFKeyHash384 attribute NextId.
 	 */
-	ICFKeyHash256 getOptionalNextId();
+	ICFKeyHash384 getOptionalNextId();
 
 	/**
 	 *	Internal use only.

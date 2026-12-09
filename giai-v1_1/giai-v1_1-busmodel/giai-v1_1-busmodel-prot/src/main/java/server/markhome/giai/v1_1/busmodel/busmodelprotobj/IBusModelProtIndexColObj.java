@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtIndexColObj
@@ -237,18 +239,18 @@ public interface IBusModelProtIndexColObj
 	/**
 	 *	Get the primary key of this instance.
 	 *
-	 *	@return	CFDbKeyHash256 primary key for this instance.
+	 *	@return	CFDbKeyHash384 primary key for this instance.
 	 */
-	CFDbKeyHash256 getPKey();
+	CFDbKeyHash384 getPKey();
 
 	/**
 	 *	Set the primary key of this instance.
 	 *	<p>
 	 *	This method should only be invoked by implementation internals.
 	 *
-	 *	@param CFDbKeyHash256 primary key value for this instance.
+	 *	@param CFDbKeyHash384 primary key value for this instance.
 	 */
-	void setPKey( CFDbKeyHash256 value );
+	void setPKey( CFDbKeyHash384 value );
 
 	/**
 	 *	Is this a new instance?
@@ -366,25 +368,25 @@ public interface IBusModelProtIndexColObj
 	IBusModelProtValueObj getRequiredLookupColumn( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute IndexId.
+	 *	Get the required ICFKeyHash384 attribute IndexId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute IndexId.
+	 *	@return	The required ICFKeyHash384 attribute IndexId.
 	 */
-	ICFKeyHash256 getRequiredIndexId();
+	ICFKeyHash384 getRequiredIndexId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -422,11 +424,11 @@ public interface IBusModelProtIndexColObj
 	String getOptionalDescription();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ColumnId.
+	 *	Get the required ICFKeyHash384 attribute ColumnId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ColumnId.
+	 *	@return	The required ICFKeyHash384 attribute ColumnId.
 	 */
-	ICFKeyHash256 getRequiredColumnId();
+	ICFKeyHash384 getRequiredColumnId();
 
 	/**
 	 *	Get the required boolean attribute IsAscending.
@@ -436,18 +438,18 @@ public interface IBusModelProtIndexColObj
 	boolean getRequiredIsAscending();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrevId.
+	 *	Get the optional CFDbKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrevId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrevId.
 	 */
-	CFDbKeyHash256 getOptionalPrevId();
+	CFDbKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NextId.
+	 *	Get the optional CFDbKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NextId.
+	 *	@return	The optional CFDbKeyHash384 attribute NextId.
 	 */
-	CFDbKeyHash256 getOptionalNextId();
+	CFDbKeyHash384 getOptionalNextId();
 
 	/**
 	 *	Internal use only.

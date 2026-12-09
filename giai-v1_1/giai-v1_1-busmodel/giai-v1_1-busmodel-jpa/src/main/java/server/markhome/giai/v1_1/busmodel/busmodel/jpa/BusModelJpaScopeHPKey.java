@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *	BusModelJpaScopeHPKey History Primary Key for Scope
@@ -105,9 +107,9 @@ public class BusModelJpaScopeHPKey
 	protected CFDbKeyHash256 auditSessionId;
 
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="Id", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="Id", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredId;
+	protected ICFKeyHash384 requiredId;
 
 	public BusModelJpaScopeHPKey() {
 		auditClusterId = ISecurePubCluster.ID_INIT_VALUE;
@@ -115,7 +117,7 @@ public class BusModelJpaScopeHPKey
 		auditActionId = 0;
 		requiredRevision = 1;
 		auditSessionId = CFDbKeyHash256.nullGet();
-		requiredId = CFDbKeyHash256.fromHex( IBusModelPubScope.ID_INIT_VALUE.toString() );
+		requiredId = CFDbKeyHash384.fromHex( IBusModelPubScope.ID_INIT_VALUE.toString() );
 	}
 
 	@Override
@@ -169,11 +171,11 @@ public class BusModelJpaScopeHPKey
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return(requiredId);
 	}
 
-	public void setRequiredId( ICFKeyHash256 value ) {
+	public void setRequiredId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredId",

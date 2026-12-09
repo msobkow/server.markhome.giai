@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -443,19 +445,19 @@ public class BusModelChainEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return( getPKey() );
 	}
 
 	@Override
-	public void setRequiredId(ICFKeyHash256 value) {
+	public void setRequiredId(ICFKeyHash384 value) {
 		if (getPKey() != value) {
 			setPKey(value);
 		}
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return( getChainRec().getOptionalDefSchemaId() );
 	}
 
@@ -520,7 +522,7 @@ public class BusModelChainEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return( getChainRec().getRequiredTableId() );
 	}
 
@@ -537,12 +539,12 @@ public class BusModelChainEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredPrevRelationId() {
+	public ICFKeyHash384 getRequiredPrevRelationId() {
 		return( getChainRec().getRequiredPrevRelationId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredNextRelationId() {
+	public ICFKeyHash384 getRequiredNextRelationId() {
 		return( getChainRec().getRequiredNextRelationId() );
 	}
 

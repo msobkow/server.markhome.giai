@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubServerMethodTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	The ServerMethod-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubServerMethodObj readServerMethod( ICFKeyHash256 pkey );
+	IBusModelPubServerMethodObj readServerMethod( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a ServerMethod-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	The ServerMethod-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubServerMethodObj readServerMethod( ICFKeyHash256 pkey,
+	IBusModelPubServerMethodObj readServerMethod( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubServerMethodObj readCachedServerMethod( ICFKeyHash256 pkey );
+	IBusModelPubServerMethodObj readCachedServerMethod( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeServerMethod( IBusModelPubServerMethodObj obj );
 
-	void deepDisposeServerMethod( ICFKeyHash256 pkey );
+	void deepDisposeServerMethod( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubServerMethodObj lockServerMethod( ICFKeyHash256 pkey );
+	IBusModelPubServerMethodObj lockServerMethod( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the ServerMethod-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	BusModelPubScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubServerMethodObj readServerMethodByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubServerMethodObj readServerMethodByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubScopeObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	BusModelPubScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubServerMethodObj readServerMethodByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubServerMethodObj readServerMethodByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -205,7 +207,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByTenantIdx( CFDbKeyHash256 TenantId );
+	List<IBusModelPubServerMethodObj> readServerMethodByTenantIdx( CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelPubServerMethodObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -215,7 +217,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByTenantIdx( CFDbKeyHash256 TenantId,
+	List<IBusModelPubServerMethodObj> readServerMethodByTenantIdx( CFDbKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -228,7 +230,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	BusModelPubServerMethodObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubServerMethodObj readServerMethodByUNameIdx(CFDbKeyHash256 TableId,
+	IBusModelPubServerMethodObj readServerMethodByUNameIdx(CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -241,7 +243,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	BusModelPubServerMethodObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubServerMethodObj readServerMethodByUNameIdx(CFDbKeyHash256 TableId,
+	IBusModelPubServerMethodObj readServerMethodByUNameIdx(CFDbKeyHash384 TableId,
 		String Name,
 		boolean forceRead );
 
@@ -253,7 +255,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByMethTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubServerMethodObj> readServerMethodByMethTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Get the map of BusModelPubServerMethodObj instances sorted by their primary keys for the duplicate MethTableIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByMethTableIdx( CFDbKeyHash256 TableId,
+	List<IBusModelPubServerMethodObj> readServerMethodByMethTableIdx( CFDbKeyHash384 TableId,
 		boolean forceRead );
 
 	/**
@@ -297,7 +299,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByMethTableVisIdx( CFDbKeyHash256 TableId,
+	List<IBusModelPubServerMethodObj> readServerMethodByMethTableVisIdx( CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -310,7 +312,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate MethTableVisIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByMethTableVisIdx( CFDbKeyHash256 TableId,
+	List<IBusModelPubServerMethodObj> readServerMethodByMethTableVisIdx( CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis,
 		boolean forceRead );
 
@@ -322,7 +324,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubServerMethodObj> readServerMethodByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubServerMethodObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -332,40 +334,40 @@ public interface IBusModelPubServerMethodTableObj
 	 *	@return	List of BusModelPubServerMethodObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubServerMethodObj> readServerMethodByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubServerMethodObj> readServerMethodByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
-	IBusModelPubServerMethodObj readCachedServerMethodByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubServerMethodObj readCachedServerMethodByIdIdx( CFDbKeyHash384 Id );
 
-	List<IBusModelPubServerMethodObj> readCachedServerMethodByTenantIdx( CFDbKeyHash256 TenantId );
+	List<IBusModelPubServerMethodObj> readCachedServerMethodByTenantIdx( CFDbKeyHash384 TenantId );
 
-	IBusModelPubServerMethodObj readCachedServerMethodByUNameIdx( CFDbKeyHash256 TableId,
+	IBusModelPubServerMethodObj readCachedServerMethodByUNameIdx( CFDbKeyHash384 TableId,
 		String Name );
 
-	List<IBusModelPubServerMethodObj> readCachedServerMethodByMethTableIdx( CFDbKeyHash256 TableId );
+	List<IBusModelPubServerMethodObj> readCachedServerMethodByMethTableIdx( CFDbKeyHash384 TableId );
 
 	List<IBusModelPubServerMethodObj> readCachedServerMethodByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelPubServerMethodObj> readCachedServerMethodByMethTableVisIdx( CFDbKeyHash256 TableId,
+	List<IBusModelPubServerMethodObj> readCachedServerMethodByMethTableVisIdx( CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	List<IBusModelPubServerMethodObj> readCachedServerMethodByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubServerMethodObj> readCachedServerMethodByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeServerMethodByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeServerMethodByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeServerMethodByTenantIdx( CFDbKeyHash256 TenantId );
+	void deepDisposeServerMethodByTenantIdx( CFDbKeyHash384 TenantId );
 
-	void deepDisposeServerMethodByUNameIdx( CFDbKeyHash256 TableId,
+	void deepDisposeServerMethodByUNameIdx( CFDbKeyHash384 TableId,
 		String Name );
 
-	void deepDisposeServerMethodByMethTableIdx( CFDbKeyHash256 TableId );
+	void deepDisposeServerMethodByMethTableIdx( CFDbKeyHash384 TableId );
 
 	void deepDisposeServerMethodByMethCodeVisIdx( IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerMethodByMethTableVisIdx( CFDbKeyHash256 TableId,
+	void deepDisposeServerMethodByMethTableVisIdx( CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
-	void deepDisposeServerMethodByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeServerMethodByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -382,14 +384,14 @@ public interface IBusModelPubServerMethodTableObj
 	 *
 	 *	@param	Id	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByIdIdx( CFDbKeyHash256 Id );
+	void deleteServerMethodByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByTenantIdx( CFDbKeyHash256 TenantId );
+	void deleteServerMethodByTenantIdx( CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
@@ -398,7 +400,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *
 	 *	@param	Name	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByUNameIdx(CFDbKeyHash256 TableId,
+	void deleteServerMethodByUNameIdx(CFDbKeyHash384 TableId,
 		String Name );
 
 	/**
@@ -406,7 +408,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *
 	 *	@param	TableId	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByMethTableIdx( CFDbKeyHash256 TableId );
+	void deleteServerMethodByMethTableIdx( CFDbKeyHash384 TableId );
 
 	/**
 	 *	Internal use only.
@@ -422,7 +424,7 @@ public interface IBusModelPubServerMethodTableObj
 	 *
 	 *	@param	CodeVis	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByMethTableVisIdx( CFDbKeyHash256 TableId,
+	void deleteServerMethodByMethTableVisIdx( CFDbKeyHash384 TableId,
 		IBusModelPubSchema.CodeVisibilityEnum CodeVis );
 
 	/**
@@ -430,5 +432,5 @@ public interface IBusModelPubServerMethodTableObj
 	 *
 	 *	@param	DefSchemaId	The ServerMethod key attribute of the instance generating the id.
 	 */
-	void deleteServerMethodByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteServerMethodByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 }

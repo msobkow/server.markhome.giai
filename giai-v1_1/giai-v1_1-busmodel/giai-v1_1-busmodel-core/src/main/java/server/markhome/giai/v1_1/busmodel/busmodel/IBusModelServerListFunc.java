@@ -79,14 +79,14 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelServerListFunc
 	extends IBusModelServerMethod
 {
-	public static final String S_RETTABLEID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 RETTABLEID_INIT_VALUE = CFDbKeyHash256.fromHex( S_RETTABLEID_INIT_VALUE );
+	public static final String S_RETTABLEID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 RETTABLEID_INIT_VALUE = CFDbKeyHash384.fromHex( S_RETTABLEID_INIT_VALUE );
 	public final static int CLASS_CODE = 0xa83b;
 	public final static String S_CLASS_CODE = "a83b";
 
 	public IBusModelTable getOptionalLookupRetTable();
 
-	public void setOptionalLookupRetTable(ICFKeyHash256 argRetTableId);
+	public void setOptionalLookupRetTable(ICFKeyHash384 argRetTableId);
 
 	public void setOptionalLookupRetTable(IBusModelTable argObj);
 
@@ -94,8 +94,8 @@ public interface IBusModelServerListFunc
 
 	public void setOptionalLookupRetTable(IBusModelPubTable argObj);
 
-	public ICFKeyHash256 getOptionalRetTableId();
-	public void setOptionalRetTableId( ICFKeyHash256 value );
+	public ICFKeyHash384 getOptionalRetTableId();
+	public void setOptionalRetTableId( ICFKeyHash384 value );
 	public boolean equals( Object obj );
 
 	public int hashCode();

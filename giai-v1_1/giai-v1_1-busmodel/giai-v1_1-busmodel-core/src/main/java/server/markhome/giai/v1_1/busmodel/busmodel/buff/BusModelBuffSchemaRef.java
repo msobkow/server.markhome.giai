@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -90,23 +92,23 @@ public class BusModelBuffSchemaRef
 	extends BusModelBuffScope
 	implements IBusModelSchemaRef
 {
-	protected ICFKeyHash256 requiredSchemaId;
+	protected ICFKeyHash384 requiredSchemaId;
 	protected String requiredName;
 	protected String requiredRefModelName;
 	protected String requiredIncludeRoot;
-	protected ICFKeyHash256 optionalRefSchemaId;
-	protected ICFKeyHash256 optionalPrevId;
-	protected ICFKeyHash256 optionalNextId;
+	protected ICFKeyHash384 optionalRefSchemaId;
+	protected ICFKeyHash384 optionalPrevId;
+	protected ICFKeyHash384 optionalNextId;
 
 	public BusModelBuffSchemaRef() {
 		super();
-		requiredSchemaId = CFDbKeyHash256.fromHex( IBusModelPubSchemaRef.SCHEMAID_INIT_VALUE.toString() );
+		requiredSchemaId = CFDbKeyHash384.fromHex( IBusModelPubSchemaRef.SCHEMAID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubSchemaRef.NAME_INIT_VALUE;
 		requiredRefModelName = IBusModelPubSchemaRef.REFMODELNAME_INIT_VALUE;
 		requiredIncludeRoot = IBusModelPubSchemaRef.INCLUDEROOT_INIT_VALUE;
-		optionalRefSchemaId = CFDbKeyHash256.nullGet();
-		optionalPrevId = CFDbKeyHash256.nullGet();
-		optionalNextId = CFDbKeyHash256.nullGet();
+		optionalRefSchemaId = CFDbKeyHash384.nullGet();
+		optionalPrevId = CFDbKeyHash384.nullGet();
+		optionalNextId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
@@ -157,7 +159,7 @@ public class BusModelBuffSchemaRef
 	}
 
 	@Override
-	public void setRequiredContainerSchema(ICFKeyHash256 argSchemaId) {
+	public void setRequiredContainerSchema(ICFKeyHash384 argSchemaId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerSchema-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -231,7 +233,7 @@ public class BusModelBuffSchemaRef
 	}
 
 	@Override
-	public void setOptionalLookupRefSchema(ICFKeyHash256 argRefSchemaId) {
+	public void setOptionalLookupRefSchema(ICFKeyHash384 argRefSchemaId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupRefSchema-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -302,7 +304,7 @@ public class BusModelBuffSchemaRef
 	}
 
 	@Override
-	public void setOptionalLookupPrev(ICFKeyHash256 argPrevId) {
+	public void setOptionalLookupPrev(ICFKeyHash384 argPrevId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupPrev-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -373,7 +375,7 @@ public class BusModelBuffSchemaRef
 	}
 
 	@Override
-	public void setOptionalLookupNext(ICFKeyHash256 argNextId) {
+	public void setOptionalLookupNext(ICFKeyHash384 argNextId) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupNext-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -402,11 +404,11 @@ public class BusModelBuffSchemaRef
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSchemaId() {
+	public ICFKeyHash384 getRequiredSchemaId() {
 		return(requiredSchemaId);
 	}
 
-	public void setRequiredSchemaId( ICFKeyHash256 value ) {
+	public void setRequiredSchemaId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredSchemaId",
@@ -486,29 +488,29 @@ public class BusModelBuffSchemaRef
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalRefSchemaId() {
+	public ICFKeyHash384 getOptionalRefSchemaId() {
 		return(optionalRefSchemaId);
 	}
 
-	public void setOptionalRefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalRefSchemaId( ICFKeyHash384 value ) {
 		optionalRefSchemaId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrevId() {
+	public ICFKeyHash384 getOptionalPrevId() {
 		return(optionalPrevId);
 	}
 
-	public void setOptionalPrevId( ICFKeyHash256 value ) {
+	public void setOptionalPrevId( ICFKeyHash384 value ) {
 		optionalPrevId = value;
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNextId() {
+	public ICFKeyHash384 getOptionalNextId() {
 		return(optionalNextId);
 	}
 
-	public void setOptionalNextId( ICFKeyHash256 value ) {
+	public void setOptionalNextId( ICFKeyHash384 value ) {
 		optionalNextId = value;
 	}
 

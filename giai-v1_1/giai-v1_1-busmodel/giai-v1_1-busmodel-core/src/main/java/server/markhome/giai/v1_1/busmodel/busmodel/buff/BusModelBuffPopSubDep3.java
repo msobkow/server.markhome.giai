@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -90,12 +92,12 @@ public class BusModelBuffPopSubDep3
 	extends BusModelBuffPopDep
 	implements IBusModelPopSubDep3
 {
-	protected ICFKeyHash256 requiredPopSubDep2Id;
+	protected ICFKeyHash384 requiredPopSubDep2Id;
 	protected String requiredName;
 
 	public BusModelBuffPopSubDep3() {
 		super();
-		requiredPopSubDep2Id = CFDbKeyHash256.fromHex( IBusModelPubPopSubDep3.POPSUBDEP2ID_INIT_VALUE.toString() );
+		requiredPopSubDep2Id = CFDbKeyHash384.fromHex( IBusModelPubPopSubDep3.POPSUBDEP2ID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubPopSubDep3.NAME_INIT_VALUE;
 	}
 
@@ -147,7 +149,7 @@ public class BusModelBuffPopSubDep3
 	}
 
 	@Override
-	public void setRequiredContainerPopSubDep2(ICFKeyHash256 argPopSubDep2Id) {
+	public void setRequiredContainerPopSubDep2(ICFKeyHash384 argPopSubDep2Id) {
 		IBusModelSchema targetBackingBusModel = IBusModelSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerPopSubDep2-args", 0, "IBusModelSchema.getBackingBusModel()");
@@ -179,11 +181,11 @@ public class BusModelBuffPopSubDep3
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredPopSubDep2Id() {
+	public ICFKeyHash384 getRequiredPopSubDep2Id() {
 		return(requiredPopSubDep2Id);
 	}
 
-	public void setRequiredPopSubDep2Id( ICFKeyHash256 value ) {
+	public void setRequiredPopSubDep2Id( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredPopSubDep2Id",

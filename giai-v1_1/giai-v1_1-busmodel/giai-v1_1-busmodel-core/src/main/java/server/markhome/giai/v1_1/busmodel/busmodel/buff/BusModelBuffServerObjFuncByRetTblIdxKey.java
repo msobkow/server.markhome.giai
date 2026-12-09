@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -89,17 +91,17 @@ import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 public class BusModelBuffServerObjFuncByRetTblIdxKey
 	implements IBusModelServerObjFuncByRetTblIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 optionalRetTableId;
+	protected ICFKeyHash384 optionalRetTableId;
 	public BusModelBuffServerObjFuncByRetTblIdxKey() {
-		optionalRetTableId = CFDbKeyHash256.nullGet();
+		optionalRetTableId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalRetTableId() {
+	public ICFKeyHash384 getOptionalRetTableId() {
 		return(optionalRetTableId);
 	}
 
-	public void setOptionalRetTableId( ICFKeyHash256 value ) {
+	public void setOptionalRetTableId( ICFKeyHash384 value ) {
 		optionalRetTableId = value;
 	}
 

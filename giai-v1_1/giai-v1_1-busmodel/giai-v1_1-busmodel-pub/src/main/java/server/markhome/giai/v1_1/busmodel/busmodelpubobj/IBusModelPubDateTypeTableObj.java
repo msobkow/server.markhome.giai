@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubDateTypeTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	The DateType-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubDateTypeObj readDateType( ICFKeyHash256 pkey );
+	IBusModelPubDateTypeObj readDateType( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a DateType-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	The DateType-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubDateTypeObj readDateType( ICFKeyHash256 pkey,
+	IBusModelPubDateTypeObj readDateType( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubDateTypeObj readCachedDateType( ICFKeyHash256 pkey );
+	IBusModelPubDateTypeObj readCachedDateType( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeDateType( IBusModelPubDateTypeObj obj );
 
-	void deepDisposeDateType( ICFKeyHash256 pkey );
+	void deepDisposeDateType( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubDateTypeObj lockDateType( ICFKeyHash256 pkey );
+	IBusModelPubDateTypeObj lockDateType( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the DateType-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDateTypeObj readDateTypeByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubDateTypeObj readDateTypeByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDateTypeObj readDateTypeByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubDateTypeObj readDateTypeByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDateTypeObj readDateTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubDateTypeObj readDateTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubDateTypeObj readDateTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubDateTypeObj readDateTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubDateTypeObj> readDateTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubDateTypeObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubDateTypeObj> readDateTypeByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubDateTypeObj> readDateTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubDateTypeObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubDateTypeObj> readDateTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubDateTypeObj> readDateTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubDateTypeObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubDateTypeObj> readDateTypeByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubDateTypeObj> readDateTypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubDateTypeObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubDateTypeObj> readDateTypeByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubDateTypeObj> readDateTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubDateTypeObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubDateTypeObj> readDateTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubDateTypeObj> readDateTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubDateTypeObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,8 +360,8 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubDateTypeObj> readDateTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -370,7 +372,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubDateTypeObj> readDateTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelPubDateTypeObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -380,50 +382,50 @@ public interface IBusModelPubDateTypeTableObj
 	 *	@return	List of BusModelPubDateTypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubDateTypeObj> readDateTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId,
+	List<IBusModelPubDateTypeObj> readDateTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelPubDateTypeObj readCachedDateTypeByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubDateTypeObj readCachedDateTypeByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubDateTypeObj readCachedDateTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubDateTypeObj readCachedDateTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubDateTypeObj> readCachedDateTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubDateTypeObj> readCachedDateTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubDateTypeObj> readCachedDateTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubDateTypeObj> readCachedDateTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubDateTypeObj> readCachedDateTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubDateTypeObj> readCachedDateTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubDateTypeObj> readCachedDateTypeByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubDateTypeObj> readCachedDateTypeByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubDateTypeObj> readCachedDateTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubDateTypeObj> readCachedDateTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubDateTypeObj> readCachedDateTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubDateTypeObj> readCachedDateTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<IBusModelPubDateTypeObj> readCachedDateTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubDateTypeObj> readCachedDateTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
-	void deepDisposeDateTypeByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeDateTypeByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeDateTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeDateTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeDateTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeDateTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeDateTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeDateTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeDateTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeDateTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeDateTypeByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeDateTypeByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeDateTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeDateTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeDateTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeDateTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeDateTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deepDisposeDateTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -440,7 +442,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *
 	 *	@param	Id	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByIdIdx( CFDbKeyHash256 Id );
+	void deleteDateTypeByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -449,7 +451,7 @@ public interface IBusModelPubDateTypeTableObj
 	 *
 	 *	@param	Name	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteDateTypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -457,28 +459,28 @@ public interface IBusModelPubDateTypeTableObj
 	 *
 	 *	@param	ScopeId	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteDateTypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteDateTypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteDateTypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByNextIdx( CFDbKeyHash256 NextId );
+	void deleteDateTypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -487,8 +489,8 @@ public interface IBusModelPubDateTypeTableObj
 	 *
 	 *	@param	PrevId	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteDateTypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -497,15 +499,15 @@ public interface IBusModelPubDateTypeTableObj
 	 *
 	 *	@param	NextId	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteDateTypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The DateType key attribute of the instance generating the id.
 	 */
-	void deleteDateTypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deleteDateTypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the BusModelPubDateTypeObj instance up in the chain.  The instance is always refreshed.

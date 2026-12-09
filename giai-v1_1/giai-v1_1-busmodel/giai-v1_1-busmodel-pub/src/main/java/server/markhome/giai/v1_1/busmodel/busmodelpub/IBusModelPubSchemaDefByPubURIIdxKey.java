@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -78,8 +79,8 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
  */
 public interface IBusModelPubSchemaDefByPubURIIdxKey
 {
-	public CFDbKeyHash256 getRequiredCTenantId();
-	public void setRequiredCTenantId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredCTenantId();
+	public void setRequiredCTenantId( CFDbKeyHash384 value );
 	public String getRequiredPublishURI();
 	public void setRequiredPublishURI( String value );
 	@Override

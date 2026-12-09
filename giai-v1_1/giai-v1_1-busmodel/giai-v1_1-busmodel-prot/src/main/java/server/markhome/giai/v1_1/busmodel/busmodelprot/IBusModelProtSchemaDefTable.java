@@ -75,9 +75,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -153,7 +155,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	CTenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaDefByCTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argCTenantId );
+		ICFKeyHash384 argCTenantId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key CTenantIdx.
@@ -181,7 +183,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	MinorVersionId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaDefByMinorVersionIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argMinorVersionId );
+		ICFKeyHash384 argMinorVersionId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key MinorVersionIdx.
@@ -211,7 +213,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	Name	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaDefByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argMinorVersionId,
+		ICFKeyHash384 argMinorVersionId,
 		String argName );
 
 	/**
@@ -242,7 +244,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	AuthorEMail	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaDefByAuthEMailIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argAuthorEMail );
 
 	/**
@@ -273,7 +275,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	ProjectURL	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaDefByProjectURLIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argProjectURL );
 
 	/**
@@ -304,7 +306,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	PublishURI	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaDefByPubURIIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argCTenantId,
+		ICFKeyHash384 argCTenantId,
 		String argPublishURI );
 
 	/**
@@ -333,7 +335,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void protdeleteSchemaDefByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argKey );
+		CFDbKeyHash384 argKey );
 	/**
 	 *	Delete the SchemaDef instances identified by the key TenantIdx.
 	 *
@@ -342,7 +344,7 @@ extends IBusModelProtScopeTable,
 	 *	@param	TenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
 	public void protdeleteSchemaDefByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argTenantId );
+		ICFKeyHash384 argTenantId );
 
 	/**
 	 *	Delete the SchemaDef instances identified by the key TenantIdx.
@@ -385,7 +387,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaDef protreadDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived SchemaDef record instance by protected primary key.
@@ -398,7 +400,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaDef protlockDerived( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all SchemaDef instances.
@@ -420,7 +422,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaDef protreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key TenantIdx.
@@ -432,7 +434,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaDef[] protreadDerivedByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key CTenantIdx.
@@ -444,7 +446,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaDef[] protreadDerivedByCTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId );
+		ICFKeyHash384 CTenantId );
 
 	/**
 	 *	Read an array of the derived SchemaDef record instances identified by the duplicate key MinorVersionIdx.
@@ -456,7 +458,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaDef[] protreadDerivedByMinorVersionIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId );
+		ICFKeyHash384 MinorVersionId );
 
 	/**
 	 *	Read the derived SchemaDef record instance identified by the unique key UNameIdx.
@@ -471,7 +473,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaDef protreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId,
+		ICFKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -486,7 +488,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaDef[] protreadDerivedByAuthEMailIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -501,7 +503,7 @@ extends IBusModelProtScopeTable,
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelProtSchemaDef[] protreadDerivedByProjectURLIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -517,7 +519,7 @@ extends IBusModelProtScopeTable,
 	 *		no such existing key value.
 	 */
 	public IBusModelProtSchemaDef protreadDerivedByPubURIIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String PublishURI );
 
 	/**
@@ -533,7 +535,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef protreadRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific SchemaDef record instance identified by the primary key.
@@ -548,7 +550,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef protlockRec( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PKey );
+		CFDbKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific SchemaDef record instances.
@@ -572,7 +574,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef protreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id );
+		ICFKeyHash384 Id );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key TenantIdx.
@@ -586,7 +588,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef[] protreadRecByTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 TenantId );
+		ICFKeyHash384 TenantId );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key CTenantIdx.
@@ -600,7 +602,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef[] protreadRecByCTenantIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId );
+		ICFKeyHash384 CTenantId );
 
 	/**
 	 *	Read an array of the specific SchemaDef record instances identified by the duplicate key MinorVersionIdx.
@@ -614,7 +616,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef[] protreadRecByMinorVersionIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId );
+		ICFKeyHash384 MinorVersionId );
 
 	/**
 	 *	Read the specific SchemaDef record instance identified by the unique key UNameIdx.
@@ -631,7 +633,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef protreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 MinorVersionId,
+		ICFKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -648,7 +650,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef[] protreadRecByAuthEMailIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -665,7 +667,7 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef[] protreadRecByProjectURLIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -683,6 +685,6 @@ extends IBusModelProtScopeTable,
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelProtSchemaDef protreadRecByPubURIIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 CTenantId,
+		ICFKeyHash384 CTenantId,
 		String PublishURI );
 }

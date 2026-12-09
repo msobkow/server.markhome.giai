@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -84,15 +86,15 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public interface IBusModelProtPopTopDep
 	extends IBusModelProtPopDep
 {
-	public static final String S_CONTRELATIONID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 CONTRELATIONID_INIT_VALUE = CFDbKeyHash256.fromHex( S_CONTRELATIONID_INIT_VALUE );
+	public static final String S_CONTRELATIONID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 CONTRELATIONID_INIT_VALUE = CFDbKeyHash384.fromHex( S_CONTRELATIONID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa838;
 	public final static String S_CLASS_CODE = "a838";
 
 	public IBusModelProtRelation getRequiredContainerContRelation();
 
-	public void setRequiredContainerContRelation(ICFKeyHash256 argContRelationId);
+	public void setRequiredContainerContRelation(ICFKeyHash384 argContRelationId);
 
 
 	public void setRequiredContainerContRelation(IBusModelProtRelation argObj);
@@ -101,8 +103,8 @@ public interface IBusModelProtPopTopDep
 
 	public List<IBusModelProtPopSubDep1> getOptionalComponentsPopDep();
 
-	public ICFKeyHash256 getRequiredContRelationId();
-	public void setRequiredContRelationId( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredContRelationId();
+	public void setRequiredContRelationId( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean equals( Object obj );

@@ -74,9 +74,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 /**
  *  BusModelJpaPopSubDep1H provides history objects matching the BusModelPopSubDep1 change history.
@@ -99,15 +101,15 @@ public class BusModelJpaPopSubDep1H extends BusModelJpaPopDepH
     implements IBusModelPopSubDep1H
 {
 	@AttributeOverrides({
-		@AttributeOverride(name="bytes", column = @Column( name="contpopdepid", nullable=false, length=CFDbKeyHash256.HASH_LENGTH ) )
+		@AttributeOverride(name="bytes", column = @Column( name="contpopdepid", nullable=false, length=CFDbKeyHash384.HASH_LENGTH ) )
 	})
-	protected ICFKeyHash256 requiredPopTopDepId;
+	protected ICFKeyHash384 requiredPopTopDepId;
 	@Column( name="safe_name", nullable=false, length=192 )
 	protected String requiredName;
 
     public BusModelJpaPopSubDep1H() {
             super();
-		requiredPopTopDepId = CFDbKeyHash256.fromHex( IBusModelPubPopSubDep1.POPTOPDEPID_INIT_VALUE.toString() );
+		requiredPopTopDepId = CFDbKeyHash384.fromHex( IBusModelPubPopSubDep1.POPTOPDEPID_INIT_VALUE.toString() );
 		requiredName = IBusModelPubPopSubDep1.NAME_INIT_VALUE;
     }
 
@@ -117,11 +119,11 @@ public class BusModelJpaPopSubDep1H extends BusModelJpaPopDepH
     }
 
 	@Override
-	public ICFKeyHash256 getRequiredPopTopDepId() {
+	public ICFKeyHash384 getRequiredPopTopDepId() {
 		return(requiredPopTopDepId);
 	}
 
-	public void setRequiredPopTopDepId( ICFKeyHash256 value ) {
+	public void setRequiredPopTopDepId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredPopTopDepId",

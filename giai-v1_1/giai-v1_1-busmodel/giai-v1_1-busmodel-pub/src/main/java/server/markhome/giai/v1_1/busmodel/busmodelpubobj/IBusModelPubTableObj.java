@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubTableObj
 	extends IBusModelPubScopeObj
@@ -314,25 +316,25 @@ public interface IBusModelPubTableObj
 	List<IBusModelPubTweakObj> getOptionalComponentsTweaks( boolean forceRead );
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute SchemaDefId.
+	 *	Get the required CFDbKeyHash384 attribute SchemaDefId.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute SchemaDefId.
+	 *	@return	The required CFDbKeyHash384 attribute SchemaDefId.
 	 */
-	CFDbKeyHash256 getRequiredSchemaDefId();
+	CFDbKeyHash384 getRequiredSchemaDefId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
-	 *	Get the required CFDbKeyHash256 attribute Id.
+	 *	Get the required CFDbKeyHash384 attribute Id.
 	 *
-	 *	@return	The required CFDbKeyHash256 attribute Id.
+	 *	@return	The required CFDbKeyHash384 attribute Id.
 	 */
-	CFDbKeyHash256 getRequiredId();
+	CFDbKeyHash384 getRequiredId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -384,11 +386,11 @@ public interface IBusModelPubTableObj
 	boolean getRequiredPageData();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute PrimaryIndexId.
+	 *	Get the optional CFDbKeyHash384 attribute PrimaryIndexId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute PrimaryIndexId.
+	 *	@return	The optional CFDbKeyHash384 attribute PrimaryIndexId.
 	 */
-	CFDbKeyHash256 getOptionalPrimaryIndexId();
+	CFDbKeyHash384 getOptionalPrimaryIndexId();
 
 	/**
 	 *	Get the required String attribute TableClassCode.
@@ -398,25 +400,25 @@ public interface IBusModelPubTableObj
 	String getRequiredTableClassCode();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute LookupIndexId.
+	 *	Get the optional CFDbKeyHash384 attribute LookupIndexId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute LookupIndexId.
+	 *	@return	The optional CFDbKeyHash384 attribute LookupIndexId.
 	 */
-	CFDbKeyHash256 getOptionalLookupIndexId();
+	CFDbKeyHash384 getOptionalLookupIndexId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute AltIndexId.
+	 *	Get the optional CFDbKeyHash384 attribute AltIndexId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute AltIndexId.
+	 *	@return	The optional CFDbKeyHash384 attribute AltIndexId.
 	 */
-	CFDbKeyHash256 getOptionalAltIndexId();
+	CFDbKeyHash384 getOptionalAltIndexId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute QualifyingTableId.
+	 *	Get the optional CFDbKeyHash384 attribute QualifyingTableId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute QualifyingTableId.
+	 *	@return	The optional CFDbKeyHash384 attribute QualifyingTableId.
 	 */
-	CFDbKeyHash256 getOptionalQualifyingTableId();
+	CFDbKeyHash384 getOptionalQualifyingTableId();
 
 	/**
 	 *	Get the required boolean attribute IsInstantiable.

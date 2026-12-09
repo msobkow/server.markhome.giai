@@ -85,12 +85,15 @@ import server.markhome.cf.javafx.CFReferenceEditor.ICFReferenceCallback;
 import org.apache.commons.codec.binaryCFCore64;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.secure.securejavafx.*;
 import server.markhome.giai.v1_1.internet.internetjavafx.*;
+import server.markhome.giai.v1_1.fractal.gikbjavafx.*;
 
 /**
  *	BusModelJavaFXTweakAttrPane JavaFX Attribute Pane implementation
@@ -200,7 +203,7 @@ implements IBusModelJavaFXTweakPaneCommon
 	}
 
 	protected class TenantIdEditor
-		extends CFDbKeyHash256Editor
+		extends CFDbKeyHash384Editor
 	{
 		public TenantIdEditor() {
 			super();
@@ -218,7 +221,7 @@ implements IBusModelJavaFXTweakPaneCommon
 	}
 
 	protected class IdEditor
-		extends CFDbKeyHash256Editor
+		extends CFDbKeyHash384Editor
 	{
 		public IdEditor() {
 			super();
@@ -236,7 +239,7 @@ implements IBusModelJavaFXTweakPaneCommon
 	}
 
 	protected class DefSchemaTenantIdEditor
-		extends CFDbKeyHash256Editor
+		extends CFDbKeyHash384Editor
 	{
 		public DefSchemaTenantIdEditor() {
 			super();
@@ -660,24 +663,24 @@ implements IBusModelJavaFXTweakPaneCommon
 		}
 
 		if( popObj == null ) {
-			getJavaFXEditorTenantId().setDbKeyHash256Value( null );
+			getJavaFXEditorTenantId().setDbKeyHash384Value( null );
 		}
 		else {
-			getJavaFXEditorTenantId().setDbKeyHash256Value( popObj.getRequiredTenantId() );
+			getJavaFXEditorTenantId().setDbKeyHash384Value( popObj.getRequiredTenantId() );
 		}
 
 		if( popObj == null ) {
-			getJavaFXEditorId().setDbKeyHash256Value( null );
+			getJavaFXEditorId().setDbKeyHash384Value( null );
 		}
 		else {
-			getJavaFXEditorId().setDbKeyHash256Value( popObj.getRequiredId() );
+			getJavaFXEditorId().setDbKeyHash384Value( popObj.getRequiredId() );
 		}
 
 		if( popObj == null ) {
-			getJavaFXEditorDefSchemaTenantId().setDbKeyHash256Value( null );
+			getJavaFXEditorDefSchemaTenantId().setDbKeyHash384Value( null );
 		}
 		else {
-			getJavaFXEditorDefSchemaTenantId().setDbKeyHash256Value( popObj.getOptionalDefSchemaTenantId() );
+			getJavaFXEditorDefSchemaTenantId().setDbKeyHash384Value( popObj.getOptionalDefSchemaTenantId() );
 		}
 
 		if( popObj == null ) {
@@ -723,9 +726,9 @@ implements IBusModelJavaFXTweakPaneCommon
 		javafxLookupDefSchemaObj = (IBusModelSchemaDefObj)( javafxReferenceLookupDefSchema.getReferencedObject() );
 		editObj.setOptionalLookupDefSchema( javafxLookupDefSchemaObj );
 
-		editObj.setRequiredTenantId( getJavaFXEditorTenantId().getDbKeyHash256Value() );
+		editObj.setRequiredTenantId( getJavaFXEditorTenantId().getDbKeyHash384Value() );
 
-		editObj.setOptionalDefSchemaTenantId( getJavaFXEditorDefSchemaTenantId().getDbKeyHash256Value() );
+		editObj.setOptionalDefSchemaTenantId( getJavaFXEditorDefSchemaTenantId().getDbKeyHash384Value() );
 
 		if( getJavaFXEditorName().getStringValue() == null ) {
 			editObj.setRequiredName( "" );

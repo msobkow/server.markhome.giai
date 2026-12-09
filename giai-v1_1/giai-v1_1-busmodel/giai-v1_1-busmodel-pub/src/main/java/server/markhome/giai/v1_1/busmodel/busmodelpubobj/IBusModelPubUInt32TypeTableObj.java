@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubUInt32TypeTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	The UInt32Type-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubUInt32TypeObj readUInt32Type( ICFKeyHash256 pkey );
+	IBusModelPubUInt32TypeObj readUInt32Type( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a UInt32Type-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	The UInt32Type-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubUInt32TypeObj readUInt32Type( ICFKeyHash256 pkey,
+	IBusModelPubUInt32TypeObj readUInt32Type( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubUInt32TypeObj readCachedUInt32Type( ICFKeyHash256 pkey );
+	IBusModelPubUInt32TypeObj readCachedUInt32Type( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeUInt32Type( IBusModelPubUInt32TypeObj obj );
 
-	void deepDisposeUInt32Type( ICFKeyHash256 pkey );
+	void deepDisposeUInt32Type( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubUInt32TypeObj lockUInt32Type( ICFKeyHash256 pkey );
+	IBusModelPubUInt32TypeObj lockUInt32Type( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the UInt32Type-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	BusModelPubValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubUInt32TypeObj readUInt32TypeByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubUInt32TypeObj readUInt32TypeByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubValueObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubUInt32TypeObj readUInt32TypeByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubUInt32TypeObj readUInt32TypeByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	BusModelPubValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubUInt32TypeObj readUInt32TypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubUInt32TypeObj readUInt32TypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	BusModelPubValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubUInt32TypeObj readUInt32TypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubUInt32TypeObj readUInt32TypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubUInt32TypeObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubUInt32TypeObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -274,7 +276,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubUInt32TypeObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -284,7 +286,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByPrevIdx( CFDbKeyHash256 PrevId,
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByPrevIdx( CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -295,7 +297,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubUInt32TypeObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -305,7 +307,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByNextIdx( CFDbKeyHash256 NextId,
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByNextIdx( CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -318,8 +320,8 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelPubUInt32TypeObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -331,8 +333,8 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId,
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -345,8 +347,8 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelPubUInt32TypeObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -358,8 +360,8 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId,
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -370,7 +372,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelPubUInt32TypeObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -380,50 +382,50 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *	@return	List of BusModelPubUInt32TypeObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubUInt32TypeObj> readUInt32TypeBySchemaIdx( CFDbKeyHash256 SchemaDefId,
+	List<IBusModelPubUInt32TypeObj> readUInt32TypeBySchemaIdx( CFDbKeyHash384 SchemaDefId,
 		boolean forceRead );
 
-	IBusModelPubUInt32TypeObj readCachedUInt32TypeByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubUInt32TypeObj readCachedUInt32TypeByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubUInt32TypeObj readCachedUInt32TypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubUInt32TypeObj readCachedUInt32TypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByNextIdx( CFDbKeyHash256 NextId );
+	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByNextIdx( CFDbKeyHash384 NextId );
 
-	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubUInt32TypeObj> readCachedUInt32TypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
-	void deepDisposeUInt32TypeByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeUInt32TypeByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeUInt32TypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeUInt32TypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeUInt32TypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeUInt32TypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeUInt32TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeUInt32TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeUInt32TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deepDisposeUInt32TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
-	void deepDisposeUInt32TypeByNextIdx( CFDbKeyHash256 NextId );
+	void deepDisposeUInt32TypeByNextIdx( CFDbKeyHash384 NextId );
 
-	void deepDisposeUInt32TypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deepDisposeUInt32TypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
-	void deepDisposeUInt32TypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deepDisposeUInt32TypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
-	void deepDisposeUInt32TypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deepDisposeUInt32TypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -440,7 +442,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *
 	 *	@param	Id	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByIdIdx( CFDbKeyHash256 Id );
+	void deleteUInt32TypeByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -449,7 +451,7 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *
 	 *	@param	Name	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteUInt32TypeByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -457,28 +459,28 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *
 	 *	@param	ScopeId	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteUInt32TypeByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteUInt32TypeByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByPrevIdx( CFDbKeyHash256 PrevId );
+	void deleteUInt32TypeByPrevIdx( CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByNextIdx( CFDbKeyHash256 NextId );
+	void deleteUInt32TypeByNextIdx( CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -487,8 +489,8 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *
 	 *	@param	PrevId	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByContPrevIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 PrevId );
+	void deleteUInt32TypeByContPrevIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -497,15 +499,15 @@ public interface IBusModelPubUInt32TypeTableObj
 	 *
 	 *	@param	NextId	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeByContNextIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 NextId );
+	void deleteUInt32TypeByContNextIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaDefId	The UInt32Type key attribute of the instance generating the id.
 	 */
-	void deleteUInt32TypeBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deleteUInt32TypeBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Move the BusModelPubUInt32TypeObj instance up in the chain.  The instance is always refreshed.

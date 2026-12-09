@@ -74,26 +74,28 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaParamByContNextIdxKey
 	implements IBusModelParamByContNextIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredServerMethodId;
-	protected ICFKeyHash256 optionalNextId;
+	protected ICFKeyHash384 requiredServerMethodId;
+	protected ICFKeyHash384 optionalNextId;
 	public BusModelJpaParamByContNextIdxKey() {
-		requiredServerMethodId = CFDbKeyHash256.fromHex( IBusModelPubParam.SERVERMETHODID_INIT_VALUE.toString() );
-		optionalNextId = CFDbKeyHash256.nullGet();
+		requiredServerMethodId = CFDbKeyHash384.fromHex( IBusModelPubParam.SERVERMETHODID_INIT_VALUE.toString() );
+		optionalNextId = CFDbKeyHash384.nullGet();
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredServerMethodId() {
+	public ICFKeyHash384 getRequiredServerMethodId() {
 		return(requiredServerMethodId);
 	}
 
-	public void setRequiredServerMethodId( ICFKeyHash256 value ) {
+	public void setRequiredServerMethodId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredServerMethodId",
@@ -104,11 +106,11 @@ public class BusModelJpaParamByContNextIdxKey
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalNextId() {
+	public ICFKeyHash384 getOptionalNextId() {
 		return(optionalNextId);
 	}
 
-	public void setOptionalNextId( ICFKeyHash256 value ) {
+	public void setOptionalNextId( ICFKeyHash384 value ) {
 		optionalNextId = value;
 	}
 

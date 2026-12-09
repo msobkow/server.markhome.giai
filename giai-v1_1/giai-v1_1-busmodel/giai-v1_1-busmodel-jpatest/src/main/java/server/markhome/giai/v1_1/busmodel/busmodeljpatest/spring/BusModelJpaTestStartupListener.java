@@ -76,17 +76,22 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.*;
 
@@ -99,6 +104,10 @@ public class BusModelJpaTestStartupListener implements ApplicationContextAware {
     @Autowired
     // @Qualifier("TestInterNet")
     private InterNetJpaTestTestSchema testInterNet;
+
+    @Autowired
+    // @Qualifier("TestGiKb")
+    private GiKbJpaTestTestSchema testGiKb;
 
     @Autowired
     // @Qualifier("TestBusModel")
@@ -126,6 +135,10 @@ public class BusModelJpaTestStartupListener implements ApplicationContextAware {
 	private InterNetJpaHooksSchema internetJpaHooksSchema;
 
 	@Autowired
+	@Qualifier("gikb11JpaHooksSchema")
+	private GiKbJpaHooksSchema gikbJpaHooksSchema;
+
+	@Autowired
 	@Qualifier("busmodel11JpaHooksSchema")
 	private BusModelJpaHooksSchema busmodelJpaHooksSchema;
 
@@ -135,15 +148,18 @@ public class BusModelJpaTestStartupListener implements ApplicationContextAware {
 
 		ISecureSchema.getBackingSecure().setApplicationContext(getApplicationContext());
 		IInterNetSchema.getBackingInterNet().setApplicationContext(getApplicationContext());
+		IGiKbSchema.getBackingGiKb().setApplicationContext(getApplicationContext());
 		IBusModelSchema.getBackingBusModel().setApplicationContext(getApplicationContext());
 
 		((SecureJpaSchema)ISecureSchema.getBackingSecure()).setJpaHooksSchema(secureJpaHooksSchema);
 		((InterNetJpaSchema)IInterNetSchema.getBackingInterNet()).setJpaHooksSchema(internetJpaHooksSchema);
+		((GiKbJpaSchema)IGiKbSchema.getBackingGiKb()).setJpaHooksSchema(gikbJpaHooksSchema);
 		((BusModelJpaSchema)IBusModelSchema.getBackingBusModel()).setJpaHooksSchema(busmodelJpaHooksSchema);
 
 
 		ISecureSchema.getBackingSecure().wireTableTableInstances();
 		IInterNetSchema.getBackingInterNet().wireTableTableInstances();
+		IGiKbSchema.getBackingGiKb().wireTableTableInstances();
 		IBusModelSchema.getBackingBusModel().wireTableTableInstances();
 		ISecureSchema.setSecurityControl(new SecureJpaSecurityCache());
 
@@ -176,6 +192,21 @@ public class BusModelJpaTestStartupListener implements ApplicationContextAware {
         }
         catch (Throwable th) {
             System.err.println("testInterNet.performTests() threw " + th.getClass().getCanonicalName() + " - " + th.getMessage());
+            th.printStackTrace(System.err);
+        }
+
+        System.err.println("Executing testGiKb.performTests()");
+        try {
+            String response = testGiKb.performTests(null);
+            if (response != null) {
+                System.err.println("GiKbJpaTestTestSchema.performTests() responded: " + response);
+            }
+            else {
+                System.err.println("GiKbJpaTestTestSchema.performTests() did not return a response");
+            }
+        }
+        catch (Throwable th) {
+            System.err.println("testGiKb.performTests() threw " + th.getClass().getCanonicalName() + " - " + th.getMessage());
             th.printStackTrace(System.err);
         }
 

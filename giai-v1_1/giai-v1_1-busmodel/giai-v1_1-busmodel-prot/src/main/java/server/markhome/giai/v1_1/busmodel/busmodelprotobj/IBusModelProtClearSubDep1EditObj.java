@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtClearSubDep1EditObj
@@ -118,11 +120,11 @@ public interface IBusModelProtClearSubDep1EditObj
 	List<IBusModelProtClearSubDep2Obj> getOptionalComponentsClearDep();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ClearTopDepId.
+	 *	Get the required ICFKeyHash384 attribute ClearTopDepId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ClearTopDepId.
+	 *	@return	The required ICFKeyHash384 attribute ClearTopDepId.
 	 */
-	ICFKeyHash256 getRequiredClearTopDepId();
+	ICFKeyHash384 getRequiredClearTopDepId();
 
 	/**
 	 *	Get the required String attribute Name.

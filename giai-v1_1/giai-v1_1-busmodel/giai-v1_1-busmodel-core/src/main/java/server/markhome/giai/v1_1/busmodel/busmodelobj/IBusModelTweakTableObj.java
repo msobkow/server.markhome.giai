@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -197,7 +199,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	BusModelTweakObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTweakObj readTweakByIdIdx( ICFKeyHash256 Id );
+	IBusModelTweakObj readTweakByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelTweakObj instance for the primary key attributes.
@@ -207,7 +209,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	BusModelTweakObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTweakObj readTweakByIdIdx( ICFKeyHash256 Id,
+	IBusModelTweakObj readTweakByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	BusModelTweakObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTweakObj readTweakByUNameIdx(ICFKeyHash256 ScopeId,
+	IBusModelTweakObj readTweakByUNameIdx(ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -233,7 +235,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	BusModelTweakObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTweakObj readTweakByUNameIdx(ICFKeyHash256 ScopeId,
+	IBusModelTweakObj readTweakByUNameIdx(ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -245,7 +247,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	List of BusModelTweakObj cached instances sorted by their primary keys for the duplicate ValTentIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash256 TenantId );
+	List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelTweakObj instances sorted by their primary keys for the duplicate ValTentIdx key.
@@ -255,7 +257,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	List of BusModelTweakObj cached instances sorted by their primary keys for the duplicate ValTentIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash256 TenantId,
+	List<IBusModelTweakObj> readTweakByValTentIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -266,7 +268,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	List of BusModelTweakObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelTweakObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -276,7 +278,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	List of BusModelTweakObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelTweakObj> readTweakByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -287,7 +289,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	List of BusModelTweakObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelTweakObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -297,7 +299,7 @@ public interface IBusModelTweakTableObj
 	 *	@return	List of BusModelTweakObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelTweakObj> readTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -316,10 +318,10 @@ public interface IBusModelTweakTableObj
 	 *	@return	BusModelTweakObj cached instance for the unique UDefIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTweakObj readTweakByUDefIdx(ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	IBusModelTweakObj readTweakByUDefIdx(ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -338,45 +340,45 @@ public interface IBusModelTweakTableObj
 	 *	@return	BusModelTweakObj refreshed instance for the unique UDefIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTweakObj readTweakByUDefIdx(ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	IBusModelTweakObj readTweakByUDefIdx(ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name,
 		boolean forceRead );
 
-	IBusModelTweakObj readCachedTweakByIdIdx( ICFKeyHash256 Id );
+	IBusModelTweakObj readCachedTweakByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelTweakObj readCachedTweakByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTweakObj readCachedTweakByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelTweakObj> readCachedTweakByValTentIdx( ICFKeyHash256 TenantId );
+	List<IBusModelTweakObj> readCachedTweakByValTentIdx( ICFKeyHash384 TenantId );
 
-	List<IBusModelTweakObj> readCachedTweakByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTweakObj> readCachedTweakByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelTweakObj> readCachedTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTweakObj> readCachedTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	IBusModelTweakObj readCachedTweakByUDefIdx( ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	IBusModelTweakObj readCachedTweakByUDefIdx( ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 
-	void deepDisposeTweakByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeTweakByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeTweakByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeTweakByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTweakByValTentIdx( ICFKeyHash256 TenantId );
+	void deepDisposeTweakByValTentIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeTweakByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeTweakByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeTweakByUDefIdx( ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	void deepDisposeTweakByUDefIdx( ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -394,7 +396,7 @@ public interface IBusModelTweakTableObj
 	 *
 	 *	@param	Id	The Tweak key attribute of the instance generating the id.
 	 */
-	void deleteTweakByIdIdx( ICFKeyHash256 Id );
+	void deleteTweakByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -403,7 +405,7 @@ public interface IBusModelTweakTableObj
 	 *
 	 *	@param	Name	The Tweak key attribute of the instance generating the id.
 	 */
-	void deleteTweakByUNameIdx(ICFKeyHash256 ScopeId,
+	void deleteTweakByUNameIdx(ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -411,21 +413,21 @@ public interface IBusModelTweakTableObj
 	 *
 	 *	@param	TenantId	The Tweak key attribute of the instance generating the id.
 	 */
-	void deleteTweakByValTentIdx( ICFKeyHash256 TenantId );
+	void deleteTweakByValTentIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	ScopeId	The Tweak key attribute of the instance generating the id.
 	 */
-	void deleteTweakByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteTweakByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The Tweak key attribute of the instance generating the id.
 	 */
-	void deleteTweakByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteTweakByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -440,9 +442,9 @@ public interface IBusModelTweakTableObj
 	 *
 	 *	@param	Name	The Tweak key attribute of the instance generating the id.
 	 */
-	void deleteTweakByUDefIdx(ICFKeyHash256 TenantId,
-		ICFKeyHash256 ScopeId,
-		ICFKeyHash256 DefSchemaTenantId,
-		ICFKeyHash256 DefSchemaId,
+	void deleteTweakByUDefIdx(ICFKeyHash384 TenantId,
+		ICFKeyHash384 ScopeId,
+		ICFKeyHash384 DefSchemaTenantId,
+		ICFKeyHash384 DefSchemaId,
 		String Name );
 }

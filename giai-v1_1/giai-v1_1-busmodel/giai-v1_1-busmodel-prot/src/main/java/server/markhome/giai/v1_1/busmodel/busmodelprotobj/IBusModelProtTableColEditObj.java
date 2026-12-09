@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtTableColEditObj
@@ -132,11 +134,11 @@ public interface IBusModelProtTableColEditObj
 	void setRequiredParentDataType( IBusModelProtValueObj value );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute TableId.
+	 *	Get the required ICFKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute TableId.
+	 *	@return	The required ICFKeyHash384 attribute TableId.
 	 */
-	ICFKeyHash256 getRequiredTableId();
+	ICFKeyHash384 getRequiredTableId();
 
 	/**
 	 *	Get the optional String attribute DbName.
@@ -153,11 +155,11 @@ public interface IBusModelProtTableColEditObj
 	void setOptionalDbName(String value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DataId.
+	 *	Get the optional CFDbKeyHash384 attribute DataId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DataId.
+	 *	@return	The optional CFDbKeyHash384 attribute DataId.
 	 */
-	CFDbKeyHash256 getOptionalDataId();
+	CFDbKeyHash384 getOptionalDataId();
 
 	/**
 	 *	Get the optional String attribute XmlElementName.

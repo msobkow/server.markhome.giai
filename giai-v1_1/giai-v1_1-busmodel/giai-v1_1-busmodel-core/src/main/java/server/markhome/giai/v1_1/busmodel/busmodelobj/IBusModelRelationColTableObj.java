@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -197,7 +199,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	BusModelRelationColObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash256 Id );
+	IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelRelationColObj instance for the primary key attributes.
@@ -207,7 +209,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	BusModelRelationColObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash256 Id,
+	IBusModelRelationColObj readRelationColByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	BusModelRelationColObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationColObj readRelationColByUNameIdx(ICFKeyHash256 RelationId,
+	IBusModelRelationColObj readRelationColByUNameIdx(ICFKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -233,7 +235,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	BusModelRelationColObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelRelationColObj readRelationColByUNameIdx(ICFKeyHash256 RelationId,
+	IBusModelRelationColObj readRelationColByUNameIdx(ICFKeyHash384 RelationId,
 		String Name,
 		boolean forceRead );
 
@@ -245,7 +247,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash256 RelationId );
+	List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate RelationIdx key.
@@ -255,7 +257,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate RelationIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash256 RelationId,
+	List<IBusModelRelationColObj> readRelationColByRelationIdx( ICFKeyHash384 RelationId,
 		boolean forceRead );
 
 	/**
@@ -266,7 +268,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -276,7 +278,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelRelationColObj> readRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -287,7 +289,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate FromColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash256 FromColId );
+	List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash384 FromColId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate FromColIdx key.
@@ -297,7 +299,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate FromColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash256 FromColId,
+	List<IBusModelRelationColObj> readRelationColByFromColIdx( ICFKeyHash384 FromColId,
 		boolean forceRead );
 
 	/**
@@ -308,7 +310,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate ToColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash256 ToColId );
+	List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash384 ToColId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate ToColIdx key.
@@ -318,7 +320,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate ToColIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash256 ToColId,
+	List<IBusModelRelationColObj> readRelationColByToColIdx( ICFKeyHash384 ToColId,
 		boolean forceRead );
 
 	/**
@@ -329,7 +331,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -339,7 +341,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelRelationColObj> readRelationColByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -350,7 +352,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -360,7 +362,7 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelRelationColObj> readRelationColByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -373,8 +375,8 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate RelPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate RelPrevIdx key.
@@ -386,8 +388,8 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate RelPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelRelationColObj> readRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -400,8 +402,8 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate RelNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId );
+	List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelRelationColObj instances sorted by their primary keys for the duplicate RelNextIdx key.
@@ -413,55 +415,55 @@ public interface IBusModelRelationColTableObj
 	 *	@return	List of BusModelRelationColObj cached instances sorted by their primary keys for the duplicate RelNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId,
+	List<IBusModelRelationColObj> readRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelRelationColObj readCachedRelationColByIdIdx( ICFKeyHash256 Id );
+	IBusModelRelationColObj readCachedRelationColByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelRelationColObj readCachedRelationColByUNameIdx( ICFKeyHash256 RelationId,
+	IBusModelRelationColObj readCachedRelationColByUNameIdx( ICFKeyHash384 RelationId,
 		String Name );
 
-	List<IBusModelRelationColObj> readCachedRelationColByRelationIdx( ICFKeyHash256 RelationId );
+	List<IBusModelRelationColObj> readCachedRelationColByRelationIdx( ICFKeyHash384 RelationId );
 
-	List<IBusModelRelationColObj> readCachedRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelRelationColObj> readCachedRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelRelationColObj> readCachedRelationColByFromColIdx( ICFKeyHash256 FromColId );
+	List<IBusModelRelationColObj> readCachedRelationColByFromColIdx( ICFKeyHash384 FromColId );
 
-	List<IBusModelRelationColObj> readCachedRelationColByToColIdx( ICFKeyHash256 ToColId );
+	List<IBusModelRelationColObj> readCachedRelationColByToColIdx( ICFKeyHash384 ToColId );
 
-	List<IBusModelRelationColObj> readCachedRelationColByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelRelationColObj> readCachedRelationColByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelRelationColObj> readCachedRelationColByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelRelationColObj> readCachedRelationColByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelRelationColObj> readCachedRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelRelationColObj> readCachedRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelRelationColObj> readCachedRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId );
+	List<IBusModelRelationColObj> readCachedRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeRelationColByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeRelationColByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeRelationColByUNameIdx( ICFKeyHash256 RelationId,
+	void deepDisposeRelationColByUNameIdx( ICFKeyHash384 RelationId,
 		String Name );
 
-	void deepDisposeRelationColByRelationIdx( ICFKeyHash256 RelationId );
+	void deepDisposeRelationColByRelationIdx( ICFKeyHash384 RelationId );
 
-	void deepDisposeRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeRelationColByFromColIdx( ICFKeyHash256 FromColId );
+	void deepDisposeRelationColByFromColIdx( ICFKeyHash384 FromColId );
 
-	void deepDisposeRelationColByToColIdx( ICFKeyHash256 ToColId );
+	void deepDisposeRelationColByToColIdx( ICFKeyHash384 ToColId );
 
-	void deepDisposeRelationColByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeRelationColByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeRelationColByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeRelationColByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId );
+	void deepDisposeRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -478,7 +480,7 @@ public interface IBusModelRelationColTableObj
 	 *
 	 *	@param	Id	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByIdIdx( ICFKeyHash256 Id );
+	void deleteRelationColByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -487,7 +489,7 @@ public interface IBusModelRelationColTableObj
 	 *
 	 *	@param	Name	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByUNameIdx(ICFKeyHash256 RelationId,
+	void deleteRelationColByUNameIdx(ICFKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -495,42 +497,42 @@ public interface IBusModelRelationColTableObj
 	 *
 	 *	@param	RelationId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByRelationIdx( ICFKeyHash256 RelationId );
+	void deleteRelationColByRelationIdx( ICFKeyHash384 RelationId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteRelationColByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	FromColId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByFromColIdx( ICFKeyHash256 FromColId );
+	void deleteRelationColByFromColIdx( ICFKeyHash384 FromColId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	ToColId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByToColIdx( ICFKeyHash256 ToColId );
+	void deleteRelationColByToColIdx( ICFKeyHash384 ToColId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteRelationColByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByNextIdx( ICFKeyHash256 NextId );
+	void deleteRelationColByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -539,8 +541,8 @@ public interface IBusModelRelationColTableObj
 	 *
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByRelPrevIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 PrevId );
+	void deleteRelationColByRelPrevIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -549,8 +551,8 @@ public interface IBusModelRelationColTableObj
 	 *
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
-	void deleteRelationColByRelNextIdx( ICFKeyHash256 RelationId,
-		ICFKeyHash256 NextId );
+	void deleteRelationColByRelNextIdx( ICFKeyHash384 RelationId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelRelationColObj instance up in the chain.  The instance is always refreshed.

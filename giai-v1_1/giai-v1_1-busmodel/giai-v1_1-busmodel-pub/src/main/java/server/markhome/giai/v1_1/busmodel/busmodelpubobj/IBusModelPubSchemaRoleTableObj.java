@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubSchemaRoleTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	The SchemaRole-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRole( ICFKeyHash256 pkey );
+	IBusModelPubSchemaRoleObj readSchemaRole( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a SchemaRole-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	The SchemaRole-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRole( ICFKeyHash256 pkey,
+	IBusModelPubSchemaRoleObj readSchemaRole( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubSchemaRoleObj readCachedSchemaRole( ICFKeyHash256 pkey );
+	IBusModelPubSchemaRoleObj readCachedSchemaRole( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeSchemaRole( IBusModelPubSchemaRoleObj obj );
 
-	void deepDisposeSchemaRole( ICFKeyHash256 pkey );
+	void deepDisposeSchemaRole( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubSchemaRoleObj lockSchemaRole( ICFKeyHash256 pkey );
+	IBusModelPubSchemaRoleObj lockSchemaRole( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the SchemaRole-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	BusModelPubRoleDefObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRoleByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubSchemaRoleObj readSchemaRoleByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubRoleDefObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	BusModelPubRoleDefObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRoleByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubSchemaRoleObj readSchemaRoleByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -207,7 +209,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	BusModelPubRoleDefObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRoleByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubSchemaRoleObj readSchemaRoleByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -220,7 +222,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	BusModelPubRoleDefObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRoleByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubSchemaRoleObj readSchemaRoleByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -232,7 +234,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelPubSchemaRoleObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -242,7 +244,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleByScopeIdx( CFDbKeyHash256 ScopeId,
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleByScopeIdx( CFDbKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelPubSchemaRoleObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -263,7 +265,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleByDefSchemaIdx( CFDbKeyHash256 DefSchemaId,
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleByDefSchemaIdx( CFDbKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,8 +280,8 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	BusModelPubRoleDefObj cached instance for the unique UDefIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRoleByUDefIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	IBusModelPubSchemaRoleObj readSchemaRoleByUDefIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -294,8 +296,8 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	BusModelPubRoleDefObj refreshed instance for the unique UDefIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaRoleObj readSchemaRoleByUDefIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	IBusModelPubSchemaRoleObj readSchemaRoleByUDefIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name,
 		boolean forceRead );
 
@@ -307,7 +309,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Get the map of BusModelPubSchemaRoleObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -317,7 +319,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchemaIdx( CFDbKeyHash256 SchemaDefId,
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchemaIdx( CFDbKeyHash384 SchemaDefId,
 		boolean forceRead );
 
 	/**
@@ -351,7 +353,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate SchRoleScpIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( CFDbKeyHash256 SchemaDefId,
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 
 	/**
@@ -364,48 +366,48 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *	@return	List of BusModelPubSchemaRoleObj cached instances sorted by their primary keys for the duplicate SchRoleScpIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( CFDbKeyHash256 SchemaDefId,
+	List<IBusModelPubSchemaRoleObj> readSchemaRoleBySchRoleScpIdx( CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope,
 		boolean forceRead );
 
-	IBusModelPubSchemaRoleObj readCachedSchemaRoleByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubSchemaRoleObj readCachedSchemaRoleByIdIdx( CFDbKeyHash384 Id );
 
-	IBusModelPubSchemaRoleObj readCachedSchemaRoleByUNameIdx( CFDbKeyHash256 ScopeId,
+	IBusModelPubSchemaRoleObj readCachedSchemaRoleByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleByScopeIdx( CFDbKeyHash256 ScopeId );
+	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	IBusModelPubSchemaRoleObj readCachedSchemaRoleByUDefIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	IBusModelPubSchemaRoleObj readCachedSchemaRoleByUDefIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
-	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleByRoleScopeIdx( IBusModelPubSchema.RoleScopeEnum RoleScope );
 
-	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleBySchRoleScpIdx( CFDbKeyHash256 SchemaDefId,
+	List<IBusModelPubSchemaRoleObj> readCachedSchemaRoleBySchRoleScpIdx( CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 
-	void deepDisposeSchemaRoleByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeSchemaRoleByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeSchemaRoleByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deepDisposeSchemaRoleByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeSchemaRoleByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deepDisposeSchemaRoleByScopeIdx( CFDbKeyHash384 ScopeId );
 
-	void deepDisposeSchemaRoleByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deepDisposeSchemaRoleByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
-	void deepDisposeSchemaRoleByUDefIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	void deepDisposeSchemaRoleByUDefIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
-	void deepDisposeSchemaRoleBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deepDisposeSchemaRoleBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	void deepDisposeSchemaRoleByRoleScopeIdx( IBusModelPubSchema.RoleScopeEnum RoleScope );
 
-	void deepDisposeSchemaRoleBySchRoleScpIdx( CFDbKeyHash256 SchemaDefId,
+	void deepDisposeSchemaRoleBySchRoleScpIdx( CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 
 	/**
@@ -423,7 +425,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *
 	 *	@param	Id	The SchemaRole key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRoleByIdIdx( CFDbKeyHash256 Id );
+	void deleteSchemaRoleByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -432,7 +434,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *
 	 *	@param	Name	The SchemaRole key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRoleByUNameIdx( CFDbKeyHash256 ScopeId,
+	void deleteSchemaRoleByUNameIdx( CFDbKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -440,14 +442,14 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *
 	 *	@param	ScopeId	The SchemaRole key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRoleByScopeIdx( CFDbKeyHash256 ScopeId );
+	void deleteSchemaRoleByScopeIdx( CFDbKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The SchemaRole key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRoleByDefSchemaIdx( CFDbKeyHash256 DefSchemaId );
+	void deleteSchemaRoleByDefSchemaIdx( CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
@@ -458,8 +460,8 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *
 	 *	@param	Name	The SchemaRole key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRoleByUDefIdx( CFDbKeyHash256 ScopeId,
-		CFDbKeyHash256 DefSchemaId,
+	void deleteSchemaRoleByUDefIdx( CFDbKeyHash384 ScopeId,
+		CFDbKeyHash384 DefSchemaId,
 		String Name );
 
 	/**
@@ -467,7 +469,7 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *
 	 *	@param	SchemaDefId	The SchemaRole key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRoleBySchemaIdx( CFDbKeyHash256 SchemaDefId );
+	void deleteSchemaRoleBySchemaIdx( CFDbKeyHash384 SchemaDefId );
 
 	/**
 	 *	Internal use only.
@@ -483,6 +485,6 @@ public interface IBusModelPubSchemaRoleTableObj
 	 *
 	 *	@param	RoleScope	The SchemaRole key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRoleBySchRoleScpIdx( CFDbKeyHash256 SchemaDefId,
+	void deleteSchemaRoleBySchRoleScpIdx( CFDbKeyHash384 SchemaDefId,
 		IBusModelPubSchema.RoleScopeEnum RoleScope );
 }

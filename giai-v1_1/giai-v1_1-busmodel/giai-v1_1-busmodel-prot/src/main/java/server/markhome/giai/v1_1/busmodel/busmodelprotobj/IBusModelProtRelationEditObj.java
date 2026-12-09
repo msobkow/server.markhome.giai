@@ -73,10 +73,12 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 public interface IBusModelProtRelationEditObj
@@ -230,18 +232,18 @@ public interface IBusModelProtRelationEditObj
 	void setOptionalLookupNarrowed( IBusModelProtRelationObj value );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute TableId.
+	 *	Get the required ICFKeyHash384 attribute TableId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute TableId.
+	 *	@return	The required ICFKeyHash384 attribute TableId.
 	 */
-	ICFKeyHash256 getRequiredTableId();
+	ICFKeyHash384 getRequiredTableId();
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	Get the optional CFDbKeyHash384 attribute DefSchemaId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute DefSchemaId.
+	 *	@return	The optional CFDbKeyHash384 attribute DefSchemaId.
 	 */
-	CFDbKeyHash256 getOptionalDefSchemaId();
+	CFDbKeyHash384 getOptionalDefSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -356,25 +358,25 @@ public interface IBusModelProtRelationEditObj
 	void setOptionalSuffix(String value);
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute FromIndexId.
+	 *	Get the required ICFKeyHash384 attribute FromIndexId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute FromIndexId.
+	 *	@return	The required ICFKeyHash384 attribute FromIndexId.
 	 */
-	ICFKeyHash256 getRequiredFromIndexId();
+	ICFKeyHash384 getRequiredFromIndexId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ToTableId.
+	 *	Get the required ICFKeyHash384 attribute ToTableId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ToTableId.
+	 *	@return	The required ICFKeyHash384 attribute ToTableId.
 	 */
-	ICFKeyHash256 getRequiredToTableId();
+	ICFKeyHash384 getRequiredToTableId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ToIndexId.
+	 *	Get the required ICFKeyHash384 attribute ToIndexId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ToIndexId.
+	 *	@return	The required ICFKeyHash384 attribute ToIndexId.
 	 */
-	ICFKeyHash256 getRequiredToIndexId();
+	ICFKeyHash384 getRequiredToIndexId();
 
 	/**
 	 *	Get the required boolean attribute IsRequired.
@@ -433,11 +435,11 @@ public interface IBusModelProtRelationEditObj
 	void setRequiredAllowAddendum(boolean value);
 
 	/**
-	 *	Get the optional CFDbKeyHash256 attribute NarrowedId.
+	 *	Get the optional CFDbKeyHash384 attribute NarrowedId.
 	 *
-	 *	@return	The optional CFDbKeyHash256 attribute NarrowedId.
+	 *	@return	The optional CFDbKeyHash384 attribute NarrowedId.
 	 */
-	CFDbKeyHash256 getOptionalNarrowedId();
+	CFDbKeyHash384 getOptionalNarrowedId();
 
 	/**
 	 *	Get the required IBusModelPubSchema.CodeVisibilityEnum attribute CodeVis.

@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelClusterTableObj
@@ -537,14 +539,14 @@ public class BusModelClusterTableObj
 	}
 
 	@Override
-	public ISecureClusterObj readClusterByIdIdx( ICFKeyHash256 Id )
+	public ISecureClusterObj readClusterByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readClusterByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public ISecureClusterObj readClusterByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public ISecureClusterObj readClusterByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		ISecureClusterObj obj = readCluster( Id, forceRead );
 		return( obj );
@@ -617,7 +619,7 @@ public class BusModelClusterTableObj
 	}
 
 	@Override
-	public ISecureClusterObj readCachedClusterByIdIdx( ICFKeyHash256 Id )
+	public ISecureClusterObj readCachedClusterByIdIdx( ICFKeyHash384 Id )
 	{
 		ISecureClusterObj obj = null;
 		obj = readCachedCluster( Id );
@@ -697,7 +699,7 @@ public class BusModelClusterTableObj
 	}
 
 	@Override
-	public void deepDisposeClusterByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeClusterByIdIdx( ICFKeyHash384 Id )
 	{
 		ISecureClusterObj obj = readCachedClusterByIdIdx( Id );
 		if( obj != null ) {
@@ -742,7 +744,7 @@ public class BusModelClusterTableObj
 	}
 
 	@Override
-	public void deleteClusterByIdIdx( ICFKeyHash256 Id )
+	public void deleteClusterByIdIdx( ICFKeyHash384 Id )
 	{
 		ISecureClusterObj obj = readCluster(Id);
 		if( obj != null ) {

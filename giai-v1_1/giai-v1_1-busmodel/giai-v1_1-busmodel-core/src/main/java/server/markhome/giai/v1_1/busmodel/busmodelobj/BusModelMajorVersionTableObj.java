@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public class BusModelMajorVersionTableObj
@@ -606,28 +608,28 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public IInterNetMajorVersionObj readMajorVersionByIdIdx( ICFKeyHash256 Id )
+	public IInterNetMajorVersionObj readMajorVersionByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readMajorVersionByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IInterNetMajorVersionObj readMajorVersionByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IInterNetMajorVersionObj readMajorVersionByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IInterNetMajorVersionObj obj = readMajorVersion( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public List<IInterNetMajorVersionObj> readMajorVersionByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetMajorVersionObj> readMajorVersionByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		return( readMajorVersionByTenantIdx( TenantId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetMajorVersionObj> readMajorVersionByTenantIdx( ICFKeyHash256 TenantId,
+	public List<IInterNetMajorVersionObj> readMajorVersionByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readMajorVersionByTenantIdx";
@@ -713,14 +715,14 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public List<IInterNetMajorVersionObj> readMajorVersionBySubProjectIdx( ICFKeyHash256 SubProjectId )
+	public List<IInterNetMajorVersionObj> readMajorVersionBySubProjectIdx( ICFKeyHash384 SubProjectId )
 	{
 		return( readMajorVersionBySubProjectIdx( SubProjectId,
 			false ) );
 	}
 
 	@Override
-	public List<IInterNetMajorVersionObj> readMajorVersionBySubProjectIdx( ICFKeyHash256 SubProjectId,
+	public List<IInterNetMajorVersionObj> readMajorVersionBySubProjectIdx( ICFKeyHash384 SubProjectId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readMajorVersionBySubProjectIdx";
@@ -806,7 +808,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public IInterNetMajorVersionObj readMajorVersionByNameIdx( ICFKeyHash256 SubProjectId,
+	public IInterNetMajorVersionObj readMajorVersionByNameIdx( ICFKeyHash384 SubProjectId,
 		String Name )
 	{
 		return( readMajorVersionByNameIdx( SubProjectId,
@@ -815,7 +817,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public IInterNetMajorVersionObj readMajorVersionByNameIdx( ICFKeyHash256 SubProjectId,
+	public IInterNetMajorVersionObj readMajorVersionByNameIdx( ICFKeyHash384 SubProjectId,
 		String Name, boolean forceRead )
 	{
 		if( indexByNameIdx == null ) {
@@ -844,7 +846,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public IInterNetMajorVersionObj readCachedMajorVersionByIdIdx( ICFKeyHash256 Id )
+	public IInterNetMajorVersionObj readCachedMajorVersionByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetMajorVersionObj obj = null;
 		obj = readCachedMajorVersion( Id );
@@ -852,7 +854,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public List<IInterNetMajorVersionObj> readCachedMajorVersionByTenantIdx( ICFKeyHash256 TenantId )
+	public List<IInterNetMajorVersionObj> readCachedMajorVersionByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "readCachedMajorVersionByTenantIdx";
 		IInterNetMajorVersionByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryMajorVersion().newByTenantIdxKey();
@@ -929,7 +931,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public List<IInterNetMajorVersionObj> readCachedMajorVersionBySubProjectIdx( ICFKeyHash256 SubProjectId )
+	public List<IInterNetMajorVersionObj> readCachedMajorVersionBySubProjectIdx( ICFKeyHash384 SubProjectId )
 	{
 		final String S_ProcName = "readCachedMajorVersionBySubProjectIdx";
 		IInterNetMajorVersionBySubProjectIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryMajorVersion().newBySubProjectIdxKey();
@@ -1006,7 +1008,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public IInterNetMajorVersionObj readCachedMajorVersionByNameIdx( ICFKeyHash256 SubProjectId,
+	public IInterNetMajorVersionObj readCachedMajorVersionByNameIdx( ICFKeyHash384 SubProjectId,
 		String Name )
 	{
 		IInterNetMajorVersionObj obj = null;
@@ -1044,7 +1046,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deepDisposeMajorVersionByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeMajorVersionByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetMajorVersionObj obj = readCachedMajorVersionByIdIdx( Id );
 		if( obj != null ) {
@@ -1053,7 +1055,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deepDisposeMajorVersionByTenantIdx( ICFKeyHash256 TenantId )
+	public void deepDisposeMajorVersionByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		final String S_ProcName = "deepDisposeMajorVersionByTenantIdx";
 		IInterNetMajorVersionObj obj;
@@ -1070,7 +1072,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deepDisposeMajorVersionBySubProjectIdx( ICFKeyHash256 SubProjectId )
+	public void deepDisposeMajorVersionBySubProjectIdx( ICFKeyHash384 SubProjectId )
 	{
 		final String S_ProcName = "deepDisposeMajorVersionBySubProjectIdx";
 		IInterNetMajorVersionObj obj;
@@ -1087,7 +1089,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deepDisposeMajorVersionByNameIdx( ICFKeyHash256 SubProjectId,
+	public void deepDisposeMajorVersionByNameIdx( ICFKeyHash384 SubProjectId,
 		String Name )
 	{
 		IInterNetMajorVersionObj obj = readCachedMajorVersionByNameIdx( SubProjectId,
@@ -1116,7 +1118,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deleteMajorVersionByIdIdx( ICFKeyHash256 Id )
+	public void deleteMajorVersionByIdIdx( ICFKeyHash384 Id )
 	{
 		IInterNetMajorVersionObj obj = readMajorVersion(Id);
 		if( obj != null ) {
@@ -1146,7 +1148,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deleteMajorVersionByTenantIdx( ICFKeyHash256 TenantId )
+	public void deleteMajorVersionByTenantIdx( ICFKeyHash384 TenantId )
 	{
 		IInterNetMajorVersionByTenantIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryMajorVersion().newByTenantIdxKey();
 		key.setRequiredTenantId( TenantId );
@@ -1180,7 +1182,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deleteMajorVersionBySubProjectIdx( ICFKeyHash256 SubProjectId )
+	public void deleteMajorVersionBySubProjectIdx( ICFKeyHash384 SubProjectId )
 	{
 		IInterNetMajorVersionBySubProjectIdxKey key = schema.getInterNetBackingStore().getInterNetFactory().getFactoryMajorVersion().newBySubProjectIdxKey();
 		key.setRequiredSubProjectId( SubProjectId );
@@ -1214,7 +1216,7 @@ public class BusModelMajorVersionTableObj
 	}
 
 	@Override
-	public void deleteMajorVersionByNameIdx( ICFKeyHash256 SubProjectId,
+	public void deleteMajorVersionByNameIdx( ICFKeyHash384 SubProjectId,
 		String Name )
 	{
 		if( indexByNameIdx == null ) {

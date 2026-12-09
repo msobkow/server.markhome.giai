@@ -74,24 +74,26 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.jpa.*;
 import server.markhome.giai.v1_1.internet.internet.jpa.*;
+import server.markhome.giai.v1_1.fractal.gikb.jpa.*;
 
 public class BusModelJpaRelationColByFromColIdxKey
 	implements IBusModelRelationColByFromColIdxKey, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredFromColId;
+	protected ICFKeyHash384 requiredFromColId;
 	public BusModelJpaRelationColByFromColIdxKey() {
-		requiredFromColId = CFDbKeyHash256.fromHex( IBusModelPubRelationCol.FROMCOLID_INIT_VALUE.toString() );
+		requiredFromColId = CFDbKeyHash384.fromHex( IBusModelPubRelationCol.FROMCOLID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredFromColId() {
+	public ICFKeyHash384 getRequiredFromColId() {
 		return(requiredFromColId);
 	}
 
-	public void setRequiredFromColId( ICFKeyHash256 value ) {
+	public void setRequiredFromColId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredFromColId",

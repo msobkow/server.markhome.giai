@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	BusModelScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash256 Id );
+	IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelScopeObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	BusModelScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash256 Id,
+	IBusModelSchemaRefObj readSchemaRefByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -209,7 +211,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelSchemaRefObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -219,7 +221,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash256 TenantId,
+	List<IBusModelSchemaRefObj> readSchemaRefByTenantIdx( ICFKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -230,7 +232,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId );
+	List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId );
 
 	/**
 	 *	Get the map of BusModelSchemaRefObj instances sorted by their primary keys for the duplicate SchemaIdx key.
@@ -240,7 +242,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate SchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId,
+	List<IBusModelSchemaRefObj> readSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId,
 		boolean forceRead );
 
 	/**
@@ -253,7 +255,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	BusModelSchemaRefObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelSchemaRefObj readSchemaRefByUNameIdx(ICFKeyHash256 SchemaId,
+	IBusModelSchemaRefObj readSchemaRefByUNameIdx(ICFKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -266,7 +268,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	BusModelSchemaRefObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelSchemaRefObj readSchemaRefByUNameIdx(ICFKeyHash256 SchemaId,
+	IBusModelSchemaRefObj readSchemaRefByUNameIdx(ICFKeyHash384 SchemaId,
 		String Name,
 		boolean forceRead );
 
@@ -278,7 +280,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate RefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId );
+	List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId );
 
 	/**
 	 *	Get the map of BusModelSchemaRefObj instances sorted by their primary keys for the duplicate RefSchemaIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate RefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId,
+	List<IBusModelSchemaRefObj> readSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelSchemaRefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelSchemaRefObj> readSchemaRefByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -320,7 +322,7 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelSchemaRefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -330,38 +332,38 @@ public interface IBusModelSchemaRefTableObj
 	 *	@return	List of BusModelSchemaRefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelSchemaRefObj> readSchemaRefByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelSchemaRefObj readCachedSchemaRefByIdIdx( ICFKeyHash256 Id );
+	IBusModelSchemaRefObj readCachedSchemaRefByIdIdx( ICFKeyHash384 Id );
 
-	List<IBusModelSchemaRefObj> readCachedSchemaRefByTenantIdx( ICFKeyHash256 TenantId );
+	List<IBusModelSchemaRefObj> readCachedSchemaRefByTenantIdx( ICFKeyHash384 TenantId );
 
-	List<IBusModelSchemaRefObj> readCachedSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId );
+	List<IBusModelSchemaRefObj> readCachedSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId );
 
-	IBusModelSchemaRefObj readCachedSchemaRefByUNameIdx( ICFKeyHash256 SchemaId,
+	IBusModelSchemaRefObj readCachedSchemaRefByUNameIdx( ICFKeyHash384 SchemaId,
 		String Name );
 
-	List<IBusModelSchemaRefObj> readCachedSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId );
+	List<IBusModelSchemaRefObj> readCachedSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId );
 
-	List<IBusModelSchemaRefObj> readCachedSchemaRefByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelSchemaRefObj> readCachedSchemaRefByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelSchemaRefObj> readCachedSchemaRefByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelSchemaRefObj> readCachedSchemaRefByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeSchemaRefByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeSchemaRefByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeSchemaRefByTenantIdx( ICFKeyHash256 TenantId );
+	void deepDisposeSchemaRefByTenantIdx( ICFKeyHash384 TenantId );
 
-	void deepDisposeSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId );
+	void deepDisposeSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId );
 
-	void deepDisposeSchemaRefByUNameIdx( ICFKeyHash256 SchemaId,
+	void deepDisposeSchemaRefByUNameIdx( ICFKeyHash384 SchemaId,
 		String Name );
 
-	void deepDisposeSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId );
+	void deepDisposeSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId );
 
-	void deepDisposeSchemaRefByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeSchemaRefByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeSchemaRefByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeSchemaRefByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -378,21 +380,21 @@ public interface IBusModelSchemaRefTableObj
 	 *
 	 *	@param	Id	The SchemaRef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRefByIdIdx( ICFKeyHash256 Id );
+	void deleteSchemaRefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The SchemaRef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRefByTenantIdx( ICFKeyHash256 TenantId );
+	void deleteSchemaRefByTenantIdx( ICFKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	SchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRefBySchemaIdx( ICFKeyHash256 SchemaId );
+	void deleteSchemaRefBySchemaIdx( ICFKeyHash384 SchemaId );
 
 	/**
 	 *	Internal use only.
@@ -401,7 +403,7 @@ public interface IBusModelSchemaRefTableObj
 	 *
 	 *	@param	Name	The SchemaRef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRefByUNameIdx(ICFKeyHash256 SchemaId,
+	void deleteSchemaRefByUNameIdx(ICFKeyHash384 SchemaId,
 		String Name );
 
 	/**
@@ -409,21 +411,21 @@ public interface IBusModelSchemaRefTableObj
 	 *
 	 *	@param	RefSchemaId	The SchemaRef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRefByRefSchemaIdx( ICFKeyHash256 RefSchemaId );
+	void deleteSchemaRefByRefSchemaIdx( ICFKeyHash384 RefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The SchemaRef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRefByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteSchemaRefByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The SchemaRef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaRefByNextIdx( ICFKeyHash256 NextId );
+	void deleteSchemaRefByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelSchemaRefObj instance up in the chain.  The instance is always refreshed.

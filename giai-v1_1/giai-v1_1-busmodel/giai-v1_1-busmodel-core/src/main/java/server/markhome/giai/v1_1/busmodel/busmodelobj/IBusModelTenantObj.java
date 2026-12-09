@@ -72,14 +72,17 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public interface IBusModelTenantObj
 	extends ISecureTenantObj,
-		IInterNetTenantObj
+		IInterNetTenantObj,
+		IGiKbTenantObj
 {
 	/**
 	 *	Initially, the class code for an object is ISecureTenant.CLASS_CODE, but the Obj layer relies on class code translation to map those
@@ -307,18 +310,18 @@ public interface IBusModelTenantObj
 	List<IBusModelSchemaDefObj> getOptionalComponentsSchema( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute ClusterId.
+	 *	Get the required ICFKeyHash384 attribute ClusterId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute ClusterId.
+	 *	@return	The required ICFKeyHash384 attribute ClusterId.
 	 */
-	ICFKeyHash256 getRequiredClusterId();
+	ICFKeyHash384 getRequiredClusterId();
 
 	/**
 	 *	Get the required String attribute TenantName.

@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -176,11 +178,11 @@ public interface IBusModelSchemaRefEditObj
 	void setOptionalLookupNext( IBusModelSchemaRefObj value );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute SchemaId.
+	 *	Get the required ICFKeyHash384 attribute SchemaId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute SchemaId.
+	 *	@return	The required ICFKeyHash384 attribute SchemaId.
 	 */
-	ICFKeyHash256 getRequiredSchemaId();
+	ICFKeyHash384 getRequiredSchemaId();
 
 	/**
 	 *	Get the required String attribute Name.
@@ -225,24 +227,24 @@ public interface IBusModelSchemaRefEditObj
 	void setRequiredIncludeRoot(String value);
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute RefSchemaId.
+	 *	Get the optional ICFKeyHash384 attribute RefSchemaId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute RefSchemaId.
+	 *	@return	The optional ICFKeyHash384 attribute RefSchemaId.
 	 */
-	ICFKeyHash256 getOptionalRefSchemaId();
+	ICFKeyHash384 getOptionalRefSchemaId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute PrevId.
+	 *	Get the optional ICFKeyHash384 attribute PrevId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute PrevId.
+	 *	@return	The optional ICFKeyHash384 attribute PrevId.
 	 */
-	ICFKeyHash256 getOptionalPrevId();
+	ICFKeyHash384 getOptionalPrevId();
 
 	/**
-	 *	Get the optional ICFKeyHash256 attribute NextId.
+	 *	Get the optional ICFKeyHash384 attribute NextId.
 	 *
-	 *	@return	The optional ICFKeyHash256 attribute NextId.
+	 *	@return	The optional ICFKeyHash384 attribute NextId.
 	 */
-	ICFKeyHash256 getOptionalNextId();
+	ICFKeyHash384 getOptionalNextId();
 
 }

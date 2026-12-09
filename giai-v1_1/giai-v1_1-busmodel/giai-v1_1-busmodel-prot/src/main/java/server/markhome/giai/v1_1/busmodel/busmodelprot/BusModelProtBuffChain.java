@@ -77,9 +77,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -87,7 +89,7 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 public class BusModelProtBuffChain
 	implements IBusModelProtChain, Comparable<Object>, Serializable
 {
-	protected ICFKeyHash256 requiredId;
+	protected ICFKeyHash384 requiredId;
 	protected int requiredRevision;
 	protected CFDbKeyHash256 createdByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_CREATED_BY);
 	protected CFDbKeyHash256 createdBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
@@ -95,49 +97,49 @@ public class BusModelProtBuffChain
 	protected CFDbKeyHash256 updatedByUserId = CFDbKeyHash256.fromHex(IBusModelPubSecUser.S_INIT_UPDATED_BY);
 	protected CFDbKeyHash256 updatedBySessionId = CFDbKeyHash256.fromHex(IBusModelPubSecSession.S_SECSESSIONID_INIT_VALUE);
 	protected LocalDateTime updatedAt = LocalDateTime.now();
-	protected ICFKeyHash256 optionalDefSchemaId;
+	protected ICFKeyHash384 optionalDefSchemaId;
 	protected String requiredName;
 	protected String optionalShortName;
 	protected String optionalLabel;
 	protected String optionalShortDescription;
 	protected String optionalDescription;
-	protected ICFKeyHash256 requiredTableId;
+	protected ICFKeyHash384 requiredTableId;
 	protected String optionalSuffix;
-	protected ICFKeyHash256 requiredPrevRelationId;
-	protected ICFKeyHash256 requiredNextRelationId;
+	protected ICFKeyHash384 requiredPrevRelationId;
+	protected ICFKeyHash384 requiredNextRelationId;
 
 	public BusModelProtBuffChain() {
-		requiredId = CFDbKeyHash256.fromHex( IBusModelPubChain.ID_INIT_VALUE.toString() );
-		optionalDefSchemaId = CFDbKeyHash256.nullGet();
+		requiredId = CFDbKeyHash384.fromHex( IBusModelPubChain.ID_INIT_VALUE.toString() );
+		optionalDefSchemaId = CFDbKeyHash384.nullGet();
 		requiredName = IBusModelPubChain.NAME_INIT_VALUE;
 		optionalShortName = null;
 		optionalLabel = null;
 		optionalShortDescription = null;
 		optionalDescription = null;
-		requiredTableId = CFDbKeyHash256.fromHex( IBusModelPubChain.TABLEID_INIT_VALUE.toString() );
+		requiredTableId = CFDbKeyHash384.fromHex( IBusModelPubChain.TABLEID_INIT_VALUE.toString() );
 		optionalSuffix = null;
-		requiredPrevRelationId = CFDbKeyHash256.fromHex( IBusModelPubChain.PREVRELATIONID_INIT_VALUE.toString() );
-		requiredNextRelationId = CFDbKeyHash256.fromHex( IBusModelPubChain.NEXTRELATIONID_INIT_VALUE.toString() );
+		requiredPrevRelationId = CFDbKeyHash384.fromHex( IBusModelPubChain.PREVRELATIONID_INIT_VALUE.toString() );
+		requiredNextRelationId = CFDbKeyHash384.fromHex( IBusModelPubChain.NEXTRELATIONID_INIT_VALUE.toString() );
 	}
 
 	@Override
-	public ICFKeyHash256 getPKey() {
+	public ICFKeyHash384 getPKey() {
 		return (requiredId);
 	}
 
 	@Override
-	public void setPKey(ICFKeyHash256 requiredId) {
+	public void setPKey(ICFKeyHash384 requiredId) {
 		if(requiredId != null) {
 			this.requiredId = requiredId;
 		}
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return(requiredId);
 	}
 
-	public void setRequiredId( ICFKeyHash256 value ) {
+	public void setRequiredId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredId",
@@ -203,7 +205,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public IBusModelProtTable getRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public IBusModelProtTable getRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredContainerTable", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -216,7 +218,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public void setRequiredContainerTable(ICFKeyHash256 argTableId) {
+	public void setRequiredContainerTable(ICFKeyHash384 argTableId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredContainerTable-args", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -261,7 +263,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public IBusModelProtSchemaDef getOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId) {
+	public IBusModelProtSchemaDef getOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getOptionalLookupDefSchema", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -274,7 +276,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public void setOptionalLookupDefSchema(ICFKeyHash256 argDefSchemaId) {
+	public void setOptionalLookupDefSchema(ICFKeyHash384 argDefSchemaId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setOptionalLookupDefSchema-args", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -316,7 +318,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public IBusModelProtRelation getRequiredLookupPrevRel(ICFKeyHash256 argPrevRelationId) {
+	public IBusModelProtRelation getRequiredLookupPrevRel(ICFKeyHash384 argPrevRelationId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredLookupPrevRel", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -329,7 +331,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public void setRequiredLookupPrevRel(ICFKeyHash256 argPrevRelationId) {
+	public void setRequiredLookupPrevRel(ICFKeyHash384 argPrevRelationId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredLookupPrevRel-args", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -374,7 +376,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public IBusModelProtRelation getRequiredLookupNextRel(ICFKeyHash256 argNextRelationId) {
+	public IBusModelProtRelation getRequiredLookupNextRel(ICFKeyHash384 argNextRelationId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "getRequiredLookupNextRel", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -387,7 +389,7 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public void setRequiredLookupNextRel(ICFKeyHash256 argNextRelationId) {
+	public void setRequiredLookupNextRel(ICFKeyHash384 argNextRelationId) {
 		IBusModelProtSchema targetBackingBusModel = IBusModelProtSchema.getBackingBusModel();
 		if (targetBackingBusModel == null) {
 			throw new CFNullArgumentException(getClass(), "setRequiredLookupNextRel-args", 0, "IBusModelProtSchema.getBackingBusModel()");
@@ -432,11 +434,11 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return(optionalDefSchemaId);
 	}
 
-	public void setOptionalDefSchemaId( ICFKeyHash256 value ) {
+	public void setOptionalDefSchemaId( ICFKeyHash384 value ) {
 		optionalDefSchemaId = value;
 	}
 
@@ -532,11 +534,11 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredTableId() {
+	public ICFKeyHash384 getRequiredTableId() {
 		return(requiredTableId);
 	}
 
-	public void setRequiredTableId( ICFKeyHash256 value ) {
+	public void setRequiredTableId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredTableId",
@@ -564,11 +566,11 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredPrevRelationId() {
+	public ICFKeyHash384 getRequiredPrevRelationId() {
 		return(requiredPrevRelationId);
 	}
 
-	public void setRequiredPrevRelationId( ICFKeyHash256 value ) {
+	public void setRequiredPrevRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredPrevRelationId",
@@ -579,11 +581,11 @@ public class BusModelProtBuffChain
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredNextRelationId() {
+	public ICFKeyHash384 getRequiredNextRelationId() {
 		return(requiredNextRelationId);
 	}
 
-	public void setRequiredNextRelationId( ICFKeyHash256 value ) {
+	public void setRequiredNextRelationId( ICFKeyHash384 value ) {
 		if( value == null || value.isNull() ) {
 			throw new CFNullArgumentException( getClass(),
 				"setRequiredNextRelationId",

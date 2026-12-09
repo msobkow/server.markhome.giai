@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -886,21 +888,21 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public IBusModelParamObj readParamByIdIdx( ICFKeyHash256 Id )
+	public IBusModelParamObj readParamByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readParamByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelParamObj readParamByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelParamObj readParamByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelParamObj obj = readParam( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelParamObj readParamByUNameIdx( ICFKeyHash256 ServerMethodId,
+	public IBusModelParamObj readParamByUNameIdx( ICFKeyHash384 ServerMethodId,
 		String Name )
 	{
 		return( readParamByUNameIdx( ServerMethodId,
@@ -909,7 +911,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public IBusModelParamObj readParamByUNameIdx( ICFKeyHash256 ServerMethodId,
+	public IBusModelParamObj readParamByUNameIdx( ICFKeyHash384 ServerMethodId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -938,14 +940,14 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByServerMethodIdx( ICFKeyHash256 ServerMethodId )
+	public List<IBusModelParamObj> readParamByServerMethodIdx( ICFKeyHash384 ServerMethodId )
 	{
 		return( readParamByServerMethodIdx( ServerMethodId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByServerMethodIdx( ICFKeyHash256 ServerMethodId,
+	public List<IBusModelParamObj> readParamByServerMethodIdx( ICFKeyHash384 ServerMethodId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readParamByServerMethodIdx";
@@ -1031,14 +1033,14 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelParamObj> readParamByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readParamByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelParamObj> readParamByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readParamByDefSchemaIdx";
@@ -1124,14 +1126,14 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByServerTypeIdx( ICFKeyHash256 TypeId )
+	public List<IBusModelParamObj> readParamByServerTypeIdx( ICFKeyHash384 TypeId )
 	{
 		return( readParamByServerTypeIdx( TypeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByServerTypeIdx( ICFKeyHash256 TypeId,
+	public List<IBusModelParamObj> readParamByServerTypeIdx( ICFKeyHash384 TypeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readParamByServerTypeIdx";
@@ -1217,14 +1219,14 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelParamObj> readParamByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readParamByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelParamObj> readParamByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readParamByPrevIdx";
@@ -1310,14 +1312,14 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelParamObj> readParamByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readParamByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelParamObj> readParamByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readParamByNextIdx";
@@ -1403,8 +1405,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelParamObj> readParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readParamByContPrevIdx( ServerMethodId,
 			PrevId,
@@ -1412,8 +1414,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelParamObj> readParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readParamByContPrevIdx";
@@ -1501,8 +1503,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelParamObj> readParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId )
 	{
 		return( readParamByContNextIdx( ServerMethodId,
 			NextId,
@@ -1510,8 +1512,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelParamObj> readParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readParamByContNextIdx";
@@ -1599,7 +1601,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public IBusModelParamObj readCachedParamByIdIdx( ICFKeyHash256 Id )
+	public IBusModelParamObj readCachedParamByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelParamObj obj = null;
 		obj = readCachedParam( Id );
@@ -1607,7 +1609,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public IBusModelParamObj readCachedParamByUNameIdx( ICFKeyHash256 ServerMethodId,
+	public IBusModelParamObj readCachedParamByUNameIdx( ICFKeyHash384 ServerMethodId,
 		String Name )
 	{
 		IBusModelParamObj obj = null;
@@ -1645,7 +1647,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readCachedParamByServerMethodIdx( ICFKeyHash256 ServerMethodId )
+	public List<IBusModelParamObj> readCachedParamByServerMethodIdx( ICFKeyHash384 ServerMethodId )
 	{
 		final String S_ProcName = "readCachedParamByServerMethodIdx";
 		IBusModelParamByServerMethodIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByServerMethodIdxKey();
@@ -1722,7 +1724,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readCachedParamByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelParamObj> readCachedParamByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedParamByDefSchemaIdx";
 		IBusModelParamByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByDefSchemaIdxKey();
@@ -1799,7 +1801,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readCachedParamByServerTypeIdx( ICFKeyHash256 TypeId )
+	public List<IBusModelParamObj> readCachedParamByServerTypeIdx( ICFKeyHash384 TypeId )
 	{
 		final String S_ProcName = "readCachedParamByServerTypeIdx";
 		IBusModelParamByServerTypeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByServerTypeIdxKey();
@@ -1876,7 +1878,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readCachedParamByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelParamObj> readCachedParamByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedParamByPrevIdx";
 		IBusModelParamByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByPrevIdxKey();
@@ -1953,7 +1955,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readCachedParamByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelParamObj> readCachedParamByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedParamByNextIdx";
 		IBusModelParamByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByNextIdxKey();
@@ -2030,8 +2032,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readCachedParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelParamObj> readCachedParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedParamByContPrevIdx";
 		IBusModelParamByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByContPrevIdxKey();
@@ -2109,8 +2111,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public List<IBusModelParamObj> readCachedParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelParamObj> readCachedParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedParamByContNextIdx";
 		IBusModelParamByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByContNextIdxKey();
@@ -2188,7 +2190,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeParamByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelParamObj obj = readCachedParamByIdIdx( Id );
 		if( obj != null ) {
@@ -2197,7 +2199,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByUNameIdx( ICFKeyHash256 ServerMethodId,
+	public void deepDisposeParamByUNameIdx( ICFKeyHash384 ServerMethodId,
 		String Name )
 	{
 		IBusModelParamObj obj = readCachedParamByUNameIdx( ServerMethodId,
@@ -2208,7 +2210,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByServerMethodIdx( ICFKeyHash256 ServerMethodId )
+	public void deepDisposeParamByServerMethodIdx( ICFKeyHash384 ServerMethodId )
 	{
 		final String S_ProcName = "deepDisposeParamByServerMethodIdx";
 		IBusModelParamObj obj;
@@ -2225,7 +2227,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeParamByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeParamByDefSchemaIdx";
 		IBusModelParamObj obj;
@@ -2242,7 +2244,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByServerTypeIdx( ICFKeyHash256 TypeId )
+	public void deepDisposeParamByServerTypeIdx( ICFKeyHash384 TypeId )
 	{
 		final String S_ProcName = "deepDisposeParamByServerTypeIdx";
 		IBusModelParamObj obj;
@@ -2259,7 +2261,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeParamByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeParamByPrevIdx";
 		IBusModelParamObj obj;
@@ -2276,7 +2278,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeParamByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeParamByNextIdx";
 		IBusModelParamObj obj;
@@ -2293,8 +2295,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeParamByContPrevIdx";
 		IBusModelParamObj obj;
@@ -2312,8 +2314,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deepDisposeParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeParamByContNextIdx";
 		IBusModelParamObj obj;
@@ -2357,7 +2359,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByIdIdx( ICFKeyHash256 Id )
+	public void deleteParamByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelParamObj obj = readParam(Id);
 		if( obj != null ) {
@@ -2387,7 +2389,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByUNameIdx( ICFKeyHash256 ServerMethodId,
+	public void deleteParamByUNameIdx( ICFKeyHash384 ServerMethodId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2415,7 +2417,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByServerMethodIdx( ICFKeyHash256 ServerMethodId )
+	public void deleteParamByServerMethodIdx( ICFKeyHash384 ServerMethodId )
 	{
 		IBusModelParamByServerMethodIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByServerMethodIdxKey();
 		key.setRequiredServerMethodId( ServerMethodId );
@@ -2449,7 +2451,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteParamByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelParamByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2483,7 +2485,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByServerTypeIdx( ICFKeyHash256 TypeId )
+	public void deleteParamByServerTypeIdx( ICFKeyHash384 TypeId )
 	{
 		IBusModelParamByServerTypeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByServerTypeIdxKey();
 		key.setOptionalTypeId( TypeId );
@@ -2517,7 +2519,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteParamByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelParamByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2551,7 +2553,7 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByNextIdx( ICFKeyHash256 NextId )
+	public void deleteParamByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelParamByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2585,8 +2587,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByContPrevIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId )
+	public void deleteParamByContPrevIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelParamByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByContPrevIdxKey();
 		key.setRequiredServerMethodId( ServerMethodId );
@@ -2624,8 +2626,8 @@ public class BusModelParamTableObj
 	}
 
 	@Override
-	public void deleteParamByContNextIdx( ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId )
+	public void deleteParamByContNextIdx( ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelParamByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryParam().newByContNextIdxKey();
 		key.setRequiredServerMethodId( ServerMethodId );

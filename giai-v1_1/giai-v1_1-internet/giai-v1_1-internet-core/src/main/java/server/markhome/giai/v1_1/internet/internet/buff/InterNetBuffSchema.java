@@ -1,62 +1,41 @@
 // Description: Java 25 buffer implementation of a InterNet schema.
 
 /*
- *	server.markhome.giai.BusModel
+ *	com.tournamenthouse.mms.MovMemSys
  *
  *	Copyright (c) 2016-2027 Mark Stephen Sobkow
  *	
- *	server.markhome.giai.busmodel - Guided Intelligence Architecture Implementation v1.1.42 BusModel - Business Model
+ *	Tournamenthouse International Movement Memory System (MMS) 1.1
  *	
- *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+ *	This file and related directories are part of The Tournamenthouse International
+ *	Movement Memory System, Version 1.1.
  *	
- *	Licensed under the GNU General Public License, Version 3.0 or later with classpath exception, or under a Commercial License
- *	purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal
- *	requirements for your product and tool development plans, arrange payment using Canadian legal currency transfer facilities,
- *	and receive your customized Commercial License granting permission to extend and enhance the GNU GPL 3.0 or later licensed
- *	code base that comprises the Guided Intelligence Business Model definition and implementation.
+ *	This file and related directories consist of proprietary software copyright
+ *	and owned by Robert Pomedli of Tournamenthouse.com headquartered in Orleans,
+ *	Ontario, Canada, and produced in accordance with Canadian Legal requirements.
  *	
- *	In the event that you purchase a Commercial Development License, your License will be terminated if your organization distributes the application source
- *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate
- *	International or Canadian Legal Restrictions on Software Development and Deployment.
+ *	All rights reserved. You may not possess, review, reference, or use this
+ *	file or the subdirectories below unless authorized in writing by Robert Pomedli.
  *	
- *	In the event that you purchase a Commercial Distribution License, your License will be terminated if your oganization is rebranded, merged, or restructured.
+ *	Unless required by applicable law or agreed to in writing, software
+ *	distributed under the License is distributed on an "AS IS" BASIS,
+ *	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+ *	unless required by the Canadian Legal System or international Treaties that
+ *	Canada has signed on to.
  *	
- *	In the event that you purchase a Transferrable Commercial License, your License is only terminated if your organization develops or produces illegal software
- *	tools and technologies according to International Treaty Law, or Laws of the Country of Canada, in accordance with the legal restrictions on Canadian Application
- *	Source Code Development, Deployment, and Distribution.
+ *	See the License for the specific language governing permissions and
+ *	limitations under the License.
  *	
- *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
- *	License or Commercial License applicable to the source code files in question.
+ *	This project incorporates and requires the giai-core 1.1 services from Mark
+ *	Stephen Sobkow's projects:
  *	
- *	Samples of the Commercial License permission grants are available at the following URL.  You should also have received samples of the commercial licenses with
- *	this module of application code or configuration and driver data.
+ *		git clone git://github.com/msobkow/server.markhome.giai.giai-core.git
  *	
- *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
- *		file:sample-giai-v1_1-ethical-development-license.txt
- *		file:sample-giai-v1_1-ethical-deployment-license.txt
- *		file:sample-giai-v1_1-ethical-distribution-license.txt
- *		file:sample-giai-v1_1-transferrable-ethical-license.txt
+ *	Tournamenthouse International and Robert Pomedli are granted a Commercial Distribution
+ *	License for giai-core by Mark Stephen Sobkow effective 2026-12-01T00:00:00Z as described
+ *	by the sample license included with this project source, allowing them to distribute
+ *	modified versions of the giai-core source code if they so require.
  *	
- *	but do not actually grant any permissions to your organization as they have not yet been negotiated for, paid for, or delivered to your organization; they are
- *	only examples of what permissions the Commercial Licenses grant.
- *	
- *	You may obtain a copy of the General Public License at:
- *	
- *		http://gnu.org/
- *	
- *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
- *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
- *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
- *	and limitations under the Licenses.
- *	
- *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow
- *	for a commercial license at mark.sobkow@gmail.com.
- *	
- *	SPDX-License-Identifier: GPL-3.0-or-later
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
- *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
  */
 
 package server.markhome.giai.v1_1.internet.internet.buff;
@@ -334,153 +313,24 @@ public class InterNetBuffSchema
 		return((InterNetBuffFactoryService)(InterNetBuffSchema.getBuffHooksSchema().getFactoryService()));
 	}
 
-	public BusModelBuffSchema() {
+	public MovMemSysBuffSchema() {
 
-	tableAtom = null; // new BusModelBuffAtomTable();
-	tableBlobCol = null; // new BusModelBuffBlobColTable();
-	tableBlobDef = null; // new BusModelBuffBlobDefTable();
-	tableBlobType = null; // new BusModelBuffBlobTypeTable();
-	tableBoolCol = null; // new BusModelBuffBoolColTable();
-	tableBoolDef = null; // new BusModelBuffBoolDefTable();
-	tableBoolType = null; // new BusModelBuffBoolTypeTable();
-	tableChain = null; // new BusModelBuffChainTable();
-	tableClearDep = null; // new BusModelBuffClearDepTable();
-	tableClearSubDep1 = null; // new BusModelBuffClearSubDep1Table();
-	tableClearSubDep2 = null; // new BusModelBuffClearSubDep2Table();
-	tableClearSubDep3 = null; // new BusModelBuffClearSubDep3Table();
-	tableClearTopDep = null; // new BusModelBuffClearTopDepTable();
-	tableDateCol = null; // new BusModelBuffDateColTable();
-	tableDateDef = null; // new BusModelBuffDateDefTable();
-	tableDateType = null; // new BusModelBuffDateTypeTable();
-	tableDbKeyHash128Col = null; // new BusModelBuffDbKeyHash128ColTable();
-	tableDbKeyHash128Def = null; // new BusModelBuffDbKeyHash128DefTable();
-	tableDbKeyHash128Gen = null; // new BusModelBuffDbKeyHash128GenTable();
-	tableDbKeyHash128Type = null; // new BusModelBuffDbKeyHash128TypeTable();
-	tableDbKeyHash160Col = null; // new BusModelBuffDbKeyHash160ColTable();
-	tableDbKeyHash160Def = null; // new BusModelBuffDbKeyHash160DefTable();
-	tableDbKeyHash160Gen = null; // new BusModelBuffDbKeyHash160GenTable();
-	tableDbKeyHash160Type = null; // new BusModelBuffDbKeyHash160TypeTable();
-	tableDbKeyHash224Col = null; // new BusModelBuffDbKeyHash224ColTable();
-	tableDbKeyHash224Def = null; // new BusModelBuffDbKeyHash224DefTable();
-	tableDbKeyHash224Gen = null; // new BusModelBuffDbKeyHash224GenTable();
-	tableDbKeyHash224Type = null; // new BusModelBuffDbKeyHash224TypeTable();
-	tableDbKeyHash256Col = null; // new BusModelBuffDbKeyHash256ColTable();
-	tableDbKeyHash256Def = null; // new BusModelBuffDbKeyHash256DefTable();
-	tableDbKeyHash256Gen = null; // new BusModelBuffDbKeyHash256GenTable();
-	tableDbKeyHash256Type = null; // new BusModelBuffDbKeyHash256TypeTable();
-	tableDbKeyHash384Col = null; // new BusModelBuffDbKeyHash384ColTable();
-	tableDbKeyHash384Def = null; // new BusModelBuffDbKeyHash384DefTable();
-	tableDbKeyHash384Gen = null; // new BusModelBuffDbKeyHash384GenTable();
-	tableDbKeyHash384Type = null; // new BusModelBuffDbKeyHash384TypeTable();
-	tableDbKeyHash512Col = null; // new BusModelBuffDbKeyHash512ColTable();
-	tableDbKeyHash512Def = null; // new BusModelBuffDbKeyHash512DefTable();
-	tableDbKeyHash512Gen = null; // new BusModelBuffDbKeyHash512GenTable();
-	tableDbKeyHash512Type = null; // new BusModelBuffDbKeyHash512TypeTable();
-	tableDelDep = null; // new BusModelBuffDelDepTable();
-	tableDelSubDep1 = null; // new BusModelBuffDelSubDep1Table();
-	tableDelSubDep2 = null; // new BusModelBuffDelSubDep2Table();
-	tableDelSubDep3 = null; // new BusModelBuffDelSubDep3Table();
-	tableDelTopDep = null; // new BusModelBuffDelTopDepTable();
-	tableDoubleCol = null; // new BusModelBuffDoubleColTable();
-	tableDoubleDef = null; // new BusModelBuffDoubleDefTable();
-	tableDoubleType = null; // new BusModelBuffDoubleTypeTable();
-	tableEnumDef = null; // new BusModelBuffEnumDefTable();
-	tableEnumTag = null; // new BusModelBuffEnumTagTable();
-	tableEnumType = null; // new BusModelBuffEnumTypeTable();
-	tableFloatCol = null; // new BusModelBuffFloatColTable();
-	tableFloatDef = null; // new BusModelBuffFloatDefTable();
-	tableFloatType = null; // new BusModelBuffFloatTypeTable();
-	tableId16Gen = null; // new BusModelBuffId16GenTable();
-	tableId32Gen = null; // new BusModelBuffId32GenTable();
-	tableId64Gen = null; // new BusModelBuffId64GenTable();
-	tableIndex = null; // new BusModelBuffIndexTable();
-	tableIndexCol = null; // new BusModelBuffIndexColTable();
-	tableIndexTweak = null; // new BusModelBuffIndexTweakTable();
-	tableInt16Col = null; // new BusModelBuffInt16ColTable();
-	tableInt16Def = null; // new BusModelBuffInt16DefTable();
-	tableInt16Type = null; // new BusModelBuffInt16TypeTable();
-	tableInt32Col = null; // new BusModelBuffInt32ColTable();
-	tableInt32Def = null; // new BusModelBuffInt32DefTable();
-	tableInt32Type = null; // new BusModelBuffInt32TypeTable();
-	tableInt64Col = null; // new BusModelBuffInt64ColTable();
-	tableInt64Def = null; // new BusModelBuffInt64DefTable();
-	tableInt64Type = null; // new BusModelBuffInt64TypeTable();
-	tableNmTokenCol = null; // new BusModelBuffNmTokenColTable();
-	tableNmTokenDef = null; // new BusModelBuffNmTokenDefTable();
-	tableNmTokenType = null; // new BusModelBuffNmTokenTypeTable();
-	tableNmTokensCol = null; // new BusModelBuffNmTokensColTable();
-	tableNmTokensDef = null; // new BusModelBuffNmTokensDefTable();
-	tableNmTokensType = null; // new BusModelBuffNmTokensTypeTable();
-	tableNumberCol = null; // new BusModelBuffNumberColTable();
-	tableNumberDef = null; // new BusModelBuffNumberDefTable();
-	tableNumberType = null; // new BusModelBuffNumberTypeTable();
-	tableParam = null; // new BusModelBuffParamTable();
-	tablePopDep = null; // new BusModelBuffPopDepTable();
-	tablePopSubDep1 = null; // new BusModelBuffPopSubDep1Table();
-	tablePopSubDep2 = null; // new BusModelBuffPopSubDep2Table();
-	tablePopSubDep3 = null; // new BusModelBuffPopSubDep3Table();
-	tablePopTopDep = null; // new BusModelBuffPopTopDepTable();
-	tableRelation = null; // new BusModelBuffRelationTable();
-	tableRelationCol = null; // new BusModelBuffRelationColTable();
-	tableRoleDef = null; // new BusModelBuffRoleDefTable();
-	tableSchemaDef = null; // new BusModelBuffSchemaDefTable();
-	tableSchemaRef = null; // new BusModelBuffSchemaRefTable();
-	tableSchemaRole = null; // new BusModelBuffSchemaRoleTable();
-	tableSchemaTweak = null; // new BusModelBuffSchemaTweakTable();
-	tableScope = null; // new BusModelBuffScopeTable();
-	tableServerListFunc = null; // new BusModelBuffServerListFuncTable();
-	tableServerMethod = null; // new BusModelBuffServerMethodTable();
-	tableServerObjFunc = null; // new BusModelBuffServerObjFuncTable();
-	tableServerProc = null; // new BusModelBuffServerProcTable();
-	tableStringCol = null; // new BusModelBuffStringColTable();
-	tableStringDef = null; // new BusModelBuffStringDefTable();
-	tableStringType = null; // new BusModelBuffStringTypeTable();
-	tableTZDateCol = null; // new BusModelBuffTZDateColTable();
-	tableTZDateDef = null; // new BusModelBuffTZDateDefTable();
-	tableTZDateType = null; // new BusModelBuffTZDateTypeTable();
-	tableTZTimeCol = null; // new BusModelBuffTZTimeColTable();
-	tableTZTimeDef = null; // new BusModelBuffTZTimeDefTable();
-	tableTZTimeType = null; // new BusModelBuffTZTimeTypeTable();
-	tableTZTimestampCol = null; // new BusModelBuffTZTimestampColTable();
-	tableTZTimestampDef = null; // new BusModelBuffTZTimestampDefTable();
-	tableTZTimestampType = null; // new BusModelBuffTZTimestampTypeTable();
-	tableTable = null; // new BusModelBuffTableTable();
-	tableTableCol = null; // new BusModelBuffTableColTable();
-	tableTableTweak = null; // new BusModelBuffTableTweakTable();
-	tableTextCol = null; // new BusModelBuffTextColTable();
-	tableTextDef = null; // new BusModelBuffTextDefTable();
-	tableTextType = null; // new BusModelBuffTextTypeTable();
-	tableTimeCol = null; // new BusModelBuffTimeColTable();
-	tableTimeDef = null; // new BusModelBuffTimeDefTable();
-	tableTimeType = null; // new BusModelBuffTimeTypeTable();
-	tableTimestampCol = null; // new BusModelBuffTimestampColTable();
-	tableTimestampDef = null; // new BusModelBuffTimestampDefTable();
-	tableTimestampType = null; // new BusModelBuffTimestampTypeTable();
-	tableTokenCol = null; // new BusModelBuffTokenColTable();
-	tableTokenDef = null; // new BusModelBuffTokenDefTable();
-	tableTokenType = null; // new BusModelBuffTokenTypeTable();
-	tableTweak = null; // new BusModelBuffTweakTable();
-	tableUInt16Col = null; // new BusModelBuffUInt16ColTable();
-	tableUInt16Def = null; // new BusModelBuffUInt16DefTable();
-	tableUInt16Type = null; // new BusModelBuffUInt16TypeTable();
-	tableUInt32Col = null; // new BusModelBuffUInt32ColTable();
-	tableUInt32Def = null; // new BusModelBuffUInt32DefTable();
-	tableUInt32Type = null; // new BusModelBuffUInt32TypeTable();
-	tableUInt64Col = null; // new BusModelBuffUInt64ColTable();
-	tableUInt64Def = null; // new BusModelBuffUInt64DefTable();
-	tableUInt64Type = null; // new BusModelBuffUInt64TypeTable();
-	tableUuid6Col = null; // new BusModelBuffUuid6ColTable();
-	tableUuid6Def = null; // new BusModelBuffUuid6DefTable();
-	tableUuid6Gen = null; // new BusModelBuffUuid6GenTable();
-	tableUuid6Type = null; // new BusModelBuffUuid6TypeTable();
-	tableUuidCol = null; // new BusModelBuffUuidColTable();
-	tableUuidDef = null; // new BusModelBuffUuidDefTable();
-	tableUuidGen = null; // new BusModelBuffUuidGenTable();
-	tableUuidType = null; // new BusModelBuffUuidTypeTable();
-	tableValue = null; // new BusModelBuffValueTable();
+	tableConcretenessReferenceItem = null; // new MovMemSysBuffConcretenessReferenceItemTable();
+	tableDictToIpaItem = null; // new MovMemSysBuffDictToIpaItemTable();
+	tableFamilySenseItem = null; // new MovMemSysBuffFamilySenseItemTable();
+	tableMascotEmotionItem = null; // new MovMemSysBuffMascotEmotionItemTable();
+	tableMemberSenseItem = null; // new MovMemSysBuffMemberSenseItemTable();
+	tableNumberSenseItem = null; // new MovMemSysBuffNumberSenseItemTable();
+	tableNumericalItem = null; // new MovMemSysBuffNumericalItemTable();
+	tablePartitionItem = null; // new MovMemSysBuffPartitionItemTable();
+	tablePronunciationItem = null; // new MovMemSysBuffPronunciationItemTable();
+	tableSortingItem = null; // new MovMemSysBuffSortingItemTable();
+	tableVocabularyItem = null; // new MovMemSysBuffVocabularyItemTable();
+	tableWordEnglishFrequencyItem = null; // new MovMemSysBuffWordEnglishFrequencyItemTable();
+	tableWordSenseConcretenessItem = null; // new MovMemSysBuffWordSenseConcretenessItemTable();
 	}
 
-	public IBusModelSchema newSchema() {
+	public IMovMemSysSchema newSchema() {
 		throw new CFMustOverrideException( getClass(), "newSchema" );
 	}
 
@@ -568,8 +418,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextClusterIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextClusterIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -579,8 +429,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecSessionIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecSessionIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -590,8 +440,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecUserIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecUserIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -601,8 +451,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTenantIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTenantIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -612,8 +462,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecSysGrpIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecSysGrpIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -623,8 +473,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecClusGrpIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecClusGrpIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -634,8 +484,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecClusRoleIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecClusRoleIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -645,8 +495,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecTentGrpIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecTentGrpIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -656,8 +506,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSecTentRoleIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSecTentRoleIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -667,8 +517,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextMajorVersionIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextMajorVersionIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -678,8 +528,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextMinorVersionIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextMinorVersionIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -689,8 +539,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextSubProjectIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextSubProjectIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -700,8 +550,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTldIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTldIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -711,8 +561,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTopDomainIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTopDomainIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -722,8 +572,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextTopProjectIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextTopProjectIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	/**
@@ -733,8 +583,8 @@ public class InterNetBuffSchema
 	 *
 	 *	@throws CFNotSupportedException thrown by client-side implementations.
 	 */
-	public CFDbKeyHash256 nextLicenseIdGen() {
-		return( new CFDbKeyHash256(0) );
+	public CFDbKeyHash384 nextLicenseIdGen() {
+		return( new CFDbKeyHash384(0) );
 	}
 
 	public ISecureClusterTable getTableCluster() {

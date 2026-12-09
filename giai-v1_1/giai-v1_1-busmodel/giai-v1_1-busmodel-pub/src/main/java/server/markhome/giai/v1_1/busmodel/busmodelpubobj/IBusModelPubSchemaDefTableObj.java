@@ -72,9 +72,11 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 
 public interface IBusModelPubSchemaDefTableObj
 {
@@ -134,7 +136,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	The SchemaDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDef( ICFKeyHash256 pkey );
+	IBusModelPubSchemaDefObj readSchemaDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Read a SchemaDef-derived instance by it's primary key.
@@ -144,19 +146,19 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	The SchemaDef-derived instance identified by the primary key,
 	 *		or null if no such key value exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDef( ICFKeyHash256 pkey,
+	IBusModelPubSchemaDefObj readSchemaDef( ICFKeyHash384 pkey,
 		boolean forceRead );
 
-	IBusModelPubSchemaDefObj readCachedSchemaDef( ICFKeyHash256 pkey );
+	IBusModelPubSchemaDefObj readCachedSchemaDef( ICFKeyHash384 pkey );
 
 	public void reallyDeepDisposeSchemaDef( IBusModelPubSchemaDefObj obj );
 
-	void deepDisposeSchemaDef( ICFKeyHash256 pkey );
+	void deepDisposeSchemaDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Internal use only.
 	 */
-	IBusModelPubSchemaDefObj lockSchemaDef( ICFKeyHash256 pkey );
+	IBusModelPubSchemaDefObj lockSchemaDef( ICFKeyHash384 pkey );
 
 	/**
 	 *	Return a sorted list of all the SchemaDef-derived instances in the database.
@@ -184,7 +186,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	BusModelPubScopeObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubSchemaDefObj readSchemaDefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelPubScopeObj instance for the primary key attributes.
@@ -194,7 +196,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	BusModelPubScopeObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDefByIdIdx( CFDbKeyHash256 Id,
+	IBusModelPubSchemaDefObj readSchemaDefByIdIdx( CFDbKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -205,7 +207,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByTenantIdx( CFDbKeyHash256 TenantId );
+	List<IBusModelPubSchemaDefObj> readSchemaDefByTenantIdx( CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Get the map of BusModelPubSchemaDefObj instances sorted by their primary keys for the duplicate TenantIdx key.
@@ -215,7 +217,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate TenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByTenantIdx( CFDbKeyHash256 TenantId,
+	List<IBusModelPubSchemaDefObj> readSchemaDefByTenantIdx( CFDbKeyHash384 TenantId,
 		boolean forceRead );
 
 	/**
@@ -226,7 +228,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate CTenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByCTenantIdx( CFDbKeyHash256 CTenantId );
+	List<IBusModelPubSchemaDefObj> readSchemaDefByCTenantIdx( CFDbKeyHash384 CTenantId );
 
 	/**
 	 *	Get the map of BusModelPubSchemaDefObj instances sorted by their primary keys for the duplicate CTenantIdx key.
@@ -236,7 +238,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate CTenantIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByCTenantIdx( CFDbKeyHash256 CTenantId,
+	List<IBusModelPubSchemaDefObj> readSchemaDefByCTenantIdx( CFDbKeyHash384 CTenantId,
 		boolean forceRead );
 
 	/**
@@ -247,7 +249,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate MinorVersionIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByMinorVersionIdx( CFDbKeyHash256 MinorVersionId );
+	List<IBusModelPubSchemaDefObj> readSchemaDefByMinorVersionIdx( CFDbKeyHash384 MinorVersionId );
 
 	/**
 	 *	Get the map of BusModelPubSchemaDefObj instances sorted by their primary keys for the duplicate MinorVersionIdx key.
@@ -257,7 +259,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate MinorVersionIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByMinorVersionIdx( CFDbKeyHash256 MinorVersionId,
+	List<IBusModelPubSchemaDefObj> readSchemaDefByMinorVersionIdx( CFDbKeyHash384 MinorVersionId,
 		boolean forceRead );
 
 	/**
@@ -270,7 +272,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	BusModelPubSchemaDefObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDefByUNameIdx(CFDbKeyHash256 MinorVersionId,
+	IBusModelPubSchemaDefObj readSchemaDefByUNameIdx(CFDbKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -283,7 +285,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	BusModelPubSchemaDefObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDefByUNameIdx(CFDbKeyHash256 MinorVersionId,
+	IBusModelPubSchemaDefObj readSchemaDefByUNameIdx(CFDbKeyHash384 MinorVersionId,
 		String Name,
 		boolean forceRead );
 
@@ -297,7 +299,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate AuthEMailIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByAuthEMailIdx( CFDbKeyHash256 CTenantId,
+	List<IBusModelPubSchemaDefObj> readSchemaDefByAuthEMailIdx( CFDbKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -310,7 +312,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate AuthEMailIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByAuthEMailIdx( CFDbKeyHash256 CTenantId,
+	List<IBusModelPubSchemaDefObj> readSchemaDefByAuthEMailIdx( CFDbKeyHash384 CTenantId,
 		String AuthorEMail,
 		boolean forceRead );
 
@@ -324,7 +326,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate ProjectURLIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByProjectURLIdx( CFDbKeyHash256 CTenantId,
+	List<IBusModelPubSchemaDefObj> readSchemaDefByProjectURLIdx( CFDbKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -337,7 +339,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	List of BusModelPubSchemaDefObj cached instances sorted by their primary keys for the duplicate ProjectURLIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelPubSchemaDefObj> readSchemaDefByProjectURLIdx( CFDbKeyHash256 CTenantId,
+	List<IBusModelPubSchemaDefObj> readSchemaDefByProjectURLIdx( CFDbKeyHash384 CTenantId,
 		String ProjectURL,
 		boolean forceRead );
 
@@ -351,7 +353,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	BusModelPubSchemaDefObj cached instance for the unique PubURIIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDefByPubURIIdx(CFDbKeyHash256 CTenantId,
+	IBusModelPubSchemaDefObj readSchemaDefByPubURIIdx(CFDbKeyHash384 CTenantId,
 		String PublishURI );
 
 	/**
@@ -364,48 +366,48 @@ public interface IBusModelPubSchemaDefTableObj
 	 *	@return	BusModelPubSchemaDefObj refreshed instance for the unique PubURIIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelPubSchemaDefObj readSchemaDefByPubURIIdx(CFDbKeyHash256 CTenantId,
+	IBusModelPubSchemaDefObj readSchemaDefByPubURIIdx(CFDbKeyHash384 CTenantId,
 		String PublishURI,
 		boolean forceRead );
 
-	IBusModelPubSchemaDefObj readCachedSchemaDefByIdIdx( CFDbKeyHash256 Id );
+	IBusModelPubSchemaDefObj readCachedSchemaDefByIdIdx( CFDbKeyHash384 Id );
 
-	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByTenantIdx( CFDbKeyHash256 TenantId );
+	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByTenantIdx( CFDbKeyHash384 TenantId );
 
-	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByCTenantIdx( CFDbKeyHash256 CTenantId );
+	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByCTenantIdx( CFDbKeyHash384 CTenantId );
 
-	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByMinorVersionIdx( CFDbKeyHash256 MinorVersionId );
+	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByMinorVersionIdx( CFDbKeyHash384 MinorVersionId );
 
-	IBusModelPubSchemaDefObj readCachedSchemaDefByUNameIdx( CFDbKeyHash256 MinorVersionId,
+	IBusModelPubSchemaDefObj readCachedSchemaDefByUNameIdx( CFDbKeyHash384 MinorVersionId,
 		String Name );
 
-	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByAuthEMailIdx( CFDbKeyHash256 CTenantId,
+	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByAuthEMailIdx( CFDbKeyHash384 CTenantId,
 		String AuthorEMail );
 
-	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByProjectURLIdx( CFDbKeyHash256 CTenantId,
+	List<IBusModelPubSchemaDefObj> readCachedSchemaDefByProjectURLIdx( CFDbKeyHash384 CTenantId,
 		String ProjectURL );
 
-	IBusModelPubSchemaDefObj readCachedSchemaDefByPubURIIdx( CFDbKeyHash256 CTenantId,
+	IBusModelPubSchemaDefObj readCachedSchemaDefByPubURIIdx( CFDbKeyHash384 CTenantId,
 		String PublishURI );
 
-	void deepDisposeSchemaDefByIdIdx( CFDbKeyHash256 Id );
+	void deepDisposeSchemaDefByIdIdx( CFDbKeyHash384 Id );
 
-	void deepDisposeSchemaDefByTenantIdx( CFDbKeyHash256 TenantId );
+	void deepDisposeSchemaDefByTenantIdx( CFDbKeyHash384 TenantId );
 
-	void deepDisposeSchemaDefByCTenantIdx( CFDbKeyHash256 CTenantId );
+	void deepDisposeSchemaDefByCTenantIdx( CFDbKeyHash384 CTenantId );
 
-	void deepDisposeSchemaDefByMinorVersionIdx( CFDbKeyHash256 MinorVersionId );
+	void deepDisposeSchemaDefByMinorVersionIdx( CFDbKeyHash384 MinorVersionId );
 
-	void deepDisposeSchemaDefByUNameIdx( CFDbKeyHash256 MinorVersionId,
+	void deepDisposeSchemaDefByUNameIdx( CFDbKeyHash384 MinorVersionId,
 		String Name );
 
-	void deepDisposeSchemaDefByAuthEMailIdx( CFDbKeyHash256 CTenantId,
+	void deepDisposeSchemaDefByAuthEMailIdx( CFDbKeyHash384 CTenantId,
 		String AuthorEMail );
 
-	void deepDisposeSchemaDefByProjectURLIdx( CFDbKeyHash256 CTenantId,
+	void deepDisposeSchemaDefByProjectURLIdx( CFDbKeyHash384 CTenantId,
 		String ProjectURL );
 
-	void deepDisposeSchemaDefByPubURIIdx( CFDbKeyHash256 CTenantId,
+	void deepDisposeSchemaDefByPubURIIdx( CFDbKeyHash384 CTenantId,
 		String PublishURI );
 
 	/**
@@ -423,28 +425,28 @@ public interface IBusModelPubSchemaDefTableObj
 	 *
 	 *	@param	Id	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByIdIdx( CFDbKeyHash256 Id );
+	void deleteSchemaDefByIdIdx( CFDbKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	TenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByTenantIdx( CFDbKeyHash256 TenantId );
+	void deleteSchemaDefByTenantIdx( CFDbKeyHash384 TenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	CTenantId	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByCTenantIdx( CFDbKeyHash256 CTenantId );
+	void deleteSchemaDefByCTenantIdx( CFDbKeyHash384 CTenantId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	MinorVersionId	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByMinorVersionIdx( CFDbKeyHash256 MinorVersionId );
+	void deleteSchemaDefByMinorVersionIdx( CFDbKeyHash384 MinorVersionId );
 
 	/**
 	 *	Internal use only.
@@ -453,7 +455,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *
 	 *	@param	Name	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByUNameIdx(CFDbKeyHash256 MinorVersionId,
+	void deleteSchemaDefByUNameIdx(CFDbKeyHash384 MinorVersionId,
 		String Name );
 
 	/**
@@ -463,7 +465,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *
 	 *	@param	AuthorEMail	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByAuthEMailIdx( CFDbKeyHash256 CTenantId,
+	void deleteSchemaDefByAuthEMailIdx( CFDbKeyHash384 CTenantId,
 		String AuthorEMail );
 
 	/**
@@ -473,7 +475,7 @@ public interface IBusModelPubSchemaDefTableObj
 	 *
 	 *	@param	ProjectURL	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByProjectURLIdx( CFDbKeyHash256 CTenantId,
+	void deleteSchemaDefByProjectURLIdx( CFDbKeyHash384 CTenantId,
 		String ProjectURL );
 
 	/**
@@ -483,6 +485,6 @@ public interface IBusModelPubSchemaDefTableObj
 	 *
 	 *	@param	PublishURI	The SchemaDef key attribute of the instance generating the id.
 	 */
-	void deleteSchemaDefByPubURIIdx(CFDbKeyHash256 CTenantId,
+	void deleteSchemaDefByPubURIIdx(CFDbKeyHash384 CTenantId,
 		String PublishURI );
 }

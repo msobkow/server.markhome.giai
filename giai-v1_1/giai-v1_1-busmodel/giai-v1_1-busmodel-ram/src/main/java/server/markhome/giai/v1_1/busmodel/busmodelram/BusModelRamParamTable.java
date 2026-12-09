@@ -73,12 +73,15 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secure.buff.*;
 import server.markhome.giai.v1_1.internet.internet.buff.*;
+import server.markhome.giai.v1_1.fractal.gikb.buff.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.buff.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 
 /*
@@ -169,7 +172,7 @@ public class BusModelRamParamTable
 				Buff.setOptionalLookupPrev(tail.getRequiredId());
 			}
 			else {
-				Buff.setOptionalLookupPrev((ICFKeyHash256)null);
+				Buff.setOptionalLookupPrev((ICFKeyHash384)null);
 			}
 		
 		$implCommaIJavaOptAtomType$ pkey;
@@ -405,7 +408,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
+		ICFKeyHash384 ServerMethodId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByUNameIdx";
@@ -425,7 +428,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readDerivedByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId )
+		ICFKeyHash384 ServerMethodId )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByServerMethodIdx";
 		BusModelBuffParamByServerMethodIdxKey key = (BusModelBuffParamByServerMethodIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByServerMethodIdxKey();
@@ -453,7 +456,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByDefSchemaIdx";
 		BusModelBuffParamByDefSchemaIdxKey key = (BusModelBuffParamByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByDefSchemaIdxKey();
@@ -481,7 +484,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readDerivedByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TypeId )
+		ICFKeyHash384 TypeId )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByServerTypeIdx";
 		BusModelBuffParamByServerTypeIdxKey key = (BusModelBuffParamByServerTypeIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByServerTypeIdxKey();
@@ -509,7 +512,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByPrevIdx";
 		BusModelBuffParamByPrevIdxKey key = (BusModelBuffParamByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByPrevIdxKey();
@@ -537,7 +540,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByNextIdx";
 		BusModelBuffParamByNextIdxKey key = (BusModelBuffParamByNextIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByNextIdxKey();
@@ -565,8 +568,8 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByContPrevIdx";
 		BusModelBuffParamByContPrevIdxKey key = (BusModelBuffParamByContPrevIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByContPrevIdxKey();
@@ -595,8 +598,8 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByContNextIdx";
 		BusModelBuffParamByContNextIdxKey key = (BusModelBuffParamByContNextIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByContNextIdxKey();
@@ -625,7 +628,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamParam.readDerivedByIdIdx() ";
 		IBusModelParam buff;
@@ -680,7 +683,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id )
+		ICFKeyHash384 Id )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByIdIdx() ";
 		IBusModelParam buff = readDerivedByIdIdx( Authorization,
@@ -695,7 +698,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
+		ICFKeyHash384 ServerMethodId,
 		String Name )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByUNameIdx() ";
@@ -712,7 +715,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readRecByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId )
+		ICFKeyHash384 ServerMethodId )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByServerMethodIdx() ";
 		IBusModelParam buff;
@@ -730,7 +733,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 DefSchemaId )
+		ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByDefSchemaIdx() ";
 		IBusModelParam buff;
@@ -748,7 +751,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readRecByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 TypeId )
+		ICFKeyHash384 TypeId )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByServerTypeIdx() ";
 		IBusModelParam buff;
@@ -766,7 +769,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByPrevIdx() ";
 		IBusModelParam buff;
@@ -784,7 +787,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByNextIdx() ";
 		IBusModelParam buff;
@@ -802,8 +805,8 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 PrevId )
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByContPrevIdx() ";
 		IBusModelParam buff;
@@ -822,8 +825,8 @@ public class BusModelRamParamTable
 
 	@Override
 	public IBusModelParam[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 ServerMethodId,
-		ICFKeyHash256 NextId )
+		ICFKeyHash384 ServerMethodId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "BusModelRamParam.readRecByContNextIdx() ";
 		IBusModelParam buff;
@@ -847,7 +850,7 @@ public class BusModelRamParamTable
 	 */
 	@Override
 	public IBusModelParam moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -940,7 +943,7 @@ public class BusModelRamParamTable
 			editCur.setOptionalLookupPrev(grandprev.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupPrev((ICFKeyHash256)null);
+			editCur.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editPrev.setOptionalLookupPrev(cur.getRequiredId());
@@ -952,7 +955,7 @@ public class BusModelRamParamTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editPrev.setOptionalLookupNext((ICFKeyHash256)null);
+			editPrev.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editGrandprev != null ) {
@@ -1001,7 +1004,7 @@ public class BusModelRamParamTable
 	 */
 	@Override
 	public IBusModelParam moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";
@@ -1094,7 +1097,7 @@ public class BusModelRamParamTable
 			editNext.setOptionalLookupPrev(prev.getRequiredId());
 		}
 		else {
-			editNext.setOptionalLookupPrev((ICFKeyHash256)null);
+			editNext.setOptionalLookupPrev((ICFKeyHash384)null);
 		}
 
 			editCur.setOptionalLookupPrev(next.getRequiredId());
@@ -1106,7 +1109,7 @@ public class BusModelRamParamTable
 			editGrandnext.setOptionalLookupPrev(cur.getRequiredId());
 		}
 		else {
-			editCur.setOptionalLookupNext((ICFKeyHash256)null);
+			editCur.setOptionalLookupNext((ICFKeyHash384)null);
 		}
 
 		if( editPrev != null ) {
@@ -1401,7 +1404,7 @@ public class BusModelRamParamTable
 				"deleteParam",
 				pkey );
 		}
-		ICFKeyHash256 varServerMethodId = existing.getRequiredServerMethodId();
+		ICFKeyHash384 varServerMethodId = existing.getRequiredServerMethodId();
 		BusModelBuffServerMethod container = (BusModelBuffServerMethod)(schema.getTableServerMethod().readDerivedByIdIdx( Authorization,
 			varServerMethodId ));
 		if( container == null ) {
@@ -1411,8 +1414,8 @@ public class BusModelRamParamTable
 				"container" );
 		}
 
-		ICFKeyHash256 prevId = existing.getOptionalPrevId();
-		ICFKeyHash256 nextId = existing.getOptionalNextId();
+		ICFKeyHash384 prevId = existing.getOptionalPrevId();
+		ICFKeyHash384 nextId = existing.getOptionalNextId();
 
 		BusModelBuffParam prev = null;
 		if( ( prevId != null ) )
@@ -1559,7 +1562,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
+		ICFKeyHash384 argServerMethodId,
 		String argName )
 	{
 		BusModelBuffParamByUNameIdxKey key = (BusModelBuffParamByUNameIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByUNameIdxKey();
@@ -1598,7 +1601,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByServerMethodIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId )
+		ICFKeyHash384 argServerMethodId )
 	{
 		BusModelBuffParamByServerMethodIdxKey key = (BusModelBuffParamByServerMethodIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByServerMethodIdxKey();
 		key.setRequiredServerMethodId( argServerMethodId );
@@ -1634,7 +1637,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		BusModelBuffParamByDefSchemaIdxKey key = (BusModelBuffParamByDefSchemaIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( argDefSchemaId );
@@ -1672,7 +1675,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByServerTypeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argTypeId )
+		ICFKeyHash384 argTypeId )
 	{
 		BusModelBuffParamByServerTypeIdxKey key = (BusModelBuffParamByServerTypeIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByServerTypeIdxKey();
 		key.setOptionalTypeId( argTypeId );
@@ -1710,7 +1713,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffParamByPrevIdxKey key = (BusModelBuffParamByPrevIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByPrevIdxKey();
 		key.setOptionalPrevId( argPrevId );
@@ -1748,7 +1751,7 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffParamByNextIdxKey key = (BusModelBuffParamByNextIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByNextIdxKey();
 		key.setOptionalNextId( argNextId );
@@ -1786,8 +1789,8 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argPrevId )
 	{
 		BusModelBuffParamByContPrevIdxKey key = (BusModelBuffParamByContPrevIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByContPrevIdxKey();
 		key.setRequiredServerMethodId( argServerMethodId );
@@ -1827,8 +1830,8 @@ public class BusModelRamParamTable
 
 	@Override
 	public void deleteParamByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argServerMethodId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argServerMethodId,
+		ICFKeyHash384 argNextId )
 	{
 		BusModelBuffParamByContNextIdxKey key = (BusModelBuffParamByContNextIdxKey)schema.getBusModelBuffFactory().getFactoryParam().newByContNextIdxKey();
 		key.setRequiredServerMethodId( argServerMethodId );

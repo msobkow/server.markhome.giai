@@ -72,11 +72,13 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -188,7 +190,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	BusModelValueObj cached instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTextDefObj readTextDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelTextDefObj readTextDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Get the BusModelValueObj instance for the primary key attributes.
@@ -198,7 +200,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	BusModelValueObj refreshed instance for the primary key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTextDefObj readTextDefByIdIdx( ICFKeyHash256 Id,
+	IBusModelTextDefObj readTextDefByIdIdx( ICFKeyHash384 Id,
 		boolean forceRead );
 
 	/**
@@ -211,7 +213,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	BusModelValueObj cached instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTextDefObj readTextDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTextDefObj readTextDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -224,7 +226,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	BusModelValueObj refreshed instance for the unique UNameIdx key, or
 	 *		null if no such instance exists.
 	 */
-	IBusModelTextDefObj readTextDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTextDefObj readTextDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name,
 		boolean forceRead );
 
@@ -236,7 +238,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTextDefObj> readTextDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Get the map of BusModelTextDefObj instances sorted by their primary keys for the duplicate ScopeIdx key.
@@ -246,7 +248,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate ScopeIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByScopeIdx( ICFKeyHash256 ScopeId,
+	List<IBusModelTextDefObj> readTextDefByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead );
 
 	/**
@@ -257,7 +259,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTextDefObj> readTextDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Get the map of BusModelTextDefObj instances sorted by their primary keys for the duplicate DefSchemaIdx key.
@@ -267,7 +269,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate DefSchemaIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	List<IBusModelTextDefObj> readTextDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead );
 
 	/**
@@ -278,7 +280,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTextDefObj> readTextDefByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTextDefObj instances sorted by their primary keys for the duplicate PrevIdx key.
@@ -288,7 +290,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate PrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByPrevIdx( ICFKeyHash256 PrevId,
+	List<IBusModelTextDefObj> readTextDefByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -299,7 +301,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTextDefObj> readTextDefByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTextDefObj instances sorted by their primary keys for the duplicate NextIdx key.
@@ -309,7 +311,7 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate NextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByNextIdx( ICFKeyHash256 NextId,
+	List<IBusModelTextDefObj> readTextDefByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead );
 
 	/**
@@ -322,8 +324,8 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTextDefObj> readTextDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Get the map of BusModelTextDefObj instances sorted by their primary keys for the duplicate ContPrevIdx key.
@@ -335,8 +337,8 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate ContPrevIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	List<IBusModelTextDefObj> readTextDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead );
 
 	/**
@@ -349,8 +351,8 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTextDefObj> readTextDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Get the map of BusModelTextDefObj instances sorted by their primary keys for the duplicate ContNextIdx key.
@@ -362,47 +364,47 @@ public interface IBusModelTextDefTableObj
 	 *	@return	List of BusModelTextDefObj cached instances sorted by their primary keys for the duplicate ContNextIdx key,
 	 *		which may be an empty set.
 	 */
-	List<IBusModelTextDefObj> readTextDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	List<IBusModelTextDefObj> readTextDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead );
 
-	IBusModelTextDefObj readCachedTextDefByIdIdx( ICFKeyHash256 Id );
+	IBusModelTextDefObj readCachedTextDefByIdIdx( ICFKeyHash384 Id );
 
-	IBusModelTextDefObj readCachedTextDefByUNameIdx( ICFKeyHash256 ScopeId,
+	IBusModelTextDefObj readCachedTextDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	List<IBusModelTextDefObj> readCachedTextDefByScopeIdx( ICFKeyHash256 ScopeId );
+	List<IBusModelTextDefObj> readCachedTextDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	List<IBusModelTextDefObj> readCachedTextDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	List<IBusModelTextDefObj> readCachedTextDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	List<IBusModelTextDefObj> readCachedTextDefByPrevIdx( ICFKeyHash256 PrevId );
+	List<IBusModelTextDefObj> readCachedTextDefByPrevIdx( ICFKeyHash384 PrevId );
 
-	List<IBusModelTextDefObj> readCachedTextDefByNextIdx( ICFKeyHash256 NextId );
+	List<IBusModelTextDefObj> readCachedTextDefByNextIdx( ICFKeyHash384 NextId );
 
-	List<IBusModelTextDefObj> readCachedTextDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	List<IBusModelTextDefObj> readCachedTextDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	List<IBusModelTextDefObj> readCachedTextDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	List<IBusModelTextDefObj> readCachedTextDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
-	void deepDisposeTextDefByIdIdx( ICFKeyHash256 Id );
+	void deepDisposeTextDefByIdIdx( ICFKeyHash384 Id );
 
-	void deepDisposeTextDefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deepDisposeTextDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
-	void deepDisposeTextDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deepDisposeTextDefByScopeIdx( ICFKeyHash384 ScopeId );
 
-	void deepDisposeTextDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deepDisposeTextDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
-	void deepDisposeTextDefByPrevIdx( ICFKeyHash256 PrevId );
+	void deepDisposeTextDefByPrevIdx( ICFKeyHash384 PrevId );
 
-	void deepDisposeTextDefByNextIdx( ICFKeyHash256 NextId );
+	void deepDisposeTextDefByNextIdx( ICFKeyHash384 NextId );
 
-	void deepDisposeTextDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deepDisposeTextDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
-	void deepDisposeTextDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deepDisposeTextDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -419,7 +421,7 @@ public interface IBusModelTextDefTableObj
 	 *
 	 *	@param	Id	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByIdIdx( ICFKeyHash256 Id );
+	void deleteTextDefByIdIdx( ICFKeyHash384 Id );
 
 	/**
 	 *	Internal use only.
@@ -428,7 +430,7 @@ public interface IBusModelTextDefTableObj
 	 *
 	 *	@param	Name	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByUNameIdx( ICFKeyHash256 ScopeId,
+	void deleteTextDefByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name );
 
 	/**
@@ -436,28 +438,28 @@ public interface IBusModelTextDefTableObj
 	 *
 	 *	@param	ScopeId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByScopeIdx( ICFKeyHash256 ScopeId );
+	void deleteTextDefByScopeIdx( ICFKeyHash384 ScopeId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	DefSchemaId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByDefSchemaIdx( ICFKeyHash256 DefSchemaId );
+	void deleteTextDefByDefSchemaIdx( ICFKeyHash384 DefSchemaId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	PrevId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByPrevIdx( ICFKeyHash256 PrevId );
+	void deleteTextDefByPrevIdx( ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
 	 *
 	 *	@param	NextId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByNextIdx( ICFKeyHash256 NextId );
+	void deleteTextDefByNextIdx( ICFKeyHash384 NextId );
 
 	/**
 	 *	Internal use only.
@@ -466,8 +468,8 @@ public interface IBusModelTextDefTableObj
 	 *
 	 *	@param	PrevId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId );
+	void deleteTextDefByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId );
 
 	/**
 	 *	Internal use only.
@@ -476,8 +478,8 @@ public interface IBusModelTextDefTableObj
 	 *
 	 *	@param	NextId	The TextDef key attribute of the instance generating the id.
 	 */
-	void deleteTextDefByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId );
+	void deleteTextDefByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId );
 
 	/**
 	 *	Move the BusModelTextDefObj instance up in the chain.  The instance is always refreshed.

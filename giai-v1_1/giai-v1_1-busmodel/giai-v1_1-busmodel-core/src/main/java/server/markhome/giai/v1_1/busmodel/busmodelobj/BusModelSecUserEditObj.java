@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecUserEditObj
@@ -457,12 +459,12 @@ public class BusModelSecUserEditObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSecUserId() {
+	public ICFKeyHash384 getRequiredSecUserId() {
 		return( getPKey() );
 	}
 
 	@Override
-	public void setRequiredSecUserId(ICFKeyHash256 value) {
+	public void setRequiredSecUserId(ICFKeyHash384 value) {
 		if (getPKey() != value) {
 			setPKey(value);
 			optionalComponentsSecSess = null;

@@ -89,9 +89,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.secure.*;
 import server.markhome.giai.v1_1.internet.internet.*;
+import server.markhome.giai.v1_1.fractal.gikb.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.secureobj.*;
 import server.markhome.giai.v1_1.internet.internetobj.*;
+import server.markhome.giai.v1_1.fractal.gikbobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.jpa.BusModelJpaHooksSchema;
 
@@ -337,7 +339,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public void deleteUInt64DefByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "deleteUInt64DefByUNameIdx";
@@ -381,7 +383,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public void deleteUInt64DefByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "deleteUInt64DefByScopeIdx";
 		boolean permissionGranted = canDeleteUInt64Def(S_ProcName, Authorization);
@@ -422,7 +424,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public void deleteUInt64DefByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "deleteUInt64DefByDefSchemaIdx";
 		boolean permissionGranted = canDeleteUInt64Def(S_ProcName, Authorization);
@@ -463,7 +465,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public void deleteUInt64DefByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteUInt64DefByPrevIdx";
 		boolean permissionGranted = canDeleteUInt64Def(S_ProcName, Authorization);
@@ -504,7 +506,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public void deleteUInt64DefByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteUInt64DefByNextIdx";
 		boolean permissionGranted = canDeleteUInt64Def(S_ProcName, Authorization);
@@ -547,8 +549,8 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public void deleteUInt64DefByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "deleteUInt64DefByContPrevIdx";
 		boolean permissionGranted = canDeleteUInt64Def(S_ProcName, Authorization);
@@ -593,8 +595,8 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public void deleteUInt64DefByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "deleteUInt64DefByContNextIdx";
 		boolean permissionGranted = canDeleteUInt64Def(S_ProcName, Authorization);
@@ -713,7 +715,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def readDerivedByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readDerivedByIdIdx";
 		boolean permissionGranted = false;
@@ -750,7 +752,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def readDerivedByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readDerivedByUNameIdx";
@@ -786,7 +788,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readDerivedByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readDerivedByScopeIdx";
 		boolean permissionGranted = false;
@@ -816,7 +818,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readDerivedByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readDerivedByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -846,7 +848,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readDerivedByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByPrevIdx";
 		boolean permissionGranted = false;
@@ -876,7 +878,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readDerivedByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByNextIdx";
 		boolean permissionGranted = false;
@@ -908,8 +910,8 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readDerivedByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readDerivedByContPrevIdx";
 		boolean permissionGranted = false;
@@ -942,8 +944,8 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readDerivedByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readDerivedByContNextIdx";
 		boolean permissionGranted = false;
@@ -1046,7 +1048,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def readRecByIdIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId )
+		ICFKeyHash384 argId )
 	{
 		final String S_ProcName = "readRecByIdIdx";
 		boolean permissionGranted = false;
@@ -1075,7 +1077,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def readRecByUNameIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
+		ICFKeyHash384 argScopeId,
 		String argName )
 	{
 		final String S_ProcName = "readRecByUNameIdx";
@@ -1102,7 +1104,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readRecByScopeIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId )
+		ICFKeyHash384 argScopeId )
 	{
 		final String S_ProcName = "readRecByScopeIdx";
 		boolean permissionGranted = false;
@@ -1128,7 +1130,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readRecByDefSchemaIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argDefSchemaId )
+		ICFKeyHash384 argDefSchemaId )
 	{
 		final String S_ProcName = "readRecByDefSchemaIdx";
 		boolean permissionGranted = false;
@@ -1154,7 +1156,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readRecByPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByPrevIdx";
 		boolean permissionGranted = false;
@@ -1180,7 +1182,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readRecByNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByNextIdx";
 		boolean permissionGranted = false;
@@ -1208,8 +1210,8 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readRecByContPrevIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argPrevId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argPrevId )
 	{
 		final String S_ProcName = "readRecByContPrevIdx";
 		boolean permissionGranted = false;
@@ -1237,8 +1239,8 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def[] readRecByContNextIdx( ISecureAuthorization Authorization,
-		ICFKeyHash256 argScopeId,
-		ICFKeyHash256 argNextId )
+		ICFKeyHash384 argScopeId,
+		ICFKeyHash384 argNextId )
 	{
 		final String S_ProcName = "readRecByContNextIdx";
 		boolean permissionGranted = false;
@@ -1258,7 +1260,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def moveRecUp( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecUp";
@@ -1277,7 +1279,7 @@ public class BusModelJpaUInt64DefTable implements IBusModelUInt64DefTable
 	 */
 	@Override
 	public IBusModelUInt64Def moveRecDown( ISecureAuthorization Authorization,
-		ICFKeyHash256 argId,
+		ICFKeyHash384 argId,
 		int revision )
 	{
 		final String S_ProcName = "moveRecDown";

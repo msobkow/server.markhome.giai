@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -426,7 +428,7 @@ public class BusModelTableObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredId() {
+	public ICFKeyHash384 getRequiredId() {
 		return( getPKey() );
 	}
 
@@ -686,12 +688,12 @@ public class BusModelTableObj
 	}
 
 	@Override
-	public ICFKeyHash256 getRequiredSchemaDefId() {
+	public ICFKeyHash384 getRequiredSchemaDefId() {
 		return( getTableRec().getRequiredSchemaDefId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalDefSchemaId() {
+	public ICFKeyHash384 getOptionalDefSchemaId() {
 		return( getTableRec().getOptionalDefSchemaId() );
 	}
 
@@ -731,7 +733,7 @@ public class BusModelTableObj
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalPrimaryIndexId() {
+	public ICFKeyHash384 getOptionalPrimaryIndexId() {
 		return( getTableRec().getOptionalPrimaryIndexId() );
 	}
 
@@ -741,17 +743,17 @@ public class BusModelTableObj
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalLookupIndexId() {
+	public ICFKeyHash384 getOptionalLookupIndexId() {
 		return( getTableRec().getOptionalLookupIndexId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalAltIndexId() {
+	public ICFKeyHash384 getOptionalAltIndexId() {
 		return( getTableRec().getOptionalAltIndexId() );
 	}
 
 	@Override
-	public ICFKeyHash256 getOptionalQualifyingTableId() {
+	public ICFKeyHash384 getOptionalQualifyingTableId() {
 		return( getTableRec().getOptionalQualifyingTableId() );
 	}
 

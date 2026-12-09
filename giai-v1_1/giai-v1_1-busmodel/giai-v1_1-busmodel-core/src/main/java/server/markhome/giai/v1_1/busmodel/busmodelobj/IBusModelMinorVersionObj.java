@@ -72,13 +72,16 @@ import server.markhome.cf.*;
 import server.markhome.cf.dbutil.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
 
 public interface IBusModelMinorVersionObj
-	extends IInterNetMinorVersionObj
+	extends IInterNetMinorVersionObj,
+		IGiKbMinorVersionObj
 {
 	/**
 	 *	Initially, the class code for an object is IInterNetMinorVersion.CLASS_CODE, but the Obj layer relies on class code translation to map those
@@ -278,25 +281,25 @@ public interface IBusModelMinorVersionObj
 	List<IBusModelSchemaDefObj> getOptionalComponentsSchemaDef( boolean forceRead );
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute Id.
+	 *	Get the required ICFKeyHash384 attribute Id.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute Id.
+	 *	@return	The required ICFKeyHash384 attribute Id.
 	 */
-	ICFKeyHash256 getRequiredId();
+	ICFKeyHash384 getRequiredId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute TenantId.
+	 *	Get the required ICFKeyHash384 attribute TenantId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute TenantId.
+	 *	@return	The required ICFKeyHash384 attribute TenantId.
 	 */
-	ICFKeyHash256 getRequiredTenantId();
+	ICFKeyHash384 getRequiredTenantId();
 
 	/**
-	 *	Get the required ICFKeyHash256 attribute MajorVersionId.
+	 *	Get the required ICFKeyHash384 attribute MajorVersionId.
 	 *
-	 *	@return	The required ICFKeyHash256 attribute MajorVersionId.
+	 *	@return	The required ICFKeyHash384 attribute MajorVersionId.
 	 */
-	ICFKeyHash256 getRequiredMajorVersionId();
+	ICFKeyHash384 getRequiredMajorVersionId();
 
 	/**
 	 *	Get the required String attribute Name.

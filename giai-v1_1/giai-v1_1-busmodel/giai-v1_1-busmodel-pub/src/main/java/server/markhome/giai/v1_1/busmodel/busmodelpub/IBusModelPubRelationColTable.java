@@ -74,8 +74,10 @@ import org.apache.commons.text.StringEscapeUtils;
 import server.markhome.cf.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 
 /*
@@ -126,7 +128,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	argKey	The primary key identifying the instance to be deleted.
 	 */
 	public void pubdeleteRelationColByIdIdx( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 argKey );
+		ICFKeyHash384 argKey );
 	/**
 	 *	Delete the RelationCol instances identified by the key UNameIdx.
 	 *
@@ -137,7 +139,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	Name	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRelationId,
+		CFDbKeyHash384 argRelationId,
 		String argName );
 
 	/**
@@ -157,7 +159,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	RelationId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByRelationIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRelationId );
+		CFDbKeyHash384 argRelationId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key RelationIdx.
@@ -176,7 +178,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	DefSchemaId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argDefSchemaId );
+		CFDbKeyHash384 argDefSchemaId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key DefSchemaIdx.
@@ -195,7 +197,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	FromColId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByFromColIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argFromColId );
+		CFDbKeyHash384 argFromColId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key FromColIdx.
@@ -214,7 +216,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	ToColId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByToColIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argToColId );
+		CFDbKeyHash384 argToColId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key ToColIdx.
@@ -233,7 +235,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key PrevIdx.
@@ -252,7 +254,7 @@ public interface IBusModelPubRelationColTable
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key NextIdx.
@@ -273,8 +275,8 @@ public interface IBusModelPubRelationColTable
 	 *	@param	PrevId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByRelPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRelationId,
-		CFDbKeyHash256 argPrevId );
+		CFDbKeyHash384 argRelationId,
+		CFDbKeyHash384 argPrevId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key RelPrevIdx.
@@ -295,8 +297,8 @@ public interface IBusModelPubRelationColTable
 	 *	@param	NextId	The RelationCol key attribute of the instance generating the id.
 	 */
 	public void pubdeleteRelationColByRelNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 argRelationId,
-		CFDbKeyHash256 argNextId );
+		CFDbKeyHash384 argRelationId,
+		CFDbKeyHash384 argNextId );
 
 	/**
 	 *	Delete the RelationCol instances identified by the key RelNextIdx.
@@ -320,7 +322,7 @@ public interface IBusModelPubRelationColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubRelationCol pubreadDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the derived RelationCol record instance by primary key.
@@ -333,7 +335,7 @@ public interface IBusModelPubRelationColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubRelationCol publockDerived( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all RelationCol instances.
@@ -355,7 +357,7 @@ public interface IBusModelPubRelationColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubRelationCol pubreadDerivedByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the derived RelationCol record instance identified by the unique key UNameIdx.
@@ -370,7 +372,7 @@ public interface IBusModelPubRelationColTable
 	 *		no such existing key value.
 	 */
 	public IBusModelPubRelationCol pubreadDerivedByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId,
+		CFDbKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -383,7 +385,7 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByRelationIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key DefSchemaIdx.
@@ -395,7 +397,7 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key FromColIdx.
@@ -407,7 +409,7 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByFromColIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 FromColId );
+		CFDbKeyHash384 FromColId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key ToColIdx.
@@ -419,7 +421,7 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByToColIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ToColId );
+		CFDbKeyHash384 ToColId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key PrevIdx.
@@ -431,7 +433,7 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key NextIdx.
@@ -443,7 +445,7 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key RelPrevIdx.
@@ -457,8 +459,8 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByRelPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the derived RelationCol record instances identified by the duplicate key RelNextIdx.
@@ -472,8 +474,8 @@ public interface IBusModelPubRelationColTable
 	 *	@return An array of derived instances for the specified key, potentially with 0 elements in the set.
 	 */
 	public IBusModelPubRelationCol[] pubreadDerivedByRelNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read the specific RelationCol record instance identified by the primary key.
@@ -488,7 +490,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol pubreadRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Lock the specific RelationCol record instance identified by the primary key.
@@ -503,7 +505,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol publockRec( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 PKey );
+		ICFKeyHash384 PKey );
 
 	/**
 	 *	Read all the specific RelationCol record instances.
@@ -527,7 +529,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol pubreadRecByIdIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id );
+		CFDbKeyHash384 Id );
 
 	/**
 	 *	Read the specific RelationCol record instance identified by the unique key UNameIdx.
@@ -544,7 +546,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol pubreadRecByUNameIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId,
+		CFDbKeyHash384 RelationId,
 		String Name );
 
 	/**
@@ -559,7 +561,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByRelationIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId );
+		CFDbKeyHash384 RelationId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key DefSchemaIdx.
@@ -573,7 +575,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByDefSchemaIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 DefSchemaId );
+		CFDbKeyHash384 DefSchemaId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key FromColIdx.
@@ -587,7 +589,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByFromColIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 FromColId );
+		CFDbKeyHash384 FromColId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key ToColIdx.
@@ -601,7 +603,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByToColIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 ToColId );
+		CFDbKeyHash384 ToColId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key PrevIdx.
@@ -615,7 +617,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key NextIdx.
@@ -629,7 +631,7 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key RelPrevIdx.
@@ -645,8 +647,8 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByRelPrevIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 PrevId );
+		CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 PrevId );
 
 	/**
 	 *	Read an array of the specific RelationCol record instances identified by the duplicate key RelNextIdx.
@@ -662,8 +664,8 @@ public interface IBusModelPubRelationColTable
 	 *	@throws	CFNotSupportedException thrown by client-side implementations.
 	 */
 	public IBusModelPubRelationCol[] pubreadRecByRelNextIdx( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 RelationId,
-		CFDbKeyHash256 NextId );
+		CFDbKeyHash384 RelationId,
+		CFDbKeyHash384 NextId );
 
 	/**
 	 *	Move the specified record up in the chain (i.e. to the previous position.)
@@ -671,7 +673,7 @@ public interface IBusModelPubRelationColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubRelationCol pubmoveRecUp( ISecurePubAuthorization Authorization,
-		CFDbKeyHash256 Id,
+		CFDbKeyHash384 Id,
 		int revision );
 
 	/**
@@ -680,6 +682,6 @@ public interface IBusModelPubRelationColTable
 	 *	@return	The refreshed record after it has been moved
 	 */
 	public IBusModelPubRelationCol pubmoveRecDown( ISecurePubAuthorization Authorization,
-		ICFKeyHash256 Id,
+		ICFKeyHash384 Id,
 		int revision );
 }

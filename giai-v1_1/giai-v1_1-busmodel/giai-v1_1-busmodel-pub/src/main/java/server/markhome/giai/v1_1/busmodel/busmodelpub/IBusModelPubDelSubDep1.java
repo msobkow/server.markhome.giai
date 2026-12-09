@@ -71,6 +71,7 @@ import server.markhome.cf.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 //import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 
 /**
@@ -79,8 +80,8 @@ import server.markhome.giai.v1_1.internet.internetpub.*;
 public interface IBusModelPubDelSubDep1
 	extends IBusModelPubDelDep
 {
-	public static final String S_DELTOPDEPID_INIT_VALUE = "0000000000000000000000000000000000000000000000000000000000000000";
-	public static final CFDbKeyHash256 DELTOPDEPID_INIT_VALUE = CFDbKeyHash256.fromHex( S_DELTOPDEPID_INIT_VALUE );
+	public static final String S_DELTOPDEPID_INIT_VALUE = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+	public static final CFDbKeyHash384 DELTOPDEPID_INIT_VALUE = CFDbKeyHash384.fromHex( S_DELTOPDEPID_INIT_VALUE );
 	public static final String NAME_INIT_VALUE = new String( "" );
 	public final static int CLASS_CODE = 0xa81c;
 	public final static String S_CLASS_CODE = "a81c";
@@ -88,12 +89,12 @@ public interface IBusModelPubDelSubDep1
 	public IBusModelPubDelTopDep getRequiredContainerDelTopDep();
 
 	public void setRequiredContainerDelTopDep(IBusModelPubDelTopDep argObj);
-	public void setRequiredContainerDelTopDep(ICFKeyHash256 argDelTopDepId);
+	public void setRequiredContainerDelTopDep(ICFKeyHash384 argDelTopDepId);
 
 	public List<IBusModelPubDelSubDep2> getOptionalComponentsDelDep();
 
-	public CFDbKeyHash256 getRequiredDelTopDepId();
-	public void setRequiredDelTopDepId( CFDbKeyHash256 value );
+	public CFDbKeyHash384 getRequiredDelTopDepId();
+	public void setRequiredDelTopDepId( CFDbKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	public boolean equals( Object obj );

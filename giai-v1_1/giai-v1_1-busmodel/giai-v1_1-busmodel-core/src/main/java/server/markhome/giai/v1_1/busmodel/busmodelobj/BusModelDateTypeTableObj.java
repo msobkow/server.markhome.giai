@@ -73,11 +73,13 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodel.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
 
@@ -785,21 +787,21 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public IBusModelDateTypeObj readDateTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelDateTypeObj readDateTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		return( readDateTypeByIdIdx( Id,
 			false ) );
 	}
 
 	@Override
-	public IBusModelDateTypeObj readDateTypeByIdIdx( ICFKeyHash256 Id, boolean forceRead )
+	public IBusModelDateTypeObj readDateTypeByIdIdx( ICFKeyHash384 Id, boolean forceRead )
 	{
 		IBusModelDateTypeObj obj = readDateType( Id, forceRead );
 		return( obj );
 	}
 
 	@Override
-	public IBusModelDateTypeObj readDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelDateTypeObj readDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		return( readDateTypeByUNameIdx( ScopeId,
@@ -808,7 +810,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public IBusModelDateTypeObj readDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelDateTypeObj readDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name, boolean forceRead )
 	{
 		if( indexByUNameIdx == null ) {
@@ -837,14 +839,14 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelDateTypeObj> readDateTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		return( readDateTypeByScopeIdx( ScopeId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByScopeIdx( ICFKeyHash256 ScopeId,
+	public List<IBusModelDateTypeObj> readDateTypeByScopeIdx( ICFKeyHash384 ScopeId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDateTypeByScopeIdx";
@@ -930,14 +932,14 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelDateTypeObj> readDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		return( readDateTypeByDefSchemaIdx( DefSchemaId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId,
+	public List<IBusModelDateTypeObj> readDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDateTypeByDefSchemaIdx";
@@ -1023,14 +1025,14 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelDateTypeObj> readDateTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		return( readDateTypeByPrevIdx( PrevId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByPrevIdx( ICFKeyHash256 PrevId,
+	public List<IBusModelDateTypeObj> readDateTypeByPrevIdx( ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDateTypeByPrevIdx";
@@ -1116,14 +1118,14 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelDateTypeObj> readDateTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		return( readDateTypeByNextIdx( NextId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByNextIdx( ICFKeyHash256 NextId,
+	public List<IBusModelDateTypeObj> readDateTypeByNextIdx( ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDateTypeByNextIdx";
@@ -1209,8 +1211,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelDateTypeObj> readDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		return( readDateTypeByContPrevIdx( ScopeId,
 			PrevId,
@@ -1218,8 +1220,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId,
+	public List<IBusModelDateTypeObj> readDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDateTypeByContPrevIdx";
@@ -1307,8 +1309,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelDateTypeObj> readDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		return( readDateTypeByContNextIdx( ScopeId,
 			NextId,
@@ -1316,8 +1318,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId,
+	public List<IBusModelDateTypeObj> readDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDateTypeByContNextIdx";
@@ -1405,14 +1407,14 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelDateTypeObj> readDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		return( readDateTypeBySchemaIdx( SchemaDefId,
 			false ) );
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId,
+	public List<IBusModelDateTypeObj> readDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId,
 		boolean forceRead )
 	{
 		final String S_ProcName = "readDateTypeBySchemaIdx";
@@ -1498,7 +1500,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public IBusModelDateTypeObj readCachedDateTypeByIdIdx( ICFKeyHash256 Id )
+	public IBusModelDateTypeObj readCachedDateTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelDateTypeObj obj = null;
 		obj = readCachedDateType( Id );
@@ -1506,7 +1508,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public IBusModelDateTypeObj readCachedDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public IBusModelDateTypeObj readCachedDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelDateTypeObj obj = null;
@@ -1544,7 +1546,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readCachedDateTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public List<IBusModelDateTypeObj> readCachedDateTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "readCachedDateTypeByScopeIdx";
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
@@ -1621,7 +1623,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readCachedDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public List<IBusModelDateTypeObj> readCachedDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "readCachedDateTypeByDefSchemaIdx";
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
@@ -1698,7 +1700,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readCachedDateTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public List<IBusModelDateTypeObj> readCachedDateTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedDateTypeByPrevIdx";
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
@@ -1775,7 +1777,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readCachedDateTypeByNextIdx( ICFKeyHash256 NextId )
+	public List<IBusModelDateTypeObj> readCachedDateTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedDateTypeByNextIdx";
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
@@ -1852,8 +1854,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readCachedDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public List<IBusModelDateTypeObj> readCachedDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "readCachedDateTypeByContPrevIdx";
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
@@ -1931,8 +1933,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readCachedDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public List<IBusModelDateTypeObj> readCachedDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "readCachedDateTypeByContNextIdx";
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
@@ -2010,7 +2012,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public List<IBusModelDateTypeObj> readCachedDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public List<IBusModelDateTypeObj> readCachedDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "readCachedDateTypeBySchemaIdx";
 		IBusModelDateTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDateType().newBySchemaIdxKey();
@@ -2087,7 +2089,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByIdIdx( ICFKeyHash256 Id )
+	public void deepDisposeDateTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelDateTypeObj obj = readCachedDateTypeByIdIdx( Id );
 		if( obj != null ) {
@@ -2096,7 +2098,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deepDisposeDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		IBusModelDateTypeObj obj = readCachedDateTypeByUNameIdx( ScopeId,
@@ -2107,7 +2109,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deepDisposeDateTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		final String S_ProcName = "deepDisposeDateTypeByScopeIdx";
 		IBusModelDateTypeObj obj;
@@ -2124,7 +2126,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deepDisposeDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		final String S_ProcName = "deepDisposeDateTypeByDefSchemaIdx";
 		IBusModelDateTypeObj obj;
@@ -2141,7 +2143,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deepDisposeDateTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeDateTypeByPrevIdx";
 		IBusModelDateTypeObj obj;
@@ -2158,7 +2160,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deepDisposeDateTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeDateTypeByNextIdx";
 		IBusModelDateTypeObj obj;
@@ -2175,8 +2177,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deepDisposeDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		final String S_ProcName = "deepDisposeDateTypeByContPrevIdx";
 		IBusModelDateTypeObj obj;
@@ -2194,8 +2196,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deepDisposeDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		final String S_ProcName = "deepDisposeDateTypeByContNextIdx";
 		IBusModelDateTypeObj obj;
@@ -2213,7 +2215,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deepDisposeDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deepDisposeDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		final String S_ProcName = "deepDisposeDateTypeBySchemaIdx";
 		IBusModelDateTypeObj obj;
@@ -2258,7 +2260,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByIdIdx( ICFKeyHash256 Id )
+	public void deleteDateTypeByIdIdx( ICFKeyHash384 Id )
 	{
 		IBusModelDateTypeObj obj = readDateType(Id);
 		if( obj != null ) {
@@ -2288,7 +2290,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByUNameIdx( ICFKeyHash256 ScopeId,
+	public void deleteDateTypeByUNameIdx( ICFKeyHash384 ScopeId,
 		String Name )
 	{
 		if( indexByUNameIdx == null ) {
@@ -2316,7 +2318,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByScopeIdx( ICFKeyHash256 ScopeId )
+	public void deleteDateTypeByScopeIdx( ICFKeyHash384 ScopeId )
 	{
 		IBusModelValueByScopeIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByScopeIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2350,7 +2352,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByDefSchemaIdx( ICFKeyHash256 DefSchemaId )
+	public void deleteDateTypeByDefSchemaIdx( ICFKeyHash384 DefSchemaId )
 	{
 		IBusModelValueByDefSchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByDefSchemaIdxKey();
 		key.setOptionalDefSchemaId( DefSchemaId );
@@ -2384,7 +2386,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByPrevIdx( ICFKeyHash256 PrevId )
+	public void deleteDateTypeByPrevIdx( ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByPrevIdxKey();
 		key.setOptionalPrevId( PrevId );
@@ -2418,7 +2420,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByNextIdx( ICFKeyHash256 NextId )
+	public void deleteDateTypeByNextIdx( ICFKeyHash384 NextId )
 	{
 		IBusModelValueByNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByNextIdxKey();
 		key.setOptionalNextId( NextId );
@@ -2452,8 +2454,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByContPrevIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 PrevId )
+	public void deleteDateTypeByContPrevIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 PrevId )
 	{
 		IBusModelValueByContPrevIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContPrevIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2491,8 +2493,8 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeByContNextIdx( ICFKeyHash256 ScopeId,
-		ICFKeyHash256 NextId )
+	public void deleteDateTypeByContNextIdx( ICFKeyHash384 ScopeId,
+		ICFKeyHash384 NextId )
 	{
 		IBusModelValueByContNextIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryValue().newByContNextIdxKey();
 		key.setRequiredScopeId( ScopeId );
@@ -2530,7 +2532,7 @@ public class BusModelDateTypeTableObj
 	}
 
 	@Override
-	public void deleteDateTypeBySchemaIdx( ICFKeyHash256 SchemaDefId )
+	public void deleteDateTypeBySchemaIdx( ICFKeyHash384 SchemaDefId )
 	{
 		IBusModelDateTypeBySchemaIdxKey key = schema.getBusModelBackingStore().getBusModelFactory().getFactoryDateType().newBySchemaIdxKey();
 		key.setRequiredSchemaDefId( SchemaDefId );

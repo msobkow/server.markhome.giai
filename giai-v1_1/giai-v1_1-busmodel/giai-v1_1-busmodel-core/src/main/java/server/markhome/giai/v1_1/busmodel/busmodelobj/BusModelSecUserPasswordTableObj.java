@@ -73,9 +73,11 @@ import server.markhome.cf.dbutil.*;
 
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 
 public class BusModelSecUserPasswordTableObj
@@ -518,14 +520,14 @@ public class BusModelSecUserPasswordTableObj
 	}
 
 	@Override
-	public ISecureSecUserPasswordObj readSecUserPasswordByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserPasswordObj readSecUserPasswordByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		return( readSecUserPasswordByIdIdx( SecUserId,
 			false ) );
 	}
 
 	@Override
-	public ISecureSecUserPasswordObj readSecUserPasswordByIdIdx( ICFKeyHash256 SecUserId, boolean forceRead )
+	public ISecureSecUserPasswordObj readSecUserPasswordByIdIdx( ICFKeyHash384 SecUserId, boolean forceRead )
 	{
 		ISecureSecUserPasswordObj obj = readSecUserPassword( SecUserId, forceRead );
 		return( obj );
@@ -625,7 +627,7 @@ public class BusModelSecUserPasswordTableObj
 	}
 
 	@Override
-	public ISecureSecUserPasswordObj readCachedSecUserPasswordByIdIdx( ICFKeyHash256 SecUserId )
+	public ISecureSecUserPasswordObj readCachedSecUserPasswordByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPasswordObj obj = null;
 		obj = readCachedSecUserPassword( SecUserId );
@@ -710,7 +712,7 @@ public class BusModelSecUserPasswordTableObj
 	}
 
 	@Override
-	public void deepDisposeSecUserPasswordByIdIdx( ICFKeyHash256 SecUserId )
+	public void deepDisposeSecUserPasswordByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPasswordObj obj = readCachedSecUserPasswordByIdIdx( SecUserId );
 		if( obj != null ) {
@@ -754,7 +756,7 @@ public class BusModelSecUserPasswordTableObj
 	}
 
 	@Override
-	public void deleteSecUserPasswordByIdIdx( ICFKeyHash256 SecUserId )
+	public void deleteSecUserPasswordByIdIdx( ICFKeyHash384 SecUserId )
 	{
 		ISecureSecUserPasswordObj obj = readSecUserPassword(SecUserId);
 		if( obj != null ) {

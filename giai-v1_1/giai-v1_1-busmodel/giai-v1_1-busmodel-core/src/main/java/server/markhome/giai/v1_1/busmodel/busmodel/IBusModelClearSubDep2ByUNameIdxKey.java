@@ -72,9 +72,11 @@ import server.markhome.cf.dbutil.*;
 import server.markhome.cf.CFXmlUtil;
 import server.markhome.giai.v1_1.secure.securepub.*;
 import server.markhome.giai.v1_1.internet.internetpub.*;
+import server.markhome.giai.v1_1.fractal.gikbpub.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpub.*;
 import server.markhome.giai.v1_1.secure.securepubobj.*;
 import server.markhome.giai.v1_1.internet.internetpubobj.*;
+import server.markhome.giai.v1_1.fractal.gikbpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelpubobj.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprot.*;
 import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
@@ -84,8 +86,8 @@ import server.markhome.giai.v1_1.busmodel.busmodelprotobj.*;
  */
 public interface IBusModelClearSubDep2ByUNameIdxKey
 {
-	public ICFKeyHash256 getRequiredClearSubDep1Id();
-	public void setRequiredClearSubDep1Id( ICFKeyHash256 value );
+	public ICFKeyHash384 getRequiredClearSubDep1Id();
+	public void setRequiredClearSubDep1Id( ICFKeyHash384 value );
 	public String getRequiredName();
 	public void setRequiredName( String value );
 	@Override
