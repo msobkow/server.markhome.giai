@@ -2,27 +2,26 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd" root="true">
 	<modelVersion>4.1.0</modelVersion>
 	<artifactId>server.markhome.giai</artifactId>
-	<version>1.1.42-alpha22-202612120000</version>
+	<version>1.1.42-alpha22-202612140000</version>
 	<groupId>server.markhome</groupId>
 	<name>server.markhome.giai</name>
 	<description>Guided Intelligence Architecture Implementation - Project GiAI v1.1</description>
 	<packaging>pom</packaging>
 
 	<modules>
-		<module>giai-core</module>
 	</modules>
 
 	<properties>
 		<url>https://github.com/msobkow/server.markhome.giai/</url>
 		<project.url>https://msobkow.github.io/</project.url>
 		<project.scm.url>https://github.com/msobkow/server.markhome.giai.git</project.scm.url>
-		<project.build.outputTimestamp>2026-12-12T00:00:00Z</project.build.outputTimestamp>
-		<package.mainClass>server.markhome.giai.core.GiAILibEntry</package.mainClass>
-		<package.testMainClass>server.markhome.giai.core.testGiAILibEntry</package.testMainClass>
-		<giai.version>1.1.42-alpha22-202612120000</giai.version>
+		<project.build.outputTimestamp>2026-12-14T00:00:00Z</project.build.outputTimestamp>
+		<package.mainClass>server.markhome.giai.GiAILibEntry</package.mainClass>
+		<package.testMainClass>server.markhome.giai.testGiAILibEntry</package.testMainClass>
+		<giai.version>1.1.42-alpha22-202612140000</giai.version>
 		<commons.rc.version>alpha22</commons.rc.version>
 		<giai.rc.version>alpha22</giai.rc.version>
-		<core.giai.version>1.1.42-alpha22-202612120000</core.giai.version>
+		<core.giai.version>1.1.42-alpha22-202612140000</core.giai.version>
 		<core.giai.rc.version>alpha22</core.giai.rc.version>
 		<rat.skip>true</rat.skip>
 		<changes.announcementDirectory>.</changes.announcementDirectory>
