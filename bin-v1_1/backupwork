@@ -1,0 +1,23 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+if [ "$NONOTICE" == "" ]
+then
+	echo "`date '+%Y-%m-%d %H:%M:%S'` Work backup of giai.markhome.server started"
+fi
+$GIAI_BIN/backuproot
+$GIAI_BIN/dorestartpostgresql
+$GIAI_BIN/backuppgdb cfsecdb
+$GIAI_BIN/backuppgdb cfintdb
+$GIAI_BIN/backuppgdb cfbamdb
+$GIAI_BIN/doshutdownall
+$GIAI_BIN/backupbin
+$GIAI_BIN/backupgiai
+chmod 644 "${bkproot}"*
+$GIAI_BIN/dostartall
+if [ "$NONOTICE" == "" ]
+then
+	echo "#"
+	echo "# Work backup of giai.markhome.server completed `date '+%Y-%m-%d %H:%M:%S'`:"
+	echo "#"
+	lsm "${bkproot}"*
+fi

@@ -1,0 +1,17 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+if [ "$NONOTICE" == "" ]
+then
+	echo "`date '+%Y-%m-%d %H:%M:%S'` Weekly backup for giai.markhome.server data started"
+fi
+export NONOTICE="TRUE"
+$GIAI_BIN/backupdockermail
+$GIAI_BIN/backupnexus
+$GIAI_BIN/backuptools
+$GIAI_BIN/backuphome
+chmod 644 ${bkproot}*
+$GIAI_BIN/dostartall
+echo "#"
+echo "# Weekly backup of giai.markhome.server completed `date '+%Y-%m-%d %H:%M:%S'`:"
+echo "#"
+/usr/bin/ls -l --block-size=M ${bkproot}*

@@ -1,0 +1,51 @@
+#!/bin/bash
+export SAVE_MY_DIR=`pwd`
+export BUILD_STAMP="1.1.42-alpha20-202611280000"
+
+if [ "$1" == "reset" ]
+then
+    unset dtm
+    unset dt_tens
+    unset dt_ones
+    unset blddate
+    unset logroot
+fi
+if [ "$blddate" == "" ]
+then
+    export dtm=`date +%M`
+    export dt_tens=${dtm:0:1}
+    export dt_ones=${dtm:1:1}
+    export dtintro=`date +%Y%m%d%H`
+    if [ "$dt_ones" == "0" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "1" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "2" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "3" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "4" ]
+    then
+        export blddate=${dtintro}${dt_tens}0
+    else
+        export blddate=${dtintro}${dt_tens}5
+    fi
+fi
+
+# Determine run state
+if [ "$BUILD_STAMP" == "" ]
+then
+	export DO_RESET=Y
+elif [ "$1" == "reset" ]
+then
+	export DO_RESET=Y
+fi
+if [ "$DO_RESET" == "Y" ]
+then
+	export BUILD_STAMP=$blddate
+fi
+cd $SAVE_MY_DIR

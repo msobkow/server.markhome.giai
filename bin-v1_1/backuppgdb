@@ -1,0 +1,20 @@
+#!/bin/bash
+export DBNAME="$1"
+if [ "$DBNAME" == "" ]; then
+	echo "`date '+%Y-%m-%d %H:%M:%S'` ERROR: One argument must be specified - the name of the postgresql database to be backed up"
+else
+	. $GIAI_BIN/backupinit
+	export SCRIPTNAME="${bkproot}-giai.markhome.server-postgresql-${DBNAME}.sql.xz"
+	if [ "$PGPASSWORD" == "" ]
+	then
+		export PGPASSWORD='YourPostgresPassword'
+	fi
+	export pgrunning=`ps -ef | grep postgres | grep -v grep | grep -v nexus | grep -v bash | tail -1`
+	if [ "$pgrunning" == "" ]; then
+		$GIAI_BIN/dostartdockeremailserver
+		$GIAI_BIN/setup-conntrack
+		$GIAI_BIN/dostartpostgresql
+	fi
+	echo "`date '+%Y-%m-%d %H:%M:%S'` Backing up ${DBNAME} database to $SCRIPTNAME..."
+	pg_dump --host giai.markhome.server -U postgres ${DBNAME} | xz -f - >"$SCRIPTNAME"
+fi

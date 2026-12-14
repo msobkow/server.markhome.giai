@@ -1,0 +1,12 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+pushd /
+	echo "`date '+%Y-%m-%d %H:%M:%S'` Backing up giai.markhome.server system config and root user to ${bkproot}-giai.markhome.server-root.tar.xz ..."
+	sudo tar cfJ "${bkproot}-giai.markhome.server-root.tar.xz" etc/hostname etc/hosts etc/iptables etc/bind etc/bash.bashrc etc/profile.d/71-cuda.sh etc/profile.d/71-nvidia-hpc_sdk.sh etc/resolv.conf etc/resolvconf etc/postgresql/*/*/postgresql.conf etc/postgresql/*/*/pg_hba.conf etc/nginx opt/nexus-3.90.1-01/etc opt/sonatype-work/nexus3/etc root
+	sudo chown $USER:$USER "${bkproot}-giai.markhome.server-root.tar.xz"
+	sudo chmod 644 "${bkproot}-giai.markhome.server-root.tar.xz"
+	if [ "$NONOTICE" == "" ]
+	then
+		lsm "${bkproot}-giai.markhome.server-root.tar.xz"
+	fi
+popd

@@ -1,0 +1,9 @@
+#!/bin/bash
+rm -f /opt/insideedge/config/dump*.properties
+for adir in /opt/insideedge/jsslabs /opt/insideedge/ielocaldata/slabs /opt/insideedge/ielocaldata/transfers /opt/insideedge/jboss-4.2.3.GA/server/stc/log /opt/apache-tomcat-8.5.73/logs /opt/apache-tomcat-8.5.73/temp /opt/apache-tomcat-9.0.83/logs /opt/apache-tomcat-9.0.83/temp
+do
+	if [ -d $adir ]; then
+		echo "Cleaning $adir ..."
+		rm -rf $adir/*
+	fi
+done

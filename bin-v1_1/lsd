@@ -1,0 +1,7 @@
+#!/bin/bash
+if [ "$*" == "" ]; then
+	use_args="."
+else
+	use_args="$*"
+fi
+/usr/bin/ls -A --classify=always $use_args | grep '\''.*/$'\'';/usr/bin/ls -A --classify=always . | grep '\''.*@$'\'''

@@ -1,0 +1,22 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+export NEXUS_HOME=/opt/nexus-3.90.1-01
+export JAVA_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/
+export JDK_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/
+export JAVA="$JDK_HOME/bin/java"
+export JAVAC="$JDK_HOME/bin/javac"
+export DBNAME="nexus"
+export SCRIPTNAME="${bkproot}-giai.markhome.server-postgresql-${DBNAME}.sql.xz"
+$GIAI_BIN/doshutdownnexus
+$GIAI_BIN/doshutdownpostgresql
+$GIAI_BIN/dostartdockeremailserver
+$GIAI_BIN/dostartpostgresql
+$GIAI_BIN/backuppgdb nexus
+pushd /opt
+	echo "`date '+%Y-%m-%d %H:%M:%S'` Backing up nexus files to ${bkproot}-giai.markhome.server-opt-nexus.tar.xz ..."
+	tar cfJ "${bkproot}-giai.markhome.server-opt-nexus.tar.xz" nexus-3.90.1-01 nexus-store.properties sonatype-work
+	if [ "$NONOTICE" == "" ]
+	then
+		lsm "${bkproot}-giai.markhome.server-opt-nexus.tar.xz"
+	fi
+popd

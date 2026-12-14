@@ -1,0 +1,7 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+$GIAI_BIN/statusdocker
+$GIAI_BIN/statusnginx
+$GIAI_BIN/statuspostgresql
+#$GIAI_BIN/statusollama
+$GIAI_BIN/statusnexus

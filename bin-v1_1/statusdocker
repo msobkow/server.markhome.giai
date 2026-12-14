@@ -1,0 +1,5 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+$GIAI_BIN/statuszonos
+#$GIAI_BIN/statusanythingllm # done by statusollama
+$GIAI_BIN/statusdockeremailserver

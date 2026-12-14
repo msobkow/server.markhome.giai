@@ -1,0 +1,13 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+pushd $HOME
+	$GIAI_BIN/doshutdowndockeremailserver
+	echo "`date '+%Y-%m-%d %H:%M:%S'` Backing up $HOME/dockermail to ${bkproot}-giai.markhome.server-dockermail.tar.xz ..."
+	sudo tar cfJ "${bkproot}-giai.markhome.server-dockermail.tar.xz" dockermail
+	sudo chown $USER:$USER "${bkproot}-giai.markhome.server-dockermail.tar.xz"
+	sudo chmod 644 "${bkproot}-giai.markhome.server-dockermail.tar.xz"
+	if [ "$NONOTICE" == "" ]
+	then
+		lsm "${bkproot}-giai.markhome.server-dockermail.tar.xz"
+	fi
+popd

@@ -1,0 +1,12 @@
+#!/bin/bash
+. $GIAI_BIN/backupinit
+echo "Full backup of giai.markhome.server data started ${curdate} ..."
+export NONOTICE="TRUE"
+$GIAI_BIN/backupweekly
+$GIAI_BIN/backupwork
+chmod 644 ${bkproot}*
+$GIAI_BIN/dostartall
+echo "#"
+echo "# Full backup of giai.markhome.server completed `date '+%Y-%m-%d %H:%M:%S'`:"
+echo "#"
+/usr/bin/ls -l --block-size=M ${bkproot}*
