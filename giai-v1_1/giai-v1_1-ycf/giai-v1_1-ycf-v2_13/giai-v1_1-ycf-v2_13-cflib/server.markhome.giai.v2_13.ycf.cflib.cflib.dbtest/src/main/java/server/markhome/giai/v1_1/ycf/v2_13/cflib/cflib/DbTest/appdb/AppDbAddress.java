@@ -1,0 +1,525 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cflib.cflib.dbtest - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Code Fractal Library Services Database Test
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Code Fractal Library Services Database Test are Licensed under the GiAI Ethical Library General Public License, Version 1.1 or later,
+ *	or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants) purchased from Mark Stephen Sobkow by contacting
+ *	him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging payment using Canadian legal
+ *	currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.  The specific terms of the
+ *	Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Library Services Database Test is an "ethical" project because all of the source code requires that users, developers, integrators, or distributors of
+ *	any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of Canada, usually
+ *	through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court interpretations,
+ *	it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make political and
+ *	religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian Citizens, but to anybody who is
+ *	in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is that
+ *	the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian
+ *	Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Library Services Database Test are licensed under Ethical LGPL terms, only civilized nations that respect human rights as described by
+ *	the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the Core Services GiAI technology. If your nation is guilty of war crimes, genocide,
+ *	invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the fundamental human right to life and the
+ *	pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently civilized behaviour and that the systemic
+ *	Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until such time as the issues have been addressed,
+ *	no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal domain has the authority to leverage
+ *	or even possess GiAI Core Services technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software. As the Library Services Database Test are under the GiAI Ethical Library General Public License, you do not typically need this license grant to leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have. As the Library Services Database Test are under the GiAI Ethical Library General Public License, you do not typically need this license
+ *	grant to leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URL.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-library-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cflib.cflib.dbtest;
+import jakarta.persistence.*;
+
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.msscf.msscf.v2_13.cflib.CFLib.DbTest.secdb.SecDbUser;
+import org.msscf.msscf.v2_13.cflib.CFLib.DbTest.secdb.SecDbUserService;
+import org.msscf.msscf.v2_13.cflib.CFLib.dbutil.CFLibDbKeyHash256;
+import org.springframework.beans.factory.annotation.Autowired;
+
+@Entity
+@Table(name = "app_addr", schema = "appdb",
+    indexes = {
+        @Index(name = "app_addr_pidx", columnList = "pid", unique = true),
+        @Index(name = "app_addr_axname", columnList = "refuid,addrname", unique = true),
+    }
+)
+@PersistenceContext(unitName = "AppDbPU")
+public class AppDbAddress implements Comparable<Object> {
+    public static final int ADDR_NAME = 24;
+    public static final int ADDR_CONTACT = 64;
+    public static final int ADDR_APARTMENT = 16;
+    public static final int ADDR_STREET = 64;
+    public static final int ADDR_STREET2 = 64;
+    public static final int ADDR_CITY = 64;
+    public static final int ADDR_PROVINCE = 32;
+    public static final int ADDR_COUNTRY = 32;
+    public static final int ADDR_POSTAL_CODE = 16;
+
+    @Id
+    @AttributeOverrides({
+        @AttributeOverride(name = "bytes", column = @Column(name = "pid", nullable = false, unique = true, length = CFLibDbKeyHash256.HASH_LENGTH))
+    })
+    private CFLibDbKeyHash256 pid;
+
+    @AttributeOverrides({
+        @AttributeOverride(name = "bytes", column = @Column(name = "refuid", nullable = false, unique = false, length = CFLibDbKeyHash256.HASH_LENGTH))
+    })
+    private CFLibDbKeyHash256 refUID;
+
+    @Column(name = "addrname", nullable = false, unique = true, length = ADDR_NAME)
+    private String addressName;
+
+    @Column(name = "addrcontact", nullable = true, unique = false, length = ADDR_CONTACT)
+    private String addressContact;
+
+    @Column(name = "addrapt", nullable = true, unique = false, length = ADDR_APARTMENT)
+    private String addressApartment;
+
+    @Column(name = "addrstreet", nullable = true, unique = false, length = ADDR_STREET)
+    private String addressStreet;
+
+    @Column(name = "addrstreet2", nullable = true, unique = false, length = ADDR_STREET2)
+    private String addressStreet2;
+
+    @Column(name = "addrcity", nullable = true, unique = false, length = ADDR_CITY)
+    private String addressCity;
+
+    @Column(name = "addrprovince", nullable = true, unique = false, length = ADDR_PROVINCE)
+    private String addressProvince;
+
+    @Column(name = "addrcountry", nullable = true, unique = false, length = ADDR_COUNTRY)
+    private String addressCountry;
+
+    @Column(name = "addrpostalcode", nullable = true, unique = false, length = ADDR_POSTAL_CODE)
+    private String addressPostalCode;
+
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private java.time.LocalDateTime createdAt;
+
+    @AttributeOverrides({
+        @AttributeOverride(name = "bytes", column = @Column(name = "created_by", nullable = false, unique = false, length = CFLibDbKeyHash256.HASH_LENGTH))
+    })
+    private CFLibDbKeyHash256 createdBy;
+
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false)
+    private java.time.LocalDateTime updatedAt;
+
+    @AttributeOverrides({
+        @AttributeOverride(name = "bytes", column = @Column(name = "updated_by", nullable = false, unique = false, length = CFLibDbKeyHash256.HASH_LENGTH))
+    })
+    private CFLibDbKeyHash256 updatedBy;
+
+    @Transient
+    @Autowired
+    private transient SecDbUserService secDbUserService;
+
+    public AppDbAddress() {}
+
+    public AppDbAddress(CFLibDbKeyHash256 pid) {
+        this.pid = pid;
+        this.refUID = null;
+        this.addressName = "NameInSetOfAddresses";
+        this.addressContact = null;
+        this.addressApartment = null;
+        this.addressStreet = null;
+        this.addressStreet2 = null;
+        this.addressCity = null;
+        this.addressProvince = null;
+        this.addressCountry = null;
+        this.addressPostalCode = null;
+        this.createdAt = LocalDateTime.now();
+        this.createdBy = null;
+        this.updatedAt = LocalDateTime.now();
+        this.updatedBy = null;
+    }
+
+    public AppDbAddress(CFLibDbKeyHash256 pid, CFLibDbKeyHash256 refUID, String addressName) {
+        this.pid = pid;
+        this.refUID = refUID;
+        this.addressName = addressName;
+        this.addressContact = null;
+        this.addressApartment = null;
+        this.addressStreet = null;
+        this.addressStreet2 = null;
+        this.addressCity = null;
+        this.addressProvince = null;
+        this.addressCountry = null;
+        this.addressPostalCode = null;
+        this.createdAt = LocalDateTime.now();
+        this.createdBy = null;
+        this.updatedAt = LocalDateTime.now();
+        this.updatedBy = null;
+    }
+
+    public AppDbAddress(CFLibDbKeyHash256 pid, CFLibDbKeyHash256 refUID, String addressName, String addressContact, String addressApartment,
+        String addressStreet, String addressStreet2, String addressCity, String addressProvince, String addressCountry, String addressPostalCode) {
+        this.pid = pid;
+        this.refUID = refUID;
+        this.addressName = addressName;
+        this.addressContact = addressContact;
+        this.addressApartment = addressApartment;
+        this.addressStreet = addressStreet;
+        this.addressStreet2 = addressStreet2;
+        this.addressCity = addressCity;
+        this.addressProvince = addressProvince;
+        this.addressCountry = addressCountry;
+        this.addressPostalCode = addressPostalCode;
+        this.createdAt = LocalDateTime.now();
+        this.createdBy = null;
+        this.updatedAt = LocalDateTime.now();
+        this.updatedBy = null;
+    }
+
+    public AppDbAddress(CFLibDbKeyHash256 pid, CFLibDbKeyHash256 refUID, String addressName, String addressContact, String addressApartment,
+        String addressStreet, String addressStreet2, String addressCity, String addressProvince, String addressCountry, String addressPostalCode,
+        java.time.LocalDateTime createdAt, CFLibDbKeyHash256 createdBy, java.time.LocalDateTime updatedAt, CFLibDbKeyHash256 updatedBy) {
+
+        this.pid = pid;
+        this.refUID = refUID;
+        this.addressName = addressName;
+        this.addressContact = addressContact;
+        this.addressApartment = addressApartment;
+        this.addressStreet = addressStreet;
+        this.addressStreet2 = addressStreet2;
+        this.addressCity = addressCity;
+        this.addressProvince = addressProvince;
+        this.addressCountry = addressCountry;
+        this.addressPostalCode = addressPostalCode;
+        this.createdAt = createdAt;
+        this.createdBy = createdBy;
+        this.updatedAt = updatedAt;
+        this.updatedBy = updatedBy;
+    }
+
+    public CFLibDbKeyHash256 getPid() {
+        return pid;
+    }
+
+    public void setPid(CFLibDbKeyHash256 pid) {
+        this.pid = pid;
+    }
+
+    public CFLibDbKeyHash256 getRefUID() {
+        return refUID;
+    }
+
+    public void setRefUID(CFLibDbKeyHash256 refUID) {
+        if (refUID == null || refUID.isNull()) {
+            throw new IllegalArgumentException("refUID cannot be null");
+        }
+        this.refUID = refUID;
+    }
+
+    public SecDbUser getUser() {
+        if (refUID == null || refUID.isNull()) {
+            return null;
+        }
+        else {
+            SecDbUser user = secDbUserService.find(refUID);
+            if (user == null) {
+                throw new IllegalStateException("AppDbAddress.getUser() could not resolve refUID " + refUID.toString() + " to an existing SecDbUser");
+            }
+            else {
+                return user;
+            }
+        }
+    }
+
+    public void setUser(SecDbUser user) {
+        if (user == null || user.getPid() == null || user.getPid().isNull()) {
+            throw new IllegalArgumentException("AppDbAddress.setUser() user cannot be null and must be persisted");
+        }
+        refUID = user.getPid();
+    }
+
+    public String getAddressName() {
+        return addressName;
+    }
+
+    public void setAddressName(String addressName) {
+        if (addressName == null || addressName.isEmpty()) {
+            throw new IllegalArgumentException("addressName cannot be null or empty");
+        }
+        if (addressName.length() > ADDR_NAME) {
+            throw new IllegalArgumentException("addressName exceeds maximum length of " + ADDR_NAME);
+        }
+        this.addressName = addressName;
+    }
+
+    public String getAddressContact() {
+        return addressContact;
+    }
+
+    public void setAddressContact(String addressContact) {
+        if (addressContact != null && addressContact.isEmpty()) {
+            throw new IllegalArgumentException("addressContact cannot be empty if provided");
+        }
+        if (addressContact != null && addressContact.length() > ADDR_CONTACT) {
+            throw new IllegalArgumentException("addressContact exceeds maximum length of " + ADDR_CONTACT);
+        }
+        this.addressContact = addressContact;
+    }
+
+    public String getAddressApartment() {
+        return addressApartment;
+    }
+
+    public void setAddressApartment(String addressApartment) {
+        if (addressApartment != null && addressApartment.isEmpty()) {
+            throw new IllegalArgumentException("addressApartment cannot be empty if provided");
+        }
+        if (addressApartment != null && addressApartment.length() > ADDR_APARTMENT) {
+            throw new IllegalArgumentException("addressApartment exceeds maximum length of " + ADDR_APARTMENT);
+        }
+        this.addressApartment = addressApartment;
+    }
+
+    public String getAddressStreet() {
+        return addressStreet;
+    }
+
+    public void setAddressStreet(String addressStreet) {
+        if (addressStreet != null && addressStreet.isEmpty()) {
+            throw new IllegalArgumentException("addressStreet cannot be empty if provided");
+        }
+        if (addressStreet != null && addressStreet.length() > ADDR_STREET) {
+            throw new IllegalArgumentException("addressStreet exceeds maximum length of " + ADDR_STREET);
+        }
+        this.addressStreet = addressStreet;
+    }
+
+    public String getAddressStreet2() {
+        return addressStreet2;
+    }
+
+    public void setAddressStreet2(String addressStreet2) {
+        if (addressStreet2 != null && addressStreet2.isEmpty()) {
+            throw new IllegalArgumentException("addressStreet2 cannot be empty if provided");
+        }
+        if (addressStreet2 != null && addressStreet2.length() > ADDR_STREET2) {
+            throw new IllegalArgumentException("addressStreet2 exceeds maximum length of " + ADDR_STREET2);
+        }
+        this.addressStreet2 = addressStreet2;
+    }
+
+    public String getAddressCity() {
+        return addressCity;
+    }
+
+    public void setAddressCity(String addressCity) {
+        if (addressCity != null && addressCity.isEmpty()) {
+            throw new IllegalArgumentException("addressCity cannot be empty if provided");
+        }
+        if (addressCity != null && addressCity.length() > ADDR_CITY) {
+            throw new IllegalArgumentException("addressCity exceeds maximum length of " + ADDR_CITY);
+        }
+        this.addressCity = addressCity;
+    }
+
+    public String getAddressProvince() {
+        return addressProvince;
+    }
+
+    public void setAddressProvince(String addressProvince) {
+        if (addressProvince != null && addressProvince.isEmpty()) {
+            throw new IllegalArgumentException("addressProvince cannot be empty if provided");
+        }
+        if (addressProvince != null && addressProvince.length() > ADDR_PROVINCE) {
+            throw new IllegalArgumentException("addressProvince exceeds maximum length of " + ADDR_PROVINCE);
+        }
+        this.addressProvince = addressProvince;
+    }
+
+    public String getAddressCountry() {
+        return addressCountry;
+    }
+
+    public void setAddressCountry(String addressCountry) {
+        if (addressCountry != null && addressCountry.isEmpty()) {
+            throw new IllegalArgumentException("addressCountry cannot be empty if provided");
+        }
+        if (addressCountry != null && addressCountry.length() > ADDR_COUNTRY) {
+            throw new IllegalArgumentException("addressCountry exceeds maximum length of " + ADDR_COUNTRY);
+        }
+        this.addressCountry = addressCountry;
+    }
+
+    public String getAddressPostalCode() {
+        return addressPostalCode;
+    }
+
+    public void setAddressPostalCode(String addressPostalCode) {
+        if (addressPostalCode != null && addressPostalCode.isEmpty()) {
+            throw new IllegalArgumentException("addressPostalCode cannot be empty if provided");
+        }
+        if (addressPostalCode != null && addressPostalCode.length() > ADDR_POSTAL_CODE) {
+            throw new IllegalArgumentException("addressPostalCode exceeds maximum length of " + ADDR_POSTAL_CODE);
+        }
+        this.addressPostalCode = addressPostalCode;
+    }
+    
+    public java.time.LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(java.time.LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public CFLibDbKeyHash256 getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(CFLibDbKeyHash256 createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public java.time.LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(java.time.LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public CFLibDbKeyHash256 getUpdatedBy() {
+        return updatedBy;
+    }
+
+    public void setUpdatedBy(CFLibDbKeyHash256 updatedBy) {
+        this.updatedBy = updatedBy;
+    }
+
+    @Override
+    public int compareTo(Object o) {
+        if (this == o) return 0;
+        if (o == null || getClass() != o.getClass()) return 1;
+        AppDbAddress that = (AppDbAddress) o;
+        int cmp = this.pid.compareTo(that.pid);
+        if (cmp != 0) return cmp;
+        cmp = this.refUID == null ? (that.refUID == null ? 0 : -1) : (that.refUID == null ? 1 : this.refUID.compareTo(that.refUID));
+        if (cmp != 0) return cmp;
+        cmp = this.addressName.compareTo(that.addressName);
+        if (cmp != 0) return cmp;
+        cmp = this.addressContact == null ? (that.addressContact == null ? 0 : -1) : (that.addressContact == null ? 1 : this.addressContact.compareTo(that.addressContact));
+        if (cmp != 0) return cmp;
+        cmp = this.addressApartment == null ? (that.addressApartment == null ? 0 : -1) : (that.addressApartment == null ? 1 : this.addressApartment.compareTo(that.addressApartment));
+        if (cmp != 0) return cmp;
+        cmp = this.addressStreet == null ? (that.addressStreet == null ? 0 : -1) : (that.addressStreet == null ? 1 : this.addressStreet.compareTo(that.addressStreet));
+        if (cmp != 0) return cmp;
+        cmp = this.addressStreet2 == null ? (that.addressStreet2 == null ? 0 : -1) : (that.addressStreet2 == null ? 1 : this.addressStreet2.compareTo(that.addressStreet2));
+        if (cmp != 0) return cmp;
+        cmp = this.addressCity == null ? (that.addressCity == null ? 0 : -1) : (that.addressCity == null ? 1 : this.addressCity.compareTo(that.addressCity));
+        if (cmp != 0) return cmp;
+        cmp = this.addressProvince == null ? (that.addressProvince == null ? 0 : -1) : (that.addressProvince == null ? 1 : this.addressProvince.compareTo(that.addressProvince));
+        if (cmp != 0) return cmp;
+        cmp = this.addressCountry == null ? (that.addressCountry == null ? 0 : -1) : (that.addressCountry == null ? 1 : this.addressCountry.compareTo(that.addressCountry));
+        if (cmp != 0) return cmp;
+        cmp = this.addressPostalCode == null ? (that.addressPostalCode == null ? 0 : -1) : (that.addressPostalCode == null ? 1 : this.addressPostalCode.compareTo(that.addressPostalCode));
+        return cmp;
+    }
+
+    @Override
+    public final boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        AppDbAddress that = (AppDbAddress) o;
+        return 0 == this.pid.compareTo(that.pid) &&
+               (this.refUID == null ? that.refUID == null : this.refUID.equals(that.refUID)) &&
+               0 == this.addressName.compareTo(that.addressName) &&
+               (this.addressContact == null ? that.addressContact == null : this.addressContact.equals(that.addressContact)) &&
+               (this.addressApartment == null ? that.addressApartment == null : this.addressApartment.equals(that.addressApartment)) &&
+               (this.addressStreet == null ? that.addressStreet == null : this.addressStreet.equals(that.addressStreet)) &&
+               (this.addressStreet2 == null ? that.addressStreet2 == null : this.addressStreet2.equals(that.addressStreet2)) &&
+               (this.addressCity == null ? that.addressCity == null : this.addressCity.equals(that.addressCity)) &&
+               (this.addressProvince == null ? that.addressProvince == null : this.addressProvince.equals(that.addressProvince)) &&
+               (this.addressCountry == null ? that.addressCountry == null : this.addressCountry.equals(that.addressCountry)) &&
+               (this.addressPostalCode == null ? that.addressPostalCode == null : this.addressPostalCode.equals(that.addressPostalCode));
+    }
+
+    @Override
+    public final int hashCode() {
+        int hc = pid == null ? 0 : pid.hashCode();
+        hc = 31 * hc + (refUID == null ? 0 : refUID.hashCode());
+        hc = 31 * hc + (addressName == null ? 0 : addressName.hashCode());
+        hc = 31 * hc + (addressContact == null ? 0 : addressContact.hashCode());
+        hc = 31 * hc + (addressApartment == null ? 0 : addressApartment.hashCode());
+        hc = 31 * hc + (addressStreet == null ? 0 : addressStreet.hashCode());
+        hc = 31 * hc + (addressStreet2 == null ? 0 : addressStreet2.hashCode());
+        hc = 31 * hc + (addressCity == null ? 0 : addressCity.hashCode());
+        hc = 31 * hc + (addressProvince == null ? 0 : addressProvince.hashCode());
+        hc = 31 * hc + (addressCountry == null ? 0 : addressCountry.hashCode());
+        hc = 31 * hc + (addressPostalCode == null ? 0 : addressPostalCode.hashCode());
+        return hc;
+    }
+}

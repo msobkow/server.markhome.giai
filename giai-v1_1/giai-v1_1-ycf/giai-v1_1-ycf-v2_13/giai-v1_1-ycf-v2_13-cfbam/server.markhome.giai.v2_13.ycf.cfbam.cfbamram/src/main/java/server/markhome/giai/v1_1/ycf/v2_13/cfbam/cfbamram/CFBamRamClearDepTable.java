@@ -1,0 +1,971 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfbam.cfbamram - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Business Application Model RAM Storage Implementation
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Business Application Model RAM Storage Implementation source code components are Licensed under the GiAI Ethical General Public License,
+ *	Version 1.1 or later, or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants) purchased from Mark
+ *	Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging
+ *	payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.
+ *	The specific terms of the Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Business Application Model RAM Storage Implementation is an "ethical" project because all of the source code requires that users, developers,
+ *	integrators, or distributors of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by
+ *	our Supreme Court of Canada, usually through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our
+ *	Treaty Agreements and Supreme Court interpretations, it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain,
+ *	the right to own property, the right to make political and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights
+ *	don't just apply to Canadian Citizens, but to anybody who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I
+ *	impose to the usual Supreme Court of Canada rulings is that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution
+ *	to override the HUMAN RIGHTS guaranteed by the Canadian Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the
+ *	stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Business Application Model RAM Storage Implementation are licensed under Ethical GPL terms, only civilized nations
+ *	that respect human rights as described by the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the core GiAI technology. If your
+ *	nation is guilty of war crimes, genocide, invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the
+ *	fundamental human right to life and the pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently
+ *	civilized behaviour and that the systemic Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until
+ *	such time as the issues have been addressed, no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal
+ *	domain has the authority to leverage or even possess GiAI technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URLs.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfbam.cfbamram;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.apache.commons.codec.binary.Base64;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+import org.msscf.msscf.v2_13.cfint.CFInt.*;
+import org.msscf.msscf.v2_13.cfbam.CFBam.*;
+import org.msscf.msscf.v2_13.cfbam.CFBamObj.*;
+import org.msscf.msscf.v2_13.cfsec.CFSecObj.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+import org.msscf.msscf.v2_13.cfbam.CFBamObj.*;
+
+/*
+ *	CFBamRamClearDepTable in-memory RAM DbIO implementation
+ *	for ClearDep.
+ */
+public class CFBamRamClearDepTable
+	implements ICFBamClearDepTable
+{
+	private ICFBamSchema schema;
+	private Map< CFBamScopePKey,
+				CFBamClearDepBuff > dictByPKey
+		= new HashMap< CFBamScopePKey,
+				CFBamClearDepBuff >();
+	private Map< CFBamClearDepByClearDepIdxKey,
+				Map< CFBamScopePKey,
+					CFBamClearDepBuff >> dictByClearDepIdx
+		= new HashMap< CFBamClearDepByClearDepIdxKey,
+				Map< CFBamScopePKey,
+					CFBamClearDepBuff >>();
+	private Map< CFBamClearDepByDefSchemaIdxKey,
+				Map< CFBamScopePKey,
+					CFBamClearDepBuff >> dictByDefSchemaIdx
+		= new HashMap< CFBamClearDepByDefSchemaIdxKey,
+				Map< CFBamScopePKey,
+					CFBamClearDepBuff >>();
+
+	public CFBamRamClearDepTable( ICFBamSchema argSchema ) {
+		schema = argSchema;
+	}
+
+	public void createClearDep( CFSecAuthorization Authorization,
+		CFBamClearDepBuff Buff )
+	{
+		final String S_ProcName = "createClearDep";
+		schema.getTableScope().createScope( Authorization,
+			Buff );
+		CFBamScopePKey pkey = schema.getFactoryScope().newPKey();
+		pkey.setClassCode( Buff.getClassCode() );
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredId( Buff.getRequiredId() );
+		CFBamClearDepByClearDepIdxKey keyClearDepIdx = schema.getFactoryClearDep().newClearDepIdxKey();
+		keyClearDepIdx.setRequiredTenantId( Buff.getRequiredTenantId() );
+		keyClearDepIdx.setRequiredRelationId( Buff.getRequiredRelationId() );
+
+		CFBamClearDepByDefSchemaIdxKey keyDefSchemaIdx = schema.getFactoryClearDep().newDefSchemaIdxKey();
+		keyDefSchemaIdx.setOptionalDefSchemaTenantId( Buff.getOptionalDefSchemaTenantId() );
+		keyDefSchemaIdx.setOptionalDefSchemaId( Buff.getOptionalDefSchemaId() );
+
+		// Validate unique indexes
+
+		if( dictByPKey.containsKey( pkey ) ) {
+			throw new CFLibPrimaryKeyNotNewException( getClass(), S_ProcName, pkey );
+		}
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+			allNull = false;
+			allNull = false;
+			if( ! allNull ) {
+				if( null == schema.getTableScope().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						S_ProcName,
+						"Superclass",
+						"SuperClass",
+						"Scope",
+						null );
+				}
+			}
+		}
+
+		{
+			boolean allNull = true;
+			allNull = false;
+			allNull = false;
+			if( ! allNull ) {
+				if( null == schema.getTableRelation().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredRelationId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						S_ProcName,
+						"Lookup",
+						"Relation",
+						"Relation",
+						null );
+				}
+			}
+		}
+
+		// Proceed with adding the new record
+
+		dictByPKey.put( pkey, Buff );
+
+		Map< CFBamScopePKey, CFBamClearDepBuff > subdictClearDepIdx;
+		if( dictByClearDepIdx.containsKey( keyClearDepIdx ) ) {
+			subdictClearDepIdx = dictByClearDepIdx.get( keyClearDepIdx );
+		}
+		else {
+			subdictClearDepIdx = new HashMap< CFBamScopePKey, CFBamClearDepBuff >();
+			dictByClearDepIdx.put( keyClearDepIdx, subdictClearDepIdx );
+		}
+		subdictClearDepIdx.put( pkey, Buff );
+
+		Map< CFBamScopePKey, CFBamClearDepBuff > subdictDefSchemaIdx;
+		if( dictByDefSchemaIdx.containsKey( keyDefSchemaIdx ) ) {
+			subdictDefSchemaIdx = dictByDefSchemaIdx.get( keyDefSchemaIdx );
+		}
+		else {
+			subdictDefSchemaIdx = new HashMap< CFBamScopePKey, CFBamClearDepBuff >();
+			dictByDefSchemaIdx.put( keyDefSchemaIdx, subdictDefSchemaIdx );
+		}
+		subdictDefSchemaIdx.put( pkey, Buff );
+
+	}
+
+	public CFBamClearDepBuff readDerived( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readDerived";
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( PKey.getRequiredTenantId() );
+		key.setRequiredId( PKey.getRequiredId() );
+		CFBamClearDepBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamClearDepBuff lockDerived( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readDerived";
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( PKey.getRequiredTenantId() );
+		key.setRequiredId( PKey.getRequiredId() );
+		CFBamClearDepBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamClearDepBuff[] readAllDerived( CFSecAuthorization Authorization ) {
+		final String S_ProcName = "CFBamRamClearDep.readAllDerived";
+		CFBamClearDepBuff[] retList = new CFBamClearDepBuff[ dictByPKey.values().size() ];
+		Iterator< CFBamClearDepBuff > iter = dictByPKey.values().iterator();
+		int idx = 0;
+		while( iter.hasNext() ) {
+			retList[ idx++ ] = iter.next();
+		}
+		return( retList );
+	}
+
+	public CFBamClearDepBuff[] readDerivedByTenantIdx( CFSecAuthorization Authorization,
+		long TenantId )
+	{
+		final String S_ProcName = "CFBamRamScope.readDerivedByTenantIdx";
+		CFBamScopeBuff buffList[] = schema.getTableScope().readDerivedByTenantIdx( Authorization,
+			TenantId );
+		if( buffList == null ) {
+			return( null );
+		}
+		else {
+			CFBamScopeBuff buff;
+			ArrayList<CFBamClearDepBuff> filteredList = new ArrayList<CFBamClearDepBuff>();
+			for( int idx = 0; idx < buffList.length; idx ++ ) {
+				buff = buffList[idx];
+				if( ( buff != null ) && ( buff instanceof CFBamClearDepBuff ) ) {
+					filteredList.add( (CFBamClearDepBuff)buff );
+				}
+			}
+			return( filteredList.toArray( new CFBamClearDepBuff[0] ) );
+		}
+	}
+
+	public CFBamClearDepBuff[] readDerivedByClearDepIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long RelationId )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readDerivedByClearDepIdx";
+		CFBamClearDepByClearDepIdxKey key = schema.getFactoryClearDep().newClearDepIdxKey();
+		key.setRequiredTenantId( TenantId );
+		key.setRequiredRelationId( RelationId );
+
+		CFBamClearDepBuff[] recArray;
+		if( dictByClearDepIdx.containsKey( key ) ) {
+			Map< CFBamScopePKey, CFBamClearDepBuff > subdictClearDepIdx
+				= dictByClearDepIdx.get( key );
+			recArray = new CFBamClearDepBuff[ subdictClearDepIdx.size() ];
+			Iterator< CFBamClearDepBuff > iter = subdictClearDepIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFBamScopePKey, CFBamClearDepBuff > subdictClearDepIdx
+				= new HashMap< CFBamScopePKey, CFBamClearDepBuff >();
+			dictByClearDepIdx.put( key, subdictClearDepIdx );
+			recArray = new CFBamClearDepBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFBamClearDepBuff[] readDerivedByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readDerivedByDefSchemaIdx";
+		CFBamClearDepByDefSchemaIdxKey key = schema.getFactoryClearDep().newDefSchemaIdxKey();
+		key.setOptionalDefSchemaTenantId( DefSchemaTenantId );
+		key.setOptionalDefSchemaId( DefSchemaId );
+
+		CFBamClearDepBuff[] recArray;
+		if( dictByDefSchemaIdx.containsKey( key ) ) {
+			Map< CFBamScopePKey, CFBamClearDepBuff > subdictDefSchemaIdx
+				= dictByDefSchemaIdx.get( key );
+			recArray = new CFBamClearDepBuff[ subdictDefSchemaIdx.size() ];
+			Iterator< CFBamClearDepBuff > iter = subdictDefSchemaIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFBamScopePKey, CFBamClearDepBuff > subdictDefSchemaIdx
+				= new HashMap< CFBamScopePKey, CFBamClearDepBuff >();
+			dictByDefSchemaIdx.put( key, subdictDefSchemaIdx );
+			recArray = new CFBamClearDepBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFBamClearDepBuff readDerivedByIdIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id )
+	{
+		final String S_ProcName = "CFBamRamScope.readDerivedByIdIdx() ";
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( TenantId );
+		key.setRequiredId( Id );
+
+		CFBamClearDepBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamClearDepBuff readBuff( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readBuff";
+		CFBamClearDepBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a813" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamClearDepBuff lockBuff( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "lockBuff";
+		CFBamClearDepBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a813" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamClearDepBuff[] readAllBuff( CFSecAuthorization Authorization )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readAllBuff";
+		CFBamClearDepBuff buff;
+		ArrayList<CFBamClearDepBuff> filteredList = new ArrayList<CFBamClearDepBuff>();
+		CFBamClearDepBuff[] buffList = readAllDerived( Authorization );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a813" ) ) {
+				filteredList.add( buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamClearDepBuff[0] ) );
+	}
+
+	public CFBamClearDepBuff readBuffByIdIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id )
+	{
+		final String S_ProcName = "CFBamRamScope.readBuffByIdIdx() ";
+		CFBamClearDepBuff buff = readDerivedByIdIdx( Authorization,
+			TenantId,
+			Id );
+		if( ( buff != null ) && buff.getClassCode().equals( "a801" ) ) {
+			return( (CFBamClearDepBuff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	public CFBamClearDepBuff[] readBuffByTenantIdx( CFSecAuthorization Authorization,
+		long TenantId )
+	{
+		final String S_ProcName = "CFBamRamScope.readBuffByTenantIdx() ";
+		CFBamClearDepBuff buff;
+		ArrayList<CFBamClearDepBuff> filteredList = new ArrayList<CFBamClearDepBuff>();
+		CFBamClearDepBuff[] buffList = readDerivedByTenantIdx( Authorization,
+			TenantId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a801" ) ) {
+				filteredList.add( (CFBamClearDepBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamClearDepBuff[0] ) );
+	}
+
+	public CFBamClearDepBuff[] readBuffByClearDepIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long RelationId )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readBuffByClearDepIdx() ";
+		CFBamClearDepBuff buff;
+		ArrayList<CFBamClearDepBuff> filteredList = new ArrayList<CFBamClearDepBuff>();
+		CFBamClearDepBuff[] buffList = readDerivedByClearDepIdx( Authorization,
+			TenantId,
+			RelationId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a813" ) ) {
+				filteredList.add( (CFBamClearDepBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamClearDepBuff[0] ) );
+	}
+
+	public CFBamClearDepBuff[] readBuffByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId )
+	{
+		final String S_ProcName = "CFBamRamClearDep.readBuffByDefSchemaIdx() ";
+		CFBamClearDepBuff buff;
+		ArrayList<CFBamClearDepBuff> filteredList = new ArrayList<CFBamClearDepBuff>();
+		CFBamClearDepBuff[] buffList = readDerivedByDefSchemaIdx( Authorization,
+			DefSchemaTenantId,
+			DefSchemaId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a813" ) ) {
+				filteredList.add( (CFBamClearDepBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamClearDepBuff[0] ) );
+	}
+
+	/**
+	 *	Read a page array of the specific ClearDep buffer instances identified by the duplicate key ClearDepIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The ClearDep key attribute of the instance generating the id.
+	 *
+	 *	@param	argRelationId	The ClearDep key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFBamClearDepBuff[] pageBuffByClearDepIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long RelationId,
+		Long priorTenantId,
+		Long priorId )
+	{
+		final String S_ProcName = "pageBuffByClearDepIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	/**
+	 *	Read a page array of the specific ClearDep buffer instances identified by the duplicate key DefSchemaIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argDefSchemaTenantId	The ClearDep key attribute of the instance generating the id.
+	 *
+	 *	@param	argDefSchemaId	The ClearDep key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFBamClearDepBuff[] pageBuffByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId,
+		Long priorTenantId,
+		Long priorId )
+	{
+		final String S_ProcName = "pageBuffByDefSchemaIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	public void updateClearDep( CFSecAuthorization Authorization,
+		CFBamClearDepBuff Buff )
+	{
+		schema.getTableScope().updateScope( Authorization,
+			Buff );
+		CFBamScopePKey pkey = schema.getFactoryScope().newPKey();
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredId( Buff.getRequiredId() );
+		CFBamClearDepBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			throw new CFLibStaleCacheDetectedException( getClass(),
+				"updateClearDep",
+				"Existing record not found",
+				"ClearDep",
+				pkey );
+		}
+		CFBamClearDepByClearDepIdxKey existingKeyClearDepIdx = schema.getFactoryClearDep().newClearDepIdxKey();
+		existingKeyClearDepIdx.setRequiredTenantId( existing.getRequiredTenantId() );
+		existingKeyClearDepIdx.setRequiredRelationId( existing.getRequiredRelationId() );
+
+		CFBamClearDepByClearDepIdxKey newKeyClearDepIdx = schema.getFactoryClearDep().newClearDepIdxKey();
+		newKeyClearDepIdx.setRequiredTenantId( Buff.getRequiredTenantId() );
+		newKeyClearDepIdx.setRequiredRelationId( Buff.getRequiredRelationId() );
+
+		CFBamClearDepByDefSchemaIdxKey existingKeyDefSchemaIdx = schema.getFactoryClearDep().newDefSchemaIdxKey();
+		existingKeyDefSchemaIdx.setOptionalDefSchemaTenantId( existing.getOptionalDefSchemaTenantId() );
+		existingKeyDefSchemaIdx.setOptionalDefSchemaId( existing.getOptionalDefSchemaId() );
+
+		CFBamClearDepByDefSchemaIdxKey newKeyDefSchemaIdx = schema.getFactoryClearDep().newDefSchemaIdxKey();
+		newKeyDefSchemaIdx.setOptionalDefSchemaTenantId( Buff.getOptionalDefSchemaTenantId() );
+		newKeyDefSchemaIdx.setOptionalDefSchemaId( Buff.getOptionalDefSchemaId() );
+
+		// Check unique indexes
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+
+			if( allNull ) {
+				if( null == schema.getTableScope().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						"updateClearDep",
+						"Superclass",
+						"SuperClass",
+						"Scope",
+						null );
+				}
+			}
+		}
+
+		{
+			boolean allNull = true;
+
+			if( allNull ) {
+				if( null == schema.getTableRelation().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredRelationId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						"updateClearDep",
+						"Lookup",
+						"Relation",
+						"Relation",
+						null );
+				}
+			}
+		}
+
+		// Update is valid
+
+		Map< CFBamScopePKey, CFBamClearDepBuff > subdict;
+
+		dictByPKey.remove( pkey );
+		dictByPKey.put( pkey, Buff );
+
+		subdict = dictByClearDepIdx.get( existingKeyClearDepIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictByClearDepIdx.containsKey( newKeyClearDepIdx ) ) {
+			subdict = dictByClearDepIdx.get( newKeyClearDepIdx );
+		}
+		else {
+			subdict = new HashMap< CFBamScopePKey, CFBamClearDepBuff >();
+			dictByClearDepIdx.put( newKeyClearDepIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+		subdict = dictByDefSchemaIdx.get( existingKeyDefSchemaIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictByDefSchemaIdx.containsKey( newKeyDefSchemaIdx ) ) {
+			subdict = dictByDefSchemaIdx.get( newKeyDefSchemaIdx );
+		}
+		else {
+			subdict = new HashMap< CFBamScopePKey, CFBamClearDepBuff >();
+			dictByDefSchemaIdx.put( newKeyDefSchemaIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+	}
+
+	public void deleteClearDep( CFSecAuthorization Authorization,
+		CFBamClearDepBuff Buff )
+	{
+		final String S_ProcName = "CFBamRamClearDepTable.deleteClearDep() ";
+		String classCode;
+		CFBamScopePKey pkey = schema.getFactoryScope().newPKey();
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredId( Buff.getRequiredId() );
+		CFBamClearDepBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			return;
+		}
+		if( existing.getRequiredRevision() != Buff.getRequiredRevision() )
+		{
+			throw new CFLibCollisionDetectedException( getClass(),
+				"deleteClearDep",
+				pkey );
+		}
+		CFBamClearDepByClearDepIdxKey keyClearDepIdx = schema.getFactoryClearDep().newClearDepIdxKey();
+		keyClearDepIdx.setRequiredTenantId( existing.getRequiredTenantId() );
+		keyClearDepIdx.setRequiredRelationId( existing.getRequiredRelationId() );
+
+		CFBamClearDepByDefSchemaIdxKey keyDefSchemaIdx = schema.getFactoryClearDep().newDefSchemaIdxKey();
+		keyDefSchemaIdx.setOptionalDefSchemaTenantId( existing.getOptionalDefSchemaTenantId() );
+		keyDefSchemaIdx.setOptionalDefSchemaId( existing.getOptionalDefSchemaId() );
+
+		// Validate reverse foreign keys
+
+		if( schema.getTableClearSubDep1().readDerivedByIdIdx( Authorization,
+					existing.getRequiredTenantId(),
+					existing.getRequiredId() ) != null )
+		{
+			throw new CFLibDependentsDetectedException( getClass(),
+				"deleteClearDep",
+				"Superclass",
+				"SuperClass",
+				"ClearSubDep1",
+				pkey );
+		}
+
+		if( schema.getTableClearSubDep2().readDerivedByIdIdx( Authorization,
+					existing.getRequiredTenantId(),
+					existing.getRequiredId() ) != null )
+		{
+			throw new CFLibDependentsDetectedException( getClass(),
+				"deleteClearDep",
+				"Superclass",
+				"SuperClass",
+				"ClearSubDep2",
+				pkey );
+		}
+
+		if( schema.getTableClearSubDep3().readDerivedByIdIdx( Authorization,
+					existing.getRequiredTenantId(),
+					existing.getRequiredId() ) != null )
+		{
+			throw new CFLibDependentsDetectedException( getClass(),
+				"deleteClearDep",
+				"Superclass",
+				"SuperClass",
+				"ClearSubDep3",
+				pkey );
+		}
+
+		if( schema.getTableClearTopDep().readDerivedByIdIdx( Authorization,
+					existing.getRequiredTenantId(),
+					existing.getRequiredId() ) != null )
+		{
+			throw new CFLibDependentsDetectedException( getClass(),
+				"deleteClearDep",
+				"Superclass",
+				"SuperClass",
+				"ClearTopDep",
+				pkey );
+		}
+
+		// Delete is valid
+		Map< CFBamScopePKey, CFBamClearDepBuff > subdict;
+
+		dictByPKey.remove( pkey );
+
+		subdict = dictByClearDepIdx.get( keyClearDepIdx );
+		subdict.remove( pkey );
+
+		subdict = dictByDefSchemaIdx.get( keyDefSchemaIdx );
+		subdict.remove( pkey );
+
+		schema.getTableScope().deleteScope( Authorization,
+			Buff );
+	}
+	public void deleteClearDepByClearDepIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argRelationId )
+	{
+		CFBamClearDepByClearDepIdxKey key = schema.getFactoryClearDep().newClearDepIdxKey();
+		key.setRequiredTenantId( argTenantId );
+		key.setRequiredRelationId( argRelationId );
+		deleteClearDepByClearDepIdx( Authorization, key );
+	}
+
+	public void deleteClearDepByClearDepIdx( CFSecAuthorization Authorization,
+		CFBamClearDepByClearDepIdxKey argKey )
+	{
+		final String S_ProcName = "deleteClearDepByClearDepIdx";
+		CFBamClearDepBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamClearDepBuff> matchSet = new LinkedList<CFBamClearDepBuff>();
+		Iterator<CFBamClearDepBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamClearDepBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableClearDep().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			String subClassCode = cur.getClassCode();
+			if( "a813".equals( subClassCode ) ) {
+				schema.getTableClearDep().deleteClearDep( Authorization, cur );
+			}
+			else if( "a814".equals( subClassCode ) ) {
+				schema.getTableClearSubDep1().deleteClearSubDep1( Authorization, (CFBamClearSubDep1Buff)cur );
+			}
+			else if( "a815".equals( subClassCode ) ) {
+				schema.getTableClearSubDep2().deleteClearSubDep2( Authorization, (CFBamClearSubDep2Buff)cur );
+			}
+			else if( "a816".equals( subClassCode ) ) {
+				schema.getTableClearSubDep3().deleteClearSubDep3( Authorization, (CFBamClearSubDep3Buff)cur );
+			}
+			else if( "a817".equals( subClassCode ) ) {
+				schema.getTableClearTopDep().deleteClearTopDep( Authorization, (CFBamClearTopDepBuff)cur );
+			}
+			else {
+				throw new CFLibUnsupportedClassException( getClass(),
+					S_ProcName,
+					"subClassCode",
+					cur,
+					"Instance of or subclass of ClearDep must not be \"" + subClassCode + "\"" );
+			}
+		}
+	}
+
+	public void deleteClearDepByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long argDefSchemaTenantId,
+		Long argDefSchemaId )
+	{
+		CFBamClearDepByDefSchemaIdxKey key = schema.getFactoryClearDep().newDefSchemaIdxKey();
+		key.setOptionalDefSchemaTenantId( argDefSchemaTenantId );
+		key.setOptionalDefSchemaId( argDefSchemaId );
+		deleteClearDepByDefSchemaIdx( Authorization, key );
+	}
+
+	public void deleteClearDepByDefSchemaIdx( CFSecAuthorization Authorization,
+		CFBamClearDepByDefSchemaIdxKey argKey )
+	{
+		final String S_ProcName = "deleteClearDepByDefSchemaIdx";
+		CFBamClearDepBuff cur;
+		boolean anyNotNull = false;
+		if( argKey.getOptionalDefSchemaTenantId() != null ) {
+			anyNotNull = true;
+		}
+		if( argKey.getOptionalDefSchemaId() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamClearDepBuff> matchSet = new LinkedList<CFBamClearDepBuff>();
+		Iterator<CFBamClearDepBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamClearDepBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableClearDep().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			String subClassCode = cur.getClassCode();
+			if( "a813".equals( subClassCode ) ) {
+				schema.getTableClearDep().deleteClearDep( Authorization, cur );
+			}
+			else if( "a814".equals( subClassCode ) ) {
+				schema.getTableClearSubDep1().deleteClearSubDep1( Authorization, (CFBamClearSubDep1Buff)cur );
+			}
+			else if( "a815".equals( subClassCode ) ) {
+				schema.getTableClearSubDep2().deleteClearSubDep2( Authorization, (CFBamClearSubDep2Buff)cur );
+			}
+			else if( "a816".equals( subClassCode ) ) {
+				schema.getTableClearSubDep3().deleteClearSubDep3( Authorization, (CFBamClearSubDep3Buff)cur );
+			}
+			else if( "a817".equals( subClassCode ) ) {
+				schema.getTableClearTopDep().deleteClearTopDep( Authorization, (CFBamClearTopDepBuff)cur );
+			}
+			else {
+				throw new CFLibUnsupportedClassException( getClass(),
+					S_ProcName,
+					"subClassCode",
+					cur,
+					"Instance of or subclass of ClearDep must not be \"" + subClassCode + "\"" );
+			}
+		}
+	}
+
+	public void deleteClearDepByIdIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argId )
+	{
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( argTenantId );
+		key.setRequiredId( argId );
+		deleteClearDepByIdIdx( Authorization, key );
+	}
+
+	public void deleteClearDepByIdIdx( CFSecAuthorization Authorization,
+		CFBamScopePKey argKey )
+	{
+		final String S_ProcName = "deleteClearDepByIdIdx";
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		CFBamClearDepBuff cur;
+		LinkedList<CFBamClearDepBuff> matchSet = new LinkedList<CFBamClearDepBuff>();
+		Iterator<CFBamClearDepBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamClearDepBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableClearDep().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			String subClassCode = cur.getClassCode();
+			if( "a813".equals( subClassCode ) ) {
+				schema.getTableClearDep().deleteClearDep( Authorization, cur );
+			}
+			else if( "a814".equals( subClassCode ) ) {
+				schema.getTableClearSubDep1().deleteClearSubDep1( Authorization, (CFBamClearSubDep1Buff)cur );
+			}
+			else if( "a815".equals( subClassCode ) ) {
+				schema.getTableClearSubDep2().deleteClearSubDep2( Authorization, (CFBamClearSubDep2Buff)cur );
+			}
+			else if( "a816".equals( subClassCode ) ) {
+				schema.getTableClearSubDep3().deleteClearSubDep3( Authorization, (CFBamClearSubDep3Buff)cur );
+			}
+			else if( "a817".equals( subClassCode ) ) {
+				schema.getTableClearTopDep().deleteClearTopDep( Authorization, (CFBamClearTopDepBuff)cur );
+			}
+			else {
+				throw new CFLibUnsupportedClassException( getClass(),
+					S_ProcName,
+					"subClassCode",
+					cur,
+					"Instance of or subclass of ClearDep must not be \"" + subClassCode + "\"" );
+			}
+		}
+	}
+
+	public void deleteClearDepByTenantIdx( CFSecAuthorization Authorization,
+		long argTenantId )
+	{
+		CFBamScopeByTenantIdxKey key = schema.getFactoryScope().newTenantIdxKey();
+		key.setRequiredTenantId( argTenantId );
+		deleteClearDepByTenantIdx( Authorization, key );
+	}
+
+	public void deleteClearDepByTenantIdx( CFSecAuthorization Authorization,
+		CFBamScopeByTenantIdxKey argKey )
+	{
+		final String S_ProcName = "deleteClearDepByTenantIdx";
+		CFBamClearDepBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamClearDepBuff> matchSet = new LinkedList<CFBamClearDepBuff>();
+		Iterator<CFBamClearDepBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamClearDepBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableClearDep().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			String subClassCode = cur.getClassCode();
+			if( "a813".equals( subClassCode ) ) {
+				schema.getTableClearDep().deleteClearDep( Authorization, cur );
+			}
+			else if( "a814".equals( subClassCode ) ) {
+				schema.getTableClearSubDep1().deleteClearSubDep1( Authorization, (CFBamClearSubDep1Buff)cur );
+			}
+			else if( "a815".equals( subClassCode ) ) {
+				schema.getTableClearSubDep2().deleteClearSubDep2( Authorization, (CFBamClearSubDep2Buff)cur );
+			}
+			else if( "a816".equals( subClassCode ) ) {
+				schema.getTableClearSubDep3().deleteClearSubDep3( Authorization, (CFBamClearSubDep3Buff)cur );
+			}
+			else if( "a817".equals( subClassCode ) ) {
+				schema.getTableClearTopDep().deleteClearTopDep( Authorization, (CFBamClearTopDepBuff)cur );
+			}
+			else {
+				throw new CFLibUnsupportedClassException( getClass(),
+					S_ProcName,
+					"subClassCode",
+					cur,
+					"Instance of or subclass of ClearDep must not be \"" + subClassCode + "\"" );
+			}
+		}
+	}
+
+	public void releasePreparedStatements() {
+	}
+}

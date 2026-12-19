@@ -1,0 +1,40 @@
+#!/bin/bash
+#
+#	Useful bin scripts
+#
+#	Copyright 2026 Mark Stephen Sobkow
+#
+#	Licensed under the Apache License, Version 2.0 (the "License");
+#	you may not use this file except in compliance with the License.
+#	You may obtain a copy of the License at
+#
+#		http://www.apache.org/licenses/LICENSE-2.0
+#
+#	Unless required by applicable law or agreed to in writing, software
+#	distributed under the License is distributed on an "AS IS" BASIS,
+#	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#	See the License for the specific language governing permissions and
+#	limitations under the License.
+#
+. $GIAI_V2_13_BIN/backupinit
+export running=`docker ps | grep anythingllm | grep -v grep | grep -v bash | cut -f 1 --delim " "`
+if [ "$running" == "" ]
+then
+	echo "Starting Anything LLM..."
+	docker container prune -f
+	export STORAGE_LOCATION=$HOME/anythingllm && \
+	mkdir -p $STORAGE_LOCATION && \
+	touch "$STORAGE_LOCATION/.env" && 
+	docker pull mintplexlabs/anythingllm; \
+	docker run -d -p 3001:3001 \
+--cap-add SYS_ADMIN --add-host=host.docker.internal:host-gateway \
+-v ${STORAGE_LOCATION}:/app/server/storage \
+-v ${STORAGE_LOCATION}/.env:/app/server/.env \
+-e STORAGE_DIR="/app/server/storage" \
+mintplexlabs/anythingllm
+	sleep 10
+	echo "### Anything LLM Processes ###"
+	docker ps | grep anythingllm | grep -v grep | grep -v bash | tail -5
+else
+	echo "Anything LLM is already running"
+fi

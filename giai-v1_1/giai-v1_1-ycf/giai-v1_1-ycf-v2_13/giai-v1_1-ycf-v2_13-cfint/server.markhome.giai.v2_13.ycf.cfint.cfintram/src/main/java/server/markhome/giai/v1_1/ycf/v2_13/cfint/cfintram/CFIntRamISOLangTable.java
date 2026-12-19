@@ -1,0 +1,587 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfint.cfintram - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Code Fractal InterNet Services RAM Storage Implementation
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Code Fractal Inter Net Services RAM Storage Implementation are Licensed under the GiAI Ethical Library General Public License, Version
+ *	1.1 or later, or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants) purchased from Mark Stephen Sobkow
+ *	by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging payment using Canadian
+ *	legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.  The specific terms of the
+ *	Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Inter Net Services RAM Storage Implementation is an "ethical" project because all of the source code requires that users, developers, integrators,
+ *	or distributors of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of
+ *	Canada, usually through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme
+ *	Court interpretations, it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the
+ *	right to make political and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian
+ *	Citizens, but to anybody who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme
+ *	Court of Canada rulings is that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS
+ *	guaranteed by the Canadian Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level
+ *	of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Inter Net Services RAM Storage Implementation are licensed under Ethical LGPL terms, only civilized nations that
+ *	respect human rights as described by the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the Core Services GiAI technology.
+ *	If your nation is guilty of war crimes, genocide, invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar
+ *	violation of the fundamental human right to life and the pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can
+ *	demonstrate consistently civilized behaviour and that the systemic Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed
+ *	and will not recur. Until such time as the issues have been addressed, no business, organization, group, department, government, agency, or other legal entity within the
+ *	boundaries of the affected legal domain has the authority to leverage or even possess GiAI Core Services technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software. As the Inter Net Services RAM Storage Implementation are under the GiAI Ethical Library General Public License, you do not typically need this license grant to
+ *	leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have. As the Inter Net Services RAM Storage Implementation are under the GiAI Ethical Library General Public License, you do not typically need
+ *	this license grant to leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URL.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-library-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfint.cfintram;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.apache.commons.codec.binary.Base64;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+import org.msscf.msscf.v2_13.cfint.CFInt.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+import org.msscf.msscf.v2_13.cfsec.CFSecObj.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+
+/*
+ *	CFIntRamISOLangTable in-memory RAM DbIO implementation
+ *	for ISOLang.
+ */
+public class CFIntRamISOLangTable
+	implements ICFIntISOLangTable
+{
+	private ICFIntSchema schema;
+	private Map< CFSecISOLangPKey,
+				CFSecISOLangBuff > dictByPKey
+		= new HashMap< CFSecISOLangPKey,
+				CFSecISOLangBuff >();
+	private Map< CFSecISOLangByCode3IdxKey,
+			CFSecISOLangBuff > dictByCode3Idx
+		= new HashMap< CFSecISOLangByCode3IdxKey,
+			CFSecISOLangBuff >();
+	private Map< CFSecISOLangByCode2IdxKey,
+				Map< CFSecISOLangPKey,
+					CFSecISOLangBuff >> dictByCode2Idx
+		= new HashMap< CFSecISOLangByCode2IdxKey,
+				Map< CFSecISOLangPKey,
+					CFSecISOLangBuff >>();
+
+	public CFIntRamISOLangTable( ICFIntSchema argSchema ) {
+		schema = argSchema;
+	}
+
+	public void createISOLang( CFSecAuthorization Authorization,
+		CFSecISOLangBuff Buff )
+	{
+		final String S_ProcName = "createISOLang";
+		CFSecISOLangPKey pkey = schema.getFactoryISOLang().newPKey();
+		pkey.setRequiredISOLangId( schema.nextISOLangIdGen() );
+		Buff.setRequiredISOLangId( pkey.getRequiredISOLangId() );
+		CFSecISOLangByCode3IdxKey keyCode3Idx = schema.getFactoryISOLang().newCode3IdxKey();
+		keyCode3Idx.setRequiredISO6392Code( Buff.getRequiredISO6392Code() );
+
+		CFSecISOLangByCode2IdxKey keyCode2Idx = schema.getFactoryISOLang().newCode2IdxKey();
+		keyCode2Idx.setOptionalISO6391Code( Buff.getOptionalISO6391Code() );
+
+		// Validate unique indexes
+
+		if( dictByPKey.containsKey( pkey ) ) {
+			throw new CFLibPrimaryKeyNotNewException( getClass(), S_ProcName, pkey );
+		}
+
+		if( dictByCode3Idx.containsKey( keyCode3Idx ) ) {
+			throw new CFLibUniqueIndexViolationException( getClass(),
+				S_ProcName,
+				"ISOLang6392Idx",
+				keyCode3Idx );
+		}
+
+		// Validate foreign keys
+
+		// Proceed with adding the new record
+
+		dictByPKey.put( pkey, Buff );
+
+		dictByCode3Idx.put( keyCode3Idx, Buff );
+
+		Map< CFSecISOLangPKey, CFSecISOLangBuff > subdictCode2Idx;
+		if( dictByCode2Idx.containsKey( keyCode2Idx ) ) {
+			subdictCode2Idx = dictByCode2Idx.get( keyCode2Idx );
+		}
+		else {
+			subdictCode2Idx = new HashMap< CFSecISOLangPKey, CFSecISOLangBuff >();
+			dictByCode2Idx.put( keyCode2Idx, subdictCode2Idx );
+		}
+		subdictCode2Idx.put( pkey, Buff );
+
+	}
+
+	public CFSecISOLangBuff readDerived( CFSecAuthorization Authorization,
+		CFSecISOLangPKey PKey )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readDerived";
+		CFSecISOLangPKey key = schema.getFactoryISOLang().newPKey();
+		key.setRequiredISOLangId( PKey.getRequiredISOLangId() );
+		CFSecISOLangBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecISOLangBuff lockDerived( CFSecAuthorization Authorization,
+		CFSecISOLangPKey PKey )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readDerived";
+		CFSecISOLangPKey key = schema.getFactoryISOLang().newPKey();
+		key.setRequiredISOLangId( PKey.getRequiredISOLangId() );
+		CFSecISOLangBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecISOLangBuff[] readAllDerived( CFSecAuthorization Authorization ) {
+		final String S_ProcName = "CFIntRamISOLang.readAllDerived";
+		CFSecISOLangBuff[] retList = new CFSecISOLangBuff[ dictByPKey.values().size() ];
+		Iterator< CFSecISOLangBuff > iter = dictByPKey.values().iterator();
+		int idx = 0;
+		while( iter.hasNext() ) {
+			retList[ idx++ ] = iter.next();
+		}
+		return( retList );
+	}
+
+	public CFSecISOLangBuff readDerivedByCode3Idx( CFSecAuthorization Authorization,
+		String ISO6392Code )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readDerivedByCode3Idx";
+		CFSecISOLangByCode3IdxKey key = schema.getFactoryISOLang().newCode3IdxKey();
+		key.setRequiredISO6392Code( ISO6392Code );
+
+		CFSecISOLangBuff buff;
+		if( dictByCode3Idx.containsKey( key ) ) {
+			buff = dictByCode3Idx.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecISOLangBuff[] readDerivedByCode2Idx( CFSecAuthorization Authorization,
+		String ISO6391Code )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readDerivedByCode2Idx";
+		CFSecISOLangByCode2IdxKey key = schema.getFactoryISOLang().newCode2IdxKey();
+		key.setOptionalISO6391Code( ISO6391Code );
+
+		CFSecISOLangBuff[] recArray;
+		if( dictByCode2Idx.containsKey( key ) ) {
+			Map< CFSecISOLangPKey, CFSecISOLangBuff > subdictCode2Idx
+				= dictByCode2Idx.get( key );
+			recArray = new CFSecISOLangBuff[ subdictCode2Idx.size() ];
+			Iterator< CFSecISOLangBuff > iter = subdictCode2Idx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFSecISOLangPKey, CFSecISOLangBuff > subdictCode2Idx
+				= new HashMap< CFSecISOLangPKey, CFSecISOLangBuff >();
+			dictByCode2Idx.put( key, subdictCode2Idx );
+			recArray = new CFSecISOLangBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFSecISOLangBuff readDerivedByIdIdx( CFSecAuthorization Authorization,
+		short ISOLangId )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readDerivedByIdIdx() ";
+		CFSecISOLangPKey key = schema.getFactoryISOLang().newPKey();
+		key.setRequiredISOLangId( ISOLangId );
+
+		CFSecISOLangBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecISOLangBuff readBuff( CFSecAuthorization Authorization,
+		CFSecISOLangPKey PKey )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readBuff";
+		CFSecISOLangBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a007" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecISOLangBuff lockBuff( CFSecAuthorization Authorization,
+		CFSecISOLangPKey PKey )
+	{
+		final String S_ProcName = "lockBuff";
+		CFSecISOLangBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a007" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecISOLangBuff[] readAllBuff( CFSecAuthorization Authorization )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readAllBuff";
+		CFSecISOLangBuff buff;
+		ArrayList<CFSecISOLangBuff> filteredList = new ArrayList<CFSecISOLangBuff>();
+		CFSecISOLangBuff[] buffList = readAllDerived( Authorization );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a007" ) ) {
+				filteredList.add( buff );
+			}
+		}
+		return( filteredList.toArray( new CFSecISOLangBuff[0] ) );
+	}
+
+	public CFSecISOLangBuff readBuffByIdIdx( CFSecAuthorization Authorization,
+		short ISOLangId )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readBuffByIdIdx() ";
+		CFSecISOLangBuff buff = readDerivedByIdIdx( Authorization,
+			ISOLangId );
+		if( ( buff != null ) && buff.getClassCode().equals( "a007" ) ) {
+			return( (CFSecISOLangBuff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	public CFSecISOLangBuff readBuffByCode3Idx( CFSecAuthorization Authorization,
+		String ISO6392Code )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readBuffByCode3Idx() ";
+		CFSecISOLangBuff buff = readDerivedByCode3Idx( Authorization,
+			ISO6392Code );
+		if( ( buff != null ) && buff.getClassCode().equals( "a007" ) ) {
+			return( (CFSecISOLangBuff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	public CFSecISOLangBuff[] readBuffByCode2Idx( CFSecAuthorization Authorization,
+		String ISO6391Code )
+	{
+		final String S_ProcName = "CFIntRamISOLang.readBuffByCode2Idx() ";
+		CFSecISOLangBuff buff;
+		ArrayList<CFSecISOLangBuff> filteredList = new ArrayList<CFSecISOLangBuff>();
+		CFSecISOLangBuff[] buffList = readDerivedByCode2Idx( Authorization,
+			ISO6391Code );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a007" ) ) {
+				filteredList.add( (CFSecISOLangBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFSecISOLangBuff[0] ) );
+	}
+
+	public void updateISOLang( CFSecAuthorization Authorization,
+		CFSecISOLangBuff Buff )
+	{
+		CFSecISOLangPKey pkey = schema.getFactoryISOLang().newPKey();
+		pkey.setRequiredISOLangId( Buff.getRequiredISOLangId() );
+		CFSecISOLangBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			throw new CFLibStaleCacheDetectedException( getClass(),
+				"updateISOLang",
+				"Existing record not found",
+				"ISOLang",
+				pkey );
+		}
+		if( existing.getRequiredRevision() != Buff.getRequiredRevision() ) {
+			throw new CFLibCollisionDetectedException( getClass(),
+				"updateISOLang",
+				pkey );
+		}
+		Buff.setRequiredRevision( Buff.getRequiredRevision() + 1 );
+		CFSecISOLangByCode3IdxKey existingKeyCode3Idx = schema.getFactoryISOLang().newCode3IdxKey();
+		existingKeyCode3Idx.setRequiredISO6392Code( existing.getRequiredISO6392Code() );
+
+		CFSecISOLangByCode3IdxKey newKeyCode3Idx = schema.getFactoryISOLang().newCode3IdxKey();
+		newKeyCode3Idx.setRequiredISO6392Code( Buff.getRequiredISO6392Code() );
+
+		CFSecISOLangByCode2IdxKey existingKeyCode2Idx = schema.getFactoryISOLang().newCode2IdxKey();
+		existingKeyCode2Idx.setOptionalISO6391Code( existing.getOptionalISO6391Code() );
+
+		CFSecISOLangByCode2IdxKey newKeyCode2Idx = schema.getFactoryISOLang().newCode2IdxKey();
+		newKeyCode2Idx.setOptionalISO6391Code( Buff.getOptionalISO6391Code() );
+
+		// Check unique indexes
+
+		if( ! existingKeyCode3Idx.equals( newKeyCode3Idx ) ) {
+			if( dictByCode3Idx.containsKey( newKeyCode3Idx ) ) {
+				throw new CFLibUniqueIndexViolationException( getClass(),
+					"updateISOLang",
+					"ISOLang6392Idx",
+					newKeyCode3Idx );
+			}
+		}
+
+		// Validate foreign keys
+
+		// Update is valid
+
+		Map< CFSecISOLangPKey, CFSecISOLangBuff > subdict;
+
+		dictByPKey.remove( pkey );
+		dictByPKey.put( pkey, Buff );
+
+		dictByCode3Idx.remove( existingKeyCode3Idx );
+		dictByCode3Idx.put( newKeyCode3Idx, Buff );
+
+		subdict = dictByCode2Idx.get( existingKeyCode2Idx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictByCode2Idx.containsKey( newKeyCode2Idx ) ) {
+			subdict = dictByCode2Idx.get( newKeyCode2Idx );
+		}
+		else {
+			subdict = new HashMap< CFSecISOLangPKey, CFSecISOLangBuff >();
+			dictByCode2Idx.put( newKeyCode2Idx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+	}
+
+	public void deleteISOLang( CFSecAuthorization Authorization,
+		CFSecISOLangBuff Buff )
+	{
+		final String S_ProcName = "CFIntRamISOLangTable.deleteISOLang() ";
+		String classCode;
+		CFSecISOLangPKey pkey = schema.getFactoryISOLang().newPKey();
+		pkey.setRequiredISOLangId( Buff.getRequiredISOLangId() );
+		CFSecISOLangBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			return;
+		}
+		if( existing.getRequiredRevision() != Buff.getRequiredRevision() )
+		{
+			throw new CFLibCollisionDetectedException( getClass(),
+				"deleteISOLang",
+				pkey );
+		}
+		// Short circuit self-referential code to prevent stack overflows
+		Object arrCheckISOLangCountries[] = schema.getTableISOCtryLang().readDerivedByLangIdx( Authorization,
+						existing.getRequiredISOLangId() );
+		if( arrCheckISOLangCountries.length > 0 ) {
+			schema.getTableISOCtryLang().deleteISOCtryLangByLangIdx( Authorization,
+						existing.getRequiredISOLangId() );
+		}
+		CFSecISOLangByCode3IdxKey keyCode3Idx = schema.getFactoryISOLang().newCode3IdxKey();
+		keyCode3Idx.setRequiredISO6392Code( existing.getRequiredISO6392Code() );
+
+		CFSecISOLangByCode2IdxKey keyCode2Idx = schema.getFactoryISOLang().newCode2IdxKey();
+		keyCode2Idx.setOptionalISO6391Code( existing.getOptionalISO6391Code() );
+
+		// Validate reverse foreign keys
+
+		// Delete is valid
+		Map< CFSecISOLangPKey, CFSecISOLangBuff > subdict;
+
+		dictByPKey.remove( pkey );
+
+		dictByCode3Idx.remove( keyCode3Idx );
+
+		subdict = dictByCode2Idx.get( keyCode2Idx );
+		subdict.remove( pkey );
+
+	}
+	public void deleteISOLangByIdIdx( CFSecAuthorization Authorization,
+		short argISOLangId )
+	{
+		CFSecISOLangPKey key = schema.getFactoryISOLang().newPKey();
+		key.setRequiredISOLangId( argISOLangId );
+		deleteISOLangByIdIdx( Authorization, key );
+	}
+
+	public void deleteISOLangByIdIdx( CFSecAuthorization Authorization,
+		CFSecISOLangPKey argKey )
+	{
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		CFSecISOLangBuff cur;
+		LinkedList<CFSecISOLangBuff> matchSet = new LinkedList<CFSecISOLangBuff>();
+		Iterator<CFSecISOLangBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecISOLangBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableISOLang().readDerivedByIdIdx( Authorization,
+				cur.getRequiredISOLangId() );
+			deleteISOLang( Authorization, cur );
+		}
+	}
+
+	public void deleteISOLangByCode3Idx( CFSecAuthorization Authorization,
+		String argISO6392Code )
+	{
+		CFSecISOLangByCode3IdxKey key = schema.getFactoryISOLang().newCode3IdxKey();
+		key.setRequiredISO6392Code( argISO6392Code );
+		deleteISOLangByCode3Idx( Authorization, key );
+	}
+
+	public void deleteISOLangByCode3Idx( CFSecAuthorization Authorization,
+		CFSecISOLangByCode3IdxKey argKey )
+	{
+		CFSecISOLangBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFSecISOLangBuff> matchSet = new LinkedList<CFSecISOLangBuff>();
+		Iterator<CFSecISOLangBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecISOLangBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableISOLang().readDerivedByIdIdx( Authorization,
+				cur.getRequiredISOLangId() );
+			deleteISOLang( Authorization, cur );
+		}
+	}
+
+	public void deleteISOLangByCode2Idx( CFSecAuthorization Authorization,
+		String argISO6391Code )
+	{
+		CFSecISOLangByCode2IdxKey key = schema.getFactoryISOLang().newCode2IdxKey();
+		key.setOptionalISO6391Code( argISO6391Code );
+		deleteISOLangByCode2Idx( Authorization, key );
+	}
+
+	public void deleteISOLangByCode2Idx( CFSecAuthorization Authorization,
+		CFSecISOLangByCode2IdxKey argKey )
+	{
+		CFSecISOLangBuff cur;
+		boolean anyNotNull = false;
+		if( argKey.getOptionalISO6391Code() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFSecISOLangBuff> matchSet = new LinkedList<CFSecISOLangBuff>();
+		Iterator<CFSecISOLangBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecISOLangBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableISOLang().readDerivedByIdIdx( Authorization,
+				cur.getRequiredISOLangId() );
+			deleteISOLang( Authorization, cur );
+		}
+	}
+
+	public void releasePreparedStatements() {
+	}
+}

@@ -1,0 +1,7 @@
+mv giai-v1_1-ycf-busmodel giai-v1_1-ycf-v3_1/giai-v1_1-ycf-v3_1-busmodel
+mv giai-v1_1-ycf-busmodelcust giai-v1_1-ycf-v3_1/giai-v1_1-ycf-v3_1-busmodelcust
+mv giai-v1_1-ycf-cli giai-v1_1-ycf-v3_1/giai-v1_1-ycf-v3_1-cli
+mv giai-v1_1-ycf-core giai-v1_1-ycf-v3_1/giai-v1_1-ycf-v3_1-core
+mv giai-v1_1-ycf-fractalai giai-v1_1-ycf-v3_1/giai-v1_1-ycf-v3_1-fractalai
+mv giai-v1_1-ycf-internet giai-v1_1-ycf-v3_1/giai-v1_1-ycf-v3_1-internet
+mv giai-v1_1-ycf-secure giai-v1_1-ycf-v3_1/giai-v1_1-ycf-v3_1-secure

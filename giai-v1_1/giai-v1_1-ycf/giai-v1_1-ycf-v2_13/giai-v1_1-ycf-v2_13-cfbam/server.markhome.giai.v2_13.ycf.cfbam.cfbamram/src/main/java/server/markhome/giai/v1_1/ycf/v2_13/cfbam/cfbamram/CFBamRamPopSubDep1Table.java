@@ -1,0 +1,1018 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfbam.cfbamram - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Business Application Model RAM Storage Implementation
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Business Application Model RAM Storage Implementation source code components are Licensed under the GiAI Ethical General Public License,
+ *	Version 1.1 or later, or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants) purchased from Mark
+ *	Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging
+ *	payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.
+ *	The specific terms of the Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Business Application Model RAM Storage Implementation is an "ethical" project because all of the source code requires that users, developers,
+ *	integrators, or distributors of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by
+ *	our Supreme Court of Canada, usually through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our
+ *	Treaty Agreements and Supreme Court interpretations, it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain,
+ *	the right to own property, the right to make political and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights
+ *	don't just apply to Canadian Citizens, but to anybody who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I
+ *	impose to the usual Supreme Court of Canada rulings is that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution
+ *	to override the HUMAN RIGHTS guaranteed by the Canadian Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the
+ *	stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Business Application Model RAM Storage Implementation are licensed under Ethical GPL terms, only civilized nations
+ *	that respect human rights as described by the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the core GiAI technology. If your
+ *	nation is guilty of war crimes, genocide, invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the
+ *	fundamental human right to life and the pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently
+ *	civilized behaviour and that the systemic Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until
+ *	such time as the issues have been addressed, no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal
+ *	domain has the authority to leverage or even possess GiAI technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URLs.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfbam.cfbamram;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.apache.commons.codec.binary.Base64;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+import org.msscf.msscf.v2_13.cfint.CFInt.*;
+import org.msscf.msscf.v2_13.cfbam.CFBam.*;
+import org.msscf.msscf.v2_13.cfbam.CFBamObj.*;
+import org.msscf.msscf.v2_13.cfsec.CFSecObj.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+import org.msscf.msscf.v2_13.cfbam.CFBamObj.*;
+
+/*
+ *	CFBamRamPopSubDep1Table in-memory RAM DbIO implementation
+ *	for PopSubDep1.
+ */
+public class CFBamRamPopSubDep1Table
+	implements ICFBamPopSubDep1Table
+{
+	private ICFBamSchema schema;
+	private Map< CFBamScopePKey,
+				CFBamPopSubDep1Buff > dictByPKey
+		= new HashMap< CFBamScopePKey,
+				CFBamPopSubDep1Buff >();
+	private Map< CFBamPopSubDep1ByPopTopDepIdxKey,
+				Map< CFBamScopePKey,
+					CFBamPopSubDep1Buff >> dictByPopTopDepIdx
+		= new HashMap< CFBamPopSubDep1ByPopTopDepIdxKey,
+				Map< CFBamScopePKey,
+					CFBamPopSubDep1Buff >>();
+	private Map< CFBamPopSubDep1ByUNameIdxKey,
+			CFBamPopSubDep1Buff > dictByUNameIdx
+		= new HashMap< CFBamPopSubDep1ByUNameIdxKey,
+			CFBamPopSubDep1Buff >();
+
+	public CFBamRamPopSubDep1Table( ICFBamSchema argSchema ) {
+		schema = argSchema;
+	}
+
+	public void createPopSubDep1( CFSecAuthorization Authorization,
+		CFBamPopSubDep1Buff Buff )
+	{
+		final String S_ProcName = "createPopSubDep1";
+		schema.getTablePopDep().createPopDep( Authorization,
+			Buff );
+		CFBamScopePKey pkey = schema.getFactoryScope().newPKey();
+		pkey.setClassCode( Buff.getClassCode() );
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredId( Buff.getRequiredId() );
+		CFBamPopSubDep1ByPopTopDepIdxKey keyPopTopDepIdx = schema.getFactoryPopSubDep1().newPopTopDepIdxKey();
+		keyPopTopDepIdx.setRequiredPopTopDepTenantId( Buff.getRequiredPopTopDepTenantId() );
+		keyPopTopDepIdx.setRequiredPopTopDepId( Buff.getRequiredPopTopDepId() );
+
+		CFBamPopSubDep1ByUNameIdxKey keyUNameIdx = schema.getFactoryPopSubDep1().newUNameIdxKey();
+		keyUNameIdx.setRequiredPopTopDepTenantId( Buff.getRequiredPopTopDepTenantId() );
+		keyUNameIdx.setRequiredPopTopDepId( Buff.getRequiredPopTopDepId() );
+		keyUNameIdx.setRequiredName( Buff.getRequiredName() );
+
+		// Validate unique indexes
+
+		if( dictByPKey.containsKey( pkey ) ) {
+			throw new CFLibPrimaryKeyNotNewException( getClass(), S_ProcName, pkey );
+		}
+
+		if( dictByUNameIdx.containsKey( keyUNameIdx ) ) {
+			throw new CFLibUniqueIndexViolationException( getClass(),
+				S_ProcName,
+				"PopSubDep1UNameIdx",
+				keyUNameIdx );
+		}
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+			allNull = false;
+			allNull = false;
+			if( ! allNull ) {
+				if( null == schema.getTablePopDep().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						S_ProcName,
+						"Superclass",
+						"SuperClass",
+						"PopDep",
+						null );
+				}
+			}
+		}
+
+		{
+			boolean allNull = true;
+			allNull = false;
+			allNull = false;
+			if( ! allNull ) {
+				if( null == schema.getTablePopTopDep().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredPopTopDepTenantId(),
+						Buff.getRequiredPopTopDepId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						S_ProcName,
+						"Container",
+						"PopTopDep",
+						"PopTopDep",
+						null );
+				}
+			}
+		}
+
+		// Proceed with adding the new record
+
+		dictByPKey.put( pkey, Buff );
+
+		Map< CFBamScopePKey, CFBamPopSubDep1Buff > subdictPopTopDepIdx;
+		if( dictByPopTopDepIdx.containsKey( keyPopTopDepIdx ) ) {
+			subdictPopTopDepIdx = dictByPopTopDepIdx.get( keyPopTopDepIdx );
+		}
+		else {
+			subdictPopTopDepIdx = new HashMap< CFBamScopePKey, CFBamPopSubDep1Buff >();
+			dictByPopTopDepIdx.put( keyPopTopDepIdx, subdictPopTopDepIdx );
+		}
+		subdictPopTopDepIdx.put( pkey, Buff );
+
+		dictByUNameIdx.put( keyUNameIdx, Buff );
+
+	}
+
+	public CFBamPopSubDep1Buff readDerived( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readDerived";
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( PKey.getRequiredTenantId() );
+		key.setRequiredId( PKey.getRequiredId() );
+		CFBamPopSubDep1Buff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamPopSubDep1Buff lockDerived( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readDerived";
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( PKey.getRequiredTenantId() );
+		key.setRequiredId( PKey.getRequiredId() );
+		CFBamPopSubDep1Buff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamPopSubDep1Buff[] readAllDerived( CFSecAuthorization Authorization ) {
+		final String S_ProcName = "CFBamRamPopSubDep1.readAllDerived";
+		CFBamPopSubDep1Buff[] retList = new CFBamPopSubDep1Buff[ dictByPKey.values().size() ];
+		Iterator< CFBamPopSubDep1Buff > iter = dictByPKey.values().iterator();
+		int idx = 0;
+		while( iter.hasNext() ) {
+			retList[ idx++ ] = iter.next();
+		}
+		return( retList );
+	}
+
+	public CFBamPopSubDep1Buff[] readDerivedByTenantIdx( CFSecAuthorization Authorization,
+		long TenantId )
+	{
+		final String S_ProcName = "CFBamRamScope.readDerivedByTenantIdx";
+		CFBamScopeBuff buffList[] = schema.getTableScope().readDerivedByTenantIdx( Authorization,
+			TenantId );
+		if( buffList == null ) {
+			return( null );
+		}
+		else {
+			CFBamScopeBuff buff;
+			ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+			for( int idx = 0; idx < buffList.length; idx ++ ) {
+				buff = buffList[idx];
+				if( ( buff != null ) && ( buff instanceof CFBamPopSubDep1Buff ) ) {
+					filteredList.add( (CFBamPopSubDep1Buff)buff );
+				}
+			}
+			return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+		}
+	}
+
+	public CFBamPopSubDep1Buff[] readDerivedByRelationIdx( CFSecAuthorization Authorization,
+		long RelationTenantId,
+		long RelationId )
+	{
+		final String S_ProcName = "CFBamRamPopDep.readDerivedByRelationIdx";
+		CFBamPopDepBuff buffList[] = schema.getTablePopDep().readDerivedByRelationIdx( Authorization,
+			RelationTenantId,
+			RelationId );
+		if( buffList == null ) {
+			return( null );
+		}
+		else {
+			CFBamPopDepBuff buff;
+			ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+			for( int idx = 0; idx < buffList.length; idx ++ ) {
+				buff = buffList[idx];
+				if( ( buff != null ) && ( buff instanceof CFBamPopSubDep1Buff ) ) {
+					filteredList.add( (CFBamPopSubDep1Buff)buff );
+				}
+			}
+			return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+		}
+	}
+
+	public CFBamPopSubDep1Buff[] readDerivedByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId )
+	{
+		final String S_ProcName = "CFBamRamPopDep.readDerivedByDefSchemaIdx";
+		CFBamPopDepBuff buffList[] = schema.getTablePopDep().readDerivedByDefSchemaIdx( Authorization,
+			DefSchemaTenantId,
+			DefSchemaId );
+		if( buffList == null ) {
+			return( null );
+		}
+		else {
+			CFBamPopDepBuff buff;
+			ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+			for( int idx = 0; idx < buffList.length; idx ++ ) {
+				buff = buffList[idx];
+				if( ( buff != null ) && ( buff instanceof CFBamPopSubDep1Buff ) ) {
+					filteredList.add( (CFBamPopSubDep1Buff)buff );
+				}
+			}
+			return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+		}
+	}
+
+	public CFBamPopSubDep1Buff[] readDerivedByPopTopDepIdx( CFSecAuthorization Authorization,
+		long PopTopDepTenantId,
+		long PopTopDepId )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readDerivedByPopTopDepIdx";
+		CFBamPopSubDep1ByPopTopDepIdxKey key = schema.getFactoryPopSubDep1().newPopTopDepIdxKey();
+		key.setRequiredPopTopDepTenantId( PopTopDepTenantId );
+		key.setRequiredPopTopDepId( PopTopDepId );
+
+		CFBamPopSubDep1Buff[] recArray;
+		if( dictByPopTopDepIdx.containsKey( key ) ) {
+			Map< CFBamScopePKey, CFBamPopSubDep1Buff > subdictPopTopDepIdx
+				= dictByPopTopDepIdx.get( key );
+			recArray = new CFBamPopSubDep1Buff[ subdictPopTopDepIdx.size() ];
+			Iterator< CFBamPopSubDep1Buff > iter = subdictPopTopDepIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFBamScopePKey, CFBamPopSubDep1Buff > subdictPopTopDepIdx
+				= new HashMap< CFBamScopePKey, CFBamPopSubDep1Buff >();
+			dictByPopTopDepIdx.put( key, subdictPopTopDepIdx );
+			recArray = new CFBamPopSubDep1Buff[0];
+		}
+		return( recArray );
+	}
+
+	public CFBamPopSubDep1Buff readDerivedByUNameIdx( CFSecAuthorization Authorization,
+		long PopTopDepTenantId,
+		long PopTopDepId,
+		String Name )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readDerivedByUNameIdx";
+		CFBamPopSubDep1ByUNameIdxKey key = schema.getFactoryPopSubDep1().newUNameIdxKey();
+		key.setRequiredPopTopDepTenantId( PopTopDepTenantId );
+		key.setRequiredPopTopDepId( PopTopDepId );
+		key.setRequiredName( Name );
+
+		CFBamPopSubDep1Buff buff;
+		if( dictByUNameIdx.containsKey( key ) ) {
+			buff = dictByUNameIdx.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamPopSubDep1Buff readDerivedByIdIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id )
+	{
+		final String S_ProcName = "CFBamRamScope.readDerivedByIdIdx() ";
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( TenantId );
+		key.setRequiredId( Id );
+
+		CFBamPopSubDep1Buff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamPopSubDep1Buff readBuff( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readBuff";
+		CFBamPopSubDep1Buff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a834" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamPopSubDep1Buff lockBuff( CFSecAuthorization Authorization,
+		CFBamScopePKey PKey )
+	{
+		final String S_ProcName = "lockBuff";
+		CFBamPopSubDep1Buff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a834" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFBamPopSubDep1Buff[] readAllBuff( CFSecAuthorization Authorization )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readAllBuff";
+		CFBamPopSubDep1Buff buff;
+		ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+		CFBamPopSubDep1Buff[] buffList = readAllDerived( Authorization );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a834" ) ) {
+				filteredList.add( buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+	}
+
+	public CFBamPopSubDep1Buff readBuffByIdIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id )
+	{
+		final String S_ProcName = "CFBamRamScope.readBuffByIdIdx() ";
+		CFBamPopSubDep1Buff buff = readDerivedByIdIdx( Authorization,
+			TenantId,
+			Id );
+		if( ( buff != null ) && buff.getClassCode().equals( "a801" ) ) {
+			return( (CFBamPopSubDep1Buff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	public CFBamPopSubDep1Buff[] readBuffByTenantIdx( CFSecAuthorization Authorization,
+		long TenantId )
+	{
+		final String S_ProcName = "CFBamRamScope.readBuffByTenantIdx() ";
+		CFBamPopSubDep1Buff buff;
+		ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+		CFBamPopSubDep1Buff[] buffList = readDerivedByTenantIdx( Authorization,
+			TenantId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a801" ) ) {
+				filteredList.add( (CFBamPopSubDep1Buff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+	}
+
+	public CFBamPopSubDep1Buff[] readBuffByRelationIdx( CFSecAuthorization Authorization,
+		long RelationTenantId,
+		long RelationId )
+	{
+		final String S_ProcName = "CFBamRamPopDep.readBuffByRelationIdx() ";
+		CFBamPopSubDep1Buff buff;
+		ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+		CFBamPopSubDep1Buff[] buffList = readDerivedByRelationIdx( Authorization,
+			RelationTenantId,
+			RelationId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a833" ) ) {
+				filteredList.add( (CFBamPopSubDep1Buff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+	}
+
+	public CFBamPopSubDep1Buff[] readBuffByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId )
+	{
+		final String S_ProcName = "CFBamRamPopDep.readBuffByDefSchemaIdx() ";
+		CFBamPopSubDep1Buff buff;
+		ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+		CFBamPopSubDep1Buff[] buffList = readDerivedByDefSchemaIdx( Authorization,
+			DefSchemaTenantId,
+			DefSchemaId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a833" ) ) {
+				filteredList.add( (CFBamPopSubDep1Buff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+	}
+
+	public CFBamPopSubDep1Buff[] readBuffByPopTopDepIdx( CFSecAuthorization Authorization,
+		long PopTopDepTenantId,
+		long PopTopDepId )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readBuffByPopTopDepIdx() ";
+		CFBamPopSubDep1Buff buff;
+		ArrayList<CFBamPopSubDep1Buff> filteredList = new ArrayList<CFBamPopSubDep1Buff>();
+		CFBamPopSubDep1Buff[] buffList = readDerivedByPopTopDepIdx( Authorization,
+			PopTopDepTenantId,
+			PopTopDepId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a834" ) ) {
+				filteredList.add( (CFBamPopSubDep1Buff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFBamPopSubDep1Buff[0] ) );
+	}
+
+	public CFBamPopSubDep1Buff readBuffByUNameIdx( CFSecAuthorization Authorization,
+		long PopTopDepTenantId,
+		long PopTopDepId,
+		String Name )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1.readBuffByUNameIdx() ";
+		CFBamPopSubDep1Buff buff = readDerivedByUNameIdx( Authorization,
+			PopTopDepTenantId,
+			PopTopDepId,
+			Name );
+		if( ( buff != null ) && buff.getClassCode().equals( "a834" ) ) {
+			return( (CFBamPopSubDep1Buff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	/**
+	 *	Read a page array of the specific PopSubDep1 buffer instances identified by the duplicate key RelationIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argRelationTenantId	The PopSubDep1 key attribute of the instance generating the id.
+	 *
+	 *	@param	argRelationId	The PopSubDep1 key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFBamPopSubDep1Buff[] pageBuffByRelationIdx( CFSecAuthorization Authorization,
+		long RelationTenantId,
+		long RelationId,
+		Long priorTenantId,
+		Long priorId )
+	{
+		final String S_ProcName = "pageBuffByRelationIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	/**
+	 *	Read a page array of the specific PopSubDep1 buffer instances identified by the duplicate key DefSchemaIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argDefSchemaTenantId	The PopSubDep1 key attribute of the instance generating the id.
+	 *
+	 *	@param	argDefSchemaId	The PopSubDep1 key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFBamPopSubDep1Buff[] pageBuffByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId,
+		Long priorTenantId,
+		Long priorId )
+	{
+		final String S_ProcName = "pageBuffByDefSchemaIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	/**
+	 *	Read a page array of the specific PopSubDep1 buffer instances identified by the duplicate key PopTopDepIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argPopTopDepTenantId	The PopSubDep1 key attribute of the instance generating the id.
+	 *
+	 *	@param	argPopTopDepId	The PopSubDep1 key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFBamPopSubDep1Buff[] pageBuffByPopTopDepIdx( CFSecAuthorization Authorization,
+		long PopTopDepTenantId,
+		long PopTopDepId,
+		Long priorTenantId,
+		Long priorId )
+	{
+		final String S_ProcName = "pageBuffByPopTopDepIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	public void updatePopSubDep1( CFSecAuthorization Authorization,
+		CFBamPopSubDep1Buff Buff )
+	{
+		schema.getTablePopDep().updatePopDep( Authorization,
+			Buff );
+		CFBamScopePKey pkey = schema.getFactoryScope().newPKey();
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredId( Buff.getRequiredId() );
+		CFBamPopSubDep1Buff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			throw new CFLibStaleCacheDetectedException( getClass(),
+				"updatePopSubDep1",
+				"Existing record not found",
+				"PopSubDep1",
+				pkey );
+		}
+		CFBamPopSubDep1ByPopTopDepIdxKey existingKeyPopTopDepIdx = schema.getFactoryPopSubDep1().newPopTopDepIdxKey();
+		existingKeyPopTopDepIdx.setRequiredPopTopDepTenantId( existing.getRequiredPopTopDepTenantId() );
+		existingKeyPopTopDepIdx.setRequiredPopTopDepId( existing.getRequiredPopTopDepId() );
+
+		CFBamPopSubDep1ByPopTopDepIdxKey newKeyPopTopDepIdx = schema.getFactoryPopSubDep1().newPopTopDepIdxKey();
+		newKeyPopTopDepIdx.setRequiredPopTopDepTenantId( Buff.getRequiredPopTopDepTenantId() );
+		newKeyPopTopDepIdx.setRequiredPopTopDepId( Buff.getRequiredPopTopDepId() );
+
+		CFBamPopSubDep1ByUNameIdxKey existingKeyUNameIdx = schema.getFactoryPopSubDep1().newUNameIdxKey();
+		existingKeyUNameIdx.setRequiredPopTopDepTenantId( existing.getRequiredPopTopDepTenantId() );
+		existingKeyUNameIdx.setRequiredPopTopDepId( existing.getRequiredPopTopDepId() );
+		existingKeyUNameIdx.setRequiredName( existing.getRequiredName() );
+
+		CFBamPopSubDep1ByUNameIdxKey newKeyUNameIdx = schema.getFactoryPopSubDep1().newUNameIdxKey();
+		newKeyUNameIdx.setRequiredPopTopDepTenantId( Buff.getRequiredPopTopDepTenantId() );
+		newKeyUNameIdx.setRequiredPopTopDepId( Buff.getRequiredPopTopDepId() );
+		newKeyUNameIdx.setRequiredName( Buff.getRequiredName() );
+
+		// Check unique indexes
+
+		if( ! existingKeyUNameIdx.equals( newKeyUNameIdx ) ) {
+			if( dictByUNameIdx.containsKey( newKeyUNameIdx ) ) {
+				throw new CFLibUniqueIndexViolationException( getClass(),
+					"updatePopSubDep1",
+					"PopSubDep1UNameIdx",
+					newKeyUNameIdx );
+			}
+		}
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+
+			if( allNull ) {
+				if( null == schema.getTablePopDep().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						"updatePopSubDep1",
+						"Superclass",
+						"SuperClass",
+						"PopDep",
+						null );
+				}
+			}
+		}
+
+		{
+			boolean allNull = true;
+
+			if( allNull ) {
+				if( null == schema.getTablePopTopDep().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredPopTopDepTenantId(),
+						Buff.getRequiredPopTopDepId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						"updatePopSubDep1",
+						"Container",
+						"PopTopDep",
+						"PopTopDep",
+						null );
+				}
+			}
+		}
+
+		// Update is valid
+
+		Map< CFBamScopePKey, CFBamPopSubDep1Buff > subdict;
+
+		dictByPKey.remove( pkey );
+		dictByPKey.put( pkey, Buff );
+
+		subdict = dictByPopTopDepIdx.get( existingKeyPopTopDepIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictByPopTopDepIdx.containsKey( newKeyPopTopDepIdx ) ) {
+			subdict = dictByPopTopDepIdx.get( newKeyPopTopDepIdx );
+		}
+		else {
+			subdict = new HashMap< CFBamScopePKey, CFBamPopSubDep1Buff >();
+			dictByPopTopDepIdx.put( newKeyPopTopDepIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+		dictByUNameIdx.remove( existingKeyUNameIdx );
+		dictByUNameIdx.put( newKeyUNameIdx, Buff );
+
+	}
+
+	public void deletePopSubDep1( CFSecAuthorization Authorization,
+		CFBamPopSubDep1Buff Buff )
+	{
+		final String S_ProcName = "CFBamRamPopSubDep1Table.deletePopSubDep1() ";
+		String classCode;
+		CFBamScopePKey pkey = schema.getFactoryScope().newPKey();
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredId( Buff.getRequiredId() );
+		CFBamPopSubDep1Buff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			return;
+		}
+		if( existing.getRequiredRevision() != Buff.getRequiredRevision() )
+		{
+			throw new CFLibCollisionDetectedException( getClass(),
+				"deletePopSubDep1",
+				pkey );
+		}
+		// Short circuit self-referential code to prevent stack overflows
+		Object arrCheckPopDep[] = schema.getTablePopSubDep2().readDerivedByPopSubDep1Idx( Authorization,
+						existing.getRequiredTenantId(),
+						existing.getRequiredId() );
+		if( arrCheckPopDep.length > 0 ) {
+			schema.getTablePopSubDep2().deletePopSubDep2ByPopSubDep1Idx( Authorization,
+						existing.getRequiredTenantId(),
+						existing.getRequiredId() );
+		}
+		CFBamPopSubDep1ByPopTopDepIdxKey keyPopTopDepIdx = schema.getFactoryPopSubDep1().newPopTopDepIdxKey();
+		keyPopTopDepIdx.setRequiredPopTopDepTenantId( existing.getRequiredPopTopDepTenantId() );
+		keyPopTopDepIdx.setRequiredPopTopDepId( existing.getRequiredPopTopDepId() );
+
+		CFBamPopSubDep1ByUNameIdxKey keyUNameIdx = schema.getFactoryPopSubDep1().newUNameIdxKey();
+		keyUNameIdx.setRequiredPopTopDepTenantId( existing.getRequiredPopTopDepTenantId() );
+		keyUNameIdx.setRequiredPopTopDepId( existing.getRequiredPopTopDepId() );
+		keyUNameIdx.setRequiredName( existing.getRequiredName() );
+
+		// Validate reverse foreign keys
+
+		// Delete is valid
+		Map< CFBamScopePKey, CFBamPopSubDep1Buff > subdict;
+
+		dictByPKey.remove( pkey );
+
+		subdict = dictByPopTopDepIdx.get( keyPopTopDepIdx );
+		subdict.remove( pkey );
+
+		dictByUNameIdx.remove( keyUNameIdx );
+
+		schema.getTablePopDep().deletePopDep( Authorization,
+			Buff );
+	}
+	public void deletePopSubDep1ByPopTopDepIdx( CFSecAuthorization Authorization,
+		long argPopTopDepTenantId,
+		long argPopTopDepId )
+	{
+		CFBamPopSubDep1ByPopTopDepIdxKey key = schema.getFactoryPopSubDep1().newPopTopDepIdxKey();
+		key.setRequiredPopTopDepTenantId( argPopTopDepTenantId );
+		key.setRequiredPopTopDepId( argPopTopDepId );
+		deletePopSubDep1ByPopTopDepIdx( Authorization, key );
+	}
+
+	public void deletePopSubDep1ByPopTopDepIdx( CFSecAuthorization Authorization,
+		CFBamPopSubDep1ByPopTopDepIdxKey argKey )
+	{
+		CFBamPopSubDep1Buff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamPopSubDep1Buff> matchSet = new LinkedList<CFBamPopSubDep1Buff>();
+		Iterator<CFBamPopSubDep1Buff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamPopSubDep1Buff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTablePopSubDep1().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			deletePopSubDep1( Authorization, cur );
+		}
+	}
+
+	public void deletePopSubDep1ByUNameIdx( CFSecAuthorization Authorization,
+		long argPopTopDepTenantId,
+		long argPopTopDepId,
+		String argName )
+	{
+		CFBamPopSubDep1ByUNameIdxKey key = schema.getFactoryPopSubDep1().newUNameIdxKey();
+		key.setRequiredPopTopDepTenantId( argPopTopDepTenantId );
+		key.setRequiredPopTopDepId( argPopTopDepId );
+		key.setRequiredName( argName );
+		deletePopSubDep1ByUNameIdx( Authorization, key );
+	}
+
+	public void deletePopSubDep1ByUNameIdx( CFSecAuthorization Authorization,
+		CFBamPopSubDep1ByUNameIdxKey argKey )
+	{
+		CFBamPopSubDep1Buff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamPopSubDep1Buff> matchSet = new LinkedList<CFBamPopSubDep1Buff>();
+		Iterator<CFBamPopSubDep1Buff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamPopSubDep1Buff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTablePopSubDep1().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			deletePopSubDep1( Authorization, cur );
+		}
+	}
+
+	public void deletePopSubDep1ByRelationIdx( CFSecAuthorization Authorization,
+		long argRelationTenantId,
+		long argRelationId )
+	{
+		CFBamPopDepByRelationIdxKey key = schema.getFactoryPopDep().newRelationIdxKey();
+		key.setRequiredRelationTenantId( argRelationTenantId );
+		key.setRequiredRelationId( argRelationId );
+		deletePopSubDep1ByRelationIdx( Authorization, key );
+	}
+
+	public void deletePopSubDep1ByRelationIdx( CFSecAuthorization Authorization,
+		CFBamPopDepByRelationIdxKey argKey )
+	{
+		CFBamPopSubDep1Buff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamPopSubDep1Buff> matchSet = new LinkedList<CFBamPopSubDep1Buff>();
+		Iterator<CFBamPopSubDep1Buff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamPopSubDep1Buff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTablePopSubDep1().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			deletePopSubDep1( Authorization, cur );
+		}
+	}
+
+	public void deletePopSubDep1ByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long argDefSchemaTenantId,
+		Long argDefSchemaId )
+	{
+		CFBamPopDepByDefSchemaIdxKey key = schema.getFactoryPopDep().newDefSchemaIdxKey();
+		key.setOptionalDefSchemaTenantId( argDefSchemaTenantId );
+		key.setOptionalDefSchemaId( argDefSchemaId );
+		deletePopSubDep1ByDefSchemaIdx( Authorization, key );
+	}
+
+	public void deletePopSubDep1ByDefSchemaIdx( CFSecAuthorization Authorization,
+		CFBamPopDepByDefSchemaIdxKey argKey )
+	{
+		CFBamPopSubDep1Buff cur;
+		boolean anyNotNull = false;
+		if( argKey.getOptionalDefSchemaTenantId() != null ) {
+			anyNotNull = true;
+		}
+		if( argKey.getOptionalDefSchemaId() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamPopSubDep1Buff> matchSet = new LinkedList<CFBamPopSubDep1Buff>();
+		Iterator<CFBamPopSubDep1Buff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamPopSubDep1Buff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTablePopSubDep1().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			deletePopSubDep1( Authorization, cur );
+		}
+	}
+
+	public void deletePopSubDep1ByIdIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argId )
+	{
+		CFBamScopePKey key = schema.getFactoryScope().newPKey();
+		key.setRequiredTenantId( argTenantId );
+		key.setRequiredId( argId );
+		deletePopSubDep1ByIdIdx( Authorization, key );
+	}
+
+	public void deletePopSubDep1ByIdIdx( CFSecAuthorization Authorization,
+		CFBamScopePKey argKey )
+	{
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		CFBamPopSubDep1Buff cur;
+		LinkedList<CFBamPopSubDep1Buff> matchSet = new LinkedList<CFBamPopSubDep1Buff>();
+		Iterator<CFBamPopSubDep1Buff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamPopSubDep1Buff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTablePopSubDep1().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			deletePopSubDep1( Authorization, cur );
+		}
+	}
+
+	public void deletePopSubDep1ByTenantIdx( CFSecAuthorization Authorization,
+		long argTenantId )
+	{
+		CFBamScopeByTenantIdxKey key = schema.getFactoryScope().newTenantIdxKey();
+		key.setRequiredTenantId( argTenantId );
+		deletePopSubDep1ByTenantIdx( Authorization, key );
+	}
+
+	public void deletePopSubDep1ByTenantIdx( CFSecAuthorization Authorization,
+		CFBamScopeByTenantIdxKey argKey )
+	{
+		CFBamPopSubDep1Buff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFBamPopSubDep1Buff> matchSet = new LinkedList<CFBamPopSubDep1Buff>();
+		Iterator<CFBamPopSubDep1Buff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFBamPopSubDep1Buff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTablePopSubDep1().readDerivedByIdIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredId() );
+			deletePopSubDep1( Authorization, cur );
+		}
+	}
+
+	public void releasePreparedStatements() {
+	}
+}

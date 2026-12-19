@@ -1,0 +1,557 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfsec - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Code Fractal Security Services
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Code Fractal Security Services are Licensed under the GiAI Ethical Library General Public License, Version 1.1 or later,
+ *	or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants) purchased from Mark Stephen Sobkow by contacting
+ *	him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging payment using Canadian legal
+ *	currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.  The specific terms of the
+ *	Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Security Services is an "ethical" project because all of the source code requires that users, developers, integrators, or distributors of
+ *	any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of Canada, usually
+ *	through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court interpretations,
+ *	it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make political and
+ *	religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian Citizens, but to anybody who is
+ *	in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is that
+ *	the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian
+ *	Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Security Services are licensed under Ethical LGPL terms, only civilized nations that respect human rights as described by
+ *	the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the Core Services GiAI technology. If your nation is guilty of war crimes, genocide,
+ *	invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the fundamental human right to life and the
+ *	pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently civilized behaviour and that the systemic
+ *	Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until such time as the issues have been addressed,
+ *	no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal domain has the authority to leverage
+ *	or even possess GiAI Core Services technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software. As the Security Services are under the GiAI Ethical Library General Public License, you do not typically need this license grant to leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have. As the Security Services are under the GiAI Ethical Library General Public License, you do not typically need this license grant to leverage
+ *	this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URL.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-library-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfsec;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+
+public class CFSecServiceEditObj
+	implements ICFSecServiceEditObj
+{
+	protected ICFSecServiceObj orig;
+	protected CFSecServiceBuff buff;
+	protected ICFSecSecUserObj createdBy = null;
+	protected ICFSecSecUserObj updatedBy = null;
+	protected ICFSecClusterObj requiredOwnerCluster;
+	protected ICFSecHostNodeObj optionalContainerHost;
+	protected ICFSecServiceTypeObj optionalParentServiceType;
+
+	public CFSecServiceEditObj( ICFSecServiceObj argOrig ) {
+		orig = argOrig;
+		getBuff();
+		CFSecServiceBuff origBuff = orig.getBuff();
+		buff.set( origBuff );
+		requiredOwnerCluster = null;
+		optionalContainerHost = null;
+		optionalParentServiceType = null;
+	}
+
+	public ICFSecSecUserObj getCreatedBy() {
+		if( createdBy == null ) {
+			CFSecServiceBuff buff = getBuff();
+			createdBy = ((ICFSecSchemaObj)getSchema()).getSecUserTableObj().readSecUserByIdIdx( buff.getCreatedByUserId() );
+		}
+		return( createdBy );
+	}
+
+	public Calendar getCreatedAt() {
+		return( getBuff().getCreatedAt() );
+	}
+
+	public ICFSecSecUserObj getUpdatedBy() {
+		if( updatedBy == null ) {
+			CFSecServiceBuff buff = getBuff();
+			updatedBy = ((ICFSecSchemaObj)getSchema()).getSecUserTableObj().readSecUserByIdIdx( buff.getUpdatedByUserId() );
+		}
+		return( updatedBy );
+	}
+
+	public Calendar getUpdatedAt() {
+		return( getBuff().getUpdatedAt() );
+	}
+
+	public void setCreatedBy( ICFSecSecUserObj value ) {
+		createdBy = value;
+		if( value != null ) {
+			getBuff().setCreatedByUserId( value.getRequiredSecUserId() );
+		}
+	}
+
+	public void setCreatedAt( Calendar value ) {
+		getBuff().setCreatedAt( value );
+	}
+
+	public void setUpdatedBy( ICFSecSecUserObj value ) {
+		updatedBy = value;
+		if( value != null ) {
+			getBuff().setUpdatedByUserId( value.getRequiredSecUserId() );
+		}
+	}
+
+	public void setUpdatedAt( Calendar value ) {
+		getBuff().setUpdatedAt( value );
+	}
+
+	public String getClassCode() {
+		return( CFSecServiceObj.CLASS_CODE );
+	}
+
+	public String getGenDefName() {
+		return( "Service" );
+	}
+
+	public ICFLibAnyObj getScope() {
+		ICFSecHostNodeObj scope = getOptionalContainerHost();
+		return( scope );
+	}
+
+	public ICFLibAnyObj getObjScope() {
+		ICFSecHostNodeObj scope = getOptionalContainerHost();
+		return( scope );
+	}
+
+	public String getObjName() {
+		String objName;
+		long val = getRequiredServiceId();
+		objName = Long.toString( val );
+		return( objName );
+	}
+
+	public ICFLibAnyObj getObjQualifier( Class qualifyingClass ) {
+		ICFLibAnyObj container = this;
+		if( qualifyingClass != null ) {
+			while( container != null ) {
+				if( container instanceof ICFSecClusterObj ) {
+					break;
+				}
+				else if( container instanceof ICFSecTenantObj ) {
+					break;
+				}
+				else if( qualifyingClass.isInstance( container ) ) {
+					break;
+				}
+				container = container.getObjScope();
+			}
+		}
+		else {
+			while( container != null ) {
+				if( container instanceof ICFSecClusterObj ) {
+					break;
+				}
+				else if( container instanceof ICFSecTenantObj ) {
+					break;
+				}
+				container = container.getObjScope();
+			}
+		}
+		return( container );
+	}
+
+	public ICFLibAnyObj getNamedObject( Class qualifyingClass, String objName ) {
+		ICFLibAnyObj topContainer = getObjQualifier( qualifyingClass );
+		if( topContainer == null ) {
+			return( null );
+		}
+		ICFLibAnyObj namedObject = topContainer.getNamedObject( objName );
+		return( namedObject );
+	}
+
+	public ICFLibAnyObj getNamedObject( String objName ) {
+		String nextName;
+		String remainingName;
+		ICFLibAnyObj subObj = null;
+		ICFLibAnyObj retObj;
+		int nextDot = objName.indexOf( '.' );
+		if( nextDot >= 0 ) {
+			nextName = objName.substring( 0, nextDot );
+			remainingName = objName.substring( nextDot + 1 );
+		}
+		else {
+			nextName = objName;
+			remainingName = null;
+		}
+		if( remainingName == null ) {
+			retObj = subObj;
+		}
+		else if( subObj == null ) {
+			retObj = null;
+		}
+		else {
+			retObj = subObj.getNamedObject( remainingName );
+		}
+		return( retObj );
+	}
+
+	public String getObjQualifiedName() {
+		String qualName = getObjName();
+		ICFLibAnyObj container = getObjScope();
+		String containerName;
+		while( container != null ) {
+			if( container instanceof ICFSecClusterObj ) {
+				container = null;
+			}
+			else if( container instanceof ICFSecTenantObj ) {
+				container = null;
+			}
+			else {
+				containerName = container.getObjName();
+				qualName = containerName + "." + qualName;
+				container = container.getObjScope();
+			}
+		}
+		return( qualName );
+	}
+
+	public String getObjFullName() {
+		String fullName = getObjName();
+		ICFLibAnyObj container = getObjScope();
+		String containerName;
+		while( container != null ) {
+			if( container instanceof ICFSecClusterObj ) {
+				container = null;
+			}
+			else if( container instanceof ICFSecTenantObj ) {
+				container = null;
+			}
+			else {
+				containerName = container.getObjName();
+				fullName = containerName + "." + fullName;
+				container = container.getObjScope();
+			}
+		}
+		return( fullName );
+	}
+
+	public ICFSecServiceObj realise() {
+		// We realise this so that it's buffer will get copied to orig during realization
+		ICFSecServiceObj retobj = getSchema().getServiceTableObj().realiseService( (ICFSecServiceObj)this );
+		return( retobj );
+	}
+
+	public void forget() {
+		getOrigAsService().forget();
+	}
+
+	public ICFSecServiceObj read() {
+		ICFSecServiceObj retval = getOrigAsService().read();
+		if( retval != orig ) {
+			throw new CFLibUsageException( getClass(),
+				"read",
+				"retval != orig" );
+		}
+		copyOrigToBuff();
+		return( retval );
+	}
+
+	public ICFSecServiceObj read( boolean forceRead ) {
+		ICFSecServiceObj retval = getOrigAsService().read( forceRead );
+		if( retval != orig ) {
+			throw new CFLibUsageException( getClass(),
+				"read",
+				"retval != orig" );
+		}
+		copyOrigToBuff();
+		return( retval );
+	}
+
+	public ICFSecServiceObj create() {
+		copyBuffToOrig();
+		ICFSecServiceObj retobj = ((ICFSecSchemaObj)getOrigAsService().getSchema()).getServiceTableObj().createService( getOrigAsService() );
+		if( retobj == getOrigAsService() ) {
+			copyOrigToBuff();
+		}
+		return( retobj );
+	}
+
+	public CFSecServiceEditObj update() {
+		getSchema().getServiceTableObj().updateService( (ICFSecServiceObj)this );
+		return( null );
+	}
+
+	public CFSecServiceEditObj deleteInstance() {
+		if( getIsNew() ) {
+			throw new CFLibUsageException( getClass(), "delete", "Cannot delete a new instance" );
+		}
+		getSchema().getServiceTableObj().deleteService( getOrigAsService() );
+		return( null );
+	}
+
+	public ICFSecServiceTableObj getServiceTable() {
+		return( orig.getSchema().getServiceTableObj() );
+	}
+
+	public ICFSecServiceEditObj getEdit() {
+		return( (ICFSecServiceEditObj)this );
+	}
+
+	public ICFSecServiceEditObj getEditAsService() {
+		return( (ICFSecServiceEditObj)this );
+	}
+
+	public ICFSecServiceEditObj beginEdit() {
+		throw new CFLibUsageException( getClass(), "beginEdit", "Cannot edit an edition" );
+	}
+
+	public void endEdit() {
+		orig.endEdit();
+	}
+
+	public ICFSecServiceObj getOrig() {
+		return( orig );
+	}
+
+	public ICFSecServiceObj getOrigAsService() {
+		return( (ICFSecServiceObj)orig );
+	}
+
+	public ICFSecSchemaObj getSchema() {
+		return( orig.getSchema() );
+	}
+
+	public CFSecServiceBuff getBuff() {
+		if( buff == null ) {
+			buff = ((ICFSecSchema)getOrigAsService().getSchema().getBackingStore()).getFactoryService().newBuff();
+			buff.set( orig.getBuff() );
+		}
+		return( buff );
+	}
+
+	public void setBuff( CFSecServiceBuff value ) {
+		if( buff != value ) {
+			buff = value;
+			requiredOwnerCluster = null;
+			optionalContainerHost = null;
+			optionalParentServiceType = null;
+		}
+	}
+
+	public CFSecServiceBuff getServiceBuff() {
+		return( (CFSecServiceBuff)getBuff() );
+	}
+
+	public CFSecServicePKey getPKey() {
+		return( orig.getPKey() );
+	}
+
+	public void setPKey( CFSecServicePKey value ) {
+		orig.setPKey( value );
+		copyPKeyToBuff();
+	}
+
+	public boolean getIsNew() {
+		return( orig.getIsNew() );
+	}
+
+	public void setIsNew( boolean value ) {
+		orig.setIsNew( value );
+	}
+
+	public long getRequiredClusterId() {
+		return( getPKey().getRequiredClusterId() );
+	}
+
+	public long getRequiredServiceId() {
+		return( getPKey().getRequiredServiceId() );
+	}
+
+	public long getRequiredHostNodeId() {
+		return( getServiceBuff().getRequiredHostNodeId() );
+	}
+
+	public int getRequiredServiceTypeId() {
+		return( getServiceBuff().getRequiredServiceTypeId() );
+	}
+
+	public short getRequiredHostPort() {
+		return( getServiceBuff().getRequiredHostPort() );
+	}
+
+	public void setRequiredHostPort( short value ) {
+		if( getServiceBuff().getRequiredHostPort() != value ) {
+			getServiceBuff().setRequiredHostPort( value );
+		}
+	}
+
+	public ICFSecClusterObj getRequiredOwnerCluster() {
+		return( getRequiredOwnerCluster( false ) );
+	}
+
+	public ICFSecClusterObj getRequiredOwnerCluster( boolean forceRead ) {
+		if( forceRead || ( requiredOwnerCluster == null ) ) {
+			boolean anyMissing = false;
+			if( ! anyMissing ) {
+				ICFSecClusterObj obj = ((ICFSecSchemaObj)getOrigAsService().getSchema()).getClusterTableObj().readClusterByIdIdx( getPKey().getRequiredClusterId() );
+				requiredOwnerCluster = obj;
+			}
+		}
+		return( requiredOwnerCluster );
+	}
+
+	public void setRequiredOwnerCluster( ICFSecClusterObj value ) {
+			if( buff == null ) {
+				getServiceBuff();
+			}
+			if( value != null ) {
+				getPKey().setRequiredClusterId( value.getRequiredId() );
+				getServiceBuff().setRequiredClusterId( value.getRequiredId() );
+			}
+			requiredOwnerCluster = value;
+	}
+
+	public ICFSecHostNodeObj getOptionalContainerHost() {
+		return( getOptionalContainerHost( false ) );
+	}
+
+	public ICFSecHostNodeObj getOptionalContainerHost( boolean forceRead ) {
+		if( forceRead || ( optionalContainerHost == null ) ) {
+			boolean anyMissing = false;
+			if( ! anyMissing ) {
+				ICFSecHostNodeObj obj = ((ICFSecSchemaObj)getOrigAsService().getSchema()).getHostNodeTableObj().readHostNodeByIdIdx( getPKey().getRequiredClusterId(),
+					getServiceBuff().getRequiredHostNodeId() );
+				optionalContainerHost = obj;
+				if( obj != null ) {
+					getServiceBuff().setRequiredClusterId( obj.getRequiredClusterId() );
+					getServiceBuff().setRequiredHostNodeId( obj.getRequiredHostNodeId() );
+					optionalContainerHost = obj;
+				}
+			}
+		}
+		return( optionalContainerHost );
+	}
+
+	public void setOptionalContainerHost( ICFSecHostNodeObj value ) {
+			if( buff == null ) {
+				getServiceBuff();
+			}
+			if( value != null ) {
+				getPKey().setRequiredClusterId( value.getRequiredClusterId() );
+				getServiceBuff().setRequiredClusterId( value.getRequiredClusterId() );
+				getServiceBuff().setRequiredHostNodeId( value.getRequiredHostNodeId() );
+			}
+			optionalContainerHost = value;
+	}
+
+	public ICFSecServiceTypeObj getOptionalParentServiceType() {
+		return( getOptionalParentServiceType( false ) );
+	}
+
+	public ICFSecServiceTypeObj getOptionalParentServiceType( boolean forceRead ) {
+		if( forceRead || ( optionalParentServiceType == null ) ) {
+			boolean anyMissing = false;
+			if( ! anyMissing ) {
+				ICFSecServiceTypeObj obj = ((ICFSecSchemaObj)getOrigAsService().getSchema()).getServiceTypeTableObj().readServiceTypeByIdIdx( getServiceBuff().getRequiredServiceTypeId() );
+				optionalParentServiceType = obj;
+			}
+		}
+		return( optionalParentServiceType );
+	}
+
+	public void setOptionalParentServiceType( ICFSecServiceTypeObj value ) {
+			if( buff == null ) {
+				getServiceBuff();
+			}
+			if( value != null ) {
+				getServiceBuff().setRequiredServiceTypeId( value.getRequiredServiceTypeId() );
+			}
+			else {
+			}
+			optionalParentServiceType = value;
+	}
+
+	public void copyPKeyToBuff() {
+		buff.setRequiredClusterId( getPKey().getRequiredClusterId() );
+		buff.setRequiredServiceId( getPKey().getRequiredServiceId() );
+	}
+
+	public void copyBuffToPKey() {
+		getPKey().setRequiredClusterId( buff.getRequiredClusterId() );
+		getPKey().setRequiredServiceId( buff.getRequiredServiceId() );
+	}
+
+	public void copyBuffToOrig() {
+		CFSecServiceBuff origBuff = getOrigAsService().getServiceBuff();
+		CFSecServiceBuff myBuff = getServiceBuff();
+		origBuff.set( myBuff );
+	}
+
+	public void copyOrigToBuff() {
+		CFSecServiceBuff origBuff = getOrigAsService().getServiceBuff();
+		CFSecServiceBuff myBuff = getServiceBuff();
+		myBuff.set( origBuff );
+	}
+}

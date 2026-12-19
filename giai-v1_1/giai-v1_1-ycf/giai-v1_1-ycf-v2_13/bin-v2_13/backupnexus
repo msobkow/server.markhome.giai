@@ -1,0 +1,39 @@
+#!/bin/bash
+#
+#	Useful bin scripts
+#
+#	Copyright 2026-2027 Mark Stephen Sobkow
+#
+#	Licensed under the Apache License, Version 2.0 (the "License");
+#	you may not use this file except in compliance with the License.
+#	You may obtain a copy of the License at
+#
+#		http://www.apache.org/licenses/LICENSE-2.0
+#
+#	Unless required by applicable law or agreed to in writing, software
+#	distributed under the License is distributed on an "AS IS" BASIS,
+#	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#	See the License for the specific language governing permissions and
+#	limitations under the License.
+#
+. $GIAI_V2_13_BIN/backupinit
+export NEXUS_HOME=/opt/nexus-3.90.1-01
+export JAVA_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/
+export JDK_HOME=$NEXUS_HOME/jdk/temurin_21.0.9_10_linux_x86_64/jdk-21.0.9+10/
+export JAVA="$JDK_HOME/bin/java"
+export JAVAC="$JDK_HOME/bin/javac"
+export DBNAME="nexus"
+export SCRIPTNAME="${bkproot}-giai.markhome.server-postgresql-${DBNAME}.sql.xz"
+$GIAI_V2_13_BIN/doshutdownnexus
+$GIAI_V2_13_BIN/doshutdownpostgresql
+$GIAI_V2_13_BIN/dostartdockeremailserver
+$GIAI_V2_13_BIN/dostartpostgresql
+$GIAI_V2_13_BIN/backuppgdb nexus
+pushd /opt
+	echo "`date '+%Y-%m-%d %H:%M:%S'` Backing up nexus files to ${bkproot}-giai.markhome.server-opt-nexus.tar.xz ..."
+	tar cfJ "${bkproot}-giai.markhome.server-opt-nexus.tar.xz" nexus-3.90.1-01 nexus-store.properties sonatype-work
+	if [ "$NONOTICE" == "" ]
+	then
+		lsm "${bkproot}-giai.markhome.server-opt-nexus.tar.xz"
+	fi
+popd

@@ -1,0 +1,44 @@
+#!/bin/bash
+#
+#	Useful bin scripts
+#
+#	Copyright 2026-2027 Mark Stephen Sobkow
+#
+#	Licensed under the Apache License, Version 2.0 (the "License");
+#	you may not use this file except in compliance with the License.
+#	You may obtain a copy of the License at
+#
+#		http://www.apache.org/licenses/LICENSE-2.0
+#
+#	Unless required by applicable law or agreed to in writing, software
+#	distributed under the License is distributed on an "AS IS" BASIS,
+#	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#	See the License for the specific language governing permissions and
+#	limitations under the License.
+#
+if [ "$autoyes" != "" ]; then
+	unset autoyes
+fi
+#echo '$1 is "'$1'"'
+autoyes="$1"
+echo "Prior commit log message is:"
+git log --oneline | head -2 | tail -1
+export revhash=`git log --oneline | head -2 | tail -1 | cut -d' ' -f1`
+if [ "${autoyes}" == "yes" ]; then
+	echo "Reverting HEAD to $revhash..."
+	echo "run git reset --hard $revhash"
+	git reset --hard $revhash
+	echo 'run git reset --soft ORIG_HEAD'
+	git reset --soft ORIG_HEAD
+	echo 'run git commit -m "{date +%Y-%m-%d %H:%M} CST Revert HEAD to commit '$revhash' (one previous)"'
+	git commit -m "`date '+%Y-%m-%d %H:%M'` CST Revert HEAD to commit $revhash (one previous)"
+	echo 'run git push'
+	git push
+else
+	echo "Proposed commands for reverting HEAD to $revhash:"
+	echo '	git reset --hard $revhash'
+	echo '	git reset --soft ORIG_HEAD'
+	echo '	git commit -m "{date +%Y-%m-%d %H:%M} CST Revert HEAD to commit $revhash (one previous)"'
+	echo '	git push'
+	echo "Rerun this command specifing 'yes' as the first argument to proceed with reverting to this commit"
+fi

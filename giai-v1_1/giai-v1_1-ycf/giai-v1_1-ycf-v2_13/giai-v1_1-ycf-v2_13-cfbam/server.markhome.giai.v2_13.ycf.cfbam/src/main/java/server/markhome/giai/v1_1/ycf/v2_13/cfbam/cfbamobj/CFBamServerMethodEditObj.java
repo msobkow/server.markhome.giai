@@ -1,0 +1,517 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfbam - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Business Application Model
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Business Application Model source code components are Licensed under the GiAI Ethical General Public License, Version 1.1 or later,
+ *	or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants.) This GiAI 1.1 Yorkton Code Fractal 2.13 Business
+ *	Application Model project is licensed under the GiAI Ethical General Public License, Version 1.1 or later, or under a GiAI Ethical Commercial License purchased from Mark
+ *	Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging
+ *	payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.
+ *	The specific terms of the Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Business Application Model is an "ethical" project because all of the source code requires that users, developers, integrators, or distributors
+ *	of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of Canada, usually
+ *	through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court interpretations,
+ *	it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make political
+ *	and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian Citizens, but to anybody
+ *	who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is
+ *	that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian
+ *	Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Business Application Model are licensed under Ethical GPL terms, only civilized nations that respect human rights as described by
+ *	the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the core GiAI technology. If your nation is guilty of war crimes, genocide,
+ *	invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the fundamental human right to life and the
+ *	pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently civilized behaviour and that the systemic
+ *	Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until such time as the issues have been addressed,
+ *	no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal domain has the authority to leverage
+ *	or even possess GiAI technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URLs.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfbam;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+import org.msscf.msscf.v2_13.cfint.CFInt.*;
+import org.msscf.msscf.v2_13.cfsec.CFSecObj.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+import org.msscf.msscf.v2_13.cfbam.CFBam.*;
+
+public class CFBamServerMethodEditObj
+	extends CFBamScopeEditObj
+
+	implements ICFBamServerMethodEditObj
+{
+	protected ICFBamSchemaDefObj optionalLookupDefSchema;
+	protected ICFBamTableObj requiredContainerForTable;
+
+	public CFBamServerMethodEditObj( ICFBamServerMethodObj argOrig ) {
+		super( argOrig );
+		optionalLookupDefSchema = null;
+		requiredContainerForTable = null;
+	}
+
+	public String getClassCode() {
+		return( CFBamServerMethodObj.CLASS_CODE );
+	}
+
+	public String getGenDefName() {
+		return( "ServerMethod" );
+	}
+
+	public ICFLibAnyObj getScope() {
+		ICFBamTableObj scope = getRequiredContainerForTable();
+		return( scope );
+	}
+
+	public ICFLibAnyObj getObjScope() {
+		ICFBamTableObj scope = getRequiredContainerForTable();
+		return( scope );
+	}
+
+	public String getObjName() {
+		String objName;
+		objName = getRequiredName();
+		return( objName );
+	}
+
+	public ICFLibAnyObj getObjQualifier( Class qualifyingClass ) {
+		ICFLibAnyObj container = this;
+		if( qualifyingClass != null ) {
+			while( container != null ) {
+				if( container instanceof ICFBamClusterObj ) {
+					break;
+				}
+				else if( container instanceof ICFBamTenantObj ) {
+					break;
+				}
+				else if( qualifyingClass.isInstance( container ) ) {
+					break;
+				}
+				container = container.getObjScope();
+			}
+		}
+		else {
+			while( container != null ) {
+				if( container instanceof ICFBamClusterObj ) {
+					break;
+				}
+				else if( container instanceof ICFBamTenantObj ) {
+					break;
+				}
+				container = container.getObjScope();
+			}
+		}
+		return( container );
+	}
+
+	public ICFLibAnyObj getNamedObject( String objName ) {
+		String nextName;
+		String remainingName;
+		ICFLibAnyObj subObj = null;
+		ICFLibAnyObj retObj;
+		int nextDot = objName.indexOf( '.' );
+		if( nextDot >= 0 ) {
+			nextName = objName.substring( 0, nextDot );
+			remainingName = objName.substring( nextDot + 1 );
+		}
+		else {
+			nextName = objName;
+			remainingName = null;
+		}
+		if( remainingName == null ) {
+			retObj = subObj;
+		}
+		else if( subObj == null ) {
+			retObj = null;
+		}
+		else {
+			retObj = subObj.getNamedObject( remainingName );
+		}
+		return( retObj );
+	}
+
+	public String getObjQualifiedName() {
+		String qualName = getObjName();
+		ICFLibAnyObj container = getObjScope();
+		String containerName;
+		while( container != null ) {
+			if( container instanceof ICFSecClusterObj ) {
+				container = null;
+			}
+			else if( container instanceof ICFSecTenantObj ) {
+				container = null;
+			}
+			else if( container instanceof ICFBamSchemaDefObj ) {
+				container = null;
+			}
+			else {
+				containerName = container.getObjName();
+				qualName = containerName + "." + qualName;
+				container = container.getObjScope();
+			}
+		}
+		return( qualName );
+	}
+
+	public ICFBamScopeObj realise() {
+		// We realise this so that it's buffer will get copied to orig during realization
+		ICFBamServerMethodObj retobj = getSchema().getServerMethodTableObj().realiseServerMethod( (ICFBamServerMethodObj)this );
+		return( retobj );
+	}
+
+	public void forget() {
+		getOrigAsServerMethod().forget();
+	}
+
+	public ICFBamScopeObj create() {
+		copyBuffToOrig();
+		ICFBamServerMethodObj retobj = ((ICFBamSchemaObj)getOrigAsServerMethod().getSchema()).getServerMethodTableObj().createServerMethod( getOrigAsServerMethod() );
+		if( retobj == getOrigAsServerMethod() ) {
+			copyOrigToBuff();
+		}
+		return( retobj );
+	}
+
+	public CFBamScopeEditObj update() {
+		getSchema().getServerMethodTableObj().updateServerMethod( (ICFBamServerMethodObj)this );
+		return( null );
+	}
+
+	public CFBamScopeEditObj deleteInstance() {
+		if( getIsNew() ) {
+			throw new CFLibUsageException( getClass(), "delete", "Cannot delete a new instance" );
+		}
+		getSchema().getServerMethodTableObj().deleteServerMethod( getOrigAsServerMethod() );
+		return( null );
+	}
+
+	public ICFBamServerMethodTableObj getServerMethodTable() {
+		return( orig.getSchema().getServerMethodTableObj() );
+	}
+
+	public ICFBamServerMethodEditObj getEditAsServerMethod() {
+		return( (ICFBamServerMethodEditObj)this );
+	}
+
+	public ICFBamServerMethodObj getOrigAsServerMethod() {
+		return( (ICFBamServerMethodObj)orig );
+	}
+
+	public CFBamScopeBuff getBuff() {
+		if( buff == null ) {
+			buff = ((ICFBamSchema)getOrigAsServerMethod().getSchema().getBackingStore()).getFactoryServerMethod().newBuff();
+			buff.set( orig.getBuff() );
+		}
+		return( buff );
+	}
+
+	public void setBuff( CFBamScopeBuff value ) {
+		if( buff != value ) {
+			super.setBuff( value );
+			optionalLookupDefSchema = null;
+			requiredContainerForTable = null;
+		}
+	}
+
+	public CFBamServerMethodBuff getServerMethodBuff() {
+		return( (CFBamServerMethodBuff)getBuff() );
+	}
+
+	public long getRequiredTableId() {
+		return( getServerMethodBuff().getRequiredTableId() );
+	}
+
+	public Long getOptionalDefSchemaTenantId() {
+		return( getServerMethodBuff().getOptionalDefSchemaTenantId() );
+	}
+
+	public Long getOptionalDefSchemaId() {
+		return( getServerMethodBuff().getOptionalDefSchemaId() );
+	}
+
+	public String getRequiredName() {
+		return( getServerMethodBuff().getRequiredName() );
+	}
+
+	public void setRequiredName( String value ) {
+		if( getServerMethodBuff().getRequiredName() != value ) {
+			getServerMethodBuff().setRequiredName( value );
+		}
+	}
+
+	public String getOptionalShortName() {
+		return( getServerMethodBuff().getOptionalShortName() );
+	}
+
+	public void setOptionalShortName( String value ) {
+		if( getServerMethodBuff().getOptionalShortName() != value ) {
+			getServerMethodBuff().setOptionalShortName( value );
+		}
+	}
+
+	public String getOptionalLabel() {
+		return( getServerMethodBuff().getOptionalLabel() );
+	}
+
+	public void setOptionalLabel( String value ) {
+		if( getServerMethodBuff().getOptionalLabel() != value ) {
+			getServerMethodBuff().setOptionalLabel( value );
+		}
+	}
+
+	public String getOptionalShortDescription() {
+		return( getServerMethodBuff().getOptionalShortDescription() );
+	}
+
+	public void setOptionalShortDescription( String value ) {
+		if( getServerMethodBuff().getOptionalShortDescription() != value ) {
+			getServerMethodBuff().setOptionalShortDescription( value );
+		}
+	}
+
+	public String getOptionalDescription() {
+		return( getServerMethodBuff().getOptionalDescription() );
+	}
+
+	public void setOptionalDescription( String value ) {
+		if( getServerMethodBuff().getOptionalDescription() != value ) {
+			getServerMethodBuff().setOptionalDescription( value );
+		}
+	}
+
+	public String getOptionalSuffix() {
+		return( getServerMethodBuff().getOptionalSuffix() );
+	}
+
+	public void setOptionalSuffix( String value ) {
+		if( getServerMethodBuff().getOptionalSuffix() != value ) {
+			getServerMethodBuff().setOptionalSuffix( value );
+		}
+	}
+
+	public boolean getRequiredIsInstanceMethod() {
+		return( getServerMethodBuff().getRequiredIsInstanceMethod() );
+	}
+
+	public void setRequiredIsInstanceMethod( boolean value ) {
+		if( getServerMethodBuff().getRequiredIsInstanceMethod() != value ) {
+			getServerMethodBuff().setRequiredIsInstanceMethod( value );
+		}
+	}
+
+	public boolean getRequiredIsServerOnly() {
+		return( getServerMethodBuff().getRequiredIsServerOnly() );
+	}
+
+	public void setRequiredIsServerOnly( boolean value ) {
+		if( getServerMethodBuff().getRequiredIsServerOnly() != value ) {
+			getServerMethodBuff().setRequiredIsServerOnly( value );
+		}
+	}
+
+	public ICFBamSchema.CodeVisibilityEnum getRequiredCodeVis() {
+		return( getServerMethodBuff().getRequiredCodeVis() );
+	}
+
+	public void setRequiredCodeVis( ICFBamSchema.CodeVisibilityEnum value ) {
+		if( getServerMethodBuff().getRequiredCodeVis() != value ) {
+			getServerMethodBuff().setRequiredCodeVis( value );
+		}
+	}
+
+	public String getRequiredJMethodBody() {
+		return( getServerMethodBuff().getRequiredJMethodBody() );
+	}
+
+	public void setRequiredJMethodBody( String value ) {
+		if( getServerMethodBuff().getRequiredJMethodBody() != value ) {
+			getServerMethodBuff().setRequiredJMethodBody( value );
+		}
+	}
+
+	public String getRequiredCppMethodBody() {
+		return( getServerMethodBuff().getRequiredCppMethodBody() );
+	}
+
+	public void setRequiredCppMethodBody( String value ) {
+		if( getServerMethodBuff().getRequiredCppMethodBody() != value ) {
+			getServerMethodBuff().setRequiredCppMethodBody( value );
+		}
+	}
+
+	public String getRequiredCsMethodBody() {
+		return( getServerMethodBuff().getRequiredCsMethodBody() );
+	}
+
+	public void setRequiredCsMethodBody( String value ) {
+		if( getServerMethodBuff().getRequiredCsMethodBody() != value ) {
+			getServerMethodBuff().setRequiredCsMethodBody( value );
+		}
+	}
+
+	public ICFBamSchemaDefObj getOptionalLookupDefSchema() {
+		return( getOptionalLookupDefSchema( false ) );
+	}
+
+	public ICFBamSchemaDefObj getOptionalLookupDefSchema( boolean forceRead ) {
+		if( forceRead || ( optionalLookupDefSchema == null ) ) {
+			boolean anyMissing = false;
+			if( getServerMethodBuff().getOptionalDefSchemaTenantId() == null ) {
+				anyMissing = true;
+			}
+			if( getServerMethodBuff().getOptionalDefSchemaId() == null ) {
+				anyMissing = true;
+			}
+			if( ! anyMissing ) {
+				ICFBamSchemaDefObj obj = ((ICFBamSchemaObj)getOrigAsServerMethod().getSchema()).getSchemaDefTableObj().readSchemaDefByIdIdx( getServerMethodBuff().getOptionalDefSchemaTenantId(),
+					getServerMethodBuff().getOptionalDefSchemaId() );
+				optionalLookupDefSchema = obj;
+			}
+		}
+		return( optionalLookupDefSchema );
+	}
+
+	public void setOptionalLookupDefSchema( ICFBamSchemaDefObj value ) {
+			if( buff == null ) {
+				getServerMethodBuff();
+			}
+			if( value != null ) {
+				getServerMethodBuff().setOptionalDefSchemaTenantId( value.getRequiredTenantId() );
+				getServerMethodBuff().setOptionalDefSchemaId( value.getRequiredId() );
+			}
+			else {
+				getServerMethodBuff().setOptionalDefSchemaTenantId( null );
+				getServerMethodBuff().setOptionalDefSchemaId( null );
+			}
+			optionalLookupDefSchema = value;
+	}
+
+	public ICFBamTableObj getRequiredContainerForTable() {
+		return( getRequiredContainerForTable( false ) );
+	}
+
+	public ICFBamTableObj getRequiredContainerForTable( boolean forceRead ) {
+		if( forceRead || ( requiredContainerForTable == null ) ) {
+			boolean anyMissing = false;
+			if( ! anyMissing ) {
+				ICFBamTableObj obj = ((ICFBamSchemaObj)getOrigAsServerMethod().getSchema()).getTableTableObj().readTableByIdIdx( getPKey().getRequiredTenantId(),
+					getServerMethodBuff().getRequiredTableId() );
+				requiredContainerForTable = obj;
+				if( obj != null ) {
+					getServerMethodBuff().setRequiredTenantId( obj.getRequiredTenantId() );
+					getServerMethodBuff().setRequiredTableId( obj.getRequiredId() );
+					requiredContainerForTable = obj;
+				}
+			}
+		}
+		return( requiredContainerForTable );
+	}
+
+	public void setRequiredContainerForTable( ICFBamTableObj value ) {
+			if( buff == null ) {
+				getServerMethodBuff();
+			}
+			if( value != null ) {
+				getPKey().setRequiredTenantId( value.getRequiredTenantId() );
+				getServerMethodBuff().setRequiredTenantId( value.getRequiredTenantId() );
+				getServerMethodBuff().setRequiredTableId( value.getRequiredId() );
+			}
+			requiredContainerForTable = value;
+	}
+
+	public List<ICFBamParamObj> getOptionalComponentsParams() {
+		List<ICFBamParamObj> retval;
+		retval = ((ICFBamSchemaObj)getOrigAsServerMethod().getSchema()).getParamTableObj().readParamByServerMethodIdx( getPKey().getRequiredTenantId(),
+					getPKey().getRequiredId(),
+			false );
+		return( retval );
+	}
+
+	public List<ICFBamParamObj> getOptionalComponentsParams( boolean forceRead ) {
+		List<ICFBamParamObj> retval;
+		retval = ((ICFBamSchemaObj)getOrigAsServerMethod().getSchema()).getParamTableObj().readParamByServerMethodIdx( getPKey().getRequiredTenantId(),
+					getPKey().getRequiredId(),
+			forceRead );
+		return( retval );
+	}
+
+	public void copyBuffToOrig() {
+		CFBamServerMethodBuff origBuff = getOrigAsServerMethod().getServerMethodBuff();
+		CFBamServerMethodBuff myBuff = getServerMethodBuff();
+		origBuff.set( myBuff );
+	}
+
+	public void copyOrigToBuff() {
+		CFBamServerMethodBuff origBuff = getOrigAsServerMethod().getServerMethodBuff();
+		CFBamServerMethodBuff myBuff = getServerMethodBuff();
+		myBuff.set( origBuff );
+	}
+}

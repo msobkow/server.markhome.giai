@@ -1,0 +1,68 @@
+#!/bin/bash
+#
+#	Useful bin scripts
+#
+#	Copyright 2026-2027 Mark Stephen Sobkow
+#
+#	Licensed under the Apache License, Version 2.0 (the "License");
+#	you may not use this file except in compliance with the License.
+#	You may obtain a copy of the License at
+#
+#		http://www.apache.org/licenses/LICENSE-2.0
+#
+#	Unless required by applicable law or agreed to in writing, software
+#	distributed under the License is distributed on an "AS IS" BASIS,
+#	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#	See the License for the specific language governing permissions and
+#	limitations under the License.
+#
+export SAVE_MY_DIR=`pwd`
+export BUILD_STAMP="1.1.42-alpha20-202611280000"
+
+if [ "$1" == "reset" ]
+then
+    unset dtm
+    unset dt_tens
+    unset dt_ones
+    unset blddate
+    unset logroot
+fi
+if [ "$blddate" == "" ]
+then
+    export dtm=`date +%M`
+    export dt_tens=${dtm:0:1}
+    export dt_ones=${dtm:1:1}
+    export dtintro=`date +%Y%m%d%H`
+    if [ "$dt_ones" == "0" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "1" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "2" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "3" ]
+    then
+        export blddate="${dtintro}${dt_tens}0"
+    elif [ "$dt_ones" == "4" ]
+    then
+        export blddate=${dtintro}${dt_tens}0
+    else
+        export blddate=${dtintro}${dt_tens}5
+    fi
+fi
+
+# Determine run state
+if [ "$BUILD_STAMP" == "" ]
+then
+	export DO_RESET=Y
+elif [ "$1" == "reset" ]
+then
+	export DO_RESET=Y
+fi
+if [ "$DO_RESET" == "Y" ]
+then
+	export BUILD_STAMP=$blddate
+fi
+cd $SAVE_MY_DIR

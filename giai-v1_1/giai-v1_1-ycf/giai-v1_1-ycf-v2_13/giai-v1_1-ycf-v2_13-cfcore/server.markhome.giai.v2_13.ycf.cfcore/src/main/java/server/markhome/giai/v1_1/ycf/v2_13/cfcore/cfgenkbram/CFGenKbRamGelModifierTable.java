@@ -1,0 +1,847 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfcore - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Code Fractal Core
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Code Fractal Core source code components are Licensed under the GiAI Ethical General Public License, Version 1.1 or later,
+ *	or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants.) This GiAI 1.1 Yorkton Code Fractal 2.13 Business
+ *	Application Model project is licensed under the GiAI Ethical General Public License, Version 1.1 or later, or under a GiAI Ethical Commercial License purchased from Mark
+ *	Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging
+ *	payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.
+ *	The specific terms of the Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Code Fractal Core is an "ethical" project because all of the source code requires that users, developers, integrators, or distributors
+ *	of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of Canada, usually
+ *	through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court interpretations,
+ *	it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make political
+ *	and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian Citizens, but to anybody
+ *	who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is
+ *	that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian
+ *	Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Code Fractal Core are licensed under Ethical GPL terms, only civilized nations that respect human rights as described by
+ *	the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the core GiAI technology. If your nation is guilty of war crimes, genocide,
+ *	invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the fundamental human right to life and the
+ *	pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently civilized behaviour and that the systemic
+ *	Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until such time as the issues have been addressed,
+ *	no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal domain has the authority to leverage
+ *	or even possess GiAI technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URLs.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfcore;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.apache.commons.codec.binary.Base64;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfcore.CFGenKb.*;
+import org.msscf.msscf.v2_13.cfcore.CFGenKbObj.*;
+import org.msscf.msscf.v2_13.cfcore.CFGenKbObj.*;
+
+/*
+ *	CFGenKbRamGelModifierTable in-memory RAM DbIO implementation
+ *	for GelModifier.
+ */
+public class CFGenKbRamGelModifierTable
+	implements ICFGenKbGelModifierTable
+{
+	private ICFGenKbSchema schema;
+	private Map< CFGenKbGelInstructionPKey,
+				CFGenKbGelModifierBuff > dictByPKey
+		= new HashMap< CFGenKbGelInstructionPKey,
+				CFGenKbGelModifierBuff >();
+	private Map< CFGenKbGelModifierByRemainderIdxKey,
+				Map< CFGenKbGelInstructionPKey,
+					CFGenKbGelModifierBuff >> dictByRemainderIdx
+		= new HashMap< CFGenKbGelModifierByRemainderIdxKey,
+				Map< CFGenKbGelInstructionPKey,
+					CFGenKbGelModifierBuff >>();
+
+	public CFGenKbRamGelModifierTable( ICFGenKbSchema argSchema ) {
+		schema = argSchema;
+	}
+
+	public void createGelModifier( CFGenKbAuthorization Authorization,
+		CFGenKbGelModifierBuff Buff )
+	{
+		final String S_ProcName = "createGelModifier";
+		schema.getTableGelInstruction().createGelInstruction( Authorization,
+			Buff );
+		CFGenKbGelInstructionPKey pkey = schema.getFactoryGelInstruction().newPKey();
+		pkey.setClassCode( Buff.getClassCode() );
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredGelCacheId( Buff.getRequiredGelCacheId() );
+		pkey.setRequiredGelInstId( Buff.getRequiredGelInstId() );
+		CFGenKbGelModifierByRemainderIdxKey keyRemainderIdx = schema.getFactoryGelModifier().newRemainderIdxKey();
+		keyRemainderIdx.setOptionalRemainderTenantId( Buff.getOptionalRemainderTenantId() );
+		keyRemainderIdx.setRequiredRemainderGelCacheId( Buff.getRequiredRemainderGelCacheId() );
+		keyRemainderIdx.setOptionalRemainderInstId( Buff.getOptionalRemainderInstId() );
+
+		// Validate unique indexes
+
+		if( dictByPKey.containsKey( pkey ) ) {
+			throw new CFLibPrimaryKeyNotNewException( getClass(), S_ProcName, pkey );
+		}
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+			allNull = false;
+			allNull = false;
+			allNull = false;
+			if( ! allNull ) {
+				if( null == schema.getTableGelInstruction().readDerivedByPIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredGelCacheId(),
+						Buff.getRequiredGelInstId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						S_ProcName,
+						"Superclass",
+						"SuperClass",
+						"GelInstruction",
+						null );
+				}
+			}
+		}
+
+		// Proceed with adding the new record
+
+		dictByPKey.put( pkey, Buff );
+
+		Map< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff > subdictRemainderIdx;
+		if( dictByRemainderIdx.containsKey( keyRemainderIdx ) ) {
+			subdictRemainderIdx = dictByRemainderIdx.get( keyRemainderIdx );
+		}
+		else {
+			subdictRemainderIdx = new HashMap< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff >();
+			dictByRemainderIdx.put( keyRemainderIdx, subdictRemainderIdx );
+		}
+		subdictRemainderIdx.put( pkey, Buff );
+
+	}
+
+	public CFGenKbGelModifierBuff readDerived( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionPKey PKey )
+	{
+		final String S_ProcName = "CFGenKbRamGelModifier.readDerived";
+		CFGenKbGelInstructionPKey key = schema.getFactoryGelInstruction().newPKey();
+		key.setRequiredTenantId( PKey.getRequiredTenantId() );
+		key.setRequiredGelCacheId( PKey.getRequiredGelCacheId() );
+		key.setRequiredGelInstId( PKey.getRequiredGelInstId() );
+		CFGenKbGelModifierBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFGenKbGelModifierBuff lockDerived( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionPKey PKey )
+	{
+		final String S_ProcName = "CFGenKbRamGelModifier.readDerived";
+		CFGenKbGelInstructionPKey key = schema.getFactoryGelInstruction().newPKey();
+		key.setRequiredTenantId( PKey.getRequiredTenantId() );
+		key.setRequiredGelCacheId( PKey.getRequiredGelCacheId() );
+		key.setRequiredGelInstId( PKey.getRequiredGelInstId() );
+		CFGenKbGelModifierBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFGenKbGelModifierBuff[] readAllDerived( CFGenKbAuthorization Authorization ) {
+		final String S_ProcName = "CFGenKbRamGelModifier.readAllDerived";
+		CFGenKbGelModifierBuff[] retList = new CFGenKbGelModifierBuff[ dictByPKey.values().size() ];
+		Iterator< CFGenKbGelModifierBuff > iter = dictByPKey.values().iterator();
+		int idx = 0;
+		while( iter.hasNext() ) {
+			retList[ idx++ ] = iter.next();
+		}
+		return( retList );
+	}
+
+	public CFGenKbGelModifierBuff[] readDerivedByTenantIdx( CFGenKbAuthorization Authorization,
+		long TenantId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readDerivedByTenantIdx";
+		CFGenKbGelInstructionBuff buffList[] = schema.getTableGelInstruction().readDerivedByTenantIdx( Authorization,
+			TenantId );
+		if( buffList == null ) {
+			return( null );
+		}
+		else {
+			CFGenKbGelInstructionBuff buff;
+			ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+			for( int idx = 0; idx < buffList.length; idx ++ ) {
+				buff = buffList[idx];
+				if( ( buff != null ) && ( buff instanceof CFGenKbGelModifierBuff ) ) {
+					filteredList.add( (CFGenKbGelModifierBuff)buff );
+				}
+			}
+			return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+		}
+	}
+
+	public CFGenKbGelModifierBuff[] readDerivedByGelCacheIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long GelCacheId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readDerivedByGelCacheIdx";
+		CFGenKbGelInstructionBuff buffList[] = schema.getTableGelInstruction().readDerivedByGelCacheIdx( Authorization,
+			TenantId,
+			GelCacheId );
+		if( buffList == null ) {
+			return( null );
+		}
+		else {
+			CFGenKbGelInstructionBuff buff;
+			ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+			for( int idx = 0; idx < buffList.length; idx ++ ) {
+				buff = buffList[idx];
+				if( ( buff != null ) && ( buff instanceof CFGenKbGelModifierBuff ) ) {
+					filteredList.add( (CFGenKbGelModifierBuff)buff );
+				}
+			}
+			return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+		}
+	}
+
+	public CFGenKbGelModifierBuff[] readDerivedByChainIdx( CFGenKbAuthorization Authorization,
+		Long ChainInstTenantId,
+		Long ChainInstGelCacheId,
+		Long ChainInstGelInstId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readDerivedByChainIdx";
+		CFGenKbGelInstructionBuff buffList[] = schema.getTableGelInstruction().readDerivedByChainIdx( Authorization,
+			ChainInstTenantId,
+			ChainInstGelCacheId,
+			ChainInstGelInstId );
+		if( buffList == null ) {
+			return( null );
+		}
+		else {
+			CFGenKbGelInstructionBuff buff;
+			ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+			for( int idx = 0; idx < buffList.length; idx ++ ) {
+				buff = buffList[idx];
+				if( ( buff != null ) && ( buff instanceof CFGenKbGelModifierBuff ) ) {
+					filteredList.add( (CFGenKbGelModifierBuff)buff );
+				}
+			}
+			return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+		}
+	}
+
+	public CFGenKbGelModifierBuff[] readDerivedByRemainderIdx( CFGenKbAuthorization Authorization,
+		Long RemainderTenantId,
+		long RemainderGelCacheId,
+		Long RemainderInstId )
+	{
+		final String S_ProcName = "CFGenKbRamGelModifier.readDerivedByRemainderIdx";
+		CFGenKbGelModifierByRemainderIdxKey key = schema.getFactoryGelModifier().newRemainderIdxKey();
+		key.setOptionalRemainderTenantId( RemainderTenantId );
+		key.setRequiredRemainderGelCacheId( RemainderGelCacheId );
+		key.setOptionalRemainderInstId( RemainderInstId );
+
+		CFGenKbGelModifierBuff[] recArray;
+		if( dictByRemainderIdx.containsKey( key ) ) {
+			Map< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff > subdictRemainderIdx
+				= dictByRemainderIdx.get( key );
+			recArray = new CFGenKbGelModifierBuff[ subdictRemainderIdx.size() ];
+			Iterator< CFGenKbGelModifierBuff > iter = subdictRemainderIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff > subdictRemainderIdx
+				= new HashMap< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff >();
+			dictByRemainderIdx.put( key, subdictRemainderIdx );
+			recArray = new CFGenKbGelModifierBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFGenKbGelModifierBuff readDerivedByPIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long GelCacheId,
+		long GelInstId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readDerivedByPIdx() ";
+		CFGenKbGelInstructionPKey key = schema.getFactoryGelInstruction().newPKey();
+		key.setRequiredTenantId( TenantId );
+		key.setRequiredGelCacheId( GelCacheId );
+		key.setRequiredGelInstId( GelInstId );
+
+		CFGenKbGelModifierBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFGenKbGelModifierBuff readBuff( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionPKey PKey )
+	{
+		final String S_ProcName = "CFGenKbRamGelModifier.readBuff";
+		CFGenKbGelModifierBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a930" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFGenKbGelModifierBuff lockBuff( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionPKey PKey )
+	{
+		final String S_ProcName = "lockBuff";
+		CFGenKbGelModifierBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a930" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFGenKbGelModifierBuff[] readAllBuff( CFGenKbAuthorization Authorization )
+	{
+		final String S_ProcName = "CFGenKbRamGelModifier.readAllBuff";
+		CFGenKbGelModifierBuff buff;
+		ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+		CFGenKbGelModifierBuff[] buffList = readAllDerived( Authorization );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a930" ) ) {
+				filteredList.add( buff );
+			}
+		}
+		return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+	}
+
+	public CFGenKbGelModifierBuff readBuffByPIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long GelCacheId,
+		long GelInstId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readBuffByPIdx() ";
+		CFGenKbGelModifierBuff buff = readDerivedByPIdx( Authorization,
+			TenantId,
+			GelCacheId,
+			GelInstId );
+		if( ( buff != null ) && buff.getClassCode().equals( "a916" ) ) {
+			return( (CFGenKbGelModifierBuff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	public CFGenKbGelModifierBuff[] readBuffByTenantIdx( CFGenKbAuthorization Authorization,
+		long TenantId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readBuffByTenantIdx() ";
+		CFGenKbGelModifierBuff buff;
+		ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+		CFGenKbGelModifierBuff[] buffList = readDerivedByTenantIdx( Authorization,
+			TenantId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a916" ) ) {
+				filteredList.add( (CFGenKbGelModifierBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+	}
+
+	public CFGenKbGelModifierBuff[] readBuffByGelCacheIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long GelCacheId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readBuffByGelCacheIdx() ";
+		CFGenKbGelModifierBuff buff;
+		ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+		CFGenKbGelModifierBuff[] buffList = readDerivedByGelCacheIdx( Authorization,
+			TenantId,
+			GelCacheId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a916" ) ) {
+				filteredList.add( (CFGenKbGelModifierBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+	}
+
+	public CFGenKbGelModifierBuff[] readBuffByChainIdx( CFGenKbAuthorization Authorization,
+		Long ChainInstTenantId,
+		Long ChainInstGelCacheId,
+		Long ChainInstGelInstId )
+	{
+		final String S_ProcName = "CFGenKbRamGelInstruction.readBuffByChainIdx() ";
+		CFGenKbGelModifierBuff buff;
+		ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+		CFGenKbGelModifierBuff[] buffList = readDerivedByChainIdx( Authorization,
+			ChainInstTenantId,
+			ChainInstGelCacheId,
+			ChainInstGelInstId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a916" ) ) {
+				filteredList.add( (CFGenKbGelModifierBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+	}
+
+	public CFGenKbGelModifierBuff[] readBuffByRemainderIdx( CFGenKbAuthorization Authorization,
+		Long RemainderTenantId,
+		long RemainderGelCacheId,
+		Long RemainderInstId )
+	{
+		final String S_ProcName = "CFGenKbRamGelModifier.readBuffByRemainderIdx() ";
+		CFGenKbGelModifierBuff buff;
+		ArrayList<CFGenKbGelModifierBuff> filteredList = new ArrayList<CFGenKbGelModifierBuff>();
+		CFGenKbGelModifierBuff[] buffList = readDerivedByRemainderIdx( Authorization,
+			RemainderTenantId,
+			RemainderGelCacheId,
+			RemainderInstId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a930" ) ) {
+				filteredList.add( (CFGenKbGelModifierBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFGenKbGelModifierBuff[0] ) );
+	}
+
+	/**
+	 *	Read a page array of the specific GelModifier buffer instances identified by the duplicate key RemainderIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argRemainderTenantId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	argRemainderGelCacheId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@param	argRemainderInstId	The GelModifier key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFGenKbGelModifierBuff[] pageBuffByRemainderIdx( CFGenKbAuthorization Authorization,
+		Long RemainderTenantId,
+		long RemainderGelCacheId,
+		Long RemainderInstId,
+		Long priorTenantId,
+		Long priorGelCacheId,
+		Long priorGelInstId )
+	{
+		final String S_ProcName = "pageBuffByRemainderIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	public void updateGelModifier( CFGenKbAuthorization Authorization,
+		CFGenKbGelModifierBuff Buff )
+	{
+		schema.getTableGelInstruction().updateGelInstruction( Authorization,
+			Buff );
+		CFGenKbGelInstructionPKey pkey = schema.getFactoryGelInstruction().newPKey();
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredGelCacheId( Buff.getRequiredGelCacheId() );
+		pkey.setRequiredGelInstId( Buff.getRequiredGelInstId() );
+		CFGenKbGelModifierBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			throw new CFLibStaleCacheDetectedException( getClass(),
+				"updateGelModifier",
+				"Existing record not found",
+				"GelModifier",
+				pkey );
+		}
+		CFGenKbGelModifierByRemainderIdxKey existingKeyRemainderIdx = schema.getFactoryGelModifier().newRemainderIdxKey();
+		existingKeyRemainderIdx.setOptionalRemainderTenantId( existing.getOptionalRemainderTenantId() );
+		existingKeyRemainderIdx.setRequiredRemainderGelCacheId( existing.getRequiredRemainderGelCacheId() );
+		existingKeyRemainderIdx.setOptionalRemainderInstId( existing.getOptionalRemainderInstId() );
+
+		CFGenKbGelModifierByRemainderIdxKey newKeyRemainderIdx = schema.getFactoryGelModifier().newRemainderIdxKey();
+		newKeyRemainderIdx.setOptionalRemainderTenantId( Buff.getOptionalRemainderTenantId() );
+		newKeyRemainderIdx.setRequiredRemainderGelCacheId( Buff.getRequiredRemainderGelCacheId() );
+		newKeyRemainderIdx.setOptionalRemainderInstId( Buff.getOptionalRemainderInstId() );
+
+		// Check unique indexes
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+
+			if( allNull ) {
+				if( null == schema.getTableGelInstruction().readDerivedByPIdx( Authorization,
+						Buff.getRequiredTenantId(),
+						Buff.getRequiredGelCacheId(),
+						Buff.getRequiredGelInstId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						"updateGelModifier",
+						"Superclass",
+						"SuperClass",
+						"GelInstruction",
+						null );
+				}
+			}
+		}
+
+		// Update is valid
+
+		Map< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff > subdict;
+
+		dictByPKey.remove( pkey );
+		dictByPKey.put( pkey, Buff );
+
+		subdict = dictByRemainderIdx.get( existingKeyRemainderIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictByRemainderIdx.containsKey( newKeyRemainderIdx ) ) {
+			subdict = dictByRemainderIdx.get( newKeyRemainderIdx );
+		}
+		else {
+			subdict = new HashMap< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff >();
+			dictByRemainderIdx.put( newKeyRemainderIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+	}
+
+	public void deleteGelModifier( CFGenKbAuthorization Authorization,
+		CFGenKbGelModifierBuff Buff )
+	{
+		final String S_ProcName = "CFGenKbRamGelModifierTable.deleteGelModifier() ";
+		String classCode;
+		CFGenKbGelInstructionPKey pkey = schema.getFactoryGelInstruction().newPKey();
+		pkey.setRequiredTenantId( Buff.getRequiredTenantId() );
+		pkey.setRequiredGelCacheId( Buff.getRequiredGelCacheId() );
+		pkey.setRequiredGelInstId( Buff.getRequiredGelInstId() );
+		CFGenKbGelModifierBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			return;
+		}
+		if( existing.getRequiredRevision() != Buff.getRequiredRevision() )
+		{
+			throw new CFLibCollisionDetectedException( getClass(),
+				"deleteGelModifier",
+				pkey );
+		}
+					schema.getTableGelInstruction().deleteGelInstructionByPIdx( Authorization,
+						existing.getOptionalRemainderTenantId(),
+						existing.getRequiredRemainderGelCacheId(),
+						existing.getOptionalRemainderInstId() );
+		CFGenKbGelModifierByRemainderIdxKey keyRemainderIdx = schema.getFactoryGelModifier().newRemainderIdxKey();
+		keyRemainderIdx.setOptionalRemainderTenantId( existing.getOptionalRemainderTenantId() );
+		keyRemainderIdx.setRequiredRemainderGelCacheId( existing.getRequiredRemainderGelCacheId() );
+		keyRemainderIdx.setOptionalRemainderInstId( existing.getOptionalRemainderInstId() );
+
+		// Validate reverse foreign keys
+
+		// Delete is valid
+		Map< CFGenKbGelInstructionPKey, CFGenKbGelModifierBuff > subdict;
+
+		dictByPKey.remove( pkey );
+
+		subdict = dictByRemainderIdx.get( keyRemainderIdx );
+		subdict.remove( pkey );
+
+		schema.getTableGelInstruction().deleteGelInstruction( Authorization,
+			Buff );
+	}
+	public void deleteGelModifierByRemainderIdx( CFGenKbAuthorization Authorization,
+		Long argRemainderTenantId,
+		long argRemainderGelCacheId,
+		Long argRemainderInstId )
+	{
+		CFGenKbGelModifierByRemainderIdxKey key = schema.getFactoryGelModifier().newRemainderIdxKey();
+		key.setOptionalRemainderTenantId( argRemainderTenantId );
+		key.setRequiredRemainderGelCacheId( argRemainderGelCacheId );
+		key.setOptionalRemainderInstId( argRemainderInstId );
+		deleteGelModifierByRemainderIdx( Authorization, key );
+	}
+
+	public void deleteGelModifierByRemainderIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGelModifierByRemainderIdxKey argKey )
+	{
+		CFGenKbGelModifierBuff cur;
+		boolean anyNotNull = false;
+		if( argKey.getOptionalRemainderTenantId() != null ) {
+			anyNotNull = true;
+		}
+		anyNotNull = true;
+		if( argKey.getOptionalRemainderInstId() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFGenKbGelModifierBuff> matchSet = new LinkedList<CFGenKbGelModifierBuff>();
+		Iterator<CFGenKbGelModifierBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFGenKbGelModifierBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableGelModifier().readDerivedByPIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredGelCacheId(),
+				cur.getRequiredGelInstId() );
+			deleteGelModifier( Authorization, cur );
+		}
+	}
+
+	public void deleteGelModifierByPIdx( CFGenKbAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId,
+		long argGelInstId )
+	{
+		CFGenKbGelInstructionPKey key = schema.getFactoryGelInstruction().newPKey();
+		key.setRequiredTenantId( argTenantId );
+		key.setRequiredGelCacheId( argGelCacheId );
+		key.setRequiredGelInstId( argGelInstId );
+		deleteGelModifierByPIdx( Authorization, key );
+	}
+
+	public void deleteGelModifierByPIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionPKey argKey )
+	{
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		CFGenKbGelModifierBuff cur;
+		LinkedList<CFGenKbGelModifierBuff> matchSet = new LinkedList<CFGenKbGelModifierBuff>();
+		Iterator<CFGenKbGelModifierBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFGenKbGelModifierBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableGelModifier().readDerivedByPIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredGelCacheId(),
+				cur.getRequiredGelInstId() );
+			deleteGelModifier( Authorization, cur );
+		}
+	}
+
+	public void deleteGelModifierByTenantIdx( CFGenKbAuthorization Authorization,
+		long argTenantId )
+	{
+		CFGenKbGelInstructionByTenantIdxKey key = schema.getFactoryGelInstruction().newTenantIdxKey();
+		key.setRequiredTenantId( argTenantId );
+		deleteGelModifierByTenantIdx( Authorization, key );
+	}
+
+	public void deleteGelModifierByTenantIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionByTenantIdxKey argKey )
+	{
+		CFGenKbGelModifierBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFGenKbGelModifierBuff> matchSet = new LinkedList<CFGenKbGelModifierBuff>();
+		Iterator<CFGenKbGelModifierBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFGenKbGelModifierBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableGelModifier().readDerivedByPIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredGelCacheId(),
+				cur.getRequiredGelInstId() );
+			deleteGelModifier( Authorization, cur );
+		}
+	}
+
+	public void deleteGelModifierByGelCacheIdx( CFGenKbAuthorization Authorization,
+		long argTenantId,
+		long argGelCacheId )
+	{
+		CFGenKbGelInstructionByGelCacheIdxKey key = schema.getFactoryGelInstruction().newGelCacheIdxKey();
+		key.setRequiredTenantId( argTenantId );
+		key.setRequiredGelCacheId( argGelCacheId );
+		deleteGelModifierByGelCacheIdx( Authorization, key );
+	}
+
+	public void deleteGelModifierByGelCacheIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionByGelCacheIdxKey argKey )
+	{
+		CFGenKbGelModifierBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFGenKbGelModifierBuff> matchSet = new LinkedList<CFGenKbGelModifierBuff>();
+		Iterator<CFGenKbGelModifierBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFGenKbGelModifierBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableGelModifier().readDerivedByPIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredGelCacheId(),
+				cur.getRequiredGelInstId() );
+			deleteGelModifier( Authorization, cur );
+		}
+	}
+
+	public void deleteGelModifierByChainIdx( CFGenKbAuthorization Authorization,
+		Long argChainInstTenantId,
+		Long argChainInstGelCacheId,
+		Long argChainInstGelInstId )
+	{
+		CFGenKbGelInstructionByChainIdxKey key = schema.getFactoryGelInstruction().newChainIdxKey();
+		key.setOptionalChainInstTenantId( argChainInstTenantId );
+		key.setOptionalChainInstGelCacheId( argChainInstGelCacheId );
+		key.setOptionalChainInstGelInstId( argChainInstGelInstId );
+		deleteGelModifierByChainIdx( Authorization, key );
+	}
+
+	public void deleteGelModifierByChainIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGelInstructionByChainIdxKey argKey )
+	{
+		CFGenKbGelModifierBuff cur;
+		boolean anyNotNull = false;
+		if( argKey.getOptionalChainInstTenantId() != null ) {
+			anyNotNull = true;
+		}
+		if( argKey.getOptionalChainInstGelCacheId() != null ) {
+			anyNotNull = true;
+		}
+		if( argKey.getOptionalChainInstGelInstId() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFGenKbGelModifierBuff> matchSet = new LinkedList<CFGenKbGelModifierBuff>();
+		Iterator<CFGenKbGelModifierBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFGenKbGelModifierBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableGelModifier().readDerivedByPIdx( Authorization,
+				cur.getRequiredTenantId(),
+				cur.getRequiredGelCacheId(),
+				cur.getRequiredGelInstId() );
+			deleteGelModifier( Authorization, cur );
+		}
+	}
+
+	public void releasePreparedStatements() {
+	}
+}

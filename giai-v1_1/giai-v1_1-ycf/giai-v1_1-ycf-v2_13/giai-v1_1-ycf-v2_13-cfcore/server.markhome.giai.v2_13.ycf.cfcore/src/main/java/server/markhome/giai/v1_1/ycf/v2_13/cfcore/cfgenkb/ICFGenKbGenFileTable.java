@@ -1,0 +1,1274 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfcore - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Code Fractal Core
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Code Fractal Core source code components are Licensed under the GiAI Ethical General Public License, Version 1.1 or later,
+ *	or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants.) This GiAI 1.1 Yorkton Code Fractal 2.13 Business
+ *	Application Model project is licensed under the GiAI Ethical General Public License, Version 1.1 or later, or under a GiAI Ethical Commercial License purchased from Mark
+ *	Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging
+ *	payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.
+ *	The specific terms of the Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Code Fractal Core is an "ethical" project because all of the source code requires that users, developers, integrators, or distributors
+ *	of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of Canada, usually
+ *	through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court interpretations,
+ *	it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make political
+ *	and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian Citizens, but to anybody
+ *	who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is
+ *	that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian
+ *	Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Code Fractal Core are licensed under Ethical GPL terms, only civilized nations that respect human rights as described by
+ *	the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the core GiAI technology. If your nation is guilty of war crimes, genocide,
+ *	invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the fundamental human right to life and the
+ *	pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently civilized behaviour and that the systemic
+ *	Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until such time as the issues have been addressed,
+ *	no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal domain has the authority to leverage
+ *	or even possess GiAI technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URLs.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfcore;
+
+import java.lang.reflect.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfcore.CFGenKb.*;
+
+/*
+ *	CFGenKbGenFileTable database interface for GenFile
+ */
+public interface ICFGenKbGenFileTable
+{
+
+	/**
+	 *	Create the instance in the database, and update the specified buffer
+	 *	with the assigned primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	Buff	The buffer to be created.
+	 */
+	void createGenFile( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileBuff Buff );
+
+
+	/**
+	 *	Update the instance in the database, and update the specified buffer
+	 *	with any calculated changes imposed by the associated stored procedure.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	Buff	The buffer to be updated.
+	 */
+	void updateGenFile( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileBuff Buff );
+
+
+	/**
+	 *	Delete the instance from the database.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	Buff	The buffer to be deleted.
+	 */
+	void deleteGenFile( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileBuff Buff );
+	/**
+	 *	Delete the GenFile instances identified by the key XSrcBundle.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSourceBundleTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSourceBundleGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSourceBundleGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByXSrcBundle( CFGenKbAuthorization Authorization,
+		Long argSourceBundleTenantId,
+		Long argSourceBundleGelCacheId,
+		Long argSourceBundleGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key XSrcBundle.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByXSrcBundle( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileByXSrcBundleKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key XModName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argModuleNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argModuleNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argModuleNameGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByXModName( CFGenKbAuthorization Authorization,
+		Long argModuleNameTenantId,
+		Long argModuleNameGelCacheId,
+		Long argModuleNameGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key XModName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByXModName( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileByXModNameKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key XBasePkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argBasePackageTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBasePackageGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBasePackageGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByXBasePkg( CFGenKbAuthorization Authorization,
+		Long argBasePackageTenantId,
+		Long argBasePackageGelCacheId,
+		Long argBasePackageGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key XBasePkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByXBasePkg( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileByXBasePkgKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key XSubPkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSubPackageTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSubPackageGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSubPackageGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByXSubPkg( CFGenKbAuthorization Authorization,
+		Long argSubPackageTenantId,
+		Long argSubPackageGelCacheId,
+		Long argSubPackageGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key XSubPkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByXSubPkg( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileByXSubPkgKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key XExpClsName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionClassNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionClassNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionClassNameGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByXExpClsName( CFGenKbAuthorization Authorization,
+		Long argExpansionClassNameTenantId,
+		Long argExpansionClassNameGelCacheId,
+		Long argExpansionClassNameGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key XExpClsName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByXExpClsName( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileByXExpClsNameKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key XExpKeyName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionKeyNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionKeyNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionKeyNameGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByXExpKeyName( CFGenKbAuthorization Authorization,
+		Long argExpansionKeyNameTenantId,
+		Long argExpansionKeyNameGelCacheId,
+		Long argExpansionKeyNameGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key XExpKeyName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByXExpKeyName( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileByXExpKeyNameKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key XExpFileName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionFileNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionFileNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionFileNameGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByXExpFileName( CFGenKbAuthorization Authorization,
+		Long argExpansionFileNameTenantId,
+		Long argExpansionFileNameGelCacheId,
+		Long argExpansionFileNameGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key XExpFileName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByXExpFileName( CFGenKbAuthorization Authorization,
+		CFGenKbGenFileByXExpFileNameKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key BodyIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argBodyTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBodyGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBodyGelId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByBodyIdx( CFGenKbAuthorization Authorization,
+		Long argBodyTenantId,
+		Long argBodyGelCacheId,
+		Long argBodyGelId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key BodyIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByBodyIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenRuleByBodyIdxKey argKey );
+	/**
+	 *	Delete the GenFile instance identified by the primary key attributes.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argItemId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByItemIdIdx( CFGenKbAuthorization Authorization,
+		long argTenantId,
+		long argCartridgeId,
+		long argItemId );
+
+	/**
+	 *	Delete the GenFile instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The primary key identifying the instance to be deleted.
+	 */
+	void deleteGenFileByItemIdIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemPKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByTenantIdx( CFGenKbAuthorization Authorization,
+		long argTenantId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByTenantIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByTenantIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key CartIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argCartridgeId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByCartIdx( CFGenKbAuthorization Authorization,
+		long argTenantId,
+		long argCartridgeId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key CartIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByCartIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByCartIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key RuleTypeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argRuleTypeId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByRuleTypeIdx( CFGenKbAuthorization Authorization,
+		short argRuleTypeId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key RuleTypeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByRuleTypeIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByRuleTypeIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key ToolSetIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argToolSetId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByToolSetIdx( CFGenKbAuthorization Authorization,
+		short argToolSetId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key ToolSetIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByToolSetIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByToolSetIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argScopeDefId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByScopeIdx( CFGenKbAuthorization Authorization,
+		Short argScopeDefId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByScopeIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByScopeIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key GenDefIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argGenDefId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByGenDefIdx( CFGenKbAuthorization Authorization,
+		short argGenDefId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key GenDefIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByGenDefIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByGenDefIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argName	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argToolSetId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGenDefId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByAltIdx( CFGenKbAuthorization Authorization,
+		String argName,
+		short argToolSetId,
+		Short argScopeDefId,
+		short argGenDefId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByAltIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByAltIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key GelExecIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argGelExecutableTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGelExecutableGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGelExecutableId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByGelExecIdx( CFGenKbAuthorization Authorization,
+		Long argGelExecutableTenantId,
+		Long argGelExecutableGelCacheId,
+		Long argGelExecutableId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key GelExecIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByGelExecIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByGelExecIdxKey argKey );
+	/**
+	 *	Delete the GenFile instances identified by the key ProbeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argProbeTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argProbeCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argProbeGenItemId	The GenFile key attribute of the instance generating the id.
+	 */
+	void deleteGenFileByProbeIdx( CFGenKbAuthorization Authorization,
+		Long argProbeTenantId,
+		Long argProbeCartridgeId,
+		Long argProbeGenItemId );
+
+	/**
+	 *	Delete the GenFile instances identified by the key ProbeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteGenFileByProbeIdx( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemByProbeIdxKey argKey );
+
+
+	/**
+	 *	Read the derived GenFile buffer instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GenFile instance to be read.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFGenKbGenFileBuff readDerived( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemPKey PKey );
+
+	/**
+	 *	Lock the derived GenFile buffer instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GenFile instance to be locked.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFGenKbGenFileBuff lockDerived( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemPKey PKey );
+
+	/**
+	 *	Read all GenFile instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return An array of derived buffer instances, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readAllDerived( CFGenKbAuthorization Authorization );
+
+	/**
+	 *	Read the derived GenFile buffer instance identified by the unique key ItemIdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argItemId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFGenKbGenFileBuff readDerivedByItemIdIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long CartridgeId,
+		long ItemId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByTenantIdx( CFGenKbAuthorization Authorization,
+		long TenantId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key CartIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByCartIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long CartridgeId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key RuleTypeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argRuleTypeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByRuleTypeIdx( CFGenKbAuthorization Authorization,
+		short RuleTypeId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key ToolSetIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argToolSetId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByToolSetIdx( CFGenKbAuthorization Authorization,
+		short ToolSetId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argScopeDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByScopeIdx( CFGenKbAuthorization Authorization,
+		Short ScopeDefId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key GenDefIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argGenDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByGenDefIdx( CFGenKbAuthorization Authorization,
+		short GenDefId );
+
+	/**
+	 *	Read the derived GenFile buffer instance identified by the unique key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argName	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argToolSetId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGenDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFGenKbGenFileBuff readDerivedByAltIdx( CFGenKbAuthorization Authorization,
+		String Name,
+		short ToolSetId,
+		Short ScopeDefId,
+		short GenDefId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key GelExecIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argGelExecutableTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGelExecutableGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGelExecutableId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByGelExecIdx( CFGenKbAuthorization Authorization,
+		Long GelExecutableTenantId,
+		Long GelExecutableGelCacheId,
+		Long GelExecutableId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key ProbeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argProbeTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argProbeCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argProbeGenItemId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByProbeIdx( CFGenKbAuthorization Authorization,
+		Long ProbeTenantId,
+		Long ProbeCartridgeId,
+		Long ProbeGenItemId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key BodyIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argBodyTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBodyGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBodyGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByBodyIdx( CFGenKbAuthorization Authorization,
+		Long BodyTenantId,
+		Long BodyGelCacheId,
+		Long BodyGelId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key XSrcBundle.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSourceBundleTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSourceBundleGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSourceBundleGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByXSrcBundle( CFGenKbAuthorization Authorization,
+		Long SourceBundleTenantId,
+		Long SourceBundleGelCacheId,
+		Long SourceBundleGelId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key XModName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argModuleNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argModuleNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argModuleNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByXModName( CFGenKbAuthorization Authorization,
+		Long ModuleNameTenantId,
+		Long ModuleNameGelCacheId,
+		Long ModuleNameGelId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key XBasePkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argBasePackageTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBasePackageGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBasePackageGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByXBasePkg( CFGenKbAuthorization Authorization,
+		Long BasePackageTenantId,
+		Long BasePackageGelCacheId,
+		Long BasePackageGelId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key XSubPkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSubPackageTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSubPackageGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSubPackageGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByXSubPkg( CFGenKbAuthorization Authorization,
+		Long SubPackageTenantId,
+		Long SubPackageGelCacheId,
+		Long SubPackageGelId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key XExpClsName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionClassNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionClassNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionClassNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByXExpClsName( CFGenKbAuthorization Authorization,
+		Long ExpansionClassNameTenantId,
+		Long ExpansionClassNameGelCacheId,
+		Long ExpansionClassNameGelId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key XExpKeyName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionKeyNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionKeyNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionKeyNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByXExpKeyName( CFGenKbAuthorization Authorization,
+		Long ExpansionKeyNameTenantId,
+		Long ExpansionKeyNameGelCacheId,
+		Long ExpansionKeyNameGelId );
+
+	/**
+	 *	Read an array of the derived GenFile buffer instances identified by the duplicate key XExpFileName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionFileNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionFileNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionFileNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFGenKbGenFileBuff[] readDerivedByXExpFileName( CFGenKbAuthorization Authorization,
+		Long ExpansionFileNameTenantId,
+		Long ExpansionFileNameGelCacheId,
+		Long ExpansionFileNameGelId );
+
+	/**
+	 *	Read the specific GenFile buffer instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GenFile instance to be locked.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff readBuff( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemPKey PKey );
+
+	/**
+	 *	Lock the specific GenFile buffer instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the GenFile instance to be locked.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff lockBuff( CFGenKbAuthorization Authorization,
+		CFGenKbGenItemPKey PKey );
+
+	/**
+	 *	Read all the specific GenFile buffer instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return All the specific GenFile instances in the database accessible for the Authorization.
+	 */
+	CFGenKbGenFileBuff[] readAllBuff( CFGenKbAuthorization Authorization );
+
+	/**
+	 *	Read the specific GenFile buffer instance identified by the unique key ItemIdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argItemId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff readBuffByItemIdIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long CartridgeId,
+		long ItemId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key TenantIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByTenantIdx( CFGenKbAuthorization Authorization,
+		long TenantId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key CartIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByCartIdx( CFGenKbAuthorization Authorization,
+		long TenantId,
+		long CartridgeId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key RuleTypeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argRuleTypeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByRuleTypeIdx( CFGenKbAuthorization Authorization,
+		short RuleTypeId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key ToolSetIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argToolSetId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByToolSetIdx( CFGenKbAuthorization Authorization,
+		short ToolSetId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argScopeDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByScopeIdx( CFGenKbAuthorization Authorization,
+		Short ScopeDefId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key GenDefIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argGenDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByGenDefIdx( CFGenKbAuthorization Authorization,
+		short GenDefId );
+
+	/**
+	 *	Read the specific GenFile buffer instance identified by the unique key AltIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argName	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argToolSetId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGenDefId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff readBuffByAltIdx( CFGenKbAuthorization Authorization,
+		String Name,
+		short ToolSetId,
+		Short ScopeDefId,
+		short GenDefId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key GelExecIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argGelExecutableTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGelExecutableGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argGelExecutableId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByGelExecIdx( CFGenKbAuthorization Authorization,
+		Long GelExecutableTenantId,
+		Long GelExecutableGelCacheId,
+		Long GelExecutableId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key ProbeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argProbeTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argProbeCartridgeId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argProbeGenItemId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByProbeIdx( CFGenKbAuthorization Authorization,
+		Long ProbeTenantId,
+		Long ProbeCartridgeId,
+		Long ProbeGenItemId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key BodyIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argBodyTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBodyGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBodyGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByBodyIdx( CFGenKbAuthorization Authorization,
+		Long BodyTenantId,
+		Long BodyGelCacheId,
+		Long BodyGelId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key XSrcBundle.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSourceBundleTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSourceBundleGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSourceBundleGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByXSrcBundle( CFGenKbAuthorization Authorization,
+		Long SourceBundleTenantId,
+		Long SourceBundleGelCacheId,
+		Long SourceBundleGelId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key XModName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argModuleNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argModuleNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argModuleNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByXModName( CFGenKbAuthorization Authorization,
+		Long ModuleNameTenantId,
+		Long ModuleNameGelCacheId,
+		Long ModuleNameGelId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key XBasePkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argBasePackageTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBasePackageGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argBasePackageGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByXBasePkg( CFGenKbAuthorization Authorization,
+		Long BasePackageTenantId,
+		Long BasePackageGelCacheId,
+		Long BasePackageGelId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key XSubPkg.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSubPackageTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSubPackageGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argSubPackageGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByXSubPkg( CFGenKbAuthorization Authorization,
+		Long SubPackageTenantId,
+		Long SubPackageGelCacheId,
+		Long SubPackageGelId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key XExpClsName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionClassNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionClassNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionClassNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByXExpClsName( CFGenKbAuthorization Authorization,
+		Long ExpansionClassNameTenantId,
+		Long ExpansionClassNameGelCacheId,
+		Long ExpansionClassNameGelId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key XExpKeyName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionKeyNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionKeyNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionKeyNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByXExpKeyName( CFGenKbAuthorization Authorization,
+		Long ExpansionKeyNameTenantId,
+		Long ExpansionKeyNameGelCacheId,
+		Long ExpansionKeyNameGelId );
+
+	/**
+	 *	Read an array of the specific GenFile buffer instances identified by the duplicate key XExpFileName.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argExpansionFileNameTenantId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionFileNameGelCacheId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@param	argExpansionFileNameGelId	The GenFile key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFGenKbGenFileBuff[] readBuffByXExpFileName( CFGenKbAuthorization Authorization,
+		Long ExpansionFileNameTenantId,
+		Long ExpansionFileNameGelCacheId,
+		Long ExpansionFileNameGelId );
+
+	/**
+	 *	Release any prepared statements allocated by this instance.
+	 *
+	 *	@throws CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	void releasePreparedStatements();
+}

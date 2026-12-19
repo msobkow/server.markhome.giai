@@ -1,0 +1,920 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfbam - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Business Application Model
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Business Application Model source code components are Licensed under the GiAI Ethical General Public License, Version 1.1 or later,
+ *	or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants.) This GiAI 1.1 Yorkton Code Fractal 2.13 Business
+ *	Application Model project is licensed under the GiAI Ethical General Public License, Version 1.1 or later, or under a GiAI Ethical Commercial License purchased from Mark
+ *	Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging
+ *	payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.
+ *	The specific terms of the Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Business Application Model is an "ethical" project because all of the source code requires that users, developers, integrators, or distributors
+ *	of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of Canada, usually
+ *	through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court interpretations,
+ *	it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make political
+ *	and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian Citizens, but to anybody
+ *	who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is
+ *	that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian
+ *	Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Business Application Model are licensed under Ethical GPL terms, only civilized nations that respect human rights as described by
+ *	the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the core GiAI technology. If your nation is guilty of war crimes, genocide,
+ *	invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the fundamental human right to life and the
+ *	pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently civilized behaviour and that the systemic
+ *	Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until such time as the issues have been addressed,
+ *	no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal domain has the authority to leverage
+ *	or even possess GiAI technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URLs.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfbam;
+
+import java.lang.reflect.*;
+import java.net.*;
+import java.rmi.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+import org.msscf.msscf.v2_13.cfint.CFInt.*;
+import org.msscf.msscf.v2_13.cfsec.CFSecObj.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+import org.msscf.msscf.v2_13.cfbam.CFBamObj.*;
+
+/*
+ *	CFBamNmTokensColTable database interface for NmTokensCol
+ */
+public interface ICFBamNmTokensColTable
+{
+
+	/**
+	 *	Create the instance in the database, and update the specified buffer
+	 *	with the assigned primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	Buff	The buffer to be created.
+	 */
+	void createNmTokensCol( CFSecAuthorization Authorization,
+		CFBamNmTokensColBuff Buff );
+
+
+	/**
+	 *	Update the instance in the database, and update the specified buffer
+	 *	with any calculated changes imposed by the associated stored procedure.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	Buff	The buffer to be updated.
+	 */
+	void updateNmTokensCol( CFSecAuthorization Authorization,
+		CFBamNmTokensColBuff Buff );
+
+
+	/**
+	 *	Delete the instance from the database.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	Buff	The buffer to be deleted.
+	 */
+	void deleteNmTokensCol( CFSecAuthorization Authorization,
+		CFBamNmTokensColBuff Buff );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key TableIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argTableId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByTableIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argTableId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key TableIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByTableIdx( CFSecAuthorization Authorization,
+		CFBamNmTokensColByTableIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instance identified by the primary key attributes.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByIdIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argId );
+
+	/**
+	 *	Delete the NmTokensCol instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The primary key identifying the instance to be deleted.
+	 */
+	void deleteNmTokensColByIdIdx( CFSecAuthorization Authorization,
+		CFBamValuePKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key UNameIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argName	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByUNameIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argScopeId,
+		String argName );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key UNameIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByUNameIdx( CFSecAuthorization Authorization,
+		CFBamValueByUNameIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ValTentIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByValTentIdx( CFSecAuthorization Authorization,
+		long argTenantId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ValTentIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByValTentIdx( CFSecAuthorization Authorization,
+		CFBamValueByValTentIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByScopeIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argScopeId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByScopeIdx( CFSecAuthorization Authorization,
+		CFBamValueByScopeIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key DefSchemaIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argDefSchemaTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argDefSchemaId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long argDefSchemaTenantId,
+		Long argDefSchemaId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key DefSchemaIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByDefSchemaIdx( CFSecAuthorization Authorization,
+		CFBamValueByDefSchemaIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key PrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argPrevTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argPrevId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByPrevIdx( CFSecAuthorization Authorization,
+		Long argPrevTenantId,
+		Long argPrevId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key PrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByPrevIdx( CFSecAuthorization Authorization,
+		CFBamValueByPrevIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key NextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argNextTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argNextId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByNextIdx( CFSecAuthorization Authorization,
+		Long argNextTenantId,
+		Long argNextId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key NextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByNextIdx( CFSecAuthorization Authorization,
+		CFBamValueByNextIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ContPrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argPrevId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByContPrevIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argScopeId,
+		Long argPrevId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ContPrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByContPrevIdx( CFSecAuthorization Authorization,
+		CFBamValueByContPrevIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ContNextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argNextId	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByContNextIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argScopeId,
+		Long argNextId );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ContNextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByContNextIdx( CFSecAuthorization Authorization,
+		CFBamValueByContNextIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key CodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argCodeVis	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByCodeVisIdx( CFSecAuthorization Authorization,
+		ICFBamSchema.CodeVisibilityEnum argCodeVis );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key CodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByCodeVisIdx( CFSecAuthorization Authorization,
+		CFBamValueByCodeVisIdxKey argKey );
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ScopeCodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argCodeVis	The NmTokensCol key attribute of the instance generating the id.
+	 */
+	void deleteNmTokensColByScopeCodeVisIdx( CFSecAuthorization Authorization,
+		long argTenantId,
+		long argScopeId,
+		ICFBamSchema.CodeVisibilityEnum argCodeVis );
+
+	/**
+	 *	Delete the NmTokensCol instances identified by the key ScopeCodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argKey	The key identifying the instances to be deleted.
+	 */
+	void deleteNmTokensColByScopeCodeVisIdx( CFSecAuthorization Authorization,
+		CFBamValueByScopeCodeVisIdxKey argKey );
+
+
+	/**
+	 *	Read the derived NmTokensCol buffer instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the NmTokensCol instance to be read.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFBamNmTokensColBuff readDerived( CFSecAuthorization Authorization,
+		CFBamValuePKey PKey );
+
+	/**
+	 *	Lock the derived NmTokensCol buffer instance by primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the NmTokensCol instance to be locked.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFBamNmTokensColBuff lockDerived( CFSecAuthorization Authorization,
+		CFBamValuePKey PKey );
+
+	/**
+	 *	Read all NmTokensCol instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return An array of derived buffer instances, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readAllDerived( CFSecAuthorization Authorization );
+
+	/**
+	 *	Read the derived NmTokensCol buffer instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFBamNmTokensColBuff readDerivedByIdIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id );
+
+	/**
+	 *	Read the derived NmTokensCol buffer instance identified by the unique key UNameIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argName	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 */
+	CFBamNmTokensColBuff readDerivedByUNameIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		String Name );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key ValTentIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByValTentIdx( CFSecAuthorization Authorization,
+		long TenantId );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByScopeIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key DefSchemaIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argDefSchemaTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argDefSchemaId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key PrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argPrevTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argPrevId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByPrevIdx( CFSecAuthorization Authorization,
+		Long PrevTenantId,
+		Long PrevId );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key NextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argNextTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argNextId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByNextIdx( CFSecAuthorization Authorization,
+		Long NextTenantId,
+		Long NextId );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key ContPrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argPrevId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByContPrevIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		Long PrevId );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key ContNextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argNextId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByContNextIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		Long NextId );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key CodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argCodeVis	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByCodeVisIdx( CFSecAuthorization Authorization,
+		ICFBamSchema.CodeVisibilityEnum CodeVis );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key ScopeCodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argCodeVis	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByScopeCodeVisIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		ICFBamSchema.CodeVisibilityEnum CodeVis );
+
+	/**
+	 *	Read an array of the derived NmTokensCol buffer instances identified by the duplicate key TableIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argTableId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 */
+	CFBamNmTokensColBuff[] readDerivedByTableIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long TableId );
+
+	/**
+	 *	Read the specific NmTokensCol buffer instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the NmTokensCol instance to be locked.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff readBuff( CFSecAuthorization Authorization,
+		CFBamValuePKey PKey );
+
+	/**
+	 *	Lock the specific NmTokensCol buffer instance identified by the primary key.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	PKey	The primary key of the NmTokensCol instance to be locked.
+	 *
+	 *	@return The buffer instance for the specified primary key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff lockBuff( CFSecAuthorization Authorization,
+		CFBamValuePKey PKey );
+
+	/**
+	 *	Read all the specific NmTokensCol buffer instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return All the specific NmTokensCol instances in the database accessible for the Authorization.
+	 */
+	CFBamNmTokensColBuff[] readAllBuff( CFSecAuthorization Authorization );
+
+	/**
+	 *	Read the specific NmTokensCol buffer instance identified by the unique key IdIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff readBuffByIdIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id );
+
+	/**
+	 *	Read the specific NmTokensCol buffer instance identified by the unique key UNameIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argName	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return The buffer instance for the specified key, or null if there is
+	 *		no such existing key value.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff readBuffByUNameIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		String Name );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key ValTentIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByValTentIdx( CFSecAuthorization Authorization,
+		long TenantId );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key ScopeIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByScopeIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key DefSchemaIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argDefSchemaTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argDefSchemaId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByDefSchemaIdx( CFSecAuthorization Authorization,
+		Long DefSchemaTenantId,
+		Long DefSchemaId );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key PrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argPrevTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argPrevId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByPrevIdx( CFSecAuthorization Authorization,
+		Long PrevTenantId,
+		Long PrevId );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key NextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argNextTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argNextId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByNextIdx( CFSecAuthorization Authorization,
+		Long NextTenantId,
+		Long NextId );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key ContPrevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argPrevId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByContPrevIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		Long PrevId );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key ContNextIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argNextId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByContNextIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		Long NextId );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key CodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argCodeVis	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByCodeVisIdx( CFSecAuthorization Authorization,
+		ICFBamSchema.CodeVisibilityEnum CodeVis );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key ScopeCodeVisIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argScopeId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argCodeVis	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByScopeCodeVisIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long ScopeId,
+		ICFBamSchema.CodeVisibilityEnum CodeVis );
+
+	/**
+	 *	Read an array of the specific NmTokensCol buffer instances identified by the duplicate key TableIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argTenantId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@param	argTableId	The NmTokensCol key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	CFBamNmTokensColBuff[] readBuffByTableIdx( CFSecAuthorization Authorization,
+		long TenantId,
+		long TableId );
+
+	/**
+	 *	Move the specified buffer up in the chain (i.e. to the previous position.)
+	 *
+	 *	@return	The refreshed buffer after it has been moved
+	 */
+	CFBamNmTokensColBuff moveBuffUp( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id,
+		int revision );
+
+	/**
+	 *	Move the specified buffer down in the chain (i.e. to the next position.)
+	 *
+	 *	@return	The refreshed buffer after it has been moved
+	 */
+	CFBamNmTokensColBuff moveBuffDown( CFSecAuthorization Authorization,
+		long TenantId,
+		long Id,
+		int revision );
+
+	/**
+	 *	Release any prepared statements allocated by this instance.
+	 *
+	 *	@throws CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	void releasePreparedStatements();
+}

@@ -1,0 +1,583 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfbam.cfbamsaxloader - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Business Application Model Generated SAX Loader
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Business Application Model Generated Sax Loader source code components are Licensed under the GiAI Ethical General Public License,
+ *	Version 1.1 or later, or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants.) This GiAI 1.1 Yorkton
+ *	Code Fractal 2.13 Business Application Model Generated Sax Loader project is licensed under the GiAI Ethical General Public License, Version 1.1 or later, or under a GiAI
+ *	Ethical Commercial License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your
+ *	product and tool development plans, arranging payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License granting permission
+ *	to extend and enhance the licensed code.  The specific terms of the Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Business Application Model Generated Sax Loader is an "ethical" project because all of the source code requires that users, developers, integrators,
+ *	or distributors of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of
+ *	Canada, usually through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme
+ *	Court interpretations, it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the
+ *	right to make political and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian
+ *	Citizens, but to anybody who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme
+ *	Court of Canada rulings is that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS
+ *	guaranteed by the Canadian Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level
+ *	of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Business Application Model Generated Sax Loader are licensed under Ethical GPL terms, only civilized nations that
+ *	respect human rights as described by the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the core GiAI technology. If your
+ *	nation is guilty of war crimes, genocide, invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of
+ *	the fundamental human right to life and the pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate
+ *	consistently civilized behaviour and that the systemic Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will
+ *	not recur. Until such time as the issues have been addressed, no business, organization, group, department, government, agency, or other legal entity within the boundaries
+ *	of the affected legal domain has the authority to leverage or even possess GiAI technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URLs.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfbam.cfbamsaxloader;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.apache.commons.codec.binary.Base64;
+import org.xml.sax.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+import org.msscf.msscf.v2_13.cfint.CFInt.*;
+import org.msscf.msscf.v2_13.cfbam.CFBam.*;
+import org.msscf.msscf.v2_13.cfsec.CFSecObj.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+import org.msscf.msscf.v2_13.cfbam.CFBamObj.*;
+
+/*
+ *	CFBamSaxLoaderDbKeyHash224ColParse XML SAX Element Handler implementation
+ *	for DbKeyHash224Col.
+ */
+public class CFBamSaxLoaderDbKeyHash224Col
+	extends CFLibXmlCoreElementHandler
+{
+	public CFBamSaxLoaderDbKeyHash224Col( CFBamSaxLoader saxLoader ) {
+		super( saxLoader );
+	}
+
+	public void startElement(
+		String		uri,
+		String		localName,
+		String		qName,
+		Attributes	attrs )
+	throws SAXException
+	{
+		final String S_ProcName = "startElement";
+		ICFBamDbKeyHash224ColObj origBuff = null;
+		ICFBamDbKeyHash224ColEditObj editBuff = null;
+		// Common XML Attributes
+		String attrId = null;
+		// Value Attributes
+		String attrName = null;
+		String attrShortName = null;
+		String attrLabel = null;
+		String attrShortDescription = null;
+		String attrDescription = null;
+		String attrDefaultXmlValue = null;
+		String attrIsNullable = null;
+		String attrGenerateId = null;
+		String attrImplementsPolymorph = null;
+		String attrCodeVis = null;
+		String attrDefSchema = null;
+		// Value References
+		ICFBamTenantObj refTenant = null;
+		ICFBamScopeObj refScope = null;
+		ICFBamSchemaDefObj refDefSchema = null;
+		// Atom Attributes
+		String attrDbName = null;
+		// Atom References
+		// DbKeyHash224Def Attributes
+		String attrInitValue = null;
+		// DbKeyHash224Def References
+		// DbKeyHash224Col Attributes
+		// DbKeyHash224Col References
+		ICFBamTableObj refTable = null;
+		// Attribute Extraction
+		String attrLocalName;
+		int numAttrs;
+		int idxAttr;
+		final String S_LocalName = "LocalName";
+		try {
+			assert qName.equals( "DbKeyHash224Col" );
+
+			CFBamSaxLoader saxLoader = (CFBamSaxLoader)getParser();
+			if( saxLoader == null ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					0,
+					"getParser()" );
+			}
+
+			ICFBamSchemaObj schemaObj = saxLoader.getSchemaObj();
+			if( schemaObj == null ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					0,
+					"getParser().getSchemaObj()" );
+			}
+
+			// Instantiate an edit buffer for the parsed information
+			origBuff = (ICFBamDbKeyHash224ColObj)schemaObj.getDbKeyHash224ColTableObj().newInstance();
+			editBuff = (ICFBamDbKeyHash224ColEditObj)origBuff.beginEdit();
+
+			// Extract Attributes
+			numAttrs = attrs.getLength();
+			for( idxAttr = 0; idxAttr < numAttrs; idxAttr++ ) {
+				attrLocalName = attrs.getLocalName( idxAttr );
+				if( attrLocalName.equals( "Id" ) ) {
+					if( attrId != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrId = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "Name" ) ) {
+					if( attrName != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrName = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "ShortName" ) ) {
+					if( attrShortName != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrShortName = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "Label" ) ) {
+					if( attrLabel != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrLabel = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "ShortDescription" ) ) {
+					if( attrShortDescription != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrShortDescription = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "Description" ) ) {
+					if( attrDescription != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrDescription = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "DefaultXmlValue" ) ) {
+					if( attrDefaultXmlValue != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrDefaultXmlValue = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "IsNullable" ) ) {
+					if( attrIsNullable != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrIsNullable = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "GenerateId" ) ) {
+					if( attrGenerateId != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrGenerateId = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "ImplementsPolymorph" ) ) {
+					if( attrImplementsPolymorph != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrImplementsPolymorph = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "CodeVis" ) ) {
+					if( attrCodeVis != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrCodeVis = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "DefSchema" ) ) {
+					if( attrDefSchema != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrDefSchema = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "DbName" ) ) {
+					if( attrDbName != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrDbName = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "InitValue" ) ) {
+					if( attrInitValue != null ) {
+						throw new CFLibUniqueIndexViolationException( getClass(),
+							S_ProcName,
+							S_LocalName,
+							attrLocalName );
+					}
+					attrInitValue = attrs.getValue( idxAttr );
+				}
+				else if( attrLocalName.equals( "schemaLocation" ) ) {
+					// ignored
+				}
+				else {
+					throw new CFLibUnrecognizedAttributeException( getClass(),
+						S_ProcName,
+						getParser().getLocationInfo(),
+						attrLocalName );
+				}
+			}
+
+			// Ensure that required attributes have values
+			if( attrName == null ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					0,
+					"Name" );
+			}
+			if( ( attrIsNullable == null ) || ( attrIsNullable.length() <= 0 ) ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					0,
+					"IsNullable" );
+			}
+			if( ( attrImplementsPolymorph == null ) || ( attrImplementsPolymorph.length() <= 0 ) ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					0,
+					"ImplementsPolymorph" );
+			}
+			if( ( attrCodeVis == null ) || ( attrCodeVis.length() <= 0 ) ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					0,
+					"CodeVis" );
+			}
+
+			// Save named attributes to context
+			CFLibXmlCoreContext curContext = getParser().getCurContext();
+			curContext.putNamedValue( "Id", attrId );
+			curContext.putNamedValue( "Name", attrName );
+			curContext.putNamedValue( "ShortName", attrShortName );
+			curContext.putNamedValue( "Label", attrLabel );
+			curContext.putNamedValue( "ShortDescription", attrShortDescription );
+			curContext.putNamedValue( "Description", attrDescription );
+			curContext.putNamedValue( "DefaultXmlValue", attrDefaultXmlValue );
+			curContext.putNamedValue( "IsNullable", attrIsNullable );
+			curContext.putNamedValue( "GenerateId", attrGenerateId );
+			curContext.putNamedValue( "ImplementsPolymorph", attrImplementsPolymorph );
+			curContext.putNamedValue( "CodeVis", attrCodeVis );
+			curContext.putNamedValue( "DefSchema", attrDefSchema );
+			curContext.putNamedValue( "DbName", attrDbName );
+			curContext.putNamedValue( "InitValue", attrInitValue );
+
+			// Convert string attributes to native Java types
+			// and apply the converted attributes to the editBuff.
+
+			Integer natId;
+			if( ( attrId != null ) && ( attrId.length() > 0 ) ) {
+				natId = Integer.valueOf( Integer.parseInt( attrId ) );
+			}
+			else {
+				natId = null;
+			}
+			String natName = attrName;
+			editBuff.setRequiredName( natName );
+
+			String natShortName = attrShortName;
+			editBuff.setOptionalShortName( natShortName );
+
+			String natLabel = attrLabel;
+			editBuff.setOptionalLabel( natLabel );
+
+			String natShortDescription = attrShortDescription;
+			editBuff.setOptionalShortDescription( natShortDescription );
+
+			String natDescription = attrDescription;
+			editBuff.setOptionalDescription( natDescription );
+
+			String natDefaultXmlValue = attrDefaultXmlValue;
+			editBuff.setOptionalDefaultXmlValue( natDefaultXmlValue );
+
+			boolean natIsNullable;
+			if( attrIsNullable.equals( "true" ) || attrIsNullable.equals( "yes" ) || attrIsNullable.equals( "1" ) ) {
+				natIsNullable = true;
+			}
+			else if( attrIsNullable.equals( "false" ) || attrIsNullable.equals( "no" ) || attrIsNullable.equals( "0" ) ) {
+				natIsNullable = false;
+			}
+			else {
+				throw new CFLibUsageException( getClass(),
+					S_ProcName,
+					"Unexpected IsNullable value, must be one of true, false, yes, no, 1, or 0, not \"" + attrIsNullable + "\"" );
+			}
+			editBuff.setRequiredIsNullable( natIsNullable );
+
+			Boolean natGenerateId;
+			if( ( attrGenerateId == null ) || ( attrGenerateId.length() <= 0 ) ) {
+				natGenerateId = null;
+			}
+			else if( attrGenerateId.equals( "true" ) || attrGenerateId.equals( "yes" ) || attrGenerateId.equals( "1" ) ) {
+				natGenerateId = true;
+			}
+			else if( attrGenerateId.equals( "false" ) || attrGenerateId.equals( "no" ) || attrGenerateId.equals( "0" ) ) {
+				natGenerateId = false;
+			}
+			else {
+				throw new CFLibUsageException( getClass(),
+					S_ProcName,
+					"Unexpected GenerateId value, must be one of true, false, yes, no, 1, or 0, not \"" + attrGenerateId + "\"" );
+			}
+			editBuff.setOptionalGenerateId( natGenerateId );
+
+			boolean natImplementsPolymorph;
+			if( attrImplementsPolymorph.equals( "true" ) || attrImplementsPolymorph.equals( "yes" ) || attrImplementsPolymorph.equals( "1" ) ) {
+				natImplementsPolymorph = true;
+			}
+			else if( attrImplementsPolymorph.equals( "false" ) || attrImplementsPolymorph.equals( "no" ) || attrImplementsPolymorph.equals( "0" ) ) {
+				natImplementsPolymorph = false;
+			}
+			else {
+				throw new CFLibUsageException( getClass(),
+					S_ProcName,
+					"Unexpected ImplementsPolymorph value, must be one of true, false, yes, no, 1, or 0, not \"" + attrImplementsPolymorph + "\"" );
+			}
+			editBuff.setRequiredImplementsPolymorph( natImplementsPolymorph );
+
+			ICFBamSchema.CodeVisibilityEnum natCodeVis = CFBamSchema.parseCodeVisibilityEnum( attrCodeVis );
+			editBuff.setRequiredCodeVis( natCodeVis );
+
+			String natDbName = attrDbName;
+			editBuff.setOptionalDbName( natDbName );
+
+			String natInitValue = attrInitValue;
+			editBuff.setOptionalInitValue( natInitValue );
+
+			// Get the scope/container object
+
+			CFLibXmlCoreContext parentContext = curContext.getPrevContext();
+			Object scopeObj;
+			if( parentContext != null ) {
+				scopeObj = parentContext.getNamedValue( "Object" );
+			}
+			else {
+				scopeObj = null;
+			}
+
+			// Resolve and apply required Container reference
+
+			if( scopeObj == null ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					0,
+					"scopeObj" );
+			}
+			else if( scopeObj instanceof ICFBamTableObj ) {
+				refTable = (ICFBamTableObj) scopeObj;
+				editBuff.setRequiredContainerTable( refTable );
+				refTenant = (ICFBamTenantObj)editBuff.getRequiredOwnerTenant();
+			}
+			else {
+				throw new CFLibUnsupportedClassException( getClass(),
+					S_ProcName,
+					"scopeObj",
+					scopeObj,
+					"ICFBamTableObj" );
+			}
+
+			// Resolve and apply Owner reference
+
+			if( refTenant == null ) {
+				if( scopeObj instanceof ICFBamTenantObj ) {
+					refTenant = (ICFBamTenantObj) scopeObj;
+					editBuff.setRequiredOwnerTenant( refTenant );
+				}
+				else {
+					throw new CFLibNullArgumentException( getClass(),
+						S_ProcName,
+						0,
+						"Owner<Tenant>" );
+				}
+			}
+
+			refScope = refTable;
+			// Lookup refDefSchema by qualified name
+			if( ( attrDefSchema != null ) && ( attrDefSchema.length() > 0 ) ) {
+				refDefSchema = (ICFBamSchemaDefObj)(editBuff.getNamedObject( schemaObj.getSchemaDefTableObj().getObjQualifyingClass(),
+					attrDefSchema ) );
+				if( refDefSchema == null ) {
+					throw new CFLibNullArgumentException( getClass(),
+						S_ProcName,
+						0,
+						"Resolve DefSchema reference qualified name \"" + attrDefSchema + "\" to table SchemaDef" );
+				}
+			}
+			else {
+				refDefSchema = null;
+			}
+			editBuff.setOptionalLookupDefSchema( refDefSchema );
+
+			CFBamSaxLoader.LoaderBehaviourEnum loaderBehaviour = saxLoader.getDbKeyHash224ColLoaderBehaviour();
+			ICFBamDbKeyHash224ColEditObj editDbKeyHash224Col = null;
+			ICFBamDbKeyHash224ColObj origDbKeyHash224Col = (ICFBamDbKeyHash224ColObj)schemaObj.getDbKeyHash224ColTableObj().readDbKeyHash224ColByUNameIdx( refTenant.getRequiredId(),
+			refScope.getRequiredId(),
+			editBuff.getRequiredName() );
+			if( origDbKeyHash224Col == null ) {
+				editDbKeyHash224Col = editBuff;
+			}
+			else {
+				switch( loaderBehaviour ) {
+					case Insert:
+						break;
+					case Update:
+						editDbKeyHash224Col = (ICFBamDbKeyHash224ColEditObj)origDbKeyHash224Col.beginEdit();
+						editDbKeyHash224Col.setRequiredName( editBuff.getRequiredName() );
+						editDbKeyHash224Col.setOptionalShortName( editBuff.getOptionalShortName() );
+						editDbKeyHash224Col.setOptionalLabel( editBuff.getOptionalLabel() );
+						editDbKeyHash224Col.setOptionalShortDescription( editBuff.getOptionalShortDescription() );
+						editDbKeyHash224Col.setOptionalDescription( editBuff.getOptionalDescription() );
+						editDbKeyHash224Col.setOptionalDefaultXmlValue( editBuff.getOptionalDefaultXmlValue() );
+						editDbKeyHash224Col.setRequiredIsNullable( editBuff.getRequiredIsNullable() );
+						editDbKeyHash224Col.setOptionalGenerateId( editBuff.getOptionalGenerateId() );
+						editDbKeyHash224Col.setRequiredImplementsPolymorph( editBuff.getRequiredImplementsPolymorph() );
+						editDbKeyHash224Col.setRequiredCodeVis( editBuff.getRequiredCodeVis() );
+						editDbKeyHash224Col.setOptionalDbName( editBuff.getOptionalDbName() );
+						editDbKeyHash224Col.setOptionalInitValue( editBuff.getOptionalInitValue() );
+						editDbKeyHash224Col.setOptionalLookupDefSchema( editBuff.getOptionalLookupDefSchema() );
+						break;
+					case Replace:
+						editDbKeyHash224Col = (ICFBamDbKeyHash224ColEditObj)origDbKeyHash224Col.beginEdit();
+						editDbKeyHash224Col.deleteInstance();
+						editDbKeyHash224Col = null;
+						origDbKeyHash224Col = null;
+						editDbKeyHash224Col = editBuff;
+						break;
+				}
+			}
+
+			if( editDbKeyHash224Col != null ) {
+				if( origDbKeyHash224Col != null ) {
+					editDbKeyHash224Col.update();
+				}
+				else {
+					origDbKeyHash224Col = (ICFBamDbKeyHash224ColObj)editDbKeyHash224Col.create();
+				}
+				editDbKeyHash224Col = null;
+			}
+
+			curContext.putNamedValue( "Object", origDbKeyHash224Col );
+		}
+		catch( RuntimeException e ) {
+			throw new SAXException( "Near " + getParser().getLocationInfo() + ": Caught and rethrew " + e.getClass().getName() + " - " + e.getMessage(),
+				e );
+		}
+		catch( Error e ) {
+			throw new SAXException( "Near " + getParser().getLocationInfo() + ": Caught and rethrew " + e.getClass().getName() + " - " + e.getMessage() );
+		}
+	}
+
+	public void endElement(
+		String		uri,
+		String		localName,
+		String		qName )
+	throws SAXException
+	{
+	}
+}

@@ -1,0 +1,1113 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cfint.cfintram - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Code Fractal InterNet Services RAM Storage Implementation
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Code Fractal Inter Net Services RAM Storage Implementation are Licensed under the GiAI Ethical Library General Public License, Version
+ *	1.1 or later, or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants) purchased from Mark Stephen Sobkow
+ *	by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging payment using Canadian
+ *	legal currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.  The specific terms of the
+ *	Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Inter Net Services RAM Storage Implementation is an "ethical" project because all of the source code requires that users, developers, integrators,
+ *	or distributors of any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of
+ *	Canada, usually through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme
+ *	Court interpretations, it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the
+ *	right to make political and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian
+ *	Citizens, but to anybody who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme
+ *	Court of Canada rulings is that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS
+ *	guaranteed by the Canadian Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level
+ *	of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Inter Net Services RAM Storage Implementation are licensed under Ethical LGPL terms, only civilized nations that
+ *	respect human rights as described by the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the Core Services GiAI technology.
+ *	If your nation is guilty of war crimes, genocide, invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar
+ *	violation of the fundamental human right to life and the pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can
+ *	demonstrate consistently civilized behaviour and that the systemic Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed
+ *	and will not recur. Until such time as the issues have been addressed, no business, organization, group, department, government, agency, or other legal entity within the
+ *	boundaries of the affected legal domain has the authority to leverage or even possess GiAI Core Services technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software. As the Inter Net Services RAM Storage Implementation are under the GiAI Ethical Library General Public License, you do not typically need this license grant to
+ *	leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have. As the Inter Net Services RAM Storage Implementation are under the GiAI Ethical Library General Public License, you do not typically need
+ *	this license grant to leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URL.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-library-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cfint.cfintram;
+
+import java.math.*;
+import java.sql.*;
+import java.text.*;
+import java.util.*;
+import org.apache.commons.codec.binary.Base64;
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+import org.msscf.msscf.v2_13.cflib.CFLib.xml.*;
+import org.msscf.msscf.v2_13.cfsec.CFSec.*;
+import org.msscf.msscf.v2_13.cfint.CFInt.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+import org.msscf.msscf.v2_13.cfsec.CFSecObj.*;
+import org.msscf.msscf.v2_13.cfint.CFIntObj.*;
+
+/*
+ *	CFIntRamSecSessionTable in-memory RAM DbIO implementation
+ *	for SecSession.
+ */
+public class CFIntRamSecSessionTable
+	implements ICFIntSecSessionTable
+{
+	private ICFIntSchema schema;
+	private Map< CFSecSecSessionPKey,
+				CFSecSecSessionBuff > dictByPKey
+		= new HashMap< CFSecSecSessionPKey,
+				CFSecSecSessionBuff >();
+	private Map< CFSecSecSessionBySecUserIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >> dictBySecUserIdx
+		= new HashMap< CFSecSecSessionBySecUserIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >>();
+	private Map< CFSecSecSessionBySecDevIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >> dictBySecDevIdx
+		= new HashMap< CFSecSecSessionBySecDevIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >>();
+	private Map< CFSecSecSessionByStartIdxKey,
+			CFSecSecSessionBuff > dictByStartIdx
+		= new HashMap< CFSecSecSessionByStartIdxKey,
+			CFSecSecSessionBuff >();
+	private Map< CFSecSecSessionByFinishIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >> dictByFinishIdx
+		= new HashMap< CFSecSecSessionByFinishIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >>();
+	private Map< CFSecSecSessionBySecProxyIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >> dictBySecProxyIdx
+		= new HashMap< CFSecSecSessionBySecProxyIdxKey,
+				Map< CFSecSecSessionPKey,
+					CFSecSecSessionBuff >>();
+
+	public CFIntRamSecSessionTable( ICFIntSchema argSchema ) {
+		schema = argSchema;
+	}
+
+	public void createSecSession( CFSecAuthorization Authorization,
+		CFSecSecSessionBuff Buff )
+	{
+		final String S_ProcName = "createSecSession";
+		CFSecSecSessionPKey pkey = schema.getFactorySecSession().newPKey();
+		pkey.setRequiredSecSessionId( schema.nextSecSessionIdGen() );
+		Buff.setRequiredSecSessionId( pkey.getRequiredSecSessionId() );
+		CFSecSecSessionBySecUserIdxKey keySecUserIdx = schema.getFactorySecSession().newSecUserIdxKey();
+		keySecUserIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+
+		CFSecSecSessionBySecDevIdxKey keySecDevIdx = schema.getFactorySecSession().newSecDevIdxKey();
+		keySecDevIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+		keySecDevIdx.setOptionalSecDevName( Buff.getOptionalSecDevName() );
+
+		CFSecSecSessionByStartIdxKey keyStartIdx = schema.getFactorySecSession().newStartIdxKey();
+		keyStartIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+		keyStartIdx.setRequiredStart( Buff.getRequiredStart() );
+
+		CFSecSecSessionByFinishIdxKey keyFinishIdx = schema.getFactorySecSession().newFinishIdxKey();
+		keyFinishIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+		keyFinishIdx.setOptionalFinish( Buff.getOptionalFinish() );
+
+		CFSecSecSessionBySecProxyIdxKey keySecProxyIdx = schema.getFactorySecSession().newSecProxyIdxKey();
+		keySecProxyIdx.setOptionalSecProxyId( Buff.getOptionalSecProxyId() );
+
+		// Validate unique indexes
+
+		if( dictByPKey.containsKey( pkey ) ) {
+			throw new CFLibPrimaryKeyNotNewException( getClass(), S_ProcName, pkey );
+		}
+
+		if( dictByStartIdx.containsKey( keyStartIdx ) ) {
+			throw new CFLibUniqueIndexViolationException( getClass(),
+				S_ProcName,
+				"SessionStartIdx",
+				keyStartIdx );
+		}
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+			allNull = false;
+			if( ! allNull ) {
+				if( null == schema.getTableSecUser().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredSecUserId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						S_ProcName,
+						"Container",
+						"SecSessionUser",
+						"SecUser",
+						null );
+				}
+			}
+		}
+
+		// Proceed with adding the new record
+
+		dictByPKey.put( pkey, Buff );
+
+		Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecUserIdx;
+		if( dictBySecUserIdx.containsKey( keySecUserIdx ) ) {
+			subdictSecUserIdx = dictBySecUserIdx.get( keySecUserIdx );
+		}
+		else {
+			subdictSecUserIdx = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecUserIdx.put( keySecUserIdx, subdictSecUserIdx );
+		}
+		subdictSecUserIdx.put( pkey, Buff );
+
+		Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecDevIdx;
+		if( dictBySecDevIdx.containsKey( keySecDevIdx ) ) {
+			subdictSecDevIdx = dictBySecDevIdx.get( keySecDevIdx );
+		}
+		else {
+			subdictSecDevIdx = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecDevIdx.put( keySecDevIdx, subdictSecDevIdx );
+		}
+		subdictSecDevIdx.put( pkey, Buff );
+
+		dictByStartIdx.put( keyStartIdx, Buff );
+
+		Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictFinishIdx;
+		if( dictByFinishIdx.containsKey( keyFinishIdx ) ) {
+			subdictFinishIdx = dictByFinishIdx.get( keyFinishIdx );
+		}
+		else {
+			subdictFinishIdx = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictByFinishIdx.put( keyFinishIdx, subdictFinishIdx );
+		}
+		subdictFinishIdx.put( pkey, Buff );
+
+		Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecProxyIdx;
+		if( dictBySecProxyIdx.containsKey( keySecProxyIdx ) ) {
+			subdictSecProxyIdx = dictBySecProxyIdx.get( keySecProxyIdx );
+		}
+		else {
+			subdictSecProxyIdx = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecProxyIdx.put( keySecProxyIdx, subdictSecProxyIdx );
+		}
+		subdictSecProxyIdx.put( pkey, Buff );
+
+	}
+
+	public CFSecSecSessionBuff readDerived( CFSecAuthorization Authorization,
+		CFSecSecSessionPKey PKey )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerived";
+		CFSecSecSessionPKey key = schema.getFactorySecSession().newPKey();
+		key.setRequiredSecSessionId( PKey.getRequiredSecSessionId() );
+		CFSecSecSessionBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecSecSessionBuff lockDerived( CFSecAuthorization Authorization,
+		CFSecSecSessionPKey PKey )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerived";
+		CFSecSecSessionPKey key = schema.getFactorySecSession().newPKey();
+		key.setRequiredSecSessionId( PKey.getRequiredSecSessionId() );
+		CFSecSecSessionBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecSecSessionBuff[] readAllDerived( CFSecAuthorization Authorization ) {
+		final String S_ProcName = "CFIntRamSecSession.readAllDerived";
+		CFSecSecSessionBuff[] retList = new CFSecSecSessionBuff[ dictByPKey.values().size() ];
+		Iterator< CFSecSecSessionBuff > iter = dictByPKey.values().iterator();
+		int idx = 0;
+		while( iter.hasNext() ) {
+			retList[ idx++ ] = iter.next();
+		}
+		return( retList );
+	}
+
+	public CFSecSecSessionBuff[] readDerivedBySecUserIdx( CFSecAuthorization Authorization,
+		UUID SecUserId )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerivedBySecUserIdx";
+		CFSecSecSessionBySecUserIdxKey key = schema.getFactorySecSession().newSecUserIdxKey();
+		key.setRequiredSecUserId( SecUserId );
+
+		CFSecSecSessionBuff[] recArray;
+		if( dictBySecUserIdx.containsKey( key ) ) {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecUserIdx
+				= dictBySecUserIdx.get( key );
+			recArray = new CFSecSecSessionBuff[ subdictSecUserIdx.size() ];
+			Iterator< CFSecSecSessionBuff > iter = subdictSecUserIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecUserIdx
+				= new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecUserIdx.put( key, subdictSecUserIdx );
+			recArray = new CFSecSecSessionBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFSecSecSessionBuff[] readDerivedBySecDevIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		String SecDevName )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerivedBySecDevIdx";
+		CFSecSecSessionBySecDevIdxKey key = schema.getFactorySecSession().newSecDevIdxKey();
+		key.setRequiredSecUserId( SecUserId );
+		key.setOptionalSecDevName( SecDevName );
+
+		CFSecSecSessionBuff[] recArray;
+		if( dictBySecDevIdx.containsKey( key ) ) {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecDevIdx
+				= dictBySecDevIdx.get( key );
+			recArray = new CFSecSecSessionBuff[ subdictSecDevIdx.size() ];
+			Iterator< CFSecSecSessionBuff > iter = subdictSecDevIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecDevIdx
+				= new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecDevIdx.put( key, subdictSecDevIdx );
+			recArray = new CFSecSecSessionBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFSecSecSessionBuff readDerivedByStartIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		Calendar Start )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerivedByStartIdx";
+		CFSecSecSessionByStartIdxKey key = schema.getFactorySecSession().newStartIdxKey();
+		key.setRequiredSecUserId( SecUserId );
+		key.setRequiredStart( Start );
+
+		CFSecSecSessionBuff buff;
+		if( dictByStartIdx.containsKey( key ) ) {
+			buff = dictByStartIdx.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecSecSessionBuff[] readDerivedByFinishIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		Calendar Finish )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerivedByFinishIdx";
+		CFSecSecSessionByFinishIdxKey key = schema.getFactorySecSession().newFinishIdxKey();
+		key.setRequiredSecUserId( SecUserId );
+		key.setOptionalFinish( Finish );
+
+		CFSecSecSessionBuff[] recArray;
+		if( dictByFinishIdx.containsKey( key ) ) {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictFinishIdx
+				= dictByFinishIdx.get( key );
+			recArray = new CFSecSecSessionBuff[ subdictFinishIdx.size() ];
+			Iterator< CFSecSecSessionBuff > iter = subdictFinishIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictFinishIdx
+				= new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictByFinishIdx.put( key, subdictFinishIdx );
+			recArray = new CFSecSecSessionBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFSecSecSessionBuff[] readDerivedBySecProxyIdx( CFSecAuthorization Authorization,
+		UUID SecProxyId )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerivedBySecProxyIdx";
+		CFSecSecSessionBySecProxyIdxKey key = schema.getFactorySecSession().newSecProxyIdxKey();
+		key.setOptionalSecProxyId( SecProxyId );
+
+		CFSecSecSessionBuff[] recArray;
+		if( dictBySecProxyIdx.containsKey( key ) ) {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecProxyIdx
+				= dictBySecProxyIdx.get( key );
+			recArray = new CFSecSecSessionBuff[ subdictSecProxyIdx.size() ];
+			Iterator< CFSecSecSessionBuff > iter = subdictSecProxyIdx.values().iterator();
+			int idx = 0;
+			while( iter.hasNext() ) {
+				recArray[ idx++ ] = iter.next();
+			}
+		}
+		else {
+			Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdictSecProxyIdx
+				= new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecProxyIdx.put( key, subdictSecProxyIdx );
+			recArray = new CFSecSecSessionBuff[0];
+		}
+		return( recArray );
+	}
+
+	public CFSecSecSessionBuff readDerivedByIdIdx( CFSecAuthorization Authorization,
+		UUID SecSessionId )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readDerivedByIdIdx() ";
+		CFSecSecSessionPKey key = schema.getFactorySecSession().newPKey();
+		key.setRequiredSecSessionId( SecSessionId );
+
+		CFSecSecSessionBuff buff;
+		if( dictByPKey.containsKey( key ) ) {
+			buff = dictByPKey.get( key );
+		}
+		else {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecSecSessionBuff readBuff( CFSecAuthorization Authorization,
+		CFSecSecSessionPKey PKey )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readBuff";
+		CFSecSecSessionBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a010" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecSecSessionBuff lockBuff( CFSecAuthorization Authorization,
+		CFSecSecSessionPKey PKey )
+	{
+		final String S_ProcName = "lockBuff";
+		CFSecSecSessionBuff buff = readDerived( Authorization, PKey );
+		if( ( buff != null ) && ( ! buff.getClassCode().equals( "a010" ) ) ) {
+			buff = null;
+		}
+		return( buff );
+	}
+
+	public CFSecSecSessionBuff[] readAllBuff( CFSecAuthorization Authorization )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readAllBuff";
+		CFSecSecSessionBuff buff;
+		ArrayList<CFSecSecSessionBuff> filteredList = new ArrayList<CFSecSecSessionBuff>();
+		CFSecSecSessionBuff[] buffList = readAllDerived( Authorization );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a010" ) ) {
+				filteredList.add( buff );
+			}
+		}
+		return( filteredList.toArray( new CFSecSecSessionBuff[0] ) );
+	}
+
+	/**
+	 *	Read a page of all the specific SecSession buffer instances.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@return All the specific SecSession instances in the database accessible for the Authorization.
+	 */
+	public CFSecSecSessionBuff[] pageAllBuff( CFSecAuthorization Authorization,
+		UUID priorSecSessionId )
+	{
+		final String S_ProcName = "pageAllBuff";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	public CFSecSecSessionBuff readBuffByIdIdx( CFSecAuthorization Authorization,
+		UUID SecSessionId )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readBuffByIdIdx() ";
+		CFSecSecSessionBuff buff = readDerivedByIdIdx( Authorization,
+			SecSessionId );
+		if( ( buff != null ) && buff.getClassCode().equals( "a010" ) ) {
+			return( (CFSecSecSessionBuff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	public CFSecSecSessionBuff[] readBuffBySecUserIdx( CFSecAuthorization Authorization,
+		UUID SecUserId )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readBuffBySecUserIdx() ";
+		CFSecSecSessionBuff buff;
+		ArrayList<CFSecSecSessionBuff> filteredList = new ArrayList<CFSecSecSessionBuff>();
+		CFSecSecSessionBuff[] buffList = readDerivedBySecUserIdx( Authorization,
+			SecUserId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a010" ) ) {
+				filteredList.add( (CFSecSecSessionBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFSecSecSessionBuff[0] ) );
+	}
+
+	public CFSecSecSessionBuff[] readBuffBySecDevIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		String SecDevName )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readBuffBySecDevIdx() ";
+		CFSecSecSessionBuff buff;
+		ArrayList<CFSecSecSessionBuff> filteredList = new ArrayList<CFSecSecSessionBuff>();
+		CFSecSecSessionBuff[] buffList = readDerivedBySecDevIdx( Authorization,
+			SecUserId,
+			SecDevName );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a010" ) ) {
+				filteredList.add( (CFSecSecSessionBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFSecSecSessionBuff[0] ) );
+	}
+
+	public CFSecSecSessionBuff readBuffByStartIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		Calendar Start )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readBuffByStartIdx() ";
+		CFSecSecSessionBuff buff = readDerivedByStartIdx( Authorization,
+			SecUserId,
+			Start );
+		if( ( buff != null ) && buff.getClassCode().equals( "a010" ) ) {
+			return( (CFSecSecSessionBuff)buff );
+		}
+		else {
+			return( null );
+		}
+	}
+
+	public CFSecSecSessionBuff[] readBuffByFinishIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		Calendar Finish )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readBuffByFinishIdx() ";
+		CFSecSecSessionBuff buff;
+		ArrayList<CFSecSecSessionBuff> filteredList = new ArrayList<CFSecSecSessionBuff>();
+		CFSecSecSessionBuff[] buffList = readDerivedByFinishIdx( Authorization,
+			SecUserId,
+			Finish );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a010" ) ) {
+				filteredList.add( (CFSecSecSessionBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFSecSecSessionBuff[0] ) );
+	}
+
+	public CFSecSecSessionBuff[] readBuffBySecProxyIdx( CFSecAuthorization Authorization,
+		UUID SecProxyId )
+	{
+		final String S_ProcName = "CFIntRamSecSession.readBuffBySecProxyIdx() ";
+		CFSecSecSessionBuff buff;
+		ArrayList<CFSecSecSessionBuff> filteredList = new ArrayList<CFSecSecSessionBuff>();
+		CFSecSecSessionBuff[] buffList = readDerivedBySecProxyIdx( Authorization,
+			SecProxyId );
+		for( int idx = 0; idx < buffList.length; idx ++ ) {
+			buff = buffList[idx];
+			if( ( buff != null ) && buff.getClassCode().equals( "a010" ) ) {
+				filteredList.add( (CFSecSecSessionBuff)buff );
+			}
+		}
+		return( filteredList.toArray( new CFSecSecSessionBuff[0] ) );
+	}
+
+	/**
+	 *	Read a page array of the specific SecSession buffer instances identified by the duplicate key SecUserIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSecUserId	The SecSession key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFSecSecSessionBuff[] pageBuffBySecUserIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		UUID priorSecSessionId )
+	{
+		final String S_ProcName = "pageBuffBySecUserIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	/**
+	 *	Read a page array of the specific SecSession buffer instances identified by the duplicate key SecDevIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSecUserId	The SecSession key attribute of the instance generating the id.
+	 *
+	 *	@param	argSecDevName	The SecSession key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFSecSecSessionBuff[] pageBuffBySecDevIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		String SecDevName,
+		UUID priorSecSessionId )
+	{
+		final String S_ProcName = "pageBuffBySecDevIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	/**
+	 *	Read a page array of the specific SecSession buffer instances identified by the duplicate key FinishIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSecUserId	The SecSession key attribute of the instance generating the id.
+	 *
+	 *	@param	argFinish	The SecSession key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFSecSecSessionBuff[] pageBuffByFinishIdx( CFSecAuthorization Authorization,
+		UUID SecUserId,
+		Calendar Finish,
+		UUID priorSecSessionId )
+	{
+		final String S_ProcName = "pageBuffByFinishIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	/**
+	 *	Read a page array of the specific SecSession buffer instances identified by the duplicate key SecProxyIdx.
+	 *
+	 *	@param	Authorization	The session authorization information.
+	 *
+	 *	@param	argSecProxyId	The SecSession key attribute of the instance generating the id.
+	 *
+	 *	@return An array of derived buffer instances for the specified key, potentially with 0 elements in the set.
+	 *
+	 *	@throws	CFLibNotSupportedException thrown by client-side implementations.
+	 */
+	public CFSecSecSessionBuff[] pageBuffBySecProxyIdx( CFSecAuthorization Authorization,
+		UUID SecProxyId,
+		UUID priorSecSessionId )
+	{
+		final String S_ProcName = "pageBuffBySecProxyIdx";
+		throw new CFLibNotImplementedYetException( getClass(), S_ProcName );
+	}
+
+	public void updateSecSession( CFSecAuthorization Authorization,
+		CFSecSecSessionBuff Buff )
+	{
+		CFSecSecSessionPKey pkey = schema.getFactorySecSession().newPKey();
+		pkey.setRequiredSecSessionId( Buff.getRequiredSecSessionId() );
+		CFSecSecSessionBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			throw new CFLibStaleCacheDetectedException( getClass(),
+				"updateSecSession",
+				"Existing record not found",
+				"SecSession",
+				pkey );
+		}
+		if( existing.getRequiredRevision() != Buff.getRequiredRevision() ) {
+			throw new CFLibCollisionDetectedException( getClass(),
+				"updateSecSession",
+				pkey );
+		}
+		Buff.setRequiredRevision( Buff.getRequiredRevision() + 1 );
+		CFSecSecSessionBySecUserIdxKey existingKeySecUserIdx = schema.getFactorySecSession().newSecUserIdxKey();
+		existingKeySecUserIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+
+		CFSecSecSessionBySecUserIdxKey newKeySecUserIdx = schema.getFactorySecSession().newSecUserIdxKey();
+		newKeySecUserIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+
+		CFSecSecSessionBySecDevIdxKey existingKeySecDevIdx = schema.getFactorySecSession().newSecDevIdxKey();
+		existingKeySecDevIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+		existingKeySecDevIdx.setOptionalSecDevName( existing.getOptionalSecDevName() );
+
+		CFSecSecSessionBySecDevIdxKey newKeySecDevIdx = schema.getFactorySecSession().newSecDevIdxKey();
+		newKeySecDevIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+		newKeySecDevIdx.setOptionalSecDevName( Buff.getOptionalSecDevName() );
+
+		CFSecSecSessionByStartIdxKey existingKeyStartIdx = schema.getFactorySecSession().newStartIdxKey();
+		existingKeyStartIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+		existingKeyStartIdx.setRequiredStart( existing.getRequiredStart() );
+
+		CFSecSecSessionByStartIdxKey newKeyStartIdx = schema.getFactorySecSession().newStartIdxKey();
+		newKeyStartIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+		newKeyStartIdx.setRequiredStart( Buff.getRequiredStart() );
+
+		CFSecSecSessionByFinishIdxKey existingKeyFinishIdx = schema.getFactorySecSession().newFinishIdxKey();
+		existingKeyFinishIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+		existingKeyFinishIdx.setOptionalFinish( existing.getOptionalFinish() );
+
+		CFSecSecSessionByFinishIdxKey newKeyFinishIdx = schema.getFactorySecSession().newFinishIdxKey();
+		newKeyFinishIdx.setRequiredSecUserId( Buff.getRequiredSecUserId() );
+		newKeyFinishIdx.setOptionalFinish( Buff.getOptionalFinish() );
+
+		CFSecSecSessionBySecProxyIdxKey existingKeySecProxyIdx = schema.getFactorySecSession().newSecProxyIdxKey();
+		existingKeySecProxyIdx.setOptionalSecProxyId( existing.getOptionalSecProxyId() );
+
+		CFSecSecSessionBySecProxyIdxKey newKeySecProxyIdx = schema.getFactorySecSession().newSecProxyIdxKey();
+		newKeySecProxyIdx.setOptionalSecProxyId( Buff.getOptionalSecProxyId() );
+
+		// Check unique indexes
+
+		if( ! existingKeyStartIdx.equals( newKeyStartIdx ) ) {
+			if( dictByStartIdx.containsKey( newKeyStartIdx ) ) {
+				throw new CFLibUniqueIndexViolationException( getClass(),
+					"updateSecSession",
+					"SessionStartIdx",
+					newKeyStartIdx );
+			}
+		}
+
+		// Validate foreign keys
+
+		{
+			boolean allNull = true;
+
+			if( allNull ) {
+				if( null == schema.getTableSecUser().readDerivedByIdIdx( Authorization,
+						Buff.getRequiredSecUserId() ) )
+				{
+					throw new CFLibUnresolvedRelationException( getClass(),
+						"updateSecSession",
+						"Container",
+						"SecSessionUser",
+						"SecUser",
+						null );
+				}
+			}
+		}
+
+		// Update is valid
+
+		Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdict;
+
+		dictByPKey.remove( pkey );
+		dictByPKey.put( pkey, Buff );
+
+		subdict = dictBySecUserIdx.get( existingKeySecUserIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictBySecUserIdx.containsKey( newKeySecUserIdx ) ) {
+			subdict = dictBySecUserIdx.get( newKeySecUserIdx );
+		}
+		else {
+			subdict = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecUserIdx.put( newKeySecUserIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+		subdict = dictBySecDevIdx.get( existingKeySecDevIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictBySecDevIdx.containsKey( newKeySecDevIdx ) ) {
+			subdict = dictBySecDevIdx.get( newKeySecDevIdx );
+		}
+		else {
+			subdict = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecDevIdx.put( newKeySecDevIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+		dictByStartIdx.remove( existingKeyStartIdx );
+		dictByStartIdx.put( newKeyStartIdx, Buff );
+
+		subdict = dictByFinishIdx.get( existingKeyFinishIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictByFinishIdx.containsKey( newKeyFinishIdx ) ) {
+			subdict = dictByFinishIdx.get( newKeyFinishIdx );
+		}
+		else {
+			subdict = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictByFinishIdx.put( newKeyFinishIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+		subdict = dictBySecProxyIdx.get( existingKeySecProxyIdx );
+		if( subdict != null ) {
+			subdict.remove( pkey );
+		}
+		if( dictBySecProxyIdx.containsKey( newKeySecProxyIdx ) ) {
+			subdict = dictBySecProxyIdx.get( newKeySecProxyIdx );
+		}
+		else {
+			subdict = new HashMap< CFSecSecSessionPKey, CFSecSecSessionBuff >();
+			dictBySecProxyIdx.put( newKeySecProxyIdx, subdict );
+		}
+		subdict.put( pkey, Buff );
+
+	}
+
+	public void deleteSecSession( CFSecAuthorization Authorization,
+		CFSecSecSessionBuff Buff )
+	{
+		final String S_ProcName = "CFIntRamSecSessionTable.deleteSecSession() ";
+		String classCode;
+		CFSecSecSessionPKey pkey = schema.getFactorySecSession().newPKey();
+		pkey.setRequiredSecSessionId( Buff.getRequiredSecSessionId() );
+		CFSecSecSessionBuff existing = dictByPKey.get( pkey );
+		if( existing == null ) {
+			return;
+		}
+		if( existing.getRequiredRevision() != Buff.getRequiredRevision() )
+		{
+			throw new CFLibCollisionDetectedException( getClass(),
+				"deleteSecSession",
+				pkey );
+		}
+		CFSecSecSessionBySecUserIdxKey keySecUserIdx = schema.getFactorySecSession().newSecUserIdxKey();
+		keySecUserIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+
+		CFSecSecSessionBySecDevIdxKey keySecDevIdx = schema.getFactorySecSession().newSecDevIdxKey();
+		keySecDevIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+		keySecDevIdx.setOptionalSecDevName( existing.getOptionalSecDevName() );
+
+		CFSecSecSessionByStartIdxKey keyStartIdx = schema.getFactorySecSession().newStartIdxKey();
+		keyStartIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+		keyStartIdx.setRequiredStart( existing.getRequiredStart() );
+
+		CFSecSecSessionByFinishIdxKey keyFinishIdx = schema.getFactorySecSession().newFinishIdxKey();
+		keyFinishIdx.setRequiredSecUserId( existing.getRequiredSecUserId() );
+		keyFinishIdx.setOptionalFinish( existing.getOptionalFinish() );
+
+		CFSecSecSessionBySecProxyIdxKey keySecProxyIdx = schema.getFactorySecSession().newSecProxyIdxKey();
+		keySecProxyIdx.setOptionalSecProxyId( existing.getOptionalSecProxyId() );
+
+		// Validate reverse foreign keys
+
+		// Delete is valid
+		Map< CFSecSecSessionPKey, CFSecSecSessionBuff > subdict;
+
+		dictByPKey.remove( pkey );
+
+		subdict = dictBySecUserIdx.get( keySecUserIdx );
+		subdict.remove( pkey );
+
+		subdict = dictBySecDevIdx.get( keySecDevIdx );
+		subdict.remove( pkey );
+
+		dictByStartIdx.remove( keyStartIdx );
+
+		subdict = dictByFinishIdx.get( keyFinishIdx );
+		subdict.remove( pkey );
+
+		subdict = dictBySecProxyIdx.get( keySecProxyIdx );
+		subdict.remove( pkey );
+
+	}
+	public void deleteSecSessionByIdIdx( CFSecAuthorization Authorization,
+		UUID argSecSessionId )
+	{
+		CFSecSecSessionPKey key = schema.getFactorySecSession().newPKey();
+		key.setRequiredSecSessionId( argSecSessionId );
+		deleteSecSessionByIdIdx( Authorization, key );
+	}
+
+	public void deleteSecSessionByIdIdx( CFSecAuthorization Authorization,
+		CFSecSecSessionPKey argKey )
+	{
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		CFSecSecSessionBuff cur;
+		LinkedList<CFSecSecSessionBuff> matchSet = new LinkedList<CFSecSecSessionBuff>();
+		Iterator<CFSecSecSessionBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecSecSessionBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableSecSession().readDerivedByIdIdx( Authorization,
+				cur.getRequiredSecSessionId() );
+			deleteSecSession( Authorization, cur );
+		}
+	}
+
+	public void deleteSecSessionBySecUserIdx( CFSecAuthorization Authorization,
+		UUID argSecUserId )
+	{
+		CFSecSecSessionBySecUserIdxKey key = schema.getFactorySecSession().newSecUserIdxKey();
+		key.setRequiredSecUserId( argSecUserId );
+		deleteSecSessionBySecUserIdx( Authorization, key );
+	}
+
+	public void deleteSecSessionBySecUserIdx( CFSecAuthorization Authorization,
+		CFSecSecSessionBySecUserIdxKey argKey )
+	{
+		CFSecSecSessionBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFSecSecSessionBuff> matchSet = new LinkedList<CFSecSecSessionBuff>();
+		Iterator<CFSecSecSessionBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecSecSessionBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableSecSession().readDerivedByIdIdx( Authorization,
+				cur.getRequiredSecSessionId() );
+			deleteSecSession( Authorization, cur );
+		}
+	}
+
+	public void deleteSecSessionBySecDevIdx( CFSecAuthorization Authorization,
+		UUID argSecUserId,
+		String argSecDevName )
+	{
+		CFSecSecSessionBySecDevIdxKey key = schema.getFactorySecSession().newSecDevIdxKey();
+		key.setRequiredSecUserId( argSecUserId );
+		key.setOptionalSecDevName( argSecDevName );
+		deleteSecSessionBySecDevIdx( Authorization, key );
+	}
+
+	public void deleteSecSessionBySecDevIdx( CFSecAuthorization Authorization,
+		CFSecSecSessionBySecDevIdxKey argKey )
+	{
+		CFSecSecSessionBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( argKey.getOptionalSecDevName() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFSecSecSessionBuff> matchSet = new LinkedList<CFSecSecSessionBuff>();
+		Iterator<CFSecSecSessionBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecSecSessionBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableSecSession().readDerivedByIdIdx( Authorization,
+				cur.getRequiredSecSessionId() );
+			deleteSecSession( Authorization, cur );
+		}
+	}
+
+	public void deleteSecSessionByStartIdx( CFSecAuthorization Authorization,
+		UUID argSecUserId,
+		Calendar argStart )
+	{
+		CFSecSecSessionByStartIdxKey key = schema.getFactorySecSession().newStartIdxKey();
+		key.setRequiredSecUserId( argSecUserId );
+		key.setRequiredStart( argStart );
+		deleteSecSessionByStartIdx( Authorization, key );
+	}
+
+	public void deleteSecSessionByStartIdx( CFSecAuthorization Authorization,
+		CFSecSecSessionByStartIdxKey argKey )
+	{
+		CFSecSecSessionBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		anyNotNull = true;
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFSecSecSessionBuff> matchSet = new LinkedList<CFSecSecSessionBuff>();
+		Iterator<CFSecSecSessionBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecSecSessionBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableSecSession().readDerivedByIdIdx( Authorization,
+				cur.getRequiredSecSessionId() );
+			deleteSecSession( Authorization, cur );
+		}
+	}
+
+	public void deleteSecSessionByFinishIdx( CFSecAuthorization Authorization,
+		UUID argSecUserId,
+		Calendar argFinish )
+	{
+		CFSecSecSessionByFinishIdxKey key = schema.getFactorySecSession().newFinishIdxKey();
+		key.setRequiredSecUserId( argSecUserId );
+		key.setOptionalFinish( argFinish );
+		deleteSecSessionByFinishIdx( Authorization, key );
+	}
+
+	public void deleteSecSessionByFinishIdx( CFSecAuthorization Authorization,
+		CFSecSecSessionByFinishIdxKey argKey )
+	{
+		CFSecSecSessionBuff cur;
+		boolean anyNotNull = false;
+		anyNotNull = true;
+		if( argKey.getOptionalFinish() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFSecSecSessionBuff> matchSet = new LinkedList<CFSecSecSessionBuff>();
+		Iterator<CFSecSecSessionBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecSecSessionBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableSecSession().readDerivedByIdIdx( Authorization,
+				cur.getRequiredSecSessionId() );
+			deleteSecSession( Authorization, cur );
+		}
+	}
+
+	public void deleteSecSessionBySecProxyIdx( CFSecAuthorization Authorization,
+		UUID argSecProxyId )
+	{
+		CFSecSecSessionBySecProxyIdxKey key = schema.getFactorySecSession().newSecProxyIdxKey();
+		key.setOptionalSecProxyId( argSecProxyId );
+		deleteSecSessionBySecProxyIdx( Authorization, key );
+	}
+
+	public void deleteSecSessionBySecProxyIdx( CFSecAuthorization Authorization,
+		CFSecSecSessionBySecProxyIdxKey argKey )
+	{
+		CFSecSecSessionBuff cur;
+		boolean anyNotNull = false;
+		if( argKey.getOptionalSecProxyId() != null ) {
+			anyNotNull = true;
+		}
+		if( ! anyNotNull ) {
+			return;
+		}
+		LinkedList<CFSecSecSessionBuff> matchSet = new LinkedList<CFSecSecSessionBuff>();
+		Iterator<CFSecSecSessionBuff> values = dictByPKey.values().iterator();
+		while( values.hasNext() ) {
+			cur = values.next();
+			if( argKey.equals( cur ) ) {
+				matchSet.add( cur );
+			}
+		}
+		Iterator<CFSecSecSessionBuff> iterMatch = matchSet.iterator();
+		while( iterMatch.hasNext() ) {
+			cur = iterMatch.next();
+			cur = schema.getTableSecSession().readDerivedByIdIdx( Authorization,
+				cur.getRequiredSecSessionId() );
+			deleteSecSession( Authorization, cur );
+		}
+	}
+
+	public void releasePreparedStatements() {
+	}
+}

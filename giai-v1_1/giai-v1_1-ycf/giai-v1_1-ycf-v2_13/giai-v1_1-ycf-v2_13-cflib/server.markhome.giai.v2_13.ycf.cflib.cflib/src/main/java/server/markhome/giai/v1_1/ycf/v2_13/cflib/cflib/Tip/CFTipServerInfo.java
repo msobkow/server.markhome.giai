@@ -1,0 +1,504 @@
+/*
+ *	server.markhome.giai.v1_1.ycf.v2_13.cflib.cflib - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Code Fractal Library Services
+ *
+ *	Copyright (c) 2016-2027 Mark Stephen Sobkow (mailto:mark.sobkow@gmail.com)
+ *
+ *	LICENSE INFORMATION
+ *
+ *	The GiAI 1.1 Yorkton Code Fractal 2.13 Code Fractal Library Services are Licensed under the GiAI Ethical Library General Public License, Version 1.1 or later,
+ *	or under a GiAI Ethical Commercial License (see samples for details about what capabilties each Commercial License grants) purchased from Mark Stephen Sobkow by contacting
+ *	him at mark.sobkow@gmail.com and negotiating terms to cover your legal requirements for your product and tool development plans, arranging payment using Canadian legal
+ *	currency transfer facilities, and receiving your customized Commercial License granting permission to extend and enhance the licensed code.  The specific terms of the
+ *	Commercial License grants are negotiated on a per-client basis.
+ *
+ *	GiAI Yorkton Code Fractal Library Services is an "ethical" project because all of the source code requires that users, developers, integrators, or distributors of
+ *	any kind rely on from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme Court of Canada, usually
+ *	through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court interpretations,
+ *	it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make political and
+ *	religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public. These rights don't just apply to Canadian Citizens, but to anybody who is
+ *	in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is that
+ *	the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian
+ *	Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada.
+ *
+ *	Period. No exceptions.
+ *
+ *	Our Human Rights are a key aspect of what it means to be Canadian.
+ *
+ *	Because the key technologies of GiAI Yorkton Code Fractal Library Services are licensed under Ethical LGPL terms, only civilized nations that respect human rights as described by
+ *	the Canadian Charter of Rights and interpreted by the Canadian Supreme Court are allowed access to the Core Services GiAI technology. If your nation is guilty of war crimes, genocide,
+ *	invading other nations, assaulting other nations physically, psychologically, or financially, or any other similar violation of the fundamental human right to life and the
+ *	pursuit of a happy, secure, safe environment to enjoy it in, you are denied access until such time as you can demonstrate consistently civilized behaviour and that the systemic
+ *	Human Rights Issues with your Nation, State, Territory, Province, District, or Region have been addressed and will not recur. Until such time as the issues have been addressed,
+ *	no business, organization, group, department, government, agency, or other legal entity within the boundaries of the affected legal domain has the authority to leverage
+ *	or even possess GiAI Core Services technology.
+ *
+ *
+ *	COMMERCIAL LICENSE OPTIONS
+ *
+ *	In the event that you purchase an Ethical Commercial Development License, your License will be terminated if your organization distributes the application source
+ *	code externally, allows external users to access the resulting applications, or the organization is rebranded, merged, or restructured, or if you violate International
+ *	or Canadian Legal Restrictions on Software Development and Deployment, or if your nation violates fundamental human rights as described above. An Ethical Development License
+ *	grants the right to leverage the GiAI technology on internal projects, usually with internal modifications and changes made to suit the business environment of the client,
+ *	but not to deploy or expose the software so implemented for use by external agents of any capacity to the organization. Only direct employees of the organization may even use the
+ *	resulting software. As the Library Services are under the GiAI Ethical Library General Public License, you do not typically need this license grant to leverage this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Deployment License, you are granted the rights of an Ethical Commercial Development License, and additionally granted the
+ *	right to distribute unmodified GiAI code that your application needs so that the general public can access and use your application and code base, including any organizational
+ *	or business partners that you may have. As the Library Services are under the GiAI Ethical Library General Public License, you do not typically need this license grant to leverage
+ *	this code base.
+ *
+ *	In the event that you purchase an Ethical Commercial Distribution License, you are granted the rights of an Ethical Commercial Deployment License, and additionally granted the
+ *	right to distribute GiAI code that has been customized and modified for your application needs so that the general public can access and use your application and code base.
+ *
+ *	In the event that you purchase an Ethical Transferrable Commercial License, you are granted the rights of an Ethical Commercial Distribution License, and additionally granted the
+ *	rights to transfer your to transfer your Ethical Commercial Distribution License and Code Based to another entity of the same or smaller scope and scale of service provisioning,
+ *	divesting yourself of the asset (presumably at a profit to the organization.) If the transferee serves a larger community or is a larger organization, the terms of the license
+ *	have to be renegotiated and adjusted accordingly.
+ *
+ *	Any one of these Licenses comprises your organization's "License". You may not use these files nor derive variations of them except in compliance with the
+ *	License or Commercial License applicable to the source code files in question.
+ *
+ *	The GiAI Ethical Library General Public License, Version 1.1, the GiAI Ethical General Public License, Version 1.1, and the Samples of the GiAI Commercial License permission
+ *	grants, Version 1.1 are available at the following URL.  You should also have received samples of the various GiAI licenses with this module of application code or configuration
+ *	and driver data as applicable to the module and/or sub-elements of the module.
+ *
+ *		https://msobkow.github.io/mark-stephen-sobkows-licenses/
+ *
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/giai-v1_1-ethical-library-general-public-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-development-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-deployment-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-ethical-distribution-license.txt
+ *		https://github.com/msobkow/server.markhome.giai/blob/main/sample-giai-v1_1-transferrable-ethical-license.txt
+ *
+ *	You may obtain copies of the General Public License and Library General Public License at if copies have not been included with this source code module:
+ *
+ *	    http://gnu.org/
+ *
+ *	Unless required by applicable law or agreed to in writing, software distributed under the Licenses is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ *	either express or implied, unless required by International Law and Treaty Agreements with Canada as a Signatory as interpreted by the International Criminal Court, the Canadian
+ *	Constition, the Canadian Charter of Rights, or Canadian Federal Law as interpreted by our Supreme Court of Canada.  See the Licenses for the specific language governing permissions
+ *	and limitations under the Licenses.
+ *
+ *	If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code, please contact Mark Stephen Sobkow for a commercial license
+ *	at mailto:mark.sobkow@gmail.com.
+ *
+ *	SPDX-License-Identifier: LicenseRef-giai-v1_1-ethical-library-general-public-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-development-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-deployment-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-ethical-distribution-license
+ *	SPDX-License-Identifier: LicenseRef-sample-giai-v1_1-transferrable-ethical-license
+ */
+
+package server.markhome.giai.v1_1.ycf.v2_13.cflib.cflib;
+
+import java.security.InvalidKeyException;
+import java.security.KeyFactory;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import java.security.SecureRandom;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.X509EncodedKeySpec;
+
+import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.NoSuchPaddingException;
+
+import org.apache.commons.codec.binary.Base64;
+
+import org.msscf.msscf.v2_13.cflib.CFLib.*;
+
+public class CFTipServerInfo {
+
+	// Constructors
+
+	public CFTipServerInfo() {
+	}
+
+	// Server Information
+
+	public final static int CLUSTER_L_URL = 192;
+	public final static int CLUSTER_L_DESCR = 128;
+	public final static int SCHEMA_L_NAME = 32;
+	public final static int SCHEMA_L_DESCR = 1023;
+	public final static int PUBLIC_L_KEY = 8000;
+
+	public class AltSchema {
+		private String schemaName = "callSetSchemaName()";
+		private String schemaDescr = "callSetSchemaDescr()";
+
+		public AltSchema() {
+		}
+
+		public AltSchema( String parmName, String parmDescr ) {
+			schemaName = parmName;
+			schemaDescr = parmDescr;
+		}
+
+		public String getSchemaName() {
+			return( schemaName );
+		}
+
+		void setSchemaName( String value ) {
+			final String S_ProcName = "setSchemaName";
+			if( ( value == null ) || ( value.length() <= 0 ) ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					1,
+					"value" );
+			}
+			if( value.length() > SCHEMA_L_NAME ) {
+				throw new CFLibArgumentOverflowException( getClass(),
+					S_ProcName,
+					1,
+					"value.length()",
+					value.length(),
+					SCHEMA_L_NAME );
+			}
+			schemaName = value;
+		}
+
+		public String getSchemaDescr() {
+			return( schemaDescr );
+		}
+
+		void setSchemaDescr( String value ) {
+			final String S_ProcName = "setSchemaDescr";
+			if( ( value == null ) || ( value.length() <= 0 ) ) {
+				throw new CFLibNullArgumentException( getClass(),
+					S_ProcName,
+					1,
+					"value" );
+			}
+			if( value.length() > SCHEMA_L_DESCR ) {
+				throw new CFLibArgumentOverflowException( getClass(),
+					S_ProcName,
+					1,
+					"value.length()",
+					value.length(),
+					SCHEMA_L_DESCR );
+			}
+			schemaDescr = value;
+		}
+	}
+
+	private String clusterURL = null;
+	private String clusterDescr = null;
+	private String schemaName = null;
+	private String schemaDescr = null;
+	private AltSchema altSchemas[] = new AltSchema[0];
+	private String serverLoginKey = null;
+
+	public String getClusterURL() {
+		return( clusterURL );
+	}
+
+	public void setClusterURL( String value ) {
+		final String S_ProcName = "setClusterURL";
+		if( ( value == null ) || ( value.length() <= 0 ) ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				1,
+				"value" );
+		}
+		if( value.length() > CLUSTER_L_URL ) {
+			throw new CFLibArgumentOverflowException( getClass(),
+				S_ProcName,
+				1,
+				"value.length()",
+				value.length(),
+				CLUSTER_L_URL );
+		}
+		clusterURL = value;
+	}
+
+	public String getClusterDescr() {
+		return( clusterDescr );
+	}
+
+	public void setClusterDescr( String value ) {
+		final String S_ProcName = "setClusterDescr";
+		if( ( value == null ) || ( value.length() <= 0 ) ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				1,
+				"value" );
+		}
+		if( value.length() > CLUSTER_L_DESCR ) {
+			throw new CFLibArgumentOverflowException( getClass(),
+				S_ProcName,
+				1,
+				"value.length()",
+				value.length(),
+				CLUSTER_L_DESCR );
+		}
+		clusterDescr = value;
+	}
+
+	public String getSchemaName() {
+		return( schemaName );
+	}
+
+	public void setSchemaName( String value ) {
+		final String S_ProcName = "setSchemaName";
+		if( ( value == null ) || ( value.length() <= 0 ) ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				1,
+				"value" );
+		}
+		if( value.length() > SCHEMA_L_NAME ) {
+			throw new CFLibArgumentOverflowException( getClass(),
+				S_ProcName,
+				1,
+				"value.length()",
+				value.length(),
+				SCHEMA_L_NAME );
+		}
+		schemaName = value;
+	}
+
+	public String getSchemaDescr() {
+		return( schemaDescr );
+	}
+
+	public void setSchemaDescr( String value ) {
+		final String S_ProcName = "setSchemaDescr";
+		if( ( value == null ) || ( value.length() <= 0 ) ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				1,
+				"value" );
+		}
+		if( value.length() > SCHEMA_L_DESCR ) {
+			throw new CFLibArgumentOverflowException( getClass(),
+				S_ProcName,
+				1,
+				"value.length()",
+				value.length(),
+				SCHEMA_L_DESCR );
+		}
+		schemaDescr = value;
+	}
+
+	public AltSchema[] getAltSchemas() {
+		return( altSchemas );
+	}
+
+	public void addAltSchema( String schemaName, String schemaDescr ) {	
+		AltSchema altSchema = new AltSchema();
+		altSchema.setSchemaName( schemaName );
+		altSchema.setSchemaDescr( schemaDescr );
+		
+		AltSchema oldAltSchemas[] = altSchemas;
+		AltSchema newAltSchemas[] = new AltSchema[ oldAltSchemas.length + 1 ];
+		for( int idx = 0; idx < oldAltSchemas.length; idx ++ ) {
+			newAltSchemas[idx] = oldAltSchemas[idx];
+		}
+		newAltSchemas[ oldAltSchemas.length ] = altSchema;
+		
+		altSchemas = newAltSchemas;
+	}
+
+	public String getServerLoginKey() {
+		return( serverLoginKey );
+	}
+
+	public void setServerLoginKey( String serverEncodedKey ) {
+		final String S_ProcName = "setServerLoginKey";
+		try {
+			byte[] decoded = Base64.decodeBase64( serverEncodedKey.getBytes() );
+			setEncodedServerPublicKey( decoded );
+		}
+		catch( InvalidKeyException
+			| NoSuchAlgorithmException
+			| NoSuchPaddingException
+			| InvalidKeySpecException e )
+		{
+			throw new CFLibRuntimeException( getClass(),
+				S_ProcName,
+				"Caught " + e.getClass().getName() + " -- " + e.getMessage(),
+				e );
+		}
+		serverLoginKey = serverEncodedKey;
+	}
+
+	private PublicKey serverPublicKey = null;
+	private PrivateKey serverPrivateKey = null;
+	
+	public PublicKey getServerPublicKey() {
+		return( serverPublicKey );
+	}
+	
+	public void setEncodedServerPublicKey( byte encoded[] )
+	throws NoSuchAlgorithmException,
+		NoSuchPaddingException,
+		InvalidKeyException,
+		InvalidKeySpecException
+	{
+		X509EncodedKeySpec x509KeySpec = new X509EncodedKeySpec( encoded );
+		KeyFactory kf = KeyFactory.getInstance( "RSA" );
+		serverPublicKey = kf.generatePublic( x509KeySpec );
+	}
+
+	public byte[] encryptWithServerPublicKey( byte value[] )
+	throws InvalidKeyException,
+		NoSuchAlgorithmException,
+		NoSuchPaddingException,
+		IllegalBlockSizeException,
+		BadPaddingException
+	{
+		final String S_ProcName = "encryptWithServerPublicKey";
+		
+		if( serverPublicKey == null ) {
+			throw new CFLibUsageException( getClass(),
+				S_ProcName,
+				"Server public key must be set first" );
+		}
+
+		Cipher cipher = Cipher.getInstance( "RSA/ECB/PKCS1Padding" );
+		if( cipher == null ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				0,
+				"cipher" );
+		}
+
+		cipher.init( Cipher.ENCRYPT_MODE, serverPublicKey );
+
+		byte encrypted[] = cipher.doFinal( value );
+
+		return( encrypted );
+	}
+
+	public byte[] decryptWithServerPublicKey( byte value[] )
+	throws NoSuchAlgorithmException,
+		NoSuchPaddingException,
+		InvalidKeyException,
+		IllegalBlockSizeException,
+		BadPaddingException
+	{
+		final String S_ProcName = "decryptWithServerPublicKey";
+
+		if( serverPublicKey == null ) {
+			throw new CFLibUsageException( getClass(),
+				S_ProcName,
+				"Server key must be initialized by setEncodedServerPublicKey()" );
+		}
+
+		Cipher cipher = Cipher.getInstance( "RSA/ECB/PKCS1Padding" );
+		if( cipher == null ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				0,
+				"cipher" );
+		}
+
+		cipher.init( Cipher.DECRYPT_MODE, serverPublicKey );
+		
+		byte decrypted[] = cipher.doFinal( value );
+
+		return( decrypted );
+	}
+
+	public void setServerKeys( PublicKey publicKey, PrivateKey privateKey )
+	throws InvalidKeyException,
+		NoSuchAlgorithmException,
+		NoSuchPaddingException,
+		IllegalBlockSizeException
+	{
+		final String S_ProcName = "setServerKeys";
+		if( publicKey == null ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				1,
+				"publicKey" );
+		}
+		if( privateKey == null ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				1,
+				"privateKey" );
+		}
+
+		serverPrivateKey = privateKey;
+		serverPublicKey = publicKey;
+		
+		byte encodedPKey[] = getEncodedServerPublicKey();
+		String encoded = new String( Base64.encodeBase64( encodedPKey ) );
+		serverLoginKey = encoded;
+	}
+	
+	public void initServerKeys()
+	throws NoSuchAlgorithmException,
+		InvalidKeyException,
+		NoSuchPaddingException,
+		IllegalBlockSizeException
+	{
+		if( serverPrivateKey == null ) {
+			KeyPairGenerator kpg = KeyPairGenerator.getInstance( "RSA" );
+			kpg.initialize( 2048, new SecureRandom() );
+			KeyPair serverKeyPair = kpg.generateKeyPair();
+			serverPrivateKey = serverKeyPair.getPrivate();
+			serverPublicKey = serverKeyPair.getPublic();
+		}
+		
+		byte encodedPKey[] = getEncodedServerPublicKey();
+		String encoded = new String( Base64.encodeBase64( encodedPKey ) );
+		serverLoginKey = encoded;
+	}
+	
+	public byte[] getEncodedServerPublicKey()
+	throws NoSuchAlgorithmException,
+		NoSuchPaddingException,
+		InvalidKeyException,
+		IllegalBlockSizeException
+	{
+		final String S_ProcName = "getEncodedServerPublicKey";
+
+		if( serverPublicKey == null ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				0,
+				"serverPublicKey" );
+		}
+
+		byte encoded[] = serverPublicKey.getEncoded();
+		
+		return( encoded );
+	}
+
+	public byte[] decryptWithServerPrivateKey( byte value[] )
+	throws NoSuchAlgorithmException,
+		NoSuchPaddingException,
+		InvalidKeyException,
+		IllegalBlockSizeException,
+		BadPaddingException
+	{
+		final String S_ProcName = "decryptWithServerPrivateKey";
+		
+		if( serverPrivateKey == null ) {
+			throw new CFLibUsageException( getClass(),
+				S_ProcName,
+				"Server keys must be initialized by initServerKeys() or setServerKeys()" );
+		}
+
+		Cipher cipher = Cipher.getInstance( "RSA/ECB/PKCS1Padding" );
+		if( cipher == null ) {
+			throw new CFLibNullArgumentException( getClass(),
+				S_ProcName,
+				0,
+				"cipher" );
+		}
+
+		cipher.init( Cipher.DECRYPT_MODE, serverPrivateKey );
+		
+		byte decrypted[] = cipher.doFinal( value );
+
+		return( decrypted );
+	}
+}
