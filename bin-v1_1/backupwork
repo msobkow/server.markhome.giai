@@ -23,9 +23,9 @@ then
 fi
 $GIAI_BIN/backuproot
 $GIAI_BIN/dorestartpostgresql
-$GIAI_BIN/backuppgdb cfsecdb
-$GIAI_BIN/backuppgdb cfintdb
-$GIAI_BIN/backuppgdb cfbamdb
+backuppgdb cfsecdb
+backuppgdb cfintdb
+backuppgdb cfbamdb
 $GIAI_BIN/doshutdownall
 $GIAI_BIN/backupbin
 $GIAI_BIN/backupgiai

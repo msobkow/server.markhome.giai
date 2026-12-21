@@ -28,7 +28,7 @@ $GIAI_BIN/doshutdownnexus
 $GIAI_BIN/doshutdownpostgresql
 $GIAI_BIN/dostartdockeremailserver
 $GIAI_BIN/dostartpostgresql
-$GIAI_BIN/backuppgdb nexus
+backuppgdb nexus
 pushd /opt
 	echo "`date '+%Y-%m-%d %H:%M:%S'` Backing up nexus files to ${bkproot}-giai.markhome.server-opt-nexus.tar.xz ..."
 	tar cfJ "${bkproot}-giai.markhome.server-opt-nexus.tar.xz" nexus-3.90.1-01 nexus-store.properties sonatype-work

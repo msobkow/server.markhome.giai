@@ -1,15 +1,24 @@
-MSS Code Factory CFSec 2.13 Security Essentials
+org.msscf.msscf.v2_13.cfsec.CFSecRam - MSS Code Factory 2.13 Fractally Defined Security In-Memory Repository
 
-Copyright 2016-2026 Mark Stephen Sobkow mark.sobkow@gmail.com
+Copyright (c) 2016-2026 Mark Stephen Sobkow (mark.sobkow@gmail.com)
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
+These files are part of MSS Code Factory 2.13, intended to be run with the Yorkton Code Fractal 3.1 Knowledge Base.
 
-http://www.apache.org/licenses/LICENSE-2.0
+Licensed under the GNU General Public License, Version 3.0 (the "License") or under Commercial License
+(the "Commercial License") from Mark Stephen Sobkow. You may not use this file nor derive variations
+of it except in compliance with the License or Commercial License.
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
+You may obtain a copy of the License at:
+
+    http://gnu.org/
+
+The terms of the Commercial Licenses are tailored to the needs of the client.
+
+Unless required by applicable law or agreed to in writing, software distributed under the Licenses
+is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied.  See the Licenses for the specific language governing permissions and limitations under the Licenses.
+
+If you wish to modify and use this code without publishing your changes, or integrate it with proprietary code,
+please contact Mark Stephen Sobkow for a commercial license at mark.sobkow@gmail.com
+
+SPDX-License-Identifier: GPL-3.0
