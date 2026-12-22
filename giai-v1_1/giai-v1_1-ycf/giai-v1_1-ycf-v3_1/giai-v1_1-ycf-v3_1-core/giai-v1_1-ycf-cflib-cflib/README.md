@@ -1,22 +1,24 @@
-server.markhome.giai.v1_1.ycf.v3_1.core.cflib.cflib - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 3.1 Custom Core Code Fractal Library Services
+server.markhome.giai.v1_1.ycf.v2_13.cflib - Guided Intelligence Architecture Implementation v1.1 Yorkton Code Fractal 2.13 Common Application Functionality
 
-Copyright (c) 2016-2027 Mark Stephen Sobkow (mark.sobkow@gmail.com)
+Copyright (c) 2016-2027 Mark Stephen Sobkow (mail:mark.sobkow@gmail.com)
 
 LICENSE INFORMATION
 
-The GiAI 1.1 Yorkton Code Fractal 3.1 Custom Custom Core Code Fractal Library Services source code components are Licensed under the GiAI Ethical Library General Public License,
-Version 1.1 or later, or under a GiAI Ethical Commercial License purchased from Mark Stephen Sobkow by contacting him at mark.sobkow@gmail.com and negotiating terms to cover your legal
-requirements for your product and tool development plans, arranging payment using Canadian legal currency transfer facilities, and receiving your customized Commercial License
-granting permission to extend and enhance the licensed code.  The specific terms of the Commercial License grants are negotiated on a per-client basis.
+The GiAI 1.1 Yorkton Code Fractal 2.13 Common Application Functionality components are Licensed under the GiAI Ethical Library General Public License, Version 1.1 or later,
+or under a GiAI Ethical Commercial License, Version 1.1 or later (see samples for details about what capabilties each Commercial License grants.) To purchase GiAI 1.1 Ethical
+Commercial Licenses, contact Mark Stephen Sobkow at mail:mark.sobkow@gmail.com and negotiate terms to cover your legal requirements for your product and tool development plans,
+arrange payment using Canadian legal currency transfer facilities, and receive your customized Commercial License granting permission to extend, enhance, and possibly modify
+the licensed code.  The specific terms of the Commercial License grants are negotiated on a per-client basis.
 
-GiAI 1.1 Yorkton Code Fractal 3.1 Custom Custom Core Code Fractal Library Services is an "ethical" project because all of the source code requires that users, developers,
-integrators, or distributors of any kind that rely on this code base are required to comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme
-Court of Canada, usually through Canadian Charter of Rights cases.  The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and Supreme Court
-interpretations, it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property, the right to make
-political and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public.  These rights don't just apply to Canadian Citizens, but to anybody
-who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court of Canada rulings is that the
-GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed by the Canadian Charter of Rights.
-Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in Canada or elsewhere.
+GiAI 1.1 Yorkton Code Fractal 2.13 Common Application Functionality is an "ethical" project because all of the source code requires that users, developers, integrators, or
+distributors of any kind that rely on code from this code base must comply with International Human Rights Treaties as signed on to by Canada and interpreted by our Supreme
+Court of Canada, usually through Canadian Charter of Rights cases. The Canadian Charter of Rights isn't a perfect document, but in combination with our Treaty Agreements and
+Supreme Court interpretations, it provides solid guarantees of mutual respect, a healthy environment, the opportunities for personal growth and gain, the right to own property,
+the right to make political and religious choices as you see fit, and to expect to be treated with a modicum of courtesy in public.  These rights don't just apply to Canadian
+Citizens, but to anybody who is in Canada that is a Human Being regardless of race, creed, sex, or sexual orientation.  The sole exception I impose to the usual Supreme Court
+of Canada rulings is that the GiAI Ethical license DO NOT recognize the use of the "Notwithstanding Clause" of the Canadian Constitution to override the HUMAN RIGHTS guaranteed
+by the Canadian Charter of Rights. Human Rights are endemic to being a human being and may NOT be overridden nor taken away at the stroke of a pen by any level of government in
+Canada or elsewhere.
 
 No exceptions.
 
