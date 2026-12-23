@@ -1,5 +1,0 @@
-SELECT ?g ?t {
-    GRAPH ?g {
-        VALUES (?g ?t) { (UNDEF "foo") ( <data01.ttl> "bar") }
-    }
-}

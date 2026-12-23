@@ -1,16 +1,18 @@
 org.msscf.msscf.v2_13.cfsec.CFSecSaxLoader - MSS Code Factory 2.13 Fractally Defined Security SAX XML Loader
-
-Copyright (c) 2016-2026 Mark Stephen Sobkow (mark.sobkow@gmail.com)
-
-These files are part of MSS Code Factory 2.13, intended to be run with the Yorkton Code Fractal 3.1 Knowledge Base.
-
-Licensed under the GNU General Public License, Version 3.0 (the "License") or under Commercial License
-(the "Commercial License") from Mark Stephen Sobkow. You may not use this file nor derive variations
-of it except in compliance with the License or Commercial License.
-
 You may obtain a copy of the License at:
 
     http://gnu.org/
+
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/GiAI-1.1-Ethical-General-Public-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/GiAI-1.1-Ethical-Library-General-Public-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/Sample-GiAI-1.1-Ethical-Commercial-Development-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/Sample-GiAI-1.1-Ethical-Commercial-Deployment-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/Sample-GiAI-1.1-Ethical-Commercial-Distribution-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/Sample-GiAI-1.1-Transferrable-Ethical-Commercial-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/GNU-GPL-3.0-With-Classpath-Exception-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/GNU-LGPL-3.0-With-Classpath-Exception-License.txt
+    https://github.com/msobkow/server.markhome.giai/blob/main/src/main/doc/giai-html/mark-stephen-sobkows-licenses/APACHE-2.0-License.txt
+
 
 The terms of the Commercial Licenses are tailored to the needs of the client.
 
