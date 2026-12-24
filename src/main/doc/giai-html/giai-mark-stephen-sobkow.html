@@ -54,12 +54,17 @@ I started off my career while I was still in University, doing the programming f
 graphics drawing acceleration techniques that I still rely on <i>today</i> for performance-maxing when I "unroll" a code base into code that
 doesn't have function calls, but repeating code blocks maintained by <i>rules</i> that write those common fragments, not "human error" prone
 cut-copy-paste editing. You can <i>not</i> achieve better throughput than you can by minimizing your call stack through the use of other techniques
-for processing your data. Techniques that I ran into time and time again and different client sites while doing contract programming for 30+ years.
+for processing your data. Techniques that I ran into time and time again at different client sites while doing contract programming for 30+ years.
 <p>
 Most of the "technology" behind the GiAI code base is not actually "new", but just modern takes on concepts and ideas that find their roots in 20-30 year
-old techniques, when nuts and bolts programming over minimal APIs was the normal environment, not the high level class libraries and third party packages
-that are used in modern coding.  I think that is a major shame, because when we turned over the code base to third party generalizations, performance of
-the resulting systems suffered, sometimes badly.
+old programming techniques and approaches, especially for the message preparation, marshalling, and unmarshalling.  My only "contribution" to that base is
+the idea of <i>packing</i> bit flags and schema, table, and other id values into <i>limited bit values</i> that can all be packed into a single 64 bit
+integer value, treating the sign bit as any other bit rather than relying on the positive/negative implications, because the IBM Mainframe implementation
+of longs uses ones-complement bit values for that 64th bit, while other platforms typically treat it as a twos-complement sign, not a ones-complement sign.
+<p>
+Coding to the nuts and bolts over minimal APIs was the normal environment, not the high level class libraries and third party packages that are used in
+modern coding.  Personally I think that is a major shame, because when we turned over the code base to third party generalizations, performance of
+the resulting systems suffered, sometimes rather badly.
 <p>
 Even my first attempt at coding the fractal technology in C++ proved too much for GNU a decade ago, with performance a good 20 percent slower than the
 JDK code of the time, and the JDK JIT technologies have only gotten better over time, while I've read of no major improvements in C++ type casting over
@@ -68,14 +73,21 @@ systems level programming with a fresh, new binding layer that lets third-party 
 layer instead of a 'C' based one, fresh off the builds as of November-December 2026.
 <p>
 You'll note that my whole approach is heavily message based, with message bodies sent along as the data in processing event notifications. By creating what are
-treated as read-only message buffers flying around the system, one gains the benefit of being able to use a lot of machine optimizations that the Java JIT compiler
+treated as read-only messages flying around the system, one gains the benefit of being able to use a lot of machine optimizations that the Java JIT compiler
 recognizes and which Rust has explicit primitives in the language to support. I will not be doing native C++ nor C-Sharp based versions of my giai-core code base
-because I just don't see the benefit to supporting dead technology. And make no mistake, until C++ manages to deal with its type casting performance problems and go
-back to the id-code based switching that was used in the early C++-to-C-source-code "compilers" for the performance it brings, C++ <i>is</i> dead to me. Flat out <i>useless</i>
-to me, in fact. Who in their right mind is going to take a general 20 percent performance hit for choosing the wrong language when the better solutions have so many
-<i>additional</i> benefits with their memory management approaches?
+because I just don't see the benefit to supporting dead technology, and because both platforms support Rust bindings that they can leverage instead, which I'm
+hoping garners both those languages performance equivalent to the Java modern JITs'.  If C++ still takes a 20% performance hit for dynamic type casting in the
+way it did with GNU's implementation a decade ago, who in their right mind is going to be willing to take that hit for choosing the wrong language when the other
+solutions have so many <i>additional</i> benefits with their memory management approaches?
 <p>
-Great things are afoot, Watson. Keep your eyes on this space for clues.
+Wherever possible, <i>all</i> data needs to be integer-CPU-primitive values, not objects and arrays. Objects and arrays are performance hits of indirection that
+you can see in your running code, typically 5-10 percent even on modern CPUs with their forward-process-and-discard-unwanted logic schedulers.  Which makes sense that
+there is going to be <i>some</i> hit no matter <i>how</i> effective a processors code and data caching may be.
+<p>
+But great things are afoot, Watson. Keep your eyes on this space for clues. Even the first beta is going to blow people away, though I'm still at the alpha-base-coding-in-progress
+stage of things.  In particular, I'm currently focused on <tt>giai-core</tt> for the JDK and Javascript environments by ensuring I code TeaVM support into the base packages that the
+client application would see (i.e. enough to pull all of its data from the network, marshall and unmarshall all expected message and data buffers over those network connections,
+deal with servers going down and restarting with or without a resumable session state for the cliient.
 <p>
 </BODY>
 </HTML>
