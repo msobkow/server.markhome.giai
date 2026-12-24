@@ -20,5 +20,5 @@
 rm -Rf ${bkpdir}/bin/*
 export savedir=`pwd`
 cd $HOME
-cp -Rv bin/old-backup-restore-scripts bin/backup* bin/build* bin/chat* bin/check* bin/clean* bin/deactivate bin/dfg bin/dfm bin/dobackups bin/doollamaserve* bin/dorestart* bin/doshutdown* bin/dostart* bin/dostatu* bin/git* bin/hfcli* bin/initollamallms bin/install-debian13-dependencies bin/InstallRepos213.bash bin/InstallRepos31.bash bin/l bin/la bin/ll bin/ls bin/lsd bin/lsg bin/lsk bin/lsl bin/lsm bin/mkmarkhomecerts bin/old-nexus-wrapper bin/resolv.conf-markhome bin/resolv.conf-vpn bin/restorenexus bin/setup-conntrack bin/show-phased-updates bin/ssdio bin/status* bin/update* bin/vpn* bin/wg* bin/zipsnap* ${bkpdir}/bin/
+cp -Rv bin/backup* bin/dome bin/resolv.conf-markhome bin/resolv.conf-vpn bin/setup-conntrack bin/vpn* bin/wg* bin/zipsnap* bin/reinstall-steam ${bkpdir}/bin/
 cd $savedir
