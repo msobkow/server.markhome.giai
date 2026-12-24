@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<!--
+ *	$Revision$
+-->
+<HTML>
+<HEAD>
+	<META HTTP-EQUIV="CONTENT-TYPE" content="text/html; charset=iso-8859-1">
+	<META HTTP-EQUIV="CONTENT-SCRIPT-TYPE" content="text/javascript">
+	<META HTTP-EQUIV="CONTENT-STYLE-TYPE" content="text/css">
+	<meta http-equiv="refresh" content="86400">
+	<meta http-equiv="Cache-Control" content="max-age=86400, must-revalidate">
+	<TITLE>Mark Stephen Sobkow - The Experience Behind The Guided Intelligence Architecture Implementation</TITLE>
+	<LINK rel="stylesheet" HRef="css/cf-content.css" type="text/css">
+</HEAD>
+<BODY>
+<p>
+<CENTER><H1>
+<A Target="_blank" HRef="index.html"><img align=vcenter src="resources/MSS-BadgeLogo-98x80.png" width="100" height="80"/></A>
+&nbsp;&nbsp;&nbsp;About The Guided Intelligence Architecture Implementation - Project GiAI v1.1&nbsp;&nbsp;&nbsp;
+</H1></CENTER>
+<p>
+<table cols="3" width="95%" align="center">
+	<tr><td align="left"><A HRef="giai-ycf.html">Prev</A></td>
+		<td align="center"><A HRef="index.html">Home</A></td>
+		<td align="right"><A HRef="index.html">Next</A></td>
+		</tr>
+</table>
+<p>
+<CENTER><H2>Mark Stephen Sobkow - The Experience Behind The Guided Intelligence Architecture Implementation</H2></CENTER>
+<p>
+In a very real sense, Yorkton Code Fractal 3.1 will have been "taught" every trick and special case that I've used or thought
+of to define the output code bases. The same is true of giai-core, which provides the foundation for all those code bases.
+<p>
+I've been in the programming industry since the 1970s, when I first cut my teeth on a 4K RAM, 4MHz Z-80 TRS-80 Model I, Level I
+personal computer at the "local" Radio Shack in Yorkton, Saskatchewan whenever we drove into town and the machine at the store
+was available.  During those early days, I got as far as teaching myself Z-80 machine code (not assembler; I couldn't afford and
+they didn't have an assembler, so I used BASIC to POKE my code into memory and saved the memory off to cassette tape.) I got as
+far as a "spinning LEDs/eyes" intro screen for what was intended to be my clone of Space Invaders. (What else do you expect a
+14 year old to do except try to write his favourite video game?)
+<p>
+Needless to say, machines were primitive back then, and I had to read and write memory address values to get the current keys
+pressed, update the graphics, and I never even thought about making anything go beep yet. But raw hardware coding is where I cut
+my teeth, as low level and close to the metal as you can get. At 14 years old.
+<p>
+When I applied with the University of Saskatchewan in Saskatoon, Saskatchewan, the Arts and Science Department of Computer Science degree
+was actually my <i>third</i> career choice, with me hoping for the "big money" of dentistry or pharmacy. But I ended up in computers,
+and it is a good thing I did, because it ended up being a career I flat out loved and still do, wrestling the with the machine to get it
+to do what others have said is "impossible" time and time again.
+<p>
+It is just my stubborn nature. If I don't know how to do something now, I set an idea aside until I <i>do</i> know how to deal with my roadblock.
+Only rarely does the machine beat me and force me to give up. Far less than a dozen times in my 40+ years of banging on the keyboard.
+<p>
+I started off my career while I was still in University, doing the programming for a couple of research projects, and getting credit for a paper on
+graphics drawing acceleration techniques that I still rely on <i>today</i> for performance-maxing when I "unroll" a code base into code that
+doesn't have function calls, but repeating code blocks maintained by <i>rules</i> that write those common fragments, not "human error" prone
+cut-copy-paste editing. You can <i>not</i> achieve better throughput than you can by minimizing your call stack through the use of other techniques
+for processing your data. Techniques that I ran into time and time again and different client sites while doing contract programming for 30+ years.
+<p>
+Most of the "technology" behind the GiAI code base is not actually "new", but just modern takes on concepts and ideas that find their roots in 20-30 year
+old techniques, when nuts and bolts programming over minimal APIs was the normal environment, not the high level class libraries and third party packages
+that are used in modern coding.  I think that is a major shame, because when we turned over the code base to third party generalizations, performance of
+the resulting systems suffered, sometimes badly.
+<p>
+Even my first attempt at coding the fractal technology in C++ proved too much for GNU a decade ago, with performance a good 20 percent slower than the
+JDK code of the time, and the JDK JIT technologies have only gotten better over time, while I've read of no major improvements in C++ type casting over
+the years. So I'm placing my faith in the numbers and performance that Rust has been delivering as a language bridging the boundaries between C, C++, and
+systems level programming with a fresh, new binding layer that lets third-party languages bind their code bases to Rust code using a <i>Rust</i> binding
+layer instead of a 'C' based one, fresh off the builds as of November-December 2026.
+<p>
+You'll note that my whole approach is heavily message based, with message bodies sent along as the data in processing event notifications. By creating what are
+treated as read-only message buffers flying around the system, one gains the benefit of being able to use a lot of machine optimizations that the Java JIT compiler
+recognizes and which Rust has explicit primitives in the language to support. I will not be doing native C++ nor C-Sharp based versions of my giai-core code base
+because I just don't see the benefit to supporting dead technology. And make no mistake, until C++ manages to deal with its type casting performance problems and go
+back to the id-code based switching that was used in the early C++-to-C-source-code "compilers" for the performance it brings, C++ <i>is</i> dead to me. Flat out <i>useless</i>
+to me, in fact. Who in their right mind is going to take a general 20 percent performance hit for choosing the wrong language when the better solutions have so many
+<i>additional</i> benefits with their memory management approaches?
+<p>
+Great things are afoot, Watson. Keep your eyes on this space for clues.
+<p>
+</BODY>
+</HTML>
